@@ -60,6 +60,13 @@ STILL_IRREGULAR = [
     ("dei", "dar"),
     ("deu", "dar"),
     ("caiba", "caber"),
+    ("via", "ver"),
+    ("vias", "ver"),
+    ("viam", "ver"),
+    ("visto", "ver"),
+    ("vistos", "ver"),
+    ("dera", "dar"),
+    ("deras", "dar"),
 ]
 
 
