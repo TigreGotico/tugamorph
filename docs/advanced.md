@@ -76,6 +76,11 @@ analyzer.analyze("cantaria", pos_tag="NOUN")   # suffix reading
 analyzer.analyze("cantaria", pos_tag="VERB")   # verbal reading
 ```
 
+The `-ia` imperfect of the 2nd and 3rd conjugation gets a lemma only when
+the caller passes `pos_tag="VERB"` or `"AUX"`. Many nouns end in `-ia`
+(`garantia`, `mania`), so `analyzer.analyze("vendia")` gives no lemma and
+`analyzer.analyze("vendia", pos_tag="VERB").lemma_guess` gives `vender`.
+
 When `tugatagger` is installed and `pos_disambiguate=True`, this happens
 automatically. `analyze_sentence` is the strongest form. It tags the whole
 sentence so each word's POS reflects its context:

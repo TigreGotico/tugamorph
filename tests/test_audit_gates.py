@@ -24,13 +24,29 @@ def test_clitic_host_lemma(word, lemma):
     assert A.analyze(word).lemma_guess == lemma
 
 
-@_cases([("vendia", "vender"), ("partia", "partir"), ("terei", "ter"),
+@_cases([("terei", "ter"),
          ("teria", "ter"), ("porei", "pôr"), ("seria", "ser"),
-         ("dizia", "dizer"), ("venderia", "vender"), ("bebíamos", "beber"),
-         ("sentiam", "sentir"), ("haverá", "haver"), ("terão", "ter"),
-         ("poríamos", "pôr"), ("será", "ser"), ("poria", "pôr")])
-def test_imperfect_future_conditional_lemma(word, lemma):
+         ("venderia", "vender"), ("haverá", "haver"), ("terão", "ter"),
+         ("será", "ser"), ("poria", "pôr"), ("poríamos", "pôr")])
+def test_future_conditional_lemma(word, lemma):
     assert A.analyze(word).lemma_guess == lemma
+
+
+@_cases([("vendia", "vender"), ("partia", "partir"), ("dizia", "dizer"),
+         ("bebíamos", "beber"), ("sentiam", "sentir"), ("havia", "haver"),
+         ("fazia", "fazer")])
+def test_imperfect_lemma_needs_verb_tag(word, lemma):
+    assert A.analyze(word, pos_tag="VERB").lemma_guess == lemma
+    assert A.analyze(word, pos_tag="AUX").lemma_guess == lemma
+    assert A.analyze(word).lemma_guess is None
+
+
+@pytest.mark.parametrize("tag", [None, "NOUN"])
+@pytest.mark.parametrize("word", [
+    "garantia", "garantias", "media", "mania", "elegia", "vigia", "polia",
+    "comedia"])
+def test_ia_nouns_get_no_verb_lemma(word, tag):
+    assert A.analyze(word, pos_tag=tag).lemma_guess is None
 
 
 @pytest.mark.parametrize("word", [

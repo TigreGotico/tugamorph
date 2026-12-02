@@ -1279,7 +1279,11 @@ class PortugueseMorphAnalyzer:
                 _tv = result.verbal.thematic_vowel
                 if _tv is None and result.verbal.conjugation_class:
                     _tv = {1: 'a', 2: 'e', 3: 'i'}.get(result.verbal.conjugation_class)
-                if _tv or _ending in _CLASS_AMBIGUOUS_ENDINGS:
+                # The -ia imperfect looks like many nouns (garantia, mania): lemmatize
+                # it only when the caller tagged the word VERB or AUX.
+                _untagged_ia = (_ending in _IA_IMPERFECT
+                                and not (_pos_from_tagger and pos_tag in ('VERB', 'AUX')))
+                if (_tv or _ending in _CLASS_AMBIGUOUS_ENDINGS) and not _untagged_ia:
                     _inf_sfx = {'a': 'ar', 'e': 'er', 'i': 'ir'}.get(_tv, '')
                     if _inf_sfx or _ending in _CLASS_AMBIGUOUS_ENDINGS:
                         _stem = root
