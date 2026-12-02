@@ -14,14 +14,21 @@ def _gate(issue, cases):
     )
 
 
+def _cases(cases):
+    return pytest.mark.parametrize("word,lemma", cases)
+
+
 @_gate(13, [("dá-lo-ei", "dar"), ("fá-lo-ia", "fazer"), ("vê-lo", "ver"),
             ("dá-mo", "dar"), ("encontramo-nos", "encontrar")])
 def test_clitic_host_lemma(word, lemma):
     assert A.analyze(word).lemma_guess == lemma
 
 
-@_gate(14, [("vendia", "vender"), ("partia", "partir"), ("terei", "ter"),
-            ("teria", "ter"), ("porei", "pôr"), ("seria", "ser")])
+@_cases([("vendia", "vender"), ("partia", "partir"), ("terei", "ter"),
+         ("teria", "ter"), ("porei", "pôr"), ("seria", "ser"),
+         ("dizia", "dizer"), ("venderia", "vender"), ("bebíamos", "beber"),
+         ("sentiam", "sentir"), ("haverá", "haver"), ("terão", "ter"),
+         ("poríamos", "pôr"), ("será", "ser"), ("poria", "pôr")])
 def test_imperfect_future_conditional_lemma(word, lemma):
     assert A.analyze(word).lemma_guess == lemma
 
@@ -47,7 +54,19 @@ def test_own_infinitive_lemma(word, lemma):
     assert A.analyze(word).lemma_guess == lemma
 
 
-@_gate(17, [("vinha", "vir"), ("vindo", "vir"), ("virei", "vir"),
-            ("virá", "vir"), ("viria", "vir")])
+@_cases([("vinha", "vir"), ("vindo", "vir"), ("virei", "vir"),
+         ("virá", "vir"), ("viria", "vir"), ("vinham", "vir"),
+         ("viremos", "vir")])
 def test_vir_forms_lemma(word, lemma):
     assert A.analyze(word).lemma_guess == lemma
+
+
+@pytest.mark.parametrize("word", [
+    "vida", "soma", "dia", "tia", "sério", "terreno", "porém", "vinho",
+    "vindima", "vírus"])
+def test_lookalike_words_get_no_verb_lemma(word):
+    assert A.analyze(word).lemma_guess is None
+
+
+def test_via_stays_ver():
+    assert A.analyze("via").lemma_guess == "ver"

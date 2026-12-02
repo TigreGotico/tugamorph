@@ -544,6 +544,24 @@ CLITIC_TABLE: Dict[str, Tuple[int, str, str]] = {
 # Participle endings shared by the 2nd (-er) and the 3rd (-ir) conjugation.
 # The conjugation class of these comes from the stem, never from the ending.
 _ID_PARTICIPLES = frozenset({'ido', 'ida', 'idos', 'idas'})
+# The imperfect endings of the 2nd and 3rd conjugation are identical, too.
+_IA_IMPERFECT = frozenset({'ia', 'ias', 'íamos', 'íeis', 'iam'})
+_CLASS_AMBIGUOUS_ENDINGS = _ID_PARTICIPLES | _IA_IMPERFECT
+
+# Irregular future and conditional stems: the stem is the infinitive without
+# accent (pôr → por) and takes the future or conditional endings whole.
+_IRREGULAR_FUTURE_STEMS = {'ter': 'ter', 'ser': 'ser', 'pôr': 'por', 'vir': 'vir'}
+_FUTURE_ENDINGS = (('ei', 1, 'sg'), ('ás', 2, 'sg'), ('á', 3, 'sg'),
+                   ('emos', 1, 'pl'), ('eis', 2, 'pl'), ('ão', 3, 'pl'))
+_CONDITIONAL_ENDINGS = (('ia', 1, 'sg'), ('ias', 2, 'sg'), ('ia', 3, 'sg'),
+                        ('íamos', 1, 'pl'), ('íeis', 2, 'pl'), ('iam', 3, 'pl'))
+
+# vir imperfect and gerund (vinha, vindo) share no stem with the infinitive.
+_VIR_WHOLE_WORDS = {
+    'vinha': ('vir', 'imperf', 1, 'sg'), 'vinhas': ('vir', 'imperf', 2, 'sg'),
+    'vínhamos': ('vir', 'imperf', 1, 'pl'), 'vínheis': ('vir', 'imperf', 2, 'pl'),
+    'vinham': ('vir', 'imperf', 3, 'pl'), 'vindo': ('vir', 'gerund', 0, None),
+}
 
 # Verbal inflection patterns: (suffix, tense_mood, person, number, conjugation_class_filter)
 # conjugation_class_filter=0 means any class
@@ -958,6 +976,11 @@ class PortugueseMorphAnalyzer:
             'pudemos': ('poder', 'pret_perf', 1, 'pl'),
             'puderam': ('poder', 'pret_perf', 3, 'pl'),
             'quis': ('querer', 'pret_perf', 1, 'sg'),
+            **_VIR_WHOLE_WORDS,
+            **{stem + end: (lemma, tm, per, num)
+               for lemma, stem in _IRREGULAR_FUTURE_STEMS.items()
+               for tm, endings in (('fut_ind', _FUTURE_ENDINGS), ('conditional', _CONDITIONAL_ENDINGS))
+               for end, per, num in endings},
             'quisemos': ('querer', 'pret_perf', 1, 'pl'),
             'quiseram': ('querer', 'pret_perf', 3, 'pl'),
             'soube': ('saber', 'pret_perf', 1, 'sg'),
@@ -1256,15 +1279,15 @@ class PortugueseMorphAnalyzer:
                 _tv = result.verbal.thematic_vowel
                 if _tv is None and result.verbal.conjugation_class:
                     _tv = {1: 'a', 2: 'e', 3: 'i'}.get(result.verbal.conjugation_class)
-                if _tv:
+                if _tv or _ending in _CLASS_AMBIGUOUS_ENDINGS:
                     _inf_sfx = {'a': 'ar', 'e': 'er', 'i': 'ir'}.get(_tv, '')
-                    if _inf_sfx:
+                    if _inf_sfx or _ending in _CLASS_AMBIGUOUS_ENDINGS:
                         _stem = root
                         # Prepend any stripped prefixes so the lemma is the full inflected form
                         if result.prefixes:
                             _stem = ''.join(p[0] for p in result.prefixes) + _stem
-                        if _ending in _ID_PARTICIPLES:
-                            # "-ido/-ida/-idos/-idas" is shared by the 2nd (-er) and the
+                        if _ending in _CLASS_AMBIGUOUS_ENDINGS:
+                            # "-ido/-ida/-idos/-idas" and "-ia" are shared by the 2nd (-er) and the
                             # 3rd (-ir) conjugation: "comida" is from "comer", "partida"
                             # from "partir". The ending alone cannot say which, so the
                             # class comes from the stem. Emit a lemma only when exactly
