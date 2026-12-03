@@ -39,13 +39,6 @@
    "count": 49
   },
   {
-   "form": "mais",
-   "gold": "mais",
-   "predicted": "mir",
-   "upos": "ADV",
-   "count": 48
-  },
-  {
    "form": "evarista",
    "gold": "evarista",
    "predicted": "evar",
@@ -116,20 +109,6 @@
    "count": 16
   },
   {
-   "form": "ainda",
-   "gold": "ainda",
-   "predicted": "da",
-   "upos": "ADV",
-   "count": 15
-  },
-  {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "SCONJ",
-   "count": 15
-  },
-  {
    "form": "cousa",
    "gold": "cousa",
    "predicted": "usa",
@@ -151,13 +130,6 @@
    "count": 14
   },
   {
-   "form": "depois",
-   "gold": "depois",
-   "predicted": "depoir",
-   "upos": "ADV",
-   "count": 13
-  },
-  {
    "form": "dizia",
    "gold": "dizer",
    "predicted": "diz",
@@ -176,13 +148,6 @@
    "gold": "outro",
    "predicted": "outra",
    "upos": "DET",
-   "count": 12
-  },
-  {
-   "form": "quem",
-   "gold": "quem",
-   "predicted": "quer",
-   "upos": "PRON",
    "count": 12
   },
   {
@@ -221,38 +186,10 @@
    "count": 11
   },
   {
-   "form": "antes",
-   "gold": "antes",
-   "predicted": "anter",
-   "upos": "ADV",
-   "count": 10
-  },
-  {
-   "form": "assim",
-   "gold": "assim",
-   "predicted": "ssim",
-   "upos": "ADV",
-   "count": 10
-  },
-  {
    "form": "costa",
    "gold": "costa",
    "predicted": "sta",
    "upos": "PROPN",
-   "count": 10
-  },
-  {
-   "form": "desde",
-   "gold": "desde",
-   "predicted": "de",
-   "upos": "ADP",
-   "count": 10
-  },
-  {
-   "form": "então",
-   "gold": "então",
-   "predicted": "ent",
-   "upos": "ADV",
    "count": 10
   },
   {
@@ -291,13 +228,6 @@
    "count": 9
   },
   {
-   "form": "quando",
-   "gold": "quando",
-   "predicted": "quar",
-   "upos": "SCONJ",
-   "count": 9
-  },
-  {
    "form": "toda",
    "gold": "todo",
    "predicted": "toda",
@@ -305,38 +235,10 @@
    "count": 9
   },
   {
-   "form": "três",
-   "gold": "três",
-   "predicted": "tr",
-   "upos": "NUM",
-   "count": 9
-  },
-  {
-   "form": "até",
-   "gold": "até",
-   "predicted": "té",
-   "upos": "ADP",
-   "count": 8
-  },
-  {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "ADP",
-   "count": 8
-  },
-  {
    "form": "essa",
    "gold": "esse",
    "predicted": "essa",
    "upos": "DET",
-   "count": 8
-  },
-  {
-   "form": "fora",
-   "gold": "fora",
-   "predicted": "ser/ir",
-   "upos": "ADV",
    "count": 8
   },
   {
@@ -352,6 +254,104 @@
    "predicted": "muita",
    "upos": "ADJ",
    "count": 8
+  },
+  {
+   "form": "multidão",
+   "gold": "multidão",
+   "predicted": "dão",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "seus",
+   "gold": "seu",
+   "predicted": "seus",
+   "upos": "DET",
+   "count": 8
+  },
+  {
+   "form": "alguma",
+   "gold": "algum",
+   "predicted": "alguma",
+   "upos": "DET",
+   "count": 7
+  },
+  {
+   "form": "dias",
+   "gold": "dia",
+   "predicted": "as",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "estudo",
+   "gold": "estudo",
+   "predicted": "est",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "janeiro",
+   "gold": "janeiro",
+   "predicted": "jan",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "la",
+   "gold": "lo",
+   "predicted": "la",
+   "upos": "PRON",
+   "count": 7
+  },
+  {
+   "form": "marido",
+   "gold": "marido",
+   "predicted": "mar",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "mesma",
+   "gold": "mesmo",
+   "predicted": "mesma",
+   "upos": "DET",
+   "count": 7
+  },
+  {
+   "form": "médico",
+   "gold": "médico",
+   "predicted": "méd",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "outros",
+   "gold": "outro",
+   "predicted": "outros",
+   "upos": "PRON",
+   "count": 7
+  },
+  {
+   "form": "pessoas",
+   "gold": "pessoa",
+   "predicted": "pessoar",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "senhora",
+   "gold": "senhor",
+   "predicted": "senhora",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "científica",
+   "gold": "científico",
+   "predicted": "científ",
+   "upos": "ADJ",
+   "count": 6
   }
  ],
  "gold_pos": [
@@ -389,13 +389,6 @@
    "predicted": "lien",
    "upos": "NOUN",
    "count": 49
-  },
-  {
-   "form": "mais",
-   "gold": "mais",
-   "predicted": "mir",
-   "upos": "ADV",
-   "count": 48
   },
   {
    "form": "evarista",
@@ -461,20 +454,6 @@
    "count": 16
   },
   {
-   "form": "ainda",
-   "gold": "ainda",
-   "predicted": "da",
-   "upos": "ADV",
-   "count": 15
-  },
-  {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "SCONJ",
-   "count": 15
-  },
-  {
    "form": "cousa",
    "gold": "cousa",
    "predicted": "usa",
@@ -496,13 +475,6 @@
    "count": 14
   },
   {
-   "form": "depois",
-   "gold": "depois",
-   "predicted": "depoir",
-   "upos": "ADV",
-   "count": 13
-  },
-  {
    "form": "ela",
    "gold": "ele",
    "predicted": "ela",
@@ -514,13 +486,6 @@
    "gold": "outro",
    "predicted": "outra",
    "upos": "DET",
-   "count": 12
-  },
-  {
-   "form": "quem",
-   "gold": "quem",
-   "predicted": "quer",
-   "upos": "PRON",
    "count": 12
   },
   {
@@ -559,38 +524,10 @@
    "count": 11
   },
   {
-   "form": "antes",
-   "gold": "antes",
-   "predicted": "anter",
-   "upos": "ADV",
-   "count": 10
-  },
-  {
-   "form": "assim",
-   "gold": "assim",
-   "predicted": "ssim",
-   "upos": "ADV",
-   "count": 10
-  },
-  {
    "form": "costa",
    "gold": "costa",
    "predicted": "sta",
    "upos": "PROPN",
-   "count": 10
-  },
-  {
-   "form": "desde",
-   "gold": "desde",
-   "predicted": "de",
-   "upos": "ADP",
-   "count": 10
-  },
-  {
-   "form": "então",
-   "gold": "então",
-   "predicted": "ent",
-   "upos": "ADV",
    "count": 10
   },
   {
@@ -629,13 +566,6 @@
    "count": 9
   },
   {
-   "form": "quando",
-   "gold": "quando",
-   "predicted": "quar",
-   "upos": "SCONJ",
-   "count": 9
-  },
-  {
    "form": "toda",
    "gold": "todo",
    "predicted": "toda",
@@ -643,38 +573,10 @@
    "count": 9
   },
   {
-   "form": "três",
-   "gold": "três",
-   "predicted": "tr",
-   "upos": "NUM",
-   "count": 9
-  },
-  {
-   "form": "até",
-   "gold": "até",
-   "predicted": "té",
-   "upos": "ADP",
-   "count": 8
-  },
-  {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "ADP",
-   "count": 8
-  },
-  {
    "form": "essa",
    "gold": "esse",
    "predicted": "essa",
    "upos": "DET",
-   "count": 8
-  },
-  {
-   "form": "fora",
-   "gold": "fora",
-   "predicted": "ser/ir",
-   "upos": "ADV",
    "count": 8
   },
   {
@@ -704,6 +606,104 @@
    "predicted": "seus",
    "upos": "DET",
    "count": 8
+  },
+  {
+   "form": "alguma",
+   "gold": "algum",
+   "predicted": "alguma",
+   "upos": "DET",
+   "count": 7
+  },
+  {
+   "form": "dias",
+   "gold": "dia",
+   "predicted": "as",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "estudo",
+   "gold": "estudo",
+   "predicted": "est",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "janeiro",
+   "gold": "janeiro",
+   "predicted": "jan",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "la",
+   "gold": "lo",
+   "predicted": "la",
+   "upos": "PRON",
+   "count": 7
+  },
+  {
+   "form": "marido",
+   "gold": "marido",
+   "predicted": "mar",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "mesma",
+   "gold": "mesmo",
+   "predicted": "mesma",
+   "upos": "DET",
+   "count": 7
+  },
+  {
+   "form": "médico",
+   "gold": "médico",
+   "predicted": "méd",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "outros",
+   "gold": "outro",
+   "predicted": "outros",
+   "upos": "PRON",
+   "count": 7
+  },
+  {
+   "form": "pessoas",
+   "gold": "pessoa",
+   "predicted": "pessoar",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "senhora",
+   "gold": "senhor",
+   "predicted": "senhora",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "científica",
+   "gold": "científico",
+   "predicted": "científ",
+   "upos": "ADJ",
+   "count": 6
+  },
+  {
+   "form": "esposa",
+   "gold": "esposo",
+   "predicted": "esp",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "fosse",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 6
   }
  ]
 }

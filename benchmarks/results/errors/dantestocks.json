@@ -46,20 +46,6 @@
    "count": 42
   },
   {
-   "form": "agora",
-   "gold": "agora",
-   "predicted": "gora",
-   "upos": "ADV",
-   "count": 37
-  },
-  {
-   "form": "mais",
-   "gold": "mais",
-   "predicted": "mir",
-   "upos": "ADV",
-   "count": 37
-  },
-  {
    "form": "analise",
    "gold": "analisar",
    "predicted": "lise",
@@ -128,13 +114,6 @@
    "predicted": "sua",
    "upos": "DET",
    "count": 19
-  },
-  {
-   "form": "sobre",
-   "gold": "sobre",
-   "predicted": "re",
-   "upos": "ADP",
-   "count": 18
   },
   {
    "form": "c/",
@@ -242,24 +221,10 @@
    "count": 10
   },
   {
-   "form": "pra",
-   "gold": "para",
-   "predicted": "pra",
-   "upos": "ADP",
-   "count": 10
-  },
-  {
    "form": "q",
    "gold": "que",
    "predicted": "q",
    "upos": "SCONJ",
-   "count": 10
-  },
-  {
-   "form": "quem",
-   "gold": "quem",
-   "predicted": "quer",
-   "upos": "PRON",
    "count": 10
   },
   {
@@ -305,13 +270,6 @@
    "count": 8
   },
   {
-   "form": "ainda",
-   "gold": "ainda",
-   "predicted": "da",
-   "upos": "ADV",
-   "count": 8
-  },
-  {
    "form": "demonstracoes",
    "gold": "demonstração",
    "predicted": "demonstracoer",
@@ -352,6 +310,48 @@
    "predicted": "isa",
    "upos": "NOUN",
    "count": 7
+  },
+  {
+   "form": "milhões",
+   "gold": "milhão",
+   "predicted": "milhõer",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "resultados",
+   "gold": "resultado",
+   "predicted": "resultar",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "unibanco",
+   "gold": "unibanco",
+   "predicted": "banco",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "vc",
+   "gold": "você",
+   "predicted": "vc",
+   "upos": "PRON",
+   "count": 7
+  },
+  {
+   "form": "altas",
+   "gold": "alta",
+   "predicted": "altar",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "analistas",
+   "gold": "analista",
+   "predicted": "analistar",
+   "upos": "NOUN",
+   "count": 6
   }
  ],
  "gold_pos": [
@@ -398,20 +398,6 @@
    "count": 42
   },
   {
-   "form": "agora",
-   "gold": "agora",
-   "predicted": "gora",
-   "upos": "ADV",
-   "count": 37
-  },
-  {
-   "form": "mais",
-   "gold": "mais",
-   "predicted": "mir",
-   "upos": "ADV",
-   "count": 37
-  },
-  {
    "form": "analise",
    "gold": "analisar",
    "predicted": "lise",
@@ -480,13 +466,6 @@
    "predicted": "sua",
    "upos": "DET",
    "count": 19
-  },
-  {
-   "form": "sobre",
-   "gold": "sobre",
-   "predicted": "re",
-   "upos": "ADP",
-   "count": 18
   },
   {
    "form": "c/",
@@ -594,24 +573,10 @@
    "count": 10
   },
   {
-   "form": "pra",
-   "gold": "para",
-   "predicted": "pra",
-   "upos": "ADP",
-   "count": 10
-  },
-  {
    "form": "q",
    "gold": "que",
    "predicted": "q",
    "upos": "SCONJ",
-   "count": 10
-  },
-  {
-   "form": "quem",
-   "gold": "quem",
-   "predicted": "quer",
-   "upos": "PRON",
    "count": 10
   },
   {
@@ -657,13 +622,6 @@
    "count": 8
   },
   {
-   "form": "ainda",
-   "gold": "ainda",
-   "predicted": "da",
-   "upos": "ADV",
-   "count": 8
-  },
-  {
    "form": "demonstracoes",
    "gold": "demonstração",
    "predicted": "demonstracoer",
@@ -704,6 +662,48 @@
    "predicted": "isa",
    "upos": "NOUN",
    "count": 7
+  },
+  {
+   "form": "milhões",
+   "gold": "milhão",
+   "predicted": "milhõer",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "resultados",
+   "gold": "resultado",
+   "predicted": "resultar",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "unibanco",
+   "gold": "unibanco",
+   "predicted": "banco",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "vc",
+   "gold": "você",
+   "predicted": "vc",
+   "upos": "PRON",
+   "count": 7
+  },
+  {
+   "form": "altas",
+   "gold": "alta",
+   "predicted": "altar",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "analistas",
+   "gold": "analista",
+   "predicted": "analistar",
+   "upos": "NOUN",
+   "count": 6
   }
  ]
 }

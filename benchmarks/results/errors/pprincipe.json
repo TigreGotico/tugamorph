@@ -39,32 +39,11 @@
    "count": 139
   },
   {
-   "form": "mais",
-   "gold": "mais",
-   "predicted": "mir",
-   "upos": "ADV",
-   "count": 59
-  },
-  {
    "form": "flor",
    "gold": "flor",
    "predicted": "fler",
    "upos": "NOUN",
    "count": 53
-  },
-  {
-   "form": "quando",
-   "gold": "quando",
-   "predicted": "quar",
-   "upos": "SCONJ",
-   "count": 53
-  },
-  {
-   "form": "então",
-   "gold": "então",
-   "predicted": "ent",
-   "upos": "ADV",
-   "count": 51
   },
   {
    "form": "estrelas",
@@ -95,13 +74,6 @@
    "count": 34
   },
   {
-   "form": "ainda",
-   "gold": "ainda",
-   "predicted": "da",
-   "upos": "ADV",
-   "count": 32
-  },
-  {
    "form": "carneiro",
    "gold": "carneiro",
    "predicted": "carn",
@@ -116,32 +88,11 @@
    "count": 32
   },
   {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "ADP",
-   "count": 29
-  },
-  {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "SCONJ",
-   "count": 29
-  },
-  {
    "form": "foi",
    "gold": "ser",
    "predicted": "ser/ir",
    "upos": "AUX",
    "count": 28
-  },
-  {
-   "form": "assim",
-   "gold": "assim",
-   "predicted": "ssim",
-   "upos": "ADV",
-   "count": 27
   },
   {
    "form": "grandes",
@@ -167,16 +118,9 @@
   {
    "form": "elas",
    "gold": "ele",
-   "predicted": "elar",
+   "predicted": "elas",
    "upos": "PRON",
    "count": 22
-  },
-  {
-   "form": "depois",
-   "gold": "depois",
-   "predicted": "depoir",
-   "upos": "ADV",
-   "count": 21
   },
   {
    "form": "milhões",
@@ -200,24 +144,10 @@
    "count": 20
   },
   {
-   "form": "aqui",
-   "gold": "aqui",
-   "predicted": "aquer",
-   "upos": "ADV",
-   "count": 19
-  },
-  {
    "form": "homens",
    "gold": "homem",
    "predicted": "homens",
    "upos": "NOUN",
-   "count": 19
-  },
-  {
-   "form": "três",
-   "gold": "três",
-   "predicted": "tr",
-   "upos": "NUM",
    "count": 19
   },
   {
@@ -226,27 +156,6 @@
    "predicted": "enho",
    "upos": "NOUN",
    "count": 18
-  },
-  {
-   "form": "sobre",
-   "gold": "sobre",
-   "predicted": "re",
-   "upos": "ADP",
-   "count": 18
-  },
-  {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "ADV",
-   "count": 17
-  },
-  {
-   "form": "dois",
-   "gold": "dois",
-   "predicted": "doir",
-   "upos": "NUM",
-   "count": 17
   },
   {
    "form": "os",
@@ -281,13 +190,6 @@
    "gold": "amigo",
    "predicted": "migo",
    "upos": "NOUN",
-   "count": 15
-  },
-  {
-   "form": "quem",
-   "gold": "quem",
-   "predicted": "quer",
-   "upos": "PRON",
    "count": 15
   },
   {
@@ -352,6 +254,104 @@
    "predicted": "erto",
    "upos": "NOUN",
    "count": 12
+  },
+  {
+   "form": "eles",
+   "gold": "ele",
+   "predicted": "eles",
+   "upos": "PRON",
+   "count": 12
+  },
+  {
+   "form": "flores",
+   "gold": "flor",
+   "predicted": "florer",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "verdade",
+   "gold": "verdade",
+   "predicted": "ver",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "vezes",
+   "gold": "vez",
+   "predicted": "vezer",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "vulcões",
+   "gold": "vulcão",
+   "predicted": "vulcõer",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "as",
+   "gold": "o",
+   "predicted": "as",
+   "upos": "PRON",
+   "count": 11
+  },
+  {
+   "form": "olhos",
+   "gold": "olho",
+   "predicted": "olhos",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "triste",
+   "gold": "triste",
+   "predicted": "ste",
+   "upos": "ADJ",
+   "count": 11
+  },
+  {
+   "form": "boa",
+   "gold": "bom",
+   "predicted": "boa",
+   "upos": "ADJ",
+   "count": 10
+  },
+  {
+   "form": "explorador",
+   "gold": "explorador",
+   "predicted": "plora",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "lampião",
+   "gold": "lampião",
+   "predicted": "lampi",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "sabia",
+   "gold": "saber",
+   "predicted": "sab",
+   "upos": "VERB",
+   "count": 10
+  },
+  {
+   "form": "alguma",
+   "gold": "algum",
+   "predicted": "alguma",
+   "upos": "DET",
+   "count": 9
+  },
+  {
+   "form": "areia",
+   "gold": "areia",
+   "predicted": "ia",
+   "upos": "NOUN",
+   "count": 9
   }
  ],
  "gold_pos": [
@@ -391,32 +391,11 @@
    "count": 139
   },
   {
-   "form": "mais",
-   "gold": "mais",
-   "predicted": "mir",
-   "upos": "ADV",
-   "count": 59
-  },
-  {
    "form": "flor",
    "gold": "flor",
    "predicted": "fler",
    "upos": "NOUN",
    "count": 53
-  },
-  {
-   "form": "quando",
-   "gold": "quando",
-   "predicted": "quar",
-   "upos": "SCONJ",
-   "count": 53
-  },
-  {
-   "form": "então",
-   "gold": "então",
-   "predicted": "ent",
-   "upos": "ADV",
-   "count": 51
   },
   {
    "form": "estrelas",
@@ -447,13 +426,6 @@
    "count": 34
   },
   {
-   "form": "ainda",
-   "gold": "ainda",
-   "predicted": "da",
-   "upos": "ADV",
-   "count": 32
-  },
-  {
    "form": "carneiro",
    "gold": "carneiro",
    "predicted": "carn",
@@ -468,32 +440,11 @@
    "count": 32
   },
   {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "ADP",
-   "count": 29
-  },
-  {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "SCONJ",
-   "count": 29
-  },
-  {
    "form": "foi",
    "gold": "ser",
    "predicted": "ser/ir",
    "upos": "AUX",
    "count": 28
-  },
-  {
-   "form": "assim",
-   "gold": "assim",
-   "predicted": "ssim",
-   "upos": "ADV",
-   "count": 27
   },
   {
    "form": "grandes",
@@ -519,16 +470,9 @@
   {
    "form": "elas",
    "gold": "ele",
-   "predicted": "elar",
+   "predicted": "elas",
    "upos": "PRON",
    "count": 22
-  },
-  {
-   "form": "depois",
-   "gold": "depois",
-   "predicted": "depoir",
-   "upos": "ADV",
-   "count": 21
   },
   {
    "form": "milhões",
@@ -552,24 +496,10 @@
    "count": 20
   },
   {
-   "form": "aqui",
-   "gold": "aqui",
-   "predicted": "aquer",
-   "upos": "ADV",
-   "count": 19
-  },
-  {
    "form": "homens",
    "gold": "homem",
    "predicted": "homens",
    "upos": "NOUN",
-   "count": 19
-  },
-  {
-   "form": "três",
-   "gold": "três",
-   "predicted": "tr",
-   "upos": "NUM",
    "count": 19
   },
   {
@@ -578,27 +508,6 @@
    "predicted": "enho",
    "upos": "NOUN",
    "count": 18
-  },
-  {
-   "form": "sobre",
-   "gold": "sobre",
-   "predicted": "re",
-   "upos": "ADP",
-   "count": 18
-  },
-  {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "ADV",
-   "count": 17
-  },
-  {
-   "form": "dois",
-   "gold": "dois",
-   "predicted": "doir",
-   "upos": "NUM",
-   "count": 17
   },
   {
    "form": "os",
@@ -633,13 +542,6 @@
    "gold": "amigo",
    "predicted": "migo",
    "upos": "NOUN",
-   "count": 15
-  },
-  {
-   "form": "quem",
-   "gold": "quem",
-   "predicted": "quer",
-   "upos": "PRON",
    "count": 15
   },
   {
@@ -704,6 +606,104 @@
    "predicted": "erto",
    "upos": "NOUN",
    "count": 12
+  },
+  {
+   "form": "eles",
+   "gold": "ele",
+   "predicted": "eles",
+   "upos": "PRON",
+   "count": 12
+  },
+  {
+   "form": "flores",
+   "gold": "flor",
+   "predicted": "florer",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "lugar",
+   "gold": "lugar",
+   "predicted": "lug",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "verdade",
+   "gold": "verdade",
+   "predicted": "ver",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "vezes",
+   "gold": "vez",
+   "predicted": "vezer",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "vulcões",
+   "gold": "vulcão",
+   "predicted": "vulcõer",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "as",
+   "gold": "o",
+   "predicted": "as",
+   "upos": "PRON",
+   "count": 11
+  },
+  {
+   "form": "olhos",
+   "gold": "olho",
+   "predicted": "olhos",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "triste",
+   "gold": "triste",
+   "predicted": "ste",
+   "upos": "ADJ",
+   "count": 11
+  },
+  {
+   "form": "boa",
+   "gold": "bom",
+   "predicted": "boa",
+   "upos": "ADJ",
+   "count": 10
+  },
+  {
+   "form": "explorador",
+   "gold": "explorador",
+   "predicted": "plora",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "lampião",
+   "gold": "lampião",
+   "predicted": "lampi",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "alguma",
+   "gold": "algum",
+   "predicted": "alguma",
+   "upos": "DET",
+   "count": 9
+  },
+  {
+   "form": "areia",
+   "gold": "areia",
+   "predicted": "ia",
+   "upos": "NOUN",
+   "count": 9
   }
  ]
 }

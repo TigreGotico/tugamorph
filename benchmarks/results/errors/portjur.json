@@ -95,20 +95,6 @@
    "count": 26
   },
   {
-   "form": "contra",
-   "gold": "contra",
-   "predicted": "tra",
-   "upos": "ADP",
-   "count": 25
-  },
-  {
-   "form": "quando",
-   "gold": "quando",
-   "predicted": "quar",
-   "upos": "SCONJ",
-   "count": 25
-  },
-  {
    "form": "termos",
    "gold": "termo",
    "predicted": "termos",
@@ -186,13 +172,6 @@
    "count": 20
   },
   {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "ADP",
-   "count": 20
-  },
-  {
    "form": "iii",
    "gold": "iii",
    "predicted": "iier",
@@ -219,20 +198,6 @@
    "predicted": "feder",
    "upos": "PROPN",
    "count": 19
-  },
-  {
-   "form": "sobre",
-   "gold": "sobre",
-   "predicted": "re",
-   "upos": "ADP",
-   "count": 19
-  },
-  {
-   "form": "após",
-   "gold": "após",
-   "predicted": "pós",
-   "upos": "ADP",
-   "count": 18
   },
   {
    "form": "autor",
@@ -305,13 +270,6 @@
    "count": 15
   },
   {
-   "form": "mediante",
-   "gold": "mediante",
-   "predicted": "medi",
-   "upos": "ADP",
-   "count": 15
-  },
-  {
    "form": "valor",
    "gold": "valor",
    "predicted": "valer",
@@ -340,18 +298,60 @@
    "count": 14
   },
   {
-   "form": "qual",
-   "gold": "qual",
-   "predicted": "qu",
-   "upos": "PRON",
-   "count": 14
-  },
-  {
    "form": "recurso",
    "gold": "recurso",
    "predicted": "curso",
    "upos": "NOUN",
    "count": 14
+  },
+  {
+   "form": "situação",
+   "gold": "situação",
+   "predicted": "situa",
+   "upos": "NOUN",
+   "count": 14
+  },
+  {
+   "form": "autoridade",
+   "gold": "autoridade",
+   "predicted": "utor",
+   "upos": "PROPN",
+   "count": 13
+  },
+  {
+   "form": "autos",
+   "gold": "auto",
+   "predicted": "utos",
+   "upos": "NOUN",
+   "count": 13
+  },
+  {
+   "form": "ações",
+   "gold": "ação",
+   "predicted": "açõer",
+   "upos": "NOUN",
+   "count": 13
+  },
+  {
+   "form": "central",
+   "gold": "central",
+   "predicted": "centr",
+   "upos": "PROPN",
+   "count": 13
+  },
+  {
+   "form": "dias",
+   "gold": "dia",
+   "predicted": "as",
+   "upos": "NOUN",
+   "count": 13
+  },
+  {
+   "form": "essa",
+   "gold": "esse",
+   "predicted": "essa",
+   "upos": "DET",
+   "count": 13
   }
  ],
  "gold_pos": [
@@ -454,20 +454,6 @@
    "count": 26
   },
   {
-   "form": "contra",
-   "gold": "contra",
-   "predicted": "tra",
-   "upos": "ADP",
-   "count": 25
-  },
-  {
-   "form": "quando",
-   "gold": "quando",
-   "predicted": "quar",
-   "upos": "SCONJ",
-   "count": 25
-  },
-  {
    "form": "termos",
    "gold": "termo",
    "predicted": "termos",
@@ -545,13 +531,6 @@
    "count": 20
   },
   {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "ADP",
-   "count": 20
-  },
-  {
    "form": "iii",
    "gold": "iii",
    "predicted": "iier",
@@ -578,20 +557,6 @@
    "predicted": "feder",
    "upos": "PROPN",
    "count": 19
-  },
-  {
-   "form": "sobre",
-   "gold": "sobre",
-   "predicted": "re",
-   "upos": "ADP",
-   "count": 19
-  },
-  {
-   "form": "após",
-   "gold": "após",
-   "predicted": "pós",
-   "upos": "ADP",
-   "count": 18
   },
   {
    "form": "autor",
@@ -664,13 +629,6 @@
    "count": 15
   },
   {
-   "form": "mediante",
-   "gold": "mediante",
-   "predicted": "medi",
-   "upos": "ADP",
-   "count": 15
-  },
-  {
    "form": "valor",
    "gold": "valor",
    "predicted": "valer",
@@ -699,11 +657,53 @@
    "count": 14
   },
   {
-   "form": "qual",
-   "gold": "qual",
-   "predicted": "qu",
-   "upos": "PRON",
+   "form": "recurso",
+   "gold": "recurso",
+   "predicted": "curso",
+   "upos": "NOUN",
    "count": 14
+  },
+  {
+   "form": "situação",
+   "gold": "situação",
+   "predicted": "situa",
+   "upos": "NOUN",
+   "count": 14
+  },
+  {
+   "form": "autoridade",
+   "gold": "autoridade",
+   "predicted": "utor",
+   "upos": "PROPN",
+   "count": 13
+  },
+  {
+   "form": "autos",
+   "gold": "auto",
+   "predicted": "utos",
+   "upos": "NOUN",
+   "count": 13
+  },
+  {
+   "form": "ações",
+   "gold": "ação",
+   "predicted": "açõer",
+   "upos": "NOUN",
+   "count": 13
+  },
+  {
+   "form": "central",
+   "gold": "central",
+   "predicted": "centr",
+   "upos": "PROPN",
+   "count": 13
+  },
+  {
+   "form": "dias",
+   "gold": "dia",
+   "predicted": "as",
+   "upos": "NOUN",
+   "count": 13
   }
  ]
 }

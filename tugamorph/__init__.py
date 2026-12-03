@@ -858,6 +858,8 @@ ORAL_DIPHTHONGS = re.compile(r'(ai|au|ei|eu|iu|oi|ou|ui|ãi|ãu|õi|õe)')
 
 _VERBAL_POS = frozenset({'VERB', 'AUX'})
 _NOMINAL_POS = frozenset({'NOUN', 'PROPN', 'ADJ', 'ADV'})
+# A caller tag from this set keeps a closed-class form out of the function-word table.
+_OPEN_POS = frozenset({'NOUN', 'PROPN', 'ADJ', 'VERB', 'AUX'})
 
 _CLASS_VOWEL = {1: 'a', 2: 'e', 3: 'i'}
 _VOWEL_CLASS = {'a': 1, 'e': 2, 'i': 3}
@@ -919,6 +921,14 @@ def _verified_diminutives() -> Dict[str, Optional[str]]:
     link to a base, such as carinho or galinha."""
     path = Path(__file__).with_name('data') / 'diminutives.json'
     return {w: e['base'] for w, e in json.loads(path.read_text(encoding='utf8')).items()}
+
+
+@lru_cache(maxsize=None)
+def _function_words() -> Dict[str, List[List[str]]]:
+    """Form -> [[UPOS, lemma], ...] for closed-class words and contractions, most frequent
+    reading first (data/function_words.json)."""
+    path = Path(__file__).with_name('data') / 'function_words.json'
+    return json.loads(path.read_text(encoding='utf8'))['words']
 
 
 _FOLD = str.maketrans('áàâãéêíóôõúüç', 'aaaaeeiooouuc')
@@ -1202,6 +1212,19 @@ class PortugueseMorphAnalyzer:
             result.root = working
             result.lemma_guess = lemma
             result.morphemes.append(Morpheme(working, MorphemeType.ROOT, label=f'irregular:{lemma}'))
+            if self.config.extract_phonology:
+                result.phonology = self._extract_phonology(normalized)
+            return result
+
+        # A closed-class word is never cut. A caller tag picks its reading, and an open-class
+        # tag ("para" as VERB) leaves the word to the stem tables.
+        readings = _function_words().get(working)
+        if readings and not (pos_trusted and pos_tag in _OPEN_POS):
+            upos, lemma = next((r for r in readings if r[0] == pos_tag), readings[0])
+            result.pos_tag = upos if not pos_trusted else pos_tag
+            result.root = working
+            result.lemma_guess = lemma
+            result.morphemes.append(Morpheme(working, MorphemeType.ROOT, label='function_word'))
             if self.config.extract_phonology:
                 result.phonology = self._extract_phonology(normalized)
             return result

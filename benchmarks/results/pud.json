@@ -102,9 +102,9 @@
   },
   "no_pos": {
    "tokens": 18923,
-   "all": 60.87,
+   "all": 63.08,
    "content_tokens": 9339,
-   "content": 42.73,
+   "content": 45.77,
    "by_upos": {
     "NOUN": {
      "tokens": 4289,
@@ -120,7 +120,7 @@
     },
     "ADV": {
      "tokens": 829,
-     "accuracy": 42.34
+     "accuracy": 76.48
     },
     "AUX": {
      "tokens": 391,
@@ -138,11 +138,11 @@
     },
     "ADP": {
      "tokens": 3142,
-     "wrong": 117
+     "wrong": 0
     },
     "ADV": {
      "tokens": 829,
-     "wrong": 478
+     "wrong": 195
     },
     "AUX": {
      "tokens": 391,
@@ -154,7 +154,7 @@
     },
     "DET": {
      "tokens": 3251,
-     "wrong": 1916
+     "wrong": 1911
     },
     "NOUN": {
      "tokens": 4289,
@@ -162,11 +162,11 @@
     },
     "NUM": {
      "tokens": 2,
-     "wrong": 2
+     "wrong": 1
     },
     "PRON": {
      "tokens": 43,
-     "wrong": 21
+     "wrong": 9
     },
     "PROPN": {
      "tokens": 1393,
@@ -188,9 +188,9 @@
   },
   "gold_pos": {
    "tokens": 18923,
-   "all": 60.62,
+   "all": 62.86,
    "content_tokens": 9339,
-   "content": 42.22,
+   "content": 45.32,
    "by_upos": {
     "NOUN": {
      "tokens": 4289,
@@ -206,7 +206,7 @@
     },
     "ADV": {
      "tokens": 829,
-     "accuracy": 41.62
+     "accuracy": 76.48
     },
     "AUX": {
      "tokens": 391,
@@ -224,11 +224,11 @@
     },
     "ADP": {
      "tokens": 3142,
-     "wrong": 117
+     "wrong": 0
     },
     "ADV": {
      "tokens": 829,
-     "wrong": 484
+     "wrong": 195
     },
     "AUX": {
      "tokens": 391,
@@ -240,7 +240,7 @@
     },
     "DET": {
      "tokens": 3251,
-     "wrong": 1916
+     "wrong": 1911
     },
     "NOUN": {
      "tokens": 4289,
@@ -248,11 +248,11 @@
     },
     "NUM": {
      "tokens": 2,
-     "wrong": 2
+     "wrong": 1
     },
     "PRON": {
      "tokens": 43,
-     "wrong": 21
+     "wrong": 9
     },
     "PROPN": {
      "tokens": 1393,
@@ -323,10 +323,10 @@
  "coverage": {
   "content_tokens": 11225,
   "lemma_equals_form": {
-   "no_pos": 37.76,
-   "gold_pos": 37.27
+   "no_pos": 40.52,
+   "gold_pos": 39.85
   },
-  "no_analysis": 33.31,
+  "no_analysis": 30.16,
   "verbal_reading_of_non_verbs": {
    "no_pos": {
     "NOUN": {
@@ -339,11 +339,11 @@
     },
     "ADJ": {
      "tokens": 1550,
-     "share": 34.19
+     "share": 32.65
     },
     "ADV": {
      "tokens": 843,
-     "share": 20.52
+     "share": 0.47
     }
    },
    "gold_pos": {
@@ -361,7 +361,7 @@
     },
     "ADV": {
      "tokens": 843,
-     "share": 19.69
+     "share": 0.36
     }
    }
   },

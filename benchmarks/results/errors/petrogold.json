@@ -81,13 +81,6 @@
    "count": 88
   },
   {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "ADP",
-   "count": 83
-  },
-  {
    "form": "invasão",
    "gold": "invasão",
    "predicted": "va",
@@ -100,13 +93,6 @@
    "predicted": "maier",
    "upos": "ADJ",
    "count": 79
-  },
-  {
-   "form": "mais",
-   "gold": "mais",
-   "predicted": "mir",
-   "upos": "ADV",
-   "count": 73
   },
   {
    "form": "amostra",
@@ -156,13 +142,6 @@
    "predicted": "produ",
    "upos": "NOUN",
    "count": 51
-  },
-  {
-   "form": "quando",
-   "gold": "quando",
-   "predicted": "quar",
-   "upos": "SCONJ",
-   "count": 50
   },
   {
    "form": "retorno",
@@ -263,13 +242,6 @@
    "count": 37
   },
   {
-   "form": "através",
-   "gold": "através",
-   "predicted": "través",
-   "upos": "ADV",
-   "count": 36
-  },
-  {
    "form": "curvas",
    "gold": "curva",
    "predicted": "curvar",
@@ -305,13 +277,6 @@
    "count": 34
   },
   {
-   "form": "durante",
-   "gold": "durante",
-   "predicted": "dur",
-   "upos": "ADP",
-   "count": 31
-  },
-  {
    "form": "observa",
    "gold": "observar",
    "predicted": "observa",
@@ -333,13 +298,6 @@
    "count": 31
   },
   {
-   "form": "assim",
-   "gold": "assim",
-   "predicted": "ssim",
-   "upos": "ADV",
-   "count": 30
-  },
-  {
    "form": "compostos",
    "gold": "composto",
    "predicted": "os",
@@ -352,6 +310,48 @@
    "predicted": "cebe",
    "upos": "VERB",
    "count": 30
+  },
+  {
+   "form": "pressão",
+   "gold": "pressão",
+   "predicted": "ss",
+   "upos": "NOUN",
+   "count": 30
+  },
+  {
+   "form": "comportamento",
+   "gold": "comportamento",
+   "predicted": "port",
+   "upos": "NOUN",
+   "count": 28
+  },
+  {
+   "form": "deve",
+   "gold": "dever",
+   "predicted": "deve",
+   "upos": "VERB",
+   "count": 28
+  },
+  {
+   "form": "equação",
+   "gold": "equação",
+   "predicted": "equa",
+   "upos": "NOUN",
+   "count": 28
+  },
+  {
+   "form": "polímeros",
+   "gold": "polímero",
+   "predicted": "polímeros",
+   "upos": "NOUN",
+   "count": 28
+  },
+  {
+   "form": "remoção",
+   "gold": "remoção",
+   "predicted": "mo",
+   "upos": "NOUN",
+   "count": 28
   }
  ],
  "gold_pos": [
@@ -433,13 +433,6 @@
    "count": 88
   },
   {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "ADP",
-   "count": 83
-  },
-  {
    "form": "invasão",
    "gold": "invasão",
    "predicted": "va",
@@ -452,13 +445,6 @@
    "predicted": "maier",
    "upos": "ADJ",
    "count": 79
-  },
-  {
-   "form": "mais",
-   "gold": "mais",
-   "predicted": "mir",
-   "upos": "ADV",
-   "count": 73
   },
   {
    "form": "amostra",
@@ -508,13 +494,6 @@
    "predicted": "produ",
    "upos": "NOUN",
    "count": 51
-  },
-  {
-   "form": "quando",
-   "gold": "quando",
-   "predicted": "quar",
-   "upos": "SCONJ",
-   "count": 50
   },
   {
    "form": "retorno",
@@ -615,13 +594,6 @@
    "count": 37
   },
   {
-   "form": "através",
-   "gold": "através",
-   "predicted": "través",
-   "upos": "ADV",
-   "count": 36
-  },
-  {
    "form": "curvas",
    "gold": "curva",
    "predicted": "curvar",
@@ -657,13 +629,6 @@
    "count": 34
   },
   {
-   "form": "durante",
-   "gold": "durante",
-   "predicted": "dur",
-   "upos": "ADP",
-   "count": 31
-  },
-  {
    "form": "observa",
    "gold": "observar",
    "predicted": "observa",
@@ -685,13 +650,6 @@
    "count": 31
   },
   {
-   "form": "assim",
-   "gold": "assim",
-   "predicted": "ssim",
-   "upos": "ADV",
-   "count": 30
-  },
-  {
    "form": "compostos",
    "gold": "composto",
    "predicted": "os",
@@ -704,6 +662,48 @@
    "predicted": "cebe",
    "upos": "VERB",
    "count": 30
+  },
+  {
+   "form": "pressão",
+   "gold": "pressão",
+   "predicted": "ss",
+   "upos": "NOUN",
+   "count": 30
+  },
+  {
+   "form": "comportamento",
+   "gold": "comportamento",
+   "predicted": "port",
+   "upos": "NOUN",
+   "count": 28
+  },
+  {
+   "form": "deve",
+   "gold": "dever",
+   "predicted": "deve",
+   "upos": "VERB",
+   "count": 28
+  },
+  {
+   "form": "equação",
+   "gold": "equação",
+   "predicted": "equa",
+   "upos": "NOUN",
+   "count": 28
+  },
+  {
+   "form": "polímeros",
+   "gold": "polímero",
+   "predicted": "polímeros",
+   "upos": "NOUN",
+   "count": 28
+  },
+  {
+   "form": "remoção",
+   "gold": "remoção",
+   "predicted": "mo",
+   "upos": "NOUN",
+   "count": 28
   }
  ]
 }

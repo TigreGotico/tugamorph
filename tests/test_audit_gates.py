@@ -98,10 +98,14 @@ def test_vir_forms_lemma(word, lemma):
 
 
 @pytest.mark.parametrize("word", [
-    "vida", "soma", "dia", "tia", "sério", "terreno", "porém", "vinho",
+    "vida", "soma", "dia", "tia", "sério", "terreno", "vinho",
     "vindima", "vírus"])
 def test_lookalike_words_get_no_verb_lemma(word):
     assert A.analyze(word).lemma_guess is None
+
+
+def test_porem_is_a_conjunction_with_its_own_lemma():
+    assert A.analyze("porém").lemma_guess == "porém"
 
 
 def test_via_stays_ver():

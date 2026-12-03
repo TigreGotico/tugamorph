@@ -4,13 +4,6 @@
  "note": "Forms and lemmas only, most frequent first.",
  "no_pos": [
   {
-   "form": "mais",
-   "gold": "mais",
-   "predicted": "mir",
-   "upos": "ADV",
-   "count": 280
-  },
-  {
    "form": "foi",
    "gold": "ser",
    "predicted": "ser/ir",
@@ -18,46 +11,11 @@
    "count": 259
   },
   {
-   "form": "sobre",
-   "gold": "sobre",
-   "predicted": "re",
-   "upos": "ADP",
-   "count": 131
-  },
-  {
-   "form": "ontem",
-   "gold": "ontem",
-   "predicted": "onter",
-   "upos": "ADV",
-   "count": 120
-  },
-  {
    "form": "anos",
    "gold": "ano",
    "predicted": "os",
    "upos": "NOUN",
    "count": 116
-  },
-  {
-   "form": "ainda",
-   "gold": "ainda",
-   "predicted": "da",
-   "upos": "ADV",
-   "count": 114
-  },
-  {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "ADP",
-   "count": 107
-  },
-  {
-   "form": "depois",
-   "gold": "depois",
-   "predicted": "depoir",
-   "upos": "ADV",
-   "count": 104
   },
   {
    "form": "presidente",
@@ -81,27 +39,6 @@
    "count": 91
   },
   {
-   "form": "quando",
-   "gold": "quando",
-   "predicted": "quar",
-   "upos": "SCONJ",
-   "count": 88
-  },
-  {
-   "form": "dois",
-   "gold": "dois",
-   "predicted": "doir",
-   "upos": "NUM",
-   "count": 83
-  },
-  {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "SCONJ",
-   "count": 76
-  },
-  {
    "form": "mercado",
    "gold": "mercado",
    "predicted": "mercar",
@@ -116,39 +53,11 @@
    "count": 72
   },
   {
-   "form": "três",
-   "gold": "três",
-   "predicted": "tr",
-   "upos": "NUM",
-   "count": 65
-  },
-  {
-   "form": "apenas",
-   "gold": "apenas",
-   "predicted": "apenar",
-   "upos": "ADV",
-   "count": 63
-  },
-  {
-   "form": "até",
-   "gold": "até",
-   "predicted": "té",
-   "upos": "ADV",
-   "count": 61
-  },
-  {
    "form": "empresa",
    "gold": "empresa",
    "predicted": "empr",
    "upos": "NOUN",
    "count": 61
-  },
-  {
-   "form": "durante",
-   "gold": "durante",
-   "predicted": "dur",
-   "upos": "ADP",
-   "count": 56
   },
   {
    "form": "acções",
@@ -193,32 +102,11 @@
    "count": 50
   },
   {
-   "form": "quem",
-   "gold": "quem",
-   "predicted": "quer",
-   "upos": "PRON",
-   "count": 49
-  },
-  {
-   "form": "contra",
-   "gold": "contra",
-   "predicted": "tra",
-   "upos": "ADP",
-   "count": 48
-  },
-  {
    "form": "milhões",
    "gold": "milhões",
    "predicted": "milhõer",
    "upos": "NUM",
    "count": 48
-  },
-  {
-   "form": "desde",
-   "gold": "desde",
-   "predicted": "de",
-   "upos": "ADP",
-   "count": 47
   },
   {
    "form": "empresas",
@@ -256,13 +144,6 @@
    "count": 45
   },
   {
-   "form": "assim",
-   "gold": "assim",
-   "predicted": "ssim",
-   "upos": "ADV",
-   "count": 43
-  },
-  {
    "form": "primeiro",
    "gold": "primeiro",
    "predicted": "prim",
@@ -298,32 +179,11 @@
    "count": 39
   },
   {
-   "form": "agora",
-   "gold": "agora",
-   "predicted": "gora",
-   "upos": "ADV",
-   "count": 38
-  },
-  {
-   "form": "eles",
-   "gold": "eles",
-   "predicted": "eler",
-   "upos": "PRON",
-   "count": 38
-  },
-  {
    "form": "final",
    "gold": "final",
    "predicted": "fin",
    "upos": "NOUN",
    "count": 38
-  },
-  {
-   "form": "até",
-   "gold": "até",
-   "predicted": "té",
-   "upos": "ADP",
-   "count": 37
   },
   {
    "form": "estes",
@@ -340,28 +200,161 @@
    "count": 37
   },
   {
-   "form": "antes",
-   "gold": "antes",
-   "predicted": "anter",
-   "upos": "ADV",
-   "count": 36
-  },
-  {
    "form": "questão",
    "gold": "questão",
    "predicted": "quest",
    "upos": "NOUN",
    "count": 36
+  },
+  {
+   "form": "república",
+   "gold": "república",
+   "predicted": "públ",
+   "upos": "PROPN",
+   "count": 36
+  },
+  {
+   "form": "resultados",
+   "gold": "resultado",
+   "predicted": "resultar",
+   "upos": "NOUN",
+   "count": 35
+  },
+  {
+   "form": "todas",
+   "gold": "todas",
+   "predicted": "todar",
+   "upos": "DET",
+   "count": 35
+  },
+  {
+   "form": "algumas",
+   "gold": "algumas",
+   "predicted": "algumar",
+   "upos": "DET",
+   "count": 34
+  },
+  {
+   "form": "ministério",
+   "gold": "ministério",
+   "predicted": "stério",
+   "upos": "PROPN",
+   "count": 34
+  },
+  {
+   "form": "acordo",
+   "gold": "acordo",
+   "predicted": "do",
+   "upos": "NOUN",
+   "count": 33
+  },
+  {
+   "form": "antónio",
+   "gold": "antónio",
+   "predicted": "tónio",
+   "upos": "PROPN",
+   "count": 33
+  },
+  {
+   "form": "preços",
+   "gold": "preço",
+   "predicted": "ços",
+   "upos": "NOUN",
+   "count": 32
+  },
+  {
+   "form": "dias",
+   "gold": "dia",
+   "predicted": "as",
+   "upos": "NOUN",
+   "count": 31
+  },
+  {
+   "form": "meses",
+   "gold": "mês",
+   "predicted": "meser",
+   "upos": "NOUN",
+   "count": 31
+  },
+  {
+   "form": "semana",
+   "gold": "semana",
+   "predicted": "sem",
+   "upos": "NOUN",
+   "count": 31
+  },
+  {
+   "form": "estas",
+   "gold": "estas",
+   "predicted": "estar",
+   "upos": "DET",
+   "count": 30
+  },
+  {
+   "form": "finanças",
+   "gold": "finanças",
+   "predicted": "finançar",
+   "upos": "PROPN",
+   "count": 30
+  },
+  {
+   "form": "países",
+   "gold": "país",
+   "predicted": "paíser",
+   "upos": "NOUN",
+   "count": 30
+  },
+  {
+   "form": "altura",
+   "gold": "altura",
+   "predicted": "al",
+   "upos": "NOUN",
+   "count": 29
+  },
+  {
+   "form": "decisão",
+   "gold": "decisão",
+   "predicted": "deci",
+   "upos": "NOUN",
+   "count": 29
+  },
+  {
+   "form": "nacional",
+   "gold": "nacional",
+   "predicted": "nacion",
+   "upos": "ADJ",
+   "count": 29
+  },
+  {
+   "form": "maioria",
+   "gold": "maioria",
+   "predicted": "maio",
+   "upos": "NOUN",
+   "count": 28
+  },
+  {
+   "form": "fundos",
+   "gold": "fundo",
+   "predicted": "fundos",
+   "upos": "NOUN",
+   "count": 27
+  },
+  {
+   "form": "investidores",
+   "gold": "investidor",
+   "predicted": "investidorer",
+   "upos": "NOUN",
+   "count": 27
+  },
+  {
+   "form": "segunda-feira",
+   "gold": "segunda-feira",
+   "predicted": "feira",
+   "upos": "NOUN",
+   "count": 27
   }
  ],
  "gold_pos": [
-  {
-   "form": "mais",
-   "gold": "mais",
-   "predicted": "mir",
-   "upos": "ADV",
-   "count": 280
-  },
   {
    "form": "foi",
    "gold": "ser",
@@ -370,46 +363,11 @@
    "count": 259
   },
   {
-   "form": "sobre",
-   "gold": "sobre",
-   "predicted": "re",
-   "upos": "ADP",
-   "count": 131
-  },
-  {
-   "form": "ontem",
-   "gold": "ontem",
-   "predicted": "onter",
-   "upos": "ADV",
-   "count": 120
-  },
-  {
    "form": "anos",
    "gold": "ano",
    "predicted": "os",
    "upos": "NOUN",
    "count": 116
-  },
-  {
-   "form": "ainda",
-   "gold": "ainda",
-   "predicted": "da",
-   "upos": "ADV",
-   "count": 114
-  },
-  {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "ADP",
-   "count": 107
-  },
-  {
-   "form": "depois",
-   "gold": "depois",
-   "predicted": "depoir",
-   "upos": "ADV",
-   "count": 104
   },
   {
    "form": "presidente",
@@ -433,27 +391,6 @@
    "count": 91
   },
   {
-   "form": "quando",
-   "gold": "quando",
-   "predicted": "quar",
-   "upos": "SCONJ",
-   "count": 88
-  },
-  {
-   "form": "dois",
-   "gold": "dois",
-   "predicted": "doir",
-   "upos": "NUM",
-   "count": 83
-  },
-  {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "SCONJ",
-   "count": 76
-  },
-  {
    "form": "mercado",
    "gold": "mercado",
    "predicted": "merc",
@@ -468,39 +405,11 @@
    "count": 72
   },
   {
-   "form": "três",
-   "gold": "três",
-   "predicted": "tr",
-   "upos": "NUM",
-   "count": 65
-  },
-  {
-   "form": "apenas",
-   "gold": "apenas",
-   "predicted": "apenar",
-   "upos": "ADV",
-   "count": 63
-  },
-  {
-   "form": "até",
-   "gold": "até",
-   "predicted": "té",
-   "upos": "ADV",
-   "count": 61
-  },
-  {
    "form": "empresa",
    "gold": "empresa",
    "predicted": "empr",
    "upos": "NOUN",
    "count": 61
-  },
-  {
-   "form": "durante",
-   "gold": "durante",
-   "predicted": "dur",
-   "upos": "ADP",
-   "count": 56
   },
   {
    "form": "acções",
@@ -545,32 +454,11 @@
    "count": 50
   },
   {
-   "form": "quem",
-   "gold": "quem",
-   "predicted": "quer",
-   "upos": "PRON",
-   "count": 49
-  },
-  {
-   "form": "contra",
-   "gold": "contra",
-   "predicted": "tra",
-   "upos": "ADP",
-   "count": 48
-  },
-  {
    "form": "milhões",
    "gold": "milhões",
    "predicted": "milhõer",
    "upos": "NUM",
    "count": 48
-  },
-  {
-   "form": "desde",
-   "gold": "desde",
-   "predicted": "de",
-   "upos": "ADP",
-   "count": 47
   },
   {
    "form": "empresas",
@@ -608,13 +496,6 @@
    "count": 45
   },
   {
-   "form": "assim",
-   "gold": "assim",
-   "predicted": "ssim",
-   "upos": "ADV",
-   "count": 43
-  },
-  {
    "form": "primeiro",
    "gold": "primeiro",
    "predicted": "prim",
@@ -650,32 +531,11 @@
    "count": 39
   },
   {
-   "form": "agora",
-   "gold": "agora",
-   "predicted": "gora",
-   "upos": "ADV",
-   "count": 38
-  },
-  {
-   "form": "eles",
-   "gold": "eles",
-   "predicted": "eler",
-   "upos": "PRON",
-   "count": 38
-  },
-  {
    "form": "final",
    "gold": "final",
    "predicted": "fin",
    "upos": "NOUN",
    "count": 38
-  },
-  {
-   "form": "até",
-   "gold": "até",
-   "predicted": "té",
-   "upos": "ADP",
-   "count": 37
   },
   {
    "form": "estes",
@@ -692,18 +552,158 @@
    "count": 37
   },
   {
-   "form": "antes",
-   "gold": "antes",
-   "predicted": "anter",
-   "upos": "ADV",
-   "count": 36
-  },
-  {
    "form": "questão",
    "gold": "questão",
    "predicted": "quest",
    "upos": "NOUN",
    "count": 36
+  },
+  {
+   "form": "república",
+   "gold": "república",
+   "predicted": "públ",
+   "upos": "PROPN",
+   "count": 36
+  },
+  {
+   "form": "resultados",
+   "gold": "resultado",
+   "predicted": "resultar",
+   "upos": "NOUN",
+   "count": 35
+  },
+  {
+   "form": "todas",
+   "gold": "todas",
+   "predicted": "todar",
+   "upos": "DET",
+   "count": 35
+  },
+  {
+   "form": "algumas",
+   "gold": "algumas",
+   "predicted": "algumar",
+   "upos": "DET",
+   "count": 34
+  },
+  {
+   "form": "ministério",
+   "gold": "ministério",
+   "predicted": "stério",
+   "upos": "PROPN",
+   "count": 34
+  },
+  {
+   "form": "acordo",
+   "gold": "acordo",
+   "predicted": "do",
+   "upos": "NOUN",
+   "count": 33
+  },
+  {
+   "form": "antónio",
+   "gold": "antónio",
+   "predicted": "tónio",
+   "upos": "PROPN",
+   "count": 33
+  },
+  {
+   "form": "preços",
+   "gold": "preço",
+   "predicted": "ços",
+   "upos": "NOUN",
+   "count": 32
+  },
+  {
+   "form": "dias",
+   "gold": "dia",
+   "predicted": "as",
+   "upos": "NOUN",
+   "count": 31
+  },
+  {
+   "form": "meses",
+   "gold": "mês",
+   "predicted": "meser",
+   "upos": "NOUN",
+   "count": 31
+  },
+  {
+   "form": "semana",
+   "gold": "semana",
+   "predicted": "sem",
+   "upos": "NOUN",
+   "count": 31
+  },
+  {
+   "form": "estas",
+   "gold": "estas",
+   "predicted": "estar",
+   "upos": "DET",
+   "count": 30
+  },
+  {
+   "form": "finanças",
+   "gold": "finanças",
+   "predicted": "finançar",
+   "upos": "PROPN",
+   "count": 30
+  },
+  {
+   "form": "países",
+   "gold": "país",
+   "predicted": "paíser",
+   "upos": "NOUN",
+   "count": 30
+  },
+  {
+   "form": "altura",
+   "gold": "altura",
+   "predicted": "al",
+   "upos": "NOUN",
+   "count": 29
+  },
+  {
+   "form": "decisão",
+   "gold": "decisão",
+   "predicted": "deci",
+   "upos": "NOUN",
+   "count": 29
+  },
+  {
+   "form": "nacional",
+   "gold": "nacional",
+   "predicted": "nacion",
+   "upos": "ADJ",
+   "count": 29
+  },
+  {
+   "form": "maioria",
+   "gold": "maioria",
+   "predicted": "maio",
+   "upos": "NOUN",
+   "count": 28
+  },
+  {
+   "form": "fundos",
+   "gold": "fundo",
+   "predicted": "fundos",
+   "upos": "NOUN",
+   "count": 27
+  },
+  {
+   "form": "investidores",
+   "gold": "investidor",
+   "predicted": "investidorer",
+   "upos": "NOUN",
+   "count": 27
+  },
+  {
+   "form": "segunda-feira",
+   "gold": "segunda-feira",
+   "predicted": "feira",
+   "upos": "NOUN",
+   "count": 27
   }
  ]
 }
