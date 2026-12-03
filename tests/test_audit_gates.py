@@ -130,3 +130,15 @@ def test_prefix_before_doubled_letter_lemma_is_the_base_word(word, lemma):
     "ressaca", "ressurgir", "prever", "realmente", "desfazer"])
 def test_segments_join_to_the_word(word):
     assert "".join(m.form for m in A.analyze(word).morphemes) == word
+
+
+@pytest.mark.parametrize("word", [
+    "pressão", "pressa", "impressão", "expressão", "expresso", "impressora",
+    "endosso", "repressão", "compressão"])
+def test_false_prefix_before_doubled_letter_gets_no_base_lemma(word):
+    assert A.analyze(word).lemma_guess is None
+
+
+@pytest.mark.parametrize("word,lemma", [("minissaia", "saia"), ("infrassom", "som")])
+def test_doubling_prefix_lemma(word, lemma):
+    assert A.analyze(word).lemma_guess == lemma

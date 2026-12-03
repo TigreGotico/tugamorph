@@ -897,6 +897,11 @@ ORAL_DIPHTHONGS = re.compile(r'(ai|au|ei|eu|iu|oi|ou|ui|ãi|ãu|õi|õe)')
 # Main Analyzer
 # ─────────────────────────────────────────────
 
+_DOUBLING_PREFIXES = frozenset((
+    'anti', 'arqui', 'auto', 'contra', 'extra', 'infra', 'intra', 'macro', 'mega', 'micro', 'mini',
+    'multi', 'neo', 'proto', 'pseudo', 'retro', 'semi', 'sobre', 'supra', 'tele', 'ultra'))
+
+
 class PortugueseMorphAnalyzer:
     """
     Full-featured Portuguese morphological analyzer.
@@ -1215,13 +1220,11 @@ class PortugueseMorphAnalyzer:
         if self.config.extract_prefixes:
             working = self._extract_prefixes(working, result)
 
-        # 1990 Agreement: r and s double after a vowel-final prefix, so the base
-        # word is the remainder without one letter. The segments keep both letters.
-        # One- and two-letter prefixes (a-, re-) are excluded: arroz, assar and
-        # ressaca are not a+roz, a+sar or re+saca.
+        # Base XVI 2.º a: «Nas formações em que o prefixo ou falso prefixo termina em vogal e o segundo
+        # elemento começa por r ou s, devendo estas consoantes duplicar-se … antirreligioso, antissemita,
+        # contrarregra, contrassenha». pre-, com-, ex-, im-, endo-, re- and a- are not in the set.
         base_word = None
-        if result.prefixes and len(result.prefixes[-1][0]) > 2 and result.prefixes[-1][0][-1] in 'aeiou' \
-                and working[:2] in ('rr', 'ss'):
+        if result.prefixes and result.prefixes[-1][0] in _DOUBLING_PREFIXES and working[:2] in ('rr', 'ss'):
             base_word = working[1:]
 
         # A known infinitive is its own lemma, whatever the stem tables say.
