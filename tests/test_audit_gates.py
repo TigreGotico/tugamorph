@@ -58,16 +58,36 @@ def test_noun_has_no_verbal_reading(word):
     assert r.verbal is None or r.verbal.tense_mood == "none"
 
 
-@pytest.mark.xfail(strict=True, reason="TigreGotico/tugamorph#16")
 def test_realmente_has_no_re_prefix():
     r = A.analyze("realmente")
     assert not r.prefixes
     assert "[re]" not in r.segmentation_str()
 
 
-@_gate(16, [("prever", "prever"), ("supor", "supor"), ("vir", "vir")])
+@_cases([("prever", "prever"), ("supor", "supor"), ("vir", "vir"),
+         ("rever", "rever"), ("reler", "reler"), ("compor", "compor"),
+         ("propor", "propor"), ("impor", "impor")])
 def test_own_infinitive_lemma(word, lemma):
     assert A.analyze(word).lemma_guess == lemma
+
+
+@pytest.mark.parametrize("word,lemma,seg", [
+    ("refazer", "refazer", "[re]-[faz]-[er]"),
+    ("desfazer", "desfazer", "[des]-[faz]-[er]"),
+    ("prefixo", None, "[pre]-[fixo]"),
+    ("felizmente", "feliz", "[feliz]-[mente]"),
+    ("rapidamente", "rapida", "[rapida]-[mente]"),
+    ("ver", None, "[ver]"),
+    ("vimos", "vir", "[vimos]"),
+    ("viu", "ver", "[viu]"),
+    ("pôr", None, "[pôr]"),
+    ("tinha", None, "[tinha]"),
+    ("garantia", None, "[garant]-[ia]"),
+    ("realmente", "real", "[real]-[mente]"),
+])
+def test_prefix_stripper_controls(word, lemma, seg):
+    r = A.analyze(word)
+    assert (r.lemma_guess, r.segmentation_str()) == (lemma, seg)
 
 
 @_cases([("vinha", "vir"), ("vindo", "vir"), ("virei", "vir"),
@@ -86,3 +106,12 @@ def test_lookalike_words_get_no_verb_lemma(word):
 
 def test_via_stays_ver():
     assert A.analyze("via").lemma_guess == "ver"
+
+
+def test_prefix_before_doubled_rr_ss_is_kept():
+    # Under the 1990 Agreement, r/s after a vowel-final prefix doubles (antissocial, ultrassom).
+    from tugamorph import PortugueseMorphAnalyzer
+    a = PortugueseMorphAnalyzer()
+    assert a.analyze('antissocial').segmentation_str().startswith('[anti]-[ssoci]')
+    assert a.analyze('ultrassom').segmentation_str().startswith('[ultra]-')
+    assert a.analyze('contrarregra').segmentation_str().startswith('[contra]-')

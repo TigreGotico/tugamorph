@@ -550,6 +550,21 @@ _CLASS_AMBIGUOUS_ENDINGS = _ID_PARTICIPLES | _IA_IMPERFECT
 
 # Irregular future and conditional stems: the stem is the infinitive without
 # accent (pôr → por) and takes the future or conditional endings whole.
+# Infinitives outside ATTESTED_INFINITIVES (which lists only the -er and -ir
+# verbs): vir, the -pôr family and the -vir compounds.
+_OTHER_INFINITIVES = frozenset({
+    'vir', 'advir', 'convir', 'intervir', 'provir', 'revir', 'sobrevir',
+    'antepor', 'compor', 'contrapor', 'decompor', 'descompor', 'dispor',
+    'expor', 'impor', 'indispor', 'interpor', 'opor', 'predispor',
+    'pressupor', 'propor', 'recompor', 'repor', 'sobrepor', 'superpor',
+    'supor', 'transpor',
+})
+
+# A Portuguese word does not begin with these consonant pairs ("lm" in
+# "realmente" is the end of "real", not a root).
+_VALID_ONSET = re.compile(r'[^aeiouáàâãéêíóôõú]{2}')
+_ONSET_PAIRS = re.compile(r'[pbtdcgfv][lr]|ch|lh|nh|qu|gu|[sxk][tpcmn]|ps|pn|gn|mn|tm|tl|rr|ss')
+
 _IRREGULAR_FUTURE_STEMS = {'ter': 'ter', 'ser': 'ser', 'pôr': 'por', 'vir': 'vir'}
 _FUTURE_ENDINGS = (('ei', 1, 'sg'), ('ás', 2, 'sg'), ('á', 3, 'sg'),
                    ('emos', 1, 'pl'), ('eis', 2, 'pl'), ('ão', 3, 'pl'))
@@ -1194,9 +1209,14 @@ class PortugueseMorphAnalyzer:
                     result.morphemes.append(Morpheme('-', MorphemeType.INTERFIXE, label='hyphen'))
                 working = parts[-1]  # analyze the head
 
+        whole_word = working
+
         # 3. Prefixes (stacking up to max)
         if self.config.extract_prefixes:
             working = self._extract_prefixes(working, result)
+
+        # A known infinitive is its own lemma, whatever the stem tables say.
+        infinitive = whole_word if whole_word in ATTESTED_INFINITIVES or whole_word in _OTHER_INFINITIVES else None
 
         # 4. Irregular check (stem-based, not whole-word — those were caught in step 0)
         irr_found = self._check_irregular(working, result)
@@ -1335,7 +1355,11 @@ class PortugueseMorphAnalyzer:
         result.root = root
 
         # Propagate verbal lemma_guess to top-level for convenient access
-        if result.verbal and result.verbal.lemma_guess:
+        if infinitive:
+            result.lemma_guess = infinitive
+            if result.verbal:
+                result.verbal.lemma_guess = infinitive
+        elif result.verbal and result.verbal.lemma_guess:
             result.lemma_guess = result.verbal.lemma_guess
 
         # 8. Phonological features
@@ -1510,6 +1534,12 @@ class PortugueseMorphAnalyzer:
             matched = False
             for prefix, cat in self._prefixes:
                 if remaining.startswith(prefix) and len(remaining) - len(prefix) >= self.config.min_root_length:
+                    rest = remaining[len(prefix):]
+                    if _VALID_ONSET.fullmatch(rest[:2]) and not _ONSET_PAIRS.fullmatch(rest[:2]):
+                        continue
+                    # "real" + -mente: what stays before -mente needs a stem of 3 letters.
+                    if rest.endswith('mente') and len(rest) > 5 and len(rest) - 5 < 3:
+                        continue
                     # Check blocklist: is this prefix blocked for this word stem?
                     blocked = False
                     for stem, blocked_prefixes in self._prefix_block_stems.items():
