@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.4a4](https://github.com/TigreGotico/tugamorph/tree/0.0.4a4) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.0.4a3...0.0.4a4)
+
+**Merged pull requests:**
+
+- fix: lemmas for imperfect, irregular future/conditional and vir forms [\#20](https://github.com/TigreGotico/tugamorph/pull/20) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.4a3](https://github.com/TigreGotico/tugamorph/tree/0.0.4a3) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.0.4a2...0.0.4a3)
