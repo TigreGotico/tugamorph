@@ -14,16 +14,39 @@ def _gate(issue, cases):
     )
 
 
+def _cases(cases):
+    return pytest.mark.parametrize("word,lemma", cases)
+
+
 @_gate(13, [("dá-lo-ei", "dar"), ("fá-lo-ia", "fazer"), ("vê-lo", "ver"),
             ("dá-mo", "dar"), ("encontramo-nos", "encontrar")])
 def test_clitic_host_lemma(word, lemma):
     assert A.analyze(word).lemma_guess == lemma
 
 
-@_gate(14, [("vendia", "vender"), ("partia", "partir"), ("terei", "ter"),
-            ("teria", "ter"), ("porei", "pôr"), ("seria", "ser")])
-def test_imperfect_future_conditional_lemma(word, lemma):
+@_cases([("terei", "ter"),
+         ("teria", "ter"), ("porei", "pôr"), ("seria", "ser"),
+         ("venderia", "vender"), ("haverá", "haver"), ("terão", "ter"),
+         ("será", "ser"), ("poria", "pôr"), ("poríamos", "pôr")])
+def test_future_conditional_lemma(word, lemma):
     assert A.analyze(word).lemma_guess == lemma
+
+
+@_cases([("vendia", "vender"), ("partia", "partir"), ("dizia", "dizer"),
+         ("bebíamos", "beber"), ("sentiam", "sentir"), ("havia", "haver"),
+         ("fazia", "fazer")])
+def test_imperfect_lemma_needs_verb_tag(word, lemma):
+    assert A.analyze(word, pos_tag="VERB").lemma_guess == lemma
+    assert A.analyze(word, pos_tag="AUX").lemma_guess == lemma
+    assert A.analyze(word).lemma_guess is None
+
+
+@pytest.mark.parametrize("tag", [None, "NOUN"])
+@pytest.mark.parametrize("word", [
+    "garantia", "garantias", "media", "mania", "elegia", "vigia", "polia",
+    "comedia"])
+def test_ia_nouns_get_no_verb_lemma(word, tag):
+    assert A.analyze(word, pos_tag=tag).lemma_guess is None
 
 
 @pytest.mark.parametrize("word", [
@@ -47,7 +70,19 @@ def test_own_infinitive_lemma(word, lemma):
     assert A.analyze(word).lemma_guess == lemma
 
 
-@_gate(17, [("vinha", "vir"), ("vindo", "vir"), ("virei", "vir"),
-            ("virá", "vir"), ("viria", "vir")])
+@_cases([("vinha", "vir"), ("vindo", "vir"), ("virei", "vir"),
+         ("virá", "vir"), ("viria", "vir"), ("vinham", "vir"),
+         ("viremos", "vir")])
 def test_vir_forms_lemma(word, lemma):
     assert A.analyze(word).lemma_guess == lemma
+
+
+@pytest.mark.parametrize("word", [
+    "vida", "soma", "dia", "tia", "sério", "terreno", "porém", "vinho",
+    "vindima", "vírus"])
+def test_lookalike_words_get_no_verb_lemma(word):
+    assert A.analyze(word).lemma_guess is None
+
+
+def test_via_stays_ver():
+    assert A.analyze("via").lemma_guess == "ver"
