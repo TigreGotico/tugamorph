@@ -30,7 +30,7 @@ lemmatize_word("aprovado")      # "aprovar"
 is_past_participle("aprovado")  # True
 is_past_participle("correndo")  # False
 
-# Sentence-level (uses tugatagger when installed, heuristic otherwise)
+# Sentence-level (heuristic POS guess per word)
 analyses = analyzer.analyze_sentence("Ela cantava muito bem.")
 for a in analyses:
     print(a.normalized, "→", a.lemma_guess or a.root)
@@ -48,11 +48,7 @@ Given `is_past_participle("aprovado") == True`:
 
 ## Optional dependencies
 
-| Extra | Installs | Effect |
-|-------|----------|--------|
-| `tugatagger` | `tugatagger` | Full sentence-level POS context for disambiguation |
-
-Install: `pip install tugamorph[tugatagger]`
+There are no extras. A caller passes POS tags with `analyze(word, pos_tag=...)`.
 
 `silabificador` is a required dependency, not an extra: a plain install pulls it
 in, and it carries the syllabification and stress-pattern features.

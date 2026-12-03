@@ -13,15 +13,9 @@ pip install tugamorph
 
 The analyzer runs on the standard library plus
 [silabificador](https://github.com/TigreGotico/silabificador) for syllabification.
-One optional integration sharpens disambiguation:
-
-```bash
-pip install git+https://github.com/TigreGotico/tugatagger   # POS tagging
-```
-
-When `tugatagger` is importable the analyzer uses POS tags to break ties between
-a verbal reading and a derivational-suffix reading. Without it everything still
-works on length-based heuristics.
+A POS tag that the caller passes as `pos_tag` breaks ties between a verbal
+reading and a derivational-suffix reading. Without it the analyzer uses
+length-based heuristics.
 
 ## 2. The one thing to understand
 

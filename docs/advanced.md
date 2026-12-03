@@ -19,10 +19,7 @@ config = AnalysisConfig(
     detect_compounds=True,
     max_prefix_stack=3,     # cap nested prefixes, e.g. sub-des-envolvimento
     min_root_length=2,      # never strip a root shorter than this
-    use_pos_tagger=True,    # wire up tugatagger if importable
-    tagger_engine="auto",   # "auto" / "spacy" / "brill" / "lexicon" / "dummy"
     pos_disambiguate=True,  # let POS break verbal-vs-suffix ties
-    use_syllabifier=True,   # use silabificador for syllables
 )
 
 analyzer = PortugueseMorphAnalyzer(config)
@@ -81,9 +78,8 @@ the caller passes `pos_tag="VERB"` or `"AUX"`. Many nouns end in `-ia`
 (`garantia`, `mania`), so `analyzer.analyze("vendia")` gives no lemma and
 `analyzer.analyze("vendia", pos_tag="VERB").lemma_guess` gives `vender`.
 
-When `tugatagger` is installed and `pos_disambiguate=True`, this happens
-automatically. `analyze_sentence` is the strongest form. It tags the whole
-sentence so each word's POS reflects its context:
+With `pos_disambiguate=True`, a `pos_tag` that the caller passes breaks the
+tie. `analyze_sentence` tags each word with a heuristic guess:
 
 ```python
 for r in analyzer.analyze_sentence("O gato comeria o peixe"):
@@ -137,8 +133,8 @@ rows = [analyzer.analyze(w).to_feature_dict() for w in words]
 
 - [silabificador](https://github.com/TigreGotico/silabificador) supplies the
   syllabification used by the phonology stage.
-- [tugatagger](https://github.com/TigreGotico/tugatagger) supplies the POS tags
-  used for disambiguation.
+- [tugatagger](https://github.com/TigreGotico/tugatagger) is an example of a tagger whose tags a caller can
+  pass as `pos_tag`.
 - [tugalex](https://github.com/TigreGotico/tugalex) is a phonetic lexicon with IPA
   transcriptions and dialect mappings, complementary for downstream phonetics.
 

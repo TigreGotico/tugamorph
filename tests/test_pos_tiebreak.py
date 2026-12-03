@@ -1,9 +1,8 @@
 """Who is allowed to break a suffix/verbal tie.
 
 A caller holds the sentence. `analyze` holds one word. A tag this module
-obtains by tagging that bare word has no more context than the built-in
-heuristic, and on the forms where the two tables collide it is wrong: with a
-tagger installed it calls "cantado" and "aprovado" nominal, and "geometria"
+guesses from that bare word has no context, and on the forms where the two
+tables collide it is wrong: it calls "cantado" and "aprovado" nominal, and "geometria"
 verbal. Trusting it lost the participle to the -ado adjective suffix, the
 future to the -ao augmentative, and -metria to a verbal -ria.
 """

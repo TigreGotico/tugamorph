@@ -22,9 +22,7 @@ PortugueseMorphAnalyzer(config: Optional[AnalysisConfig] = None)
 ```
 
 `config` defaults to a fresh `AnalysisConfig()` with every stage enabled. The
-constructor pre-sorts the lexical tables for greedy longest-first matching. If
-`tugatagger` is importable and `config.use_pos_tagger` is true, it wires up a
-POS tagger. Otherwise it falls back silently to heuristics.
+constructor pre-sorts the lexical tables for greedy longest-first matching.
 
 ### Methods
 
@@ -33,17 +31,16 @@ POS tagger. Otherwise it falls back silently to heuristics.
 | `analyze(word, pos_tag=None)` | `MorphologicalAnalysis` | Full analysis of one word |
 | `analyze_batch(words)` | `List[MorphologicalAnalysis]` | `analyze` over a list |
 | `segment(word)` | `str` | Just the `[a]-[b]-[c]` segmentation string |
-| `analyze_sentence(sentence)` | `List[MorphologicalAnalysis]` | Tag the sentence, then analyze each word with its POS |
+| `analyze_sentence(sentence)` | `List[MorphologicalAnalysis]` | Analyze each word with its heuristic POS guess |
 
 ```python
 analyze(word: str, pos_tag: Optional[str] = None) -> MorphologicalAnalysis
 ```
 
 `pos_tag` is an optional trusted UPOS hint (`"VERB"`, `"NOUN"`, `"ADJ"`, `"ADV"`,
-`"AUX"`, `"PROPN"`, …). When supplied it skips internal tagging and drives
-verbal-vs-suffix disambiguation directly. `analyze_sentence` uses this internally:
-it tags the full sentence with `tugatagger` (when available) so each word is
-analyzed in context.
+`"AUX"`, `"PROPN"`, …). When supplied it replaces the heuristic guess and drives
+verbal-vs-suffix disambiguation directly. `analyze_sentence` passes its heuristic
+guess for each word this way.
 
 ## `MorphologicalAnalysis`
 

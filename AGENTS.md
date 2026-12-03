@@ -9,12 +9,7 @@ pip install -e .
 ```
 
 The standard library plus `silabificador`, which a plain install pulls in and
-which carries syllabification (Python 3.8+). One optional integration improves
-accuracy if importable:
-
-```bash
-pip install tugamorph[tugatagger]   # POS disambiguation
-```
+which carries syllabification and stress (Python 3.8+).
 
 ## Test
 
@@ -54,7 +49,7 @@ Public API: `PortugueseMorphAnalyzer`, `AnalysisConfig`, plus the module-level d
 
 - The package is a single large `__init__.py`; all logic and data live there. Editing the lexical tables is the normal extension path.
 - Analysis is single-best-parse and heuristic — no ambiguity modeling, no full lemmatization (only `lemma_guess` for irregular verbs). The pipeline is ordered: irregular whole-word lookup short-circuits first, then clitics, compounds, prefix stacking, irregular stems, suffix vs verbal ending (longest-match-wins), root extraction, phonology.
-- Suffix-vs-verbal ties: longest match wins; equal-length ties default to verbal. A POS tagger (tugatagger), when present, overrides this via `pos_disambiguate`.
+- Suffix-vs-verbal ties: longest match wins; equal-length ties default to verbal. A caller-supplied `pos_tag` overrides this via `pos_disambiguate`.
 - The prefix blocklist (`_prefix_block_stems`) is manually curated; uncommon words may get false prefix splits.
-- Phonology is estimated from orthography; syllabification comes from silabificador, which is a required dependency.
+- Syllables, stress index and stress pattern come from silabificador, a required dependency.
 - European Portuguese focus; BP-specific morphology is not specially annotated.
