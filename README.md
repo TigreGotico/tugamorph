@@ -2,7 +2,7 @@
 
 A rule-based morphological analyzer for Portuguese. It segments words into prefixes, roots, suffixes, verbal inflections, and clitics. It produces structured analyses for NLP pipelines, linguistic research, and language documentation.
 
-The analyzer needs [silabificador](https://github.com/TigreGotico/silabificador) for syllabification, which a plain install pulls in, and otherwise only the Python standard library (3.8+). One optional integration improves its output: [tugatagger](https://github.com/TigreGotico/tugatagger) for POS-informed disambiguation.
+The analyzer needs [silabificador](https://github.com/TigreGotico/silabificador) for syllables and stress, which a plain install pulls in, and otherwise only the Python standard library (3.8+). A caller can pass a POS tag per word with `pos_tag`.
 
 ## Installation
 
@@ -10,12 +10,7 @@ The analyzer needs [silabificador](https://github.com/TigreGotico/silabificador)
 pip install tugamorph
 ```
 
-A plain install pulls in the syllabifier. One optional extra improves accuracy
-further:
-
-```bash
-pip install tugamorph[tugatagger]   # POS tagger (spaCy / Brill / heuristic)
-```
+A plain install pulls in the syllabifier.
 
 ## Quick start
 
@@ -71,7 +66,7 @@ Key design decisions:
 - **Longest-match-wins** between suffixes and verbal endings. `-logia` (5 chars, scientific) beats `-ia` (2 chars, imperfeito) for "biologia", but equal-length ties go to the verbal reading, as in "cantaria".
 - **Prefix blocklist** prevents false decomposition. "biologia" does not split as `bi-`, and "impossibilidade" does not strip a second `pos-` prefix.
 - **Whole-word irregular table** short-circuits the pipeline for about 60 common suppletive forms (`disseram`, `fizemos`, `vou`, and others).
-- **POS-informed disambiguation**: when a tagger is available, VERB/AUX tags force the verbal analysis and NOUN/ADJ tags force the suffix analysis, overriding the length heuristic.
+- **POS-informed disambiguation**: when the caller passes `pos_tag`, VERB/AUX tags force the verbal analysis and NOUN/ADJ tags force the suffix analysis, overriding the length heuristic.
 
 ## Output formats
 
@@ -127,7 +122,7 @@ print(result.to_json())
 
 ## Sentence-level analysis
 
-When tugatagger is installed, `analyze_sentence` tags the full sentence first and feeds each word's POS into the morphological analyzer for context-aware disambiguation:
+`analyze_sentence` tags each word with a heuristic guess and analyzes it:
 
 ```python
 results = analyzer.analyze_sentence("O gato comeria o peixe")
@@ -138,6 +133,17 @@ for r in results:
 # comeria      VERB   [com]-[eria]
 # o            DET    [o]
 # peixe        NOUN   [peixe]
+```
+
+A caller that holds a POS tagger passes each tag as `pos_tag`. This example uses
+[tugatagger](https://github.com/TigreGotico/tugatagger); tugamorph does not import it:
+
+```python
+from tugatagger import TugaTagger
+
+tagger = TugaTagger()
+sentence = "O gato comeria o peixe"
+results = [analyzer.analyze(word, pos_tag=pos) for word, pos in tagger.tag(sentence)]
 ```
 
 ## Configuration
@@ -156,10 +162,7 @@ config = AnalysisConfig(
     detect_compounds=True,
     max_prefix_stack=3,     # max nested prefixes (e.g., sub-des-envolvimento)
     min_root_length=2,      # won't strip a root below this length
-    use_pos_tagger=True,    # use tugatagger if installed
-    tagger_engine="auto",   # "auto", "spacy", "brill", "lexicon", "dummy"
     pos_disambiguate=True,  # use POS to break verbal vs suffix ties
-    use_syllabifier=True,   # use silabificador for syllabification
 )
 
 analyzer = PortugueseMorphAnalyzer(config)
@@ -210,7 +213,7 @@ analyzer._prefix_block_stems['recon'] = {'re'}   # don't strip re- from "reconhe
 ## Related projects
 
 - **[silabificador](https://github.com/TigreGotico/silabificador)**: rule-based Portuguese syllabifier, about 99.6% accuracy on 53k words
-- **[tugatagger](https://github.com/TigreGotico/tugatagger)**: unified POS tagging interface (spaCy, Brill, lexicon, or heuristic fallback)
+- **[tugatagger](https://github.com/TigreGotico/tugatagger)**: unified POS tagging interface; a caller can pass its tags as `pos_tag`
 - **[tugalex](https://github.com/TigreGotico/tugalex)**: Portuguese phonetic lexicon with IPA transcriptions, syllable segmentations, and AO1990 mappings for 5 dialect regions
 
 ## Limitations

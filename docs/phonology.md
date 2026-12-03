@@ -28,9 +28,9 @@ p.has_digraph               # ch / lh / nh / rr / ss / qu / gu present?
 `stress_pattern` is one of `OXYTONE` (last syllable), `PAROXYTONE` (penultimate,
 the Portuguese default), `PROPAROXYTONE` (antepenultimate), or `UNKNOWN`.
 
-Assignment follows standard rules. An explicit accent mark wins. Otherwise words
-ending in `-a`, `-e`, `-o`, `-am`, `-em` default to paroxytone, and words ending
-in `-r`, `-l`, `-z`, `-i`, `-u` default to oxytone.
+silabificador gives the stressed syllable (`stressed_index`), and the pattern is
+its distance from the last syllable: 0 is oxytone, 1 is paroxytone, 2 or more is
+proparoxytone. In a hyphenated compound the stress sits in the last element.
 
 ```python
 analyzer.analyze("casa").phonology.stress_pattern      # paroxytone (default)

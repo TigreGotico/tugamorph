@@ -4,8 +4,8 @@ prefix stacking, compounds, syllabification and stress, with feature export.
     analyzer = PortugueseMorphAnalyzer()
     analyzer.analyze("extraordinariamente").segmentation_str()
 
-silabificador gives the syllables and tugatagger, when installed, labels each
-result with a part of speech.
+silabificador gives the syllables and the stress. A part of speech comes from the
+caller's `pos_tag` argument.
 """
 
 
@@ -17,17 +17,9 @@ from dataclasses import dataclass, field
 from enum import Enum, auto
 from typing import Dict, List, Optional, Tuple, Any
 
-from silabificador import syllabify
+from silabificador import stressed_index, syllabify
 
 from tugamorph._ido_infinitives import ATTESTED_INFINITIVES
-
-_HAS_TAGGER = False
-
-try:
-    from tugatagger import TugaTagger as _ExtTugaTagger
-    _HAS_TAGGER = True
-except ImportError:
-    _ExtTugaTagger = None
 
 
 # ─────────────────────────────────────────────
@@ -298,13 +290,7 @@ class AnalysisConfig:
     max_prefix_stack: int = 3
     min_root_length: int = 2  # Don't strip root below this length
 
-    # POS tagger integration (tugatagger)
-    use_pos_tagger: bool = True  # Use tugatagger if installed, else heuristic
-    tagger_engine: str = "auto"  # "auto", "spacy", "brill", "lexicon", "dummy"
     pos_disambiguate: bool = True  # Use POS to break verbal vs suffix ties
-
-    # Syllabifier integration (silabificador)
-    use_syllabifier: bool = True  # Use silabificador if installed, else heuristic
 
 
 # ─────────────────────────────────────────────
@@ -904,9 +890,6 @@ _POS_SUFFIX_RULES = (
     ("ar", "VERB"), ("er", "VERB"), ("ir", "VERB"),
 )
 
-_VOWEL_CLASS_RE = r'aeiouáéíóúâêîôûãõàü'
-_SYLLABLE_SPLIT = re.compile(rf'(?<=[{_VOWEL_CLASS_RE}])(?=[^{_VOWEL_CLASS_RE}]+[{_VOWEL_CLASS_RE}])')
-_NON_LETTER = re.compile(r'[^a-záéíóúâêîôûãõàç]')
 
 _DOUBLING_PREFIXES = frozenset((
     'anti', 'arqui', 'auto', 'contra', 'extra', 'infra', 'intra', 'macro', 'mega', 'micro', 'mini',
@@ -1107,15 +1090,6 @@ class PortugueseMorphAnalyzer:
             'corre': ('correr', 'pres_ind', 3, 'sg'),
         }
 
-        self._tagger = None
-        if self.config.use_pos_tagger and _HAS_TAGGER:
-            try:
-                self._tagger = _ExtTugaTagger(engine=self.config.tagger_engine)
-            except Exception:
-                pass  # the engine is not installed: label with the heuristic
-
-        self._ext_syllabify = syllabify if self.config.use_syllabifier else None
-
     def analyze(self, word: str, pos_tag: Optional[str] = None) -> MorphologicalAnalysis:
         """Analyze one word. A caller-supplied `pos_tag` (UPOS) is trusted for tiebreaking."""
         original = word.strip()
@@ -1134,19 +1108,11 @@ class PortugueseMorphAnalyzer:
 
         working = normalized
 
-        # A tag the analyzer obtains itself only labels the result. Tagging one bare word is
-        # no better than the heuristic: it calls "cantado" nominal and "geometria" verbal.
+        # A tag the analyzer guesses itself only labels the result. One bare word gives no
+        # context: the guess calls "cantado" nominal and "geometria" verbal.
         pos_trusted = pos_tag is not None
-        if not pos_trusted and self.config.use_pos_tagger:
-            if self._tagger is not None:
-                try:
-                    tagged = self._tagger.tag(original)
-                    if tagged:
-                        pos_tag = tagged[0][1]
-                except Exception:
-                    pass
-            if pos_tag is None:
-                pos_tag = self._guess_pos(original)
+        if not pos_trusted:
+            pos_tag = self._guess_pos(original)
         result.pos_tag = pos_tag
 
         # 0. Irregular whole words short-circuit everything
@@ -1336,16 +1302,9 @@ class PortugueseMorphAnalyzer:
         result.verbal.conjugation_class = conj_class if conj_class > 0 else None
 
     def analyze_sentence(self, sentence: str) -> List[MorphologicalAnalysis]:
-        """Analyze each word with a sentence-level tag: tugatagger's, else the heuristic's."""
-        tagged = None
-        if self._tagger is not None:
-            try:
-                tagged = self._tagger.tag(sentence)
-            except Exception:
-                pass
-        if tagged is None:
-            tagged = [(tok, self._guess_pos(tok)) for tok in re.findall(r'\b\w+\b', sentence)]
-        return [self.analyze(word, pos_tag=pos) for word, pos in tagged]
+        """Analyze each word with the heuristic tag of `_guess_pos`."""
+        return [self.analyze(tok, pos_tag=self._guess_pos(tok))
+                for tok in re.findall(r'\b\w+\b', sentence)]
 
     @staticmethod
     def _guess_pos(word: str) -> str:
@@ -1456,18 +1415,14 @@ class PortugueseMorphAnalyzer:
         """Syllables, stress and sound-class flags read from the spelling."""
         feats = PhonologicalFeatures()
 
-        syllables = None
-        if self._ext_syllabify is not None:
-            try:
-                syllables = self._ext_syllabify(word)
-            except Exception:
-                pass
-        feats.syllables = syllables if syllables is not None else self._heuristic_syllabify(word)
+        feats.syllables = syllabify(word)
         feats.syllable_count = len(feats.syllables)
-
-        feats.stress_pattern, feats.stressed_syllable_index = self._detect_stress(
-            word, feats.syllables
-        )
+        if feats.syllables:
+            index = stressed_index(word)
+            feats.stressed_syllable_index = index
+            from_end = feats.syllable_count - 1 - index
+            feats.stress_pattern = (StressPattern.OXYTONE, StressPattern.PAROXYTONE)[from_end] \
+                if from_end < 2 else StressPattern.PROPAROXYTONE
 
         feats.has_nasal_diphthong = bool(NASAL_DIPHTHONGS.search(word))
         feats.has_oral_diphthong = bool(ORAL_DIPHTHONGS.search(word))
@@ -1485,41 +1440,6 @@ class PortugueseMorphAnalyzer:
         feats.has_digraph = any(d in word for d in DIGRAPHS)
 
         return feats
-
-    @staticmethod
-    def _heuristic_syllabify(word: str) -> List[str]:
-        """Split before each consonant run that sits between two vowels."""
-        if not word:
-            return []
-        return _SYLLABLE_SPLIT.split(word)
-
-    @staticmethod
-    def _detect_stress(word: str, syllables: List[str]) -> Tuple[StressPattern, Optional[int]]:
-        """Stress from an accent mark, else from the word ending."""
-        n = len(syllables)
-        if n == 0:
-            return StressPattern.UNKNOWN, None
-
-        for i, syl in enumerate(syllables):
-            if any(c in ACCENTED_VOWELS for c in syl):
-                pos_from_end = n - 1 - i
-                if pos_from_end == 0:
-                    return StressPattern.OXYTONE, i
-                elif pos_from_end == 1:
-                    return StressPattern.PAROXYTONE, i
-                else:
-                    return StressPattern.PROPAROXYTONE, i
-
-        clean = _NON_LETTER.sub('', word)
-        if not clean:
-            return StressPattern.UNKNOWN, None
-
-        if clean.endswith(('a', 'e', 'o', 'as', 'es', 'os', 'am', 'em')):
-            return StressPattern.PAROXYTONE, max(0, n - 2)
-        elif clean.endswith(('i', 'u', 'r', 'l', 'z', 'im', 'um', 'ins', 'uns')):
-            return StressPattern.OXYTONE, n - 1
-        else:
-            return StressPattern.PAROXYTONE, max(0, n - 2)
 
 
 # ─────────────────────────────────────────────
