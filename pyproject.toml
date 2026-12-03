@@ -13,15 +13,11 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: Apache Software License",
 ]
-requires-python = ">=3.8"
-dependencies = ["silabificador"]
+requires-python = ">=3.11"
+dependencies = ["silabificador>=2.2.5a1"]
 
 [project.optional-dependencies]
-tugatagger = ["tugatagger"]
-# tugatagger is here so the suite covers the tagger-installed path: the
-# tiebreak rules in tests/test_pos_tiebreak.py only mean something when a
-# real tag is available to ignore.
-test = ["pytest", "tugatagger"]
+test = ["pytest"]
 
 [project.urls]
 Homepage = "https://github.com/TigreGotico/tugamorph"

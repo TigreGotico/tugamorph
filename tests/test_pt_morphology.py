@@ -38,7 +38,6 @@ from tugamorph import (
     VOWELS,
     CONSONANTS,
     ACCENTED_VOWELS,
-    _HAS_TAGGER,
 )
 
 
@@ -1072,7 +1071,7 @@ class TestRegressions(unittest.TestCase):
 # ─────────────────────────────────────────────────
 
 class TestPOSTagging(unittest.TestCase):
-    """Test POS tag assignment (heuristic mode — no tugatagger installed)."""
+    """Test POS tag assignment (heuristic guess)."""
 
     def setUp(self):
         self.a = PortugueseMorphAnalyzer()
@@ -1231,7 +1230,7 @@ class TestPOSDisambiguation(unittest.TestCase):
 # ─────────────────────────────────────────────────
 
 class TestSyllabification(unittest.TestCase):
-    """Test syllable extraction (heuristic fallback mode)."""
+    """Test syllable extraction."""
 
     def setUp(self):
         self.a = PortugueseMorphAnalyzer()
@@ -1290,13 +1289,6 @@ class TestSyllabification(unittest.TestCase):
         r = self.a.analyze("música")
         n = len(r.phonology.syllables)
         self.assertEqual(r.phonology.stressed_syllable_index, n - 3)
-
-    def test_disabled_syllabifier_fallback(self):
-        """With use_syllabifier=False, should still get syllable count."""
-        cfg = AnalysisConfig(use_syllabifier=False)
-        a = PortugueseMorphAnalyzer(config=cfg)
-        r = a.analyze("casa")
-        self.assertGreater(r.phonology.syllable_count, 0)
 
 
 # ─────────────────────────────────────────────────
@@ -1359,12 +1351,6 @@ class TestSentenceAnalysis(unittest.TestCase):
 class TestConfigNewFeatures(unittest.TestCase):
     """Test config toggles for POS and syllabifier."""
 
-    def test_disable_pos_tagger(self):
-        cfg = AnalysisConfig(use_pos_tagger=False)
-        a = PortugueseMorphAnalyzer(config=cfg)
-        r = a.analyze("casa")
-        self.assertIsNone(r.pos_tag)
-
     def test_disable_pos_disambiguate(self):
         """With pos_disambiguate=False, POS hint doesn't override length rules.
         Use biologia (suffix strictly longer) to verify."""
@@ -1374,10 +1360,6 @@ class TestConfigNewFeatures(unittest.TestCase):
         # -logia (5 chars) > -ia (2 chars) → suffix wins even with VERB hint
         self.assertIsNotNone(r.suffix)
         self.assertEqual(r.suffix[0], "logia")
-
-    def test_integration_flags_available(self):
-        from tugamorph import _HAS_TAGGER
-        self.assertIsInstance(_HAS_TAGGER, bool)
 
 
 # ─────────────────────────────────────────────────
@@ -1659,12 +1641,16 @@ class TestExpandedIrregulars(unittest.TestCase):
         self.assertEqual(self._lemma("são"), "ser")
 
 
-class TestHeuristicFallback(unittest.TestCase):
-    """analyze_sentence falls back to _tag_heuristic without tugatagger."""
+class TestSentenceTags(unittest.TestCase):
+    """analyze_sentence tags each word with the heuristic."""
 
     def setUp(self):
-        cfg = AnalysisConfig(use_pos_tagger=False)
-        self.a = PortugueseMorphAnalyzer(config=cfg)
+        self.a = PortugueseMorphAnalyzer()
+
+    def test_sentence_tags(self):
+        got = [(r.original, r.pos_tag) for r in self.a.analyze_sentence("O gato dorme na cama.")]
+        self.assertEqual(got, [("O", "DET"), ("gato", "NOUN"), ("dorme", "NOUN"),
+                               ("na", "ADP"), ("cama", "NOUN")])
 
     def test_sentence_returns_list(self):
         results = self.a.analyze_sentence("O gato dorme na cama.")
@@ -1696,11 +1682,38 @@ class TestSyllabifierIsRequired(unittest.TestCase):
         from silabificador import syllabify
         self.assertTrue(callable(syllabify))
 
-    def test_the_analyser_uses_it_and_not_the_estimate(self):
-        a = PortugueseMorphAnalyzer()
-        self.assertIsNotNone(a._ext_syllabify)
-        self.assertEqual(a._ext_syllabify("cantavamos"),
-                         ["can", "ta", "va", "mos"])
-        self.assertNotEqual(a._ext_syllabify("cantavamos"),
-                            a._heuristic_syllabify("cantavamos"))
+    def test_the_analyser_takes_syllables_from_it(self):
+        r = PortugueseMorphAnalyzer().analyze("cantavamos")
+        self.assertEqual(r.phonology.syllables, ["can", "ta", "va", "mos"])
 
+
+class TestStressFromSilabificador(unittest.TestCase):
+    """Stress index and pattern of words whose stress the old ending rule got wrong.
+
+    Expected indexes are the dictionary stress of each word (Priberam /
+    AO90 accentuation rules): arrais, ademais, anis, negus, depois, autobus,
+    aerobus and pompom end in a stressed syllable; in a hyphenated compound the
+    stress sits in the last element.
+    """
+
+    CASES = [
+        ("arrais", 1, StressPattern.OXYTONE),
+        ("ademais", 2, StressPattern.OXYTONE),
+        ("anis", 1, StressPattern.OXYTONE),
+        ("negus", 1, StressPattern.OXYTONE),
+        ("depois", 1, StressPattern.OXYTONE),
+        ("autobus", 2, StressPattern.OXYTONE),
+        ("aerobus", 3, StressPattern.OXYTONE),
+        ("pompom", 1, StressPattern.OXYTONE),
+        ("pré-venda", 1, StressPattern.PAROXYTONE),
+        ("pós-modernista", 3, StressPattern.PAROXYTONE),
+        ("pré-operatório", 4, StressPattern.PROPAROXYTONE),
+        ("tsé-tsé", 1, StressPattern.OXYTONE),
+    ]
+
+    def test_stress(self):
+        a = PortugueseMorphAnalyzer()
+        for word, index, pattern in self.CASES:
+            with self.subTest(word=word):
+                p = a.analyze(word).phonology
+                self.assertEqual((p.stressed_syllable_index, p.stress_pattern), (index, pattern))
