@@ -1,32 +1,13 @@
+"""Morphological analyser for Portuguese: segmentation, verbal paradigms, clitics,
+prefix stacking, compounds, syllabification and stress, with feature export.
+
+    analyzer = PortugueseMorphAnalyzer()
+    analyzer.analyze("extraordinariamente").segmentation_str()
+
+silabificador gives the syllables and tugatagger, when installed, labels each
+result with a part of speech.
 """
-Portuguese Morphological Analyzer
-=================================
 
-A full-featured morpheme lexer and feature extractor for Portuguese,
-suitable for NLP pipelines, linguistic research, and language documentation.
-
-Features:
-    - Morpheme segmentation with boundary tracking
-    - Full verbal paradigm recognition (all tenses, moods, persons)
-    - Proclitic / enclitic / mesoclitic handling
-    - Prefix stacking (multiple prefixes per word)
-    - Compound word splitting
-    - Irregular verb stem mapping with allomorph tracking
-    - Accurate syllabification via silabificador (rule-based, ~99.6% accuracy)
-    - POS tagging via tugatagger (spaCy / Brill / heuristic fallback)
-    - POS-informed verbal vs. nominal disambiguation
-    - Sentence-level analysis with context-aware POS tags
-    - Phonological feature extraction (nasal diphthongs, hiatus, etc.)
-    - Numerical feature vector export for ML pipelines
-    - Configurable analysis via AnalysisConfig
-
-Integrations (optional — graceful fallback when not installed):
-    - silabificador: pip install git+https://github.com/TigreGotico/silabificador
-    - tugatagger:    pip install git+https://github.com/TigreGotico/tugatagger
-
-Author: Casimiro Ferreira + Claude Opus 4.6
-License: MIT
-"""
 
 from __future__ import annotations
 
@@ -34,13 +15,11 @@ import json
 import re
 from dataclasses import dataclass, field
 from enum import Enum, auto
-from typing import Dict, List, Optional, Tuple, Any, Set
+from typing import Dict, List, Optional, Tuple, Any
 
 from silabificador import syllabify
 
 from tugamorph._ido_infinitives import ATTESTED_INFINITIVES
-
-# ─── Optional integration imports (graceful fallback) ───
 
 _HAS_TAGGER = False
 
@@ -541,17 +520,12 @@ CLITIC_TABLE: Dict[str, Tuple[int, str, str]] = {
     'las': (3, 'pl', 'acc'),
 }
 
-# Participle endings shared by the 2nd (-er) and the 3rd (-ir) conjugation.
-# The conjugation class of these comes from the stem, never from the ending.
+# Endings shared by the 2nd (-er) and 3rd (-ir) conjugation: the class comes from the stem.
 _ID_PARTICIPLES = frozenset({'ido', 'ida', 'idos', 'idas'})
-# The imperfect endings of the 2nd and 3rd conjugation are identical, too.
 _IA_IMPERFECT = frozenset({'ia', 'ias', 'íamos', 'íeis', 'iam'})
 _CLASS_AMBIGUOUS_ENDINGS = _ID_PARTICIPLES | _IA_IMPERFECT
 
-# Irregular future and conditional stems: the stem is the infinitive without
-# accent (pôr → por) and takes the future or conditional endings whole.
-# Infinitives outside ATTESTED_INFINITIVES (which lists only the -er and -ir
-# verbs): vir, the -pôr family and the -vir compounds.
+# Infinitives missing from ATTESTED_INFINITIVES: vir, the -pôr family and the -vir compounds.
 _OTHER_INFINITIVES = frozenset({
     'vir', 'advir', 'convir', 'intervir', 'provir', 'revir', 'sobrevir',
     'antepor', 'compor', 'contrapor', 'decompor', 'descompor', 'dispor',
@@ -560,11 +534,11 @@ _OTHER_INFINITIVES = frozenset({
     'supor', 'transpor',
 })
 
-# A Portuguese word does not begin with these consonant pairs ("lm" in
-# "realmente" is the end of "real", not a root).
+# A word does not begin with a consonant pair outside _ONSET_PAIRS ("lm" in "realmente" ends "real").
 _VALID_ONSET = re.compile(r'[^aeiouáàâãéêíóôõú]{2}')
 _ONSET_PAIRS = re.compile(r'[pbtdcgfv][lr]|ch|lh|nh|qu|gu|[sxk][tpcmn]|ps|pn|gn|mn|tm|tl|rr|ss')
 
+# Irregular future and conditional stems: the infinitive without accent (pôr → por).
 _IRREGULAR_FUTURE_STEMS = {'ter': 'ter', 'ser': 'ser', 'pôr': 'por', 'vir': 'vir'}
 _FUTURE_ENDINGS = (('ei', 1, 'sg'), ('ás', 2, 'sg'), ('á', 3, 'sg'),
                    ('emos', 1, 'pl'), ('eis', 2, 'pl'), ('ão', 3, 'pl'))
@@ -806,22 +780,18 @@ IRREGULAR_STEMS: Dict[str, Tuple[str, str]] = {
     'caib': ('caber', 'subj_pres'),
 }
 
-# Which remainders each irregular stem accepts.
-# The stem alone is not evidence: "vi" opens "viu" and "vida" alike, and
-# before this table every word that began with a stem and was short enough was
-# read as that verb ("abreviado" as ver, "soma" as ser, "inveja" as ver). A
-# stem fires only when what follows it is an ending of that verb's paradigm.
+# Remainders each irregular stem accepts: "vi" opens "viu" and "vida" alike, so a stem
+# fires only when an ending of its own paradigm follows.
 _PERS_SUBJ = frozenset({'o', 'a', 'as', 'amos', 'ais', 'am'})
 _SUBJ = frozenset({'a', 'as', 'amos', 'ais', 'am'})
-# The "-e" preterite family: fiz/disse/pude/soube and the stems that inflect
-# like them, with the imperfect subjunctive and the future subjunctive.
+# The "-e" preterite family (fiz, disse, pude, soube) with its imperfect and future subjunctive.
 _PRET_E = frozenset({
     'e', 'este', 'emos', 'estes', 'eram',
     'esse', 'esses', 'essem', 'éssemos',
     'er', 'eres', 'ermos', 'erem',
     'era', 'eras', 'éramos',
 })
-# The same family for a stem whose 1sg is the bare stem (fiz, quis, pus).
+# Same family for a stem whose 1sg is the bare stem (fiz, quis, pus).
 _PRET_BARE = _PRET_E | frozenset({''})
 # "-rei/-ria" futures built on a contracted stem: farei, direi, trarei.
 _FUT_CONTRACTED = frozenset({
@@ -897,6 +867,47 @@ ORAL_DIPHTHONGS = re.compile(r'(ai|au|ei|eu|iu|oi|ou|ui|ãi|ãu|õi|õe)')
 # Main Analyzer
 # ─────────────────────────────────────────────
 
+_VERBAL_POS = frozenset({'VERB', 'AUX'})
+_NOMINAL_POS = frozenset({'NOUN', 'PROPN', 'ADJ', 'ADV'})
+
+_CLASS_VOWEL = {1: 'a', 2: 'e', 3: 'i'}
+_VOWEL_CLASS = {'a': 1, 'e': 2, 'i': 3}
+_INFINITIVE_SUFFIX = {'a': 'ar', 'e': 'er', 'i': 'ir'}
+
+# Suffix categories whose root is a stable noun or adjective lemma.
+_LEMMA_CATS = frozenset({
+    SuffixCategory.NOUN_ABSTRACT, SuffixCategory.NOUN_AGENT,
+    SuffixCategory.NOUN_ACTION, SuffixCategory.NOUN_PLACE,
+    SuffixCategory.ADJECTIVE, SuffixCategory.ADVERB,
+    SuffixCategory.SCIENTIFIC, SuffixCategory.GENTILICO,
+})
+
+_FUNCTION_WORDS = {
+    "o": "DET", "a": "DET", "os": "DET", "as": "DET", "um": "DET", "uma": "DET",
+    "de": "ADP", "do": "ADP", "da": "ADP", "em": "ADP", "no": "ADP", "na": "ADP",
+    "por": "ADP", "para": "ADP", "com": "ADP", "sem": "ADP",
+    "e": "CCONJ", "mas": "CCONJ", "ou": "CCONJ", "que": "SCONJ", "se": "SCONJ",
+    "eu": "PRON", "ele": "PRON", "ela": "PRON", "nós": "PRON", "eles": "PRON",
+    "isso": "PRON", "aquilo": "PRON",
+    "é": "AUX", "foi": "AUX", "são": "AUX", "está": "AUX", "ser": "AUX", "ter": "AUX",
+    "não": "ADV", "sim": "ADV", "muito": "ADV", "mais": "ADV",
+}
+
+# Tried in order; the first matching suffix decides.
+_POS_SUFFIX_RULES = (
+    ("mente", "ADV"), ("ando", "VERB"), ("endo", "VERB"), ("indo", "VERB"),
+    ("aram", "VERB"), ("eram", "VERB"), ("iram", "VERB"),
+    ("ava", "VERB"), ("ria", "VERB"),
+    ("dor", "NOUN"), ("ção", "NOUN"), ("são", "NOUN"),
+    ("dade", "NOUN"), ("ismo", "NOUN"), ("ista", "NOUN"),
+    ("oso", "ADJ"), ("osa", "ADJ"), ("vel", "ADJ"), ("al", "ADJ"),
+    ("ar", "VERB"), ("er", "VERB"), ("ir", "VERB"),
+)
+
+_VOWEL_CLASS_RE = r'aeiouáéíóúâêîôûãõàü'
+_SYLLABLE_SPLIT = re.compile(rf'(?<=[{_VOWEL_CLASS_RE}])(?=[^{_VOWEL_CLASS_RE}]+[{_VOWEL_CLASS_RE}])')
+_NON_LETTER = re.compile(r'[^a-záéíóúâêîôûãõàç]')
+
 _DOUBLING_PREFIXES = frozenset((
     'anti', 'arqui', 'auto', 'contra', 'extra', 'infra', 'intra', 'macro', 'mega', 'micro', 'mini',
     'multi', 'neo', 'proto', 'pseudo', 'retro', 'semi', 'sobre', 'supra', 'tele', 'ultra'))
@@ -919,13 +930,10 @@ class PortugueseMorphAnalyzer:
     def __init__(self, config: Optional[AnalysisConfig] = None):
         self.config = config or AnalysisConfig()
 
-        # Pre-sort prefix table by length (longest first) for greedy matching
         self._prefixes = sorted(PREFIX_TABLE, key=lambda x: -len(x[0]))
         self._suffixes = sorted(SUFFIX_TABLE, key=lambda x: -len(x[0]))
-        self._verbal = sorted(VERBAL_ENDINGS, key=lambda x: -len(x[0]))  # longest-first
-        self._irregulars = IRREGULAR_STEMS
+        self._verbal = sorted(VERBAL_ENDINGS, key=lambda x: -len(x[0]))
 
-        # Pre-compile clitic pattern
         clitic_forms = sorted(CLITIC_TABLE.keys(), key=lambda x: -len(x))
         clitic_alt = '|'.join(re.escape(c) for c in clitic_forms)
         self._enclitic_re = re.compile(rf'-({clitic_alt})$')
@@ -933,10 +941,8 @@ class PortugueseMorphAnalyzer:
             rf'^([^-]+)-({clitic_alt})-([^-]+)$'
         )
 
-        # Known roots / stems that should NOT be prefix-stripped.
-        # Prevents "biologia" → bi+ologia, "impossibilidade" → im+pos+sibilidade
-        self._prefix_blocklist: Dict[str, Set[str]] = {}
-        _blocked = {
+        # Word stems that must not lose the listed prefixes ("biologia" is not bi+ologia).
+        self._prefix_block_stems: Dict[str, set] = {
             'bio': {'bi'},  # biologia, biológico, biólogo…
             'impos': {'pos'},  # impossibilidade, impossível…
             'diss': {'dis', 'di'},  # disse, disseram, dissertação…
@@ -953,12 +959,9 @@ class PortugueseMorphAnalyzer:
             'ante': {'ante', 'an', 'a'},  # antes (the word itself)
             'corr': {'cor', 'co'},  # correr, correndo, corresse, corrida… (cor/co are not prefixes here)
         }
-        # Expand: for any word starting with the blocked stem, block those prefixes
-        self._prefix_block_stems = _blocked
 
-        # Map known whole irregular words directly → skip prefix/stem heuristics
+        # word → (lemma, tense_mood, person, number); skips the prefix and stem heuristics
         self._irregular_whole_words: Dict[str, Tuple[str, str, Optional[int], Optional[str]]] = {
-            # word → (lemma, tense_mood, person, number)
             'disse': ('dizer', 'pret_perf', 1, 'sg'),
             'dissemos': ('dizer', 'pret_perf', 1, 'pl'),
             'disseram': ('dizer', 'pret_perf', 3, 'pl'),
@@ -1104,34 +1107,17 @@ class PortugueseMorphAnalyzer:
             'corre': ('correr', 'pres_ind', 3, 'sg'),
         }
 
-        # ── Integration: POS tagger ──
         self._tagger = None
         if self.config.use_pos_tagger and _HAS_TAGGER:
             try:
                 self._tagger = _ExtTugaTagger(engine=self.config.tagger_engine)
             except Exception:
-                pass  # graceful fallback to heuristic
+                pass  # the engine is not installed: label with the heuristic
 
-        # ── Integration: Syllabifier ──
-        self._ext_syllabify = None
-        if self.config.use_syllabifier:
-            self._ext_syllabify = syllabify
-
-        # POS tag sets for disambiguation
-        self._verbal_pos = {'VERB', 'AUX'}
-        self._nominal_pos = {'NOUN', 'PROPN', 'ADJ', 'ADV'}
-
-    # ── Public API ──────────────────────────
+        self._ext_syllabify = syllabify if self.config.use_syllabifier else None
 
     def analyze(self, word: str, pos_tag: Optional[str] = None) -> MorphologicalAnalysis:
-        """
-        Analyze a single word and return a MorphologicalAnalysis.
-
-        Args:
-            word: The word to analyze.
-            pos_tag: Optional UPOS tag hint (e.g. from tugatagger or upstream pipeline).
-                     When provided, skips internal POS tagging and uses this directly.
-        """
+        """Analyze one word. A caller-supplied `pos_tag` (UPOS) is trusted for tiebreaking."""
         original = word.strip()
         normalized = original.lower()
 
@@ -1148,26 +1134,10 @@ class PortugueseMorphAnalyzer:
 
         working = normalized
 
-        # ── POS tagging ──
-        # If a real tagger is available, use it and enable POS disambiguation.
-        # The built-in heuristic is too coarse for reliable disambiguation,
-        # so we only use it for labeling (pos_tag field), NOT for tiebreaking.
-        # A tag is trusted for tiebreaking only when the CALLER supplied it.
-        # A caller holds the sentence; this method holds one word. Tagging a
-        # bare word here has no more context than the heuristic below, and it
-        # is wrong on exactly the forms where the two tables collide: with a
-        # tagger installed it calls "cantado" and "aprovado" nominal (both are
-        # participles) and "geometria" verbal (a noun), and the resulting
-        # tiebreak lost the participle to the -ado adjective suffix, the
-        # future to the -ao augmentative and -metria to a verbal -ria. It also
-        # does not answer the same way twice: the tag for "cantado" depends on
-        # how the tagger was reached in the process. So a self-obtained tag
-        # labels the result and nothing else, which is what the heuristic
-        # already did.
-        _pos_from_tagger = False
-        if pos_tag is not None:
-            _pos_from_tagger = True  # caller provided a trusted tag
-        elif self.config.use_pos_tagger:
+        # A tag the analyzer obtains itself only labels the result. Tagging one bare word is
+        # no better than the heuristic: it calls "cantado" nominal and "geometria" verbal.
+        pos_trusted = pos_tag is not None
+        if not pos_trusted and self.config.use_pos_tagger:
             if self._tagger is not None:
                 try:
                     tagged = self._tagger.tag(original)
@@ -1179,9 +1149,10 @@ class PortugueseMorphAnalyzer:
                 pos_tag = self._guess_pos(original)
         result.pos_tag = pos_tag
 
-        # 0. Check irregular whole-word table first (short-circuits everything)
-        if working in self._irregular_whole_words:
-            lemma, tm, per, num = self._irregular_whole_words[working]
+        # 0. Irregular whole words short-circuit everything
+        whole = self._irregular_whole_words.get(working)
+        if whole:
+            lemma, tm, per, num = whole
             result.verbal = VerbalAnalysis(
                 tense_mood=tm,
                 person=per,
@@ -1207,8 +1178,7 @@ class PortugueseMorphAnalyzer:
             if len(parts) >= 2 and all(len(p) >= 2 for p in parts):
                 result.is_compound = True
                 result.compound_parts = parts
-                # For compounds, analyze the head (typically last part)
-                # but we still try to get the full picture
+                # the last part is the head
                 for p in parts[:-1]:
                     result.morphemes.append(Morpheme(p, MorphemeType.ROOT, label='compound_part'))
                     result.morphemes.append(Morpheme('-', MorphemeType.INTERFIXE, label='hyphen'))
@@ -1220,9 +1190,8 @@ class PortugueseMorphAnalyzer:
         if self.config.extract_prefixes:
             working = self._extract_prefixes(working, result)
 
-        # Base XVI 2.º a: «Nas formações em que o prefixo ou falso prefixo termina em vogal e o segundo
-        # elemento começa por r ou s, devendo estas consoantes duplicar-se … antirreligioso, antissemita,
-        # contrarregra, contrassenha». pre-, com-, ex-, im-, endo-, re- and a- are not in the set.
+        # Acordo Ortográfico Base XVI 2.º a: after a vowel-final prefix, r and s double
+        # (antirreligioso, antissemita); pre-, com-, ex-, im-, endo-, re- and a- do not.
         base_word = None
         if result.prefixes and result.prefixes[-1][0] in _DOUBLING_PREFIXES and working[:2] in ('rr', 'ss'):
             base_word = working[1:]
@@ -1233,8 +1202,8 @@ class PortugueseMorphAnalyzer:
         # 4. Irregular check (stem-based, not whole-word — those were caught in step 0)
         irr_found = self._check_irregular(working, result)
 
-        # 5+6. Suffix vs Verbal: longest-match-wins, POS-informed tiebreaking
-        # When POS tag is available: VERB/AUX → prefer verbal, NOUN/ADJ/ADV → prefer suffix
+        # 5+6. Longest match wins between suffix and verbal ending. A trusted tag
+        # (VERB/AUX → verbal, NOUN/PROPN/ADJ/ADV → suffix) overrides length.
         suffix_found = False
         verb_found = False
         if not irr_found:
@@ -1244,104 +1213,74 @@ class PortugueseMorphAnalyzer:
             sfx_len = len(sfx_match[0]) if sfx_match else 0
             vrb_len = len(vrb_match[0]) if vrb_match else 0
 
-            # POS-informed disambiguation (only when tag is from a real tagger, not heuristic)
-            pos_prefers_verbal = (
-                        _pos_from_tagger and pos_tag in self._verbal_pos) if self.config.pos_disambiguate else False
-            pos_prefers_nominal = (
-                        _pos_from_tagger and pos_tag in self._nominal_pos) if self.config.pos_disambiguate else False
+            tag_decides = pos_trusted and self.config.pos_disambiguate
+            pos_prefers_verbal = tag_decides and pos_tag in _VERBAL_POS
+            pos_prefers_nominal = tag_decides and pos_tag in _NOMINAL_POS
 
             if pos_prefers_verbal and vrb_len > 0:
-                # POS says VERB → always prefer verbal
                 self._apply_verbal(vrb_match, result)
                 verb_found = True
             elif pos_prefers_nominal and sfx_len > 0:
-                # POS says NOUN/ADJ/ADV → always prefer suffix
                 result.suffix = sfx_match
                 suffix_found = True
             elif sfx_len > vrb_len:
-                # Suffix wins on length (e.g. -logia > -ia)
                 result.suffix = sfx_match
                 suffix_found = True
-            elif vrb_len > 0:
-                # Verbal wins (including ties — verbal takes priority at equal length)
+            elif vrb_len > 0:  # verbal wins ties
                 self._apply_verbal(vrb_match, result)
                 verb_found = True
-            elif sfx_len > 0:
-                result.suffix = sfx_match
-                suffix_found = True
 
-        # 7. Whatever remains is the root
+        # 7. What remains is the root
         root = working
         if verb_found and result.verbal and result.verbal.tense_mood != 'none':
-            # Remove the matched ending from working to get root
             _ending = ''
             for ending, tm, per, num, conj in self._verbal:
                 if working.endswith(ending):
                     _ending = ending
                     root = working[:-len(ending)]
-                    # Thematic vowel extraction: only strip the final vowel when it matches the
-                    # expected thematic vowel for the known conjugation class, or when the
-                    # conjugation class is unknown (0/None) so we infer it from the vowel.
-                    # Endings like "ada" (conj=1) encode the class but NOT the TV directly
-                    # in the root — "unci" from "anunciada" ends in 'i' which is stem, not TV.
-                    if root and root[-1] in 'aei':
-                        _expected_tv = {1: 'a', 2: 'e', 3: 'i'}.get(result.verbal.conjugation_class)
-                        _tv_matches = (result.verbal.conjugation_class in (None, 0)
-                                       or root[-1] == _expected_tv)
-                        if _tv_matches:
-                            result.verbal.thematic_vowel = root[-1]
-                            if result.verbal.conjugation_class in (None, 0):
-                                result.verbal.conjugation_class = {'a': 1, 'e': 2, 'i': 3}.get(root[-1])
-                            root = root[:-1]
-                            result.morphemes.append(Morpheme(root, MorphemeType.ROOT, label='verbal_root'))
-                            result.morphemes.append(Morpheme(result.verbal.thematic_vowel, MorphemeType.THEMATIC_VOWEL))
-                        else:
-                            result.morphemes.append(Morpheme(root, MorphemeType.ROOT, label='verbal_root'))
+                    # The root's last vowel is the thematic vowel only when it fits the known
+                    # class, or when the class is unknown. "unci" in "anunciada" keeps its 'i'.
+                    verbal = result.verbal
+                    tv = root[-1] if root and root[-1] in 'aei' else None
+                    if tv and (verbal.conjugation_class in (None, 0)
+                               or tv == _CLASS_VOWEL.get(verbal.conjugation_class)):
+                        verbal.thematic_vowel = tv
+                        if verbal.conjugation_class in (None, 0):
+                            verbal.conjugation_class = _VOWEL_CLASS[tv]
+                        root = root[:-1]
+                        result.morphemes.append(Morpheme(root, MorphemeType.ROOT, label='verbal_root'))
+                        result.morphemes.append(Morpheme(tv, MorphemeType.THEMATIC_VOWEL))
                     else:
                         result.morphemes.append(Morpheme(root, MorphemeType.ROOT, label='verbal_root'))
                     result.morphemes.append(Morpheme(ending, MorphemeType.TENSE_MOOD, label=result.verbal.tense_mood))
                     break
-            # Past-participle flag
             if result.verbal.tense_mood == 'participle':
                 result.verbal.is_past_participle = True
-            # Lemmatize regular verbs: reconstruct infinitive from root + conjugation class.
-            # Thematic vowel may be None when it was baked into the ending (e.g. "avam" for 1st
-            # conjugation); fall back to conjugation_class in that case.
+            # Regular verbs: the lemma is prefixes + root + infinitive vowel. The vowel can
+            # be baked into the ending ("avam"), so it falls back to the conjugation class.
             if not result.verbal.is_irregular:
-                _tv = result.verbal.thematic_vowel
-                if _tv is None and result.verbal.conjugation_class:
-                    _tv = {1: 'a', 2: 'e', 3: 'i'}.get(result.verbal.conjugation_class)
+                tv = result.verbal.thematic_vowel
+                if tv is None and result.verbal.conjugation_class:
+                    tv = _CLASS_VOWEL.get(result.verbal.conjugation_class)
                 # The -ia imperfect looks like many nouns (garantia, mania): lemmatize
                 # it only when the caller tagged the word VERB or AUX.
-                _untagged_ia = (_ending in _IA_IMPERFECT
-                                and not (_pos_from_tagger and pos_tag in ('VERB', 'AUX')))
-                if (_tv or _ending in _CLASS_AMBIGUOUS_ENDINGS) and not _untagged_ia:
-                    _inf_sfx = {'a': 'ar', 'e': 'er', 'i': 'ir'}.get(_tv, '')
-                    if _inf_sfx or _ending in _CLASS_AMBIGUOUS_ENDINGS:
-                        _stem = root
-                        # Prepend any stripped prefixes so the lemma is the full inflected form
-                        if result.prefixes:
-                            _stem = ''.join(p[0] for p in result.prefixes) + _stem
-                        if _ending in _CLASS_AMBIGUOUS_ENDINGS:
-                            # "-ido/-ida/-idos/-idas" and "-ia" are shared by the 2nd (-er) and the
-                            # 3rd (-ir) conjugation: "comida" is from "comer", "partida"
-                            # from "partir". The ending alone cannot say which, so the
-                            # class comes from the stem. Emit a lemma only when exactly
-                            # one of the two candidates is an attested infinitive;
-                            # otherwise leave the lemma unset rather than invent a word.
-                            _cand = {
-                                2: _stem + 'er',
-                                3: _stem + 'ir',
-                            }
-                            _hits = [c for c, w in _cand.items()
-                                     if w in ATTESTED_INFINITIVES]
-                            if len(_hits) == 1:
-                                result.verbal.conjugation_class = _hits[0]
-                                result.verbal.lemma_guess = _cand[_hits[0]]
-                            else:
-                                result.verbal.conjugation_class = None
+                untagged_ia = (_ending in _IA_IMPERFECT
+                               and not (pos_trusted and pos_tag in ('VERB', 'AUX')))
+                ambiguous = _ending in _CLASS_AMBIGUOUS_ENDINGS
+                if not untagged_ia and (ambiguous or tv in _INFINITIVE_SUFFIX):
+                    stem = ''.join(p[0] for p in result.prefixes) + root
+                    if ambiguous:
+                        # "comida" is from "comer", "partida" from "partir": the stem picks the
+                        # class. A lemma is set only when exactly one candidate is attested.
+                        candidates = {2: stem + 'er', 3: stem + 'ir'}
+                        hits = [c for c, w in candidates.items() if w in ATTESTED_INFINITIVES]
+                        if len(hits) == 1:
+                            result.verbal.conjugation_class = hits[0]
+                            result.verbal.lemma_guess = candidates[hits[0]]
                         else:
-                            result.verbal.lemma_guess = _stem + _inf_sfx
+                            result.verbal.conjugation_class = None
+                    else:
+                        result.verbal.lemma_guess = stem + _INFINITIVE_SUFFIX[tv]
         elif irr_found:
             result.morphemes.append(
                 Morpheme(working, MorphemeType.ROOT, label=f'irregular:{result.verbal.lemma_guess}'))
@@ -1351,22 +1290,13 @@ class PortugueseMorphAnalyzer:
             root = working[:-len(sfx_form)] if working.endswith(sfx_form) else working
             result.morphemes.append(Morpheme(root, MorphemeType.ROOT, label='derivational_root'))
             result.morphemes.append(Morpheme(sfx_form, MorphemeType.SUFFIX, label=str(result.suffix[1])))
-            # Noun/adj lemma guess from derivational root (for stable categories only)
-            _sfx_cat = result.suffix[1]
-            _LEMMA_CATS = {
-                SuffixCategory.NOUN_ABSTRACT, SuffixCategory.NOUN_AGENT,
-                SuffixCategory.NOUN_ACTION, SuffixCategory.NOUN_PLACE,
-                SuffixCategory.ADJECTIVE, SuffixCategory.ADVERB,
-                SuffixCategory.SCIENTIFIC, SuffixCategory.GENTILICO,
-            }
-            if _sfx_cat in _LEMMA_CATS and root:
+            if result.suffix[1] in _LEMMA_CATS and root:
                 result.lemma_guess = root
         else:
             result.morphemes.append(Morpheme(working, MorphemeType.ROOT, label='root'))
 
         result.root = root
 
-        # Propagate verbal lemma_guess to top-level for convenient access
         if infinitive:
             result.lemma_guess = infinitive
             if result.verbal:
@@ -1376,7 +1306,6 @@ class PortugueseMorphAnalyzer:
         elif base_word:
             result.lemma_guess = base_word  # replaces the stem lemma, which kept both letters
 
-        # 8. Phonological features
         if self.config.extract_phonology:
             result.phonology = self._extract_phonology(normalized)
 
@@ -1387,26 +1316,17 @@ class PortugueseMorphAnalyzer:
         return [self.analyze(w) for w in words]
 
     def segment(self, word: str) -> str:
-        """Convenience: return just the segmentation string."""
+        """Return the segmentation string, like ``[des]-[faz]-[er]``."""
         return self.analyze(word).segmentation_str()
 
     def lemmatize(self, word: str, pos_tag: Optional[str] = None) -> str:
-        """Return the best lemma guess for *word*; falls back to *word* itself.
-
-        For verbs this is the infinitive form (e.g. ``cantavam`` → ``cantar``).
-        For derivational words it is the root before the suffix
-        (e.g. ``rapidamente`` → ``rapid``).
-        """
+        """Return the infinitive for a verb (``cantavam`` → ``cantar``), the derivational root
+        for a suffixed word (``rapidamente`` → ``rapid``), else the root or *word*."""
         result = self.analyze(word, pos_tag=pos_tag)
-        if result.lemma_guess:
-            return result.lemma_guess
-        return result.root or word
-
-    # ── Private Methods ─────────────────────
+        return result.lemma_guess or result.root or word
 
     @staticmethod
     def _apply_verbal(vrb_match: Tuple, result: MorphologicalAnalysis):
-        """Apply a verbal ending match to the result."""
         ending, tense_mood, person, number, conj_class = vrb_match
         if result.verbal is None:
             result.verbal = VerbalAnalysis()
@@ -1416,133 +1336,67 @@ class PortugueseMorphAnalyzer:
         result.verbal.conjugation_class = conj_class if conj_class > 0 else None
 
     def analyze_sentence(self, sentence: str) -> List[MorphologicalAnalysis]:
-        """
-        Analyze all words in a sentence with context-aware POS tagging.
-
-        Uses tugatagger (if available) to tag the full sentence first,
-        then feeds each word's POS into analyze() for better disambiguation.
-        Falls back to an internal rule-based heuristic tagger so that
-        sentence-level analysis is always better than isolated word analysis
-        even without the optional tugatagger dependency.
-        """
-        word_pos_pairs: List[Tuple[str, Optional[str]]] = []
+        """Analyze each word with a sentence-level tag: tugatagger's, else the heuristic's."""
+        tagged = None
         if self._tagger is not None:
             try:
                 tagged = self._tagger.tag(sentence)
-                word_pos_pairs = tagged
             except Exception:
-                word_pos_pairs = self._tag_heuristic(sentence)
-        else:
-            word_pos_pairs = self._tag_heuristic(sentence)
-
-        return [self.analyze(word, pos_tag=pos) for word, pos in word_pos_pairs]
-
-    def _tag_heuristic(self, sentence: str) -> List[Tuple[str, str]]:
-        """Rule-based sentence tokeniser + POS tagger used when tugatagger is absent.
-
-        Tokenises with a word-boundary regex (preserves accented chars), then
-        applies the static ``_guess_pos`` heuristic to each token.  Provides
-        modest POS context for suffix-vs-verbal disambiguation without adding
-        any external dependency.
-        """
-        tokens = re.findall(r'\b\w+\b', sentence, re.UNICODE)
-        return [(tok, self._guess_pos(tok)) for tok in tokens]
+                pass
+        if tagged is None:
+            tagged = [(tok, self._guess_pos(tok)) for tok in re.findall(r'\b\w+\b', sentence)]
+        return [self.analyze(word, pos_tag=pos) for word, pos in tagged]
 
     @staticmethod
     def _guess_pos(word: str) -> str:
-        """
-        Heuristic POS guesser — mirrors TugaTagger._guess_pos for zero-dependency mode.
-
-        Returns UPOS tags: NOUN, VERB, ADJ, ADV, DET, ADP, CCONJ, SCONJ, PRON, AUX, etc.
-        """
+        """Heuristic UPOS guess from closed-class words and suffixes."""
         lower = word.lower()
-
-        # Punctuation / numbers
         if not word.isalnum():
             return "PUNCT"
         if word.isdigit():
             return "NUM"
-
-        # Closed-class words
-        _FUNC = {
-            "o": "DET", "a": "DET", "os": "DET", "as": "DET", "um": "DET", "uma": "DET",
-            "de": "ADP", "do": "ADP", "da": "ADP", "em": "ADP", "no": "ADP", "na": "ADP",
-            "por": "ADP", "para": "ADP", "com": "ADP", "sem": "ADP",
-            "e": "CCONJ", "mas": "CCONJ", "ou": "CCONJ", "que": "SCONJ", "se": "SCONJ",
-            "eu": "PRON", "ele": "PRON", "ela": "PRON", "nós": "PRON", "eles": "PRON",
-            "isso": "PRON", "aquilo": "PRON",
-            "é": "AUX", "foi": "AUX", "são": "AUX", "está": "AUX", "ser": "AUX", "ter": "AUX",
-            "não": "ADV", "sim": "ADV", "muito": "ADV", "mais": "ADV",
-        }
-        if lower in _FUNC:
-            return _FUNC[lower]
-
-        # Suffix rules (longer first)
-        _SUFFIX_RULES = [
-            ("mente", "ADV"), ("ando", "VERB"), ("endo", "VERB"), ("indo", "VERB"),
-            ("aram", "VERB"), ("eram", "VERB"), ("iram", "VERB"),
-            ("ava", "VERB"), ("ria", "VERB"),
-            ("dor", "NOUN"), ("ção", "NOUN"), ("são", "NOUN"),
-            ("dade", "NOUN"), ("ismo", "NOUN"), ("ista", "NOUN"),
-            ("oso", "ADJ"), ("osa", "ADJ"), ("vel", "ADJ"), ("al", "ADJ"),
-            ("ar", "VERB"), ("er", "VERB"), ("ir", "VERB"),
-        ]
-        for suffix, tag in _SUFFIX_RULES:
+        if lower in _FUNCTION_WORDS:
+            return _FUNCTION_WORDS[lower]
+        for suffix, tag in _POS_SUFFIX_RULES:
             if lower.endswith(suffix) and len(lower) > len(suffix):
                 return tag
-
-        # Title case → proper noun
         if word[0].isupper() and len(word) > 1 and word[1:].islower():
             return "PROPN"
-
         return "NOUN"
 
+    @staticmethod
+    def _clitic_info(form: str, position: CliticPosition) -> CliticInfo:
+        person, number, case = CLITIC_TABLE[form]
+        return CliticInfo(form=form, position=position, person=person, number=number, case=case)
+
     def _extract_clitics(self, word: str, result: MorphologicalAnalysis) -> str:
-        """Extract mesoclitic or enclitic pronouns."""
-        # Mesoclitic: e.g., "dir-se-ia" → "diria" + clitic "se"
+        """Strip a mesoclitic ("dir-se-ia" → "diria") or enclitic ("disse-lhe") pronoun."""
         meso = self._mesoclitic_re.match(word)
         if meso:
-            pre, clitic_form, post = meso.group(1), meso.group(2), meso.group(3)
-            info = CLITIC_TABLE.get(clitic_form)
-            result.clitic = CliticInfo(
-                form=clitic_form,
-                position=CliticPosition.MESOCLITIC,
-                person=info[0] if info else None,
-                number=info[1] if info else None,
-                case=info[2] if info else None,
-            )
+            pre, clitic_form, post = meso.groups()
+            result.clitic = self._clitic_info(clitic_form, CliticPosition.MESOCLITIC)
             result.morphemes.append(Morpheme(clitic_form, MorphemeType.CLITIC, label='mesoclitic'))
             reconstructed = pre + post
-            # Check if the reconstructed form is a known irregular
-            analyzer = getattr(self, '_irregular_whole_words', {})
-            if reconstructed in analyzer:
-                lemma, tm, per, num = analyzer[reconstructed]
+            known = self._irregular_whole_words.get(reconstructed)
+            if known:
+                lemma, tm, per, num = known
                 result.verbal = VerbalAnalysis(
                     tense_mood=tm, person=per, number=num,
                     is_irregular=True, lemma_guess=lemma, allomorph=reconstructed,
                 )
             return reconstructed
 
-        # Enclitic: e.g., "disse-lhe"
         enc = self._enclitic_re.search(word)
         if enc:
             clitic_form = enc.group(1)
-            info = CLITIC_TABLE.get(clitic_form)
-            result.clitic = CliticInfo(
-                form=clitic_form,
-                position=CliticPosition.ENCLITIC,
-                person=info[0] if info else None,
-                number=info[1] if info else None,
-                case=info[2] if info else None,
-            )
+            result.clitic = self._clitic_info(clitic_form, CliticPosition.ENCLITIC)
             result.morphemes.append(Morpheme(clitic_form, MorphemeType.CLITIC, label='enclitic'))
             return word[:enc.start()]
 
         return word
 
     def _extract_prefixes(self, word: str, result: MorphologicalAnalysis) -> str:
-        """Extract up to max_prefix_stack prefixes, longest match first.
-        Respects the prefix_block_stems to avoid false decomposition."""
+        """Strip up to max_prefix_stack prefixes, longest first, honouring the block stems."""
         remaining = word
         for _ in range(self.config.max_prefix_stack):
             matched = False
@@ -1554,13 +1408,8 @@ class PortugueseMorphAnalyzer:
                     # "real" + -mente: what stays before -mente needs a stem of 3 letters.
                     if rest.endswith('mente') and len(rest) > 5 and len(rest) - 5 < 3:
                         continue
-                    # Check blocklist: is this prefix blocked for this word stem?
-                    blocked = False
-                    for stem, blocked_prefixes in self._prefix_block_stems.items():
-                        if word.startswith(stem) and prefix in blocked_prefixes:
-                            blocked = True
-                            break
-                    if blocked:
+                    if any(word.startswith(stem) and prefix in blocked
+                           for stem, blocked in self._prefix_block_stems.items()):
                         continue
                     result.prefixes.append((prefix, cat))
                     result.morphemes.append(Morpheme(prefix, MorphemeType.PREFIX, label=str(cat)))
@@ -1572,16 +1421,13 @@ class PortugueseMorphAnalyzer:
         return remaining
 
     def _check_irregular(self, word: str, result: MorphologicalAnalysis) -> bool:
-        """Check if the word starts with a known irregular stem."""
-        # Try longest stems first
-        for stem in sorted(self._irregulars.keys(), key=lambda x: -len(x)):
-            if word.startswith(stem) and len(word) <= len(stem) + 6:
-                # The stem must be followed by an ending of its own paradigm.
-                # A stem with no ending set recorded never fires, because an
-                # unchecked stem match is what produced "soma" as ser.
+        """Match a known irregular stem, longest first, followed by an ending of its paradigm."""
+        candidates = sorted((st for st in IRREGULAR_STEMS if word.startswith(st)), key=len, reverse=True)
+        for stem in candidates:
+            if len(word) <= len(stem) + 6:
                 if word[len(stem):] not in IRREGULAR_STEM_ENDINGS.get(stem, frozenset()):
                     continue
-                lemma, tense_ctx = self._irregulars[stem]
+                lemma, tense_ctx = IRREGULAR_STEMS[stem]
                 if result.verbal is None:
                     result.verbal = VerbalAnalysis()
                 result.verbal.is_irregular = True
@@ -1592,74 +1438,41 @@ class PortugueseMorphAnalyzer:
         return False
 
     def _find_verbal(self, word: str) -> Optional[Tuple[str, str, int, str, int]]:
-        """Find the longest matching verbal ending. Returns the full tuple or None."""
+        """Return the longest matching VERBAL_ENDINGS entry, or None."""
         for entry in self._verbal:
             ending = entry[0]
             if word.endswith(ending) and len(word) - len(ending) >= self.config.min_root_length:
                 return entry
         return None
 
-    def _extract_verbal(self, word: str, result: MorphologicalAnalysis) -> bool:
-        """Match the longest verbal ending and apply it."""
-        match = self._find_verbal(word)
-        if match:
-            ending, tense_mood, person, number, conj_class = match
-            if result.verbal is None:
-                result.verbal = VerbalAnalysis()
-            result.verbal.tense_mood = tense_mood
-            result.verbal.person = person if person > 0 else None
-            result.verbal.number = number if number else None
-            result.verbal.conjugation_class = conj_class if conj_class > 0 else None
-            return True
-        return False
-
     def _find_suffix(self, word: str) -> Optional[Tuple[str, SuffixCategory]]:
-        """Find the longest matching derivational suffix. Returns (form, category) or None."""
+        """Return the longest matching SUFFIX_TABLE entry, or None."""
         for sfx, cat in self._suffixes:
             if word.endswith(sfx) and len(word) - len(sfx) >= self.config.min_root_length:
                 return (sfx, cat)
         return None
 
-    def _extract_suffix(self, word: str, result: MorphologicalAnalysis) -> bool:
-        """Match the longest derivational suffix and apply it."""
-        match = self._find_suffix(word)
-        if match:
-            result.suffix = match
-            return True
-        return False
-
     def _extract_phonology(self, word: str) -> PhonologicalFeatures:
-        """
-        Extract phonological features from orthography.
-
-        Uses silabificador for accurate syllabification when available,
-        falls back to vowel-cluster heuristic otherwise.
-        """
+        """Syllables, stress and sound-class flags read from the spelling."""
         feats = PhonologicalFeatures()
 
-        # ── Syllabification ──
+        syllables = None
         if self._ext_syllabify is not None:
             try:
                 syllables = self._ext_syllabify(word)
-                feats.syllables = syllables
-                feats.syllable_count = len(syllables)
             except Exception:
-                feats.syllables = self._heuristic_syllabify(word)
-                feats.syllable_count = len(feats.syllables)
-        else:
-            feats.syllables = self._heuristic_syllabify(word)
-            feats.syllable_count = len(feats.syllables)
+                pass
+        feats.syllables = syllables if syllables is not None else self._heuristic_syllabify(word)
+        feats.syllable_count = len(feats.syllables)
 
-        # ── Stress pattern (uses syllable boundaries for accuracy) ──
         feats.stress_pattern, feats.stressed_syllable_index = self._detect_stress(
             word, feats.syllables
         )
 
-        # Diphthongs
         feats.has_nasal_diphthong = bool(NASAL_DIPHTHONGS.search(word))
         feats.has_oral_diphthong = bool(ORAL_DIPHTHONGS.search(word))
 
-        # Hiatus detection (two adjacent vowels that aren't diphthongs)
+        # Hiatus: two adjacent vowels that are no diphthong
         for i in range(len(word) - 1):
             if word[i] in VOWELS and word[i + 1] in VOWELS:
                 pair = word[i:i + 2]
@@ -1667,37 +1480,26 @@ class PortugueseMorphAnalyzer:
                     feats.has_hiatus = True
                     break
 
-        # Nasal vowel
-        feats.has_nasal_vowel = bool(re.search(r'[ãõ]', word))
-
-        # Final nasal
+        feats.has_nasal_vowel = 'ã' in word or 'õ' in word
         feats.ends_in_nasal = word.endswith(('m', 'n', 'ão', 'ãe', 'õe'))
-
-        # Digraph
         feats.has_digraph = any(d in word for d in DIGRAPHS)
 
         return feats
 
     @staticmethod
     def _heuristic_syllabify(word: str) -> List[str]:
-        """Vowel-cluster syllabification fallback when silabificador is not installed."""
+        """Split before each consonant run that sits between two vowels."""
         if not word:
-            return [word] if word else []
-        # Split on consonant clusters between vowel nuclei
-        segments = re.split(
-            r'(?<=[aeiouáéíóúâêîôûãõàü])(?=[^aeiouáéíóúâêîôûãõàü]+[aeiouáéíóúâêîôûãõàü])',
-            word
-        )
-        return segments if segments else [word]
+            return []
+        return _SYLLABLE_SPLIT.split(word)
 
     @staticmethod
     def _detect_stress(word: str, syllables: List[str]) -> Tuple[StressPattern, Optional[int]]:
-        """Detect stress pattern using syllable boundaries."""
+        """Stress from an accent mark, else from the word ending."""
         n = len(syllables)
         if n == 0:
             return StressPattern.UNKNOWN, None
 
-        # Look for explicit accent marks in syllables
         for i, syl in enumerate(syllables):
             if any(c in ACCENTED_VOWELS for c in syl):
                 pos_from_end = n - 1 - i
@@ -1708,8 +1510,7 @@ class PortugueseMorphAnalyzer:
                 else:
                     return StressPattern.PROPAROXYTONE, i
 
-        # No accent mark — apply Portuguese default rules
-        clean = re.sub(r'[^a-záéíóúâêîôûãõàç]', '', word)
+        clean = _NON_LETTER.sub('', word)
         if not clean:
             return StressPattern.UNKNOWN, None
 
@@ -1729,7 +1530,6 @@ _default_analyzer: Optional[PortugueseMorphAnalyzer] = None
 
 
 def _get_analyzer() -> PortugueseMorphAnalyzer:
-    """Lazy-initialise the module-level default analyser."""
     global _default_analyzer
     if _default_analyzer is None:
         _default_analyzer = PortugueseMorphAnalyzer()
@@ -1737,388 +1537,11 @@ def _get_analyzer() -> PortugueseMorphAnalyzer:
 
 
 def lemmatize_word(word: str, pos_tag: Optional[str] = None) -> str:
-    """Return the best lemma guess for *word* without creating an analyser instance.
-
-    For verbs this is the infinitive (e.g. ``cantavam`` → ``cantar``,
-    ``disseram`` → ``dizer``).  For derivational words it is the root
-    (e.g. ``rapidamente`` → ``rapid``).  Falls back to *word* itself.
-    """
+    """Return `PortugueseMorphAnalyzer.lemmatize(word)` from a shared default analyzer."""
     return _get_analyzer().lemmatize(word, pos_tag=pos_tag)
 
 
 def is_past_participle(word: str) -> bool:
-    """Return *True* if *word* is likely a Portuguese past participle.
-
-    Examples: ``anunciada`` → True, ``aprovado`` → True,
-    ``cantando`` → False, ``casa`` → False.
-    """
+    """Return True when *word* reads as a past participle (``anunciada``, ``aprovado``)."""
     result = _get_analyzer().analyze(word)
     return bool(result.verbal and result.verbal.is_past_participle)
-
-
-# ─────────────────────────────────────────────
-# Test Suite
-# ─────────────────────────────────────────────
-
-if __name__ == "__main__":
-    analyzer = PortugueseMorphAnalyzer()
-
-    test_words = [
-        # Derivational morphology
-        "extraordinariamente",
-        "anticonstitucional",
-        "infelizmente",
-        "desfazer",
-        "reutilização",
-        "biologia",
-        "impossibilidade",
-        "predeterminar",
-        "subdesenvolvimento",
-
-        # Verbal forms
-        "cantávamos",
-        "comêssemos",
-        "partiriam",
-        "fizemos",
-        "disseram",
-
-        # Clitics
-        "dir-se-ia",
-        "fazer-te-ei",
-        "disse-lhe",
-        "encontramo-nos",
-        "dá-lo",
-
-        # Compounds
-        "guarda-chuva",
-        "segunda-feira",
-
-        # Short / edge cases
-        "sol",
-        "pôr",
-        "vou",
-    ]
-
-    print("=" * 80)
-    print("PORTUGUESE MORPHOLOGICAL ANALYZER — TEST SUITE")
-    print("=" * 80)
-
-    for w in test_words:
-        result = analyzer.analyze(w)
-        print(f"\n{'─' * 60}")
-        print(result)
-        print(f"  feature vector len: {len(result.to_feature_vector())}")
-
-    # Batch demo
-    print(f"\n{'═' * 80}")
-    print("BATCH SEGMENTATION")
-    print("═" * 80)
-    for w in test_words:
-        print(f"  {w:<25} → {analyzer.segment(w)}")
-
-    # JSON export demo
-    print(f"\n{'═' * 80}")
-    print("JSON EXPORT (sample)")
-    print("═" * 80)
-    print(analyzer.analyze("extraordinariamente").to_json())
-
-    # ================================================================================
-    # PORTUGUESE MORPHOLOGICAL ANALYZER — TEST SUITE
-    # ================================================================================
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('extraordinariamente')
-    #   segmentation: [extra]-[ordinaria]-[mente]
-    #   pos: ADV
-    #   prefixes: extra (position)
-    #   root: 'ordinaria'
-    #   suffix: mente (adverb)
-    #   phonology: ex.tra.or.di.na.ri.a.men.te, paroxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('anticonstitucional')
-    #   segmentation: [anti]-[con]-[stitucion]-[al]
-    #   pos: ADJ
-    #   prefixes: anti (negation), con (connection)
-    #   root: 'stitucion'
-    #   suffix: al (adjective)
-    #   phonology: an.ti.cons.ti.tu.ci.o.nal, oxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('infelizmente')
-    #   segmentation: [in]-[feliz]-[mente]
-    #   pos: ADV
-    #   prefixes: in (negation)
-    #   root: 'feliz'
-    #   suffix: mente (adverb)
-    #   phonology: in.fe.liz.men.te, paroxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('desfazer')
-    #   segmentation: [des]-[faz]-[er]
-    #   pos: VERB
-    #   prefixes: des (negation)
-    #   root: 'faz'
-    #   verbal: infinitive ?? (conj 2)
-    #   phonology: des.fa.zer, oxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('reutilização')
-    #   segmentation: [re]-[util]-[ização]
-    #   pos: NOUN
-    #   prefixes: re (repetition)
-    #   root: 'util'
-    #   suffix: ização (noun_abstract)
-    #   phonology: reu.ti.li.za.ção, oxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('biologia')
-    #   segmentation: [bio]-[logia]
-    #   pos: NOUN
-    #   root: 'bio'
-    #   suffix: logia (scientific)
-    #   phonology: bi.o.lo.gi.a, paroxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('impossibilidade')
-    #   segmentation: [im]-[possibil]-[idade]
-    #   pos: NOUN
-    #   prefixes: im (negation)
-    #   root: 'possibil'
-    #   suffix: idade (noun_abstract)
-    #   phonology: im.pos.si.bi.li.da.de, paroxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('predeterminar')
-    #   segmentation: [pre]-[determin]-[ar]
-    #   pos: VERB
-    #   prefixes: pre (temporal)
-    #   root: 'determin'
-    #   verbal: infinitive ?? (conj 1)
-    #   phonology: pre.de.ter.mi.nar, oxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('subdesenvolvimento')
-    #   segmentation: [sub]-[des]-[envolv]-[imento]
-    #   pos: NOUN
-    #   prefixes: sub (position), des (negation)
-    #   root: 'envolv'
-    #   suffix: imento (noun_abstract)
-    #   phonology: sub.de.sen.vol.vi.men.to, paroxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('cantávamos')
-    #   segmentation: [cant]-[ávamos]
-    #   pos: VERB
-    #   root: 'cant'
-    #   verbal: imperf 1pl (conj 1)
-    #   phonology: can.tá.va.mos, proparoxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('comêssemos')
-    #   segmentation: [com]-[êssemos]
-    #   pos: VERB
-    #   root: 'com'
-    #   verbal: subj_imperf 1pl (conj 2)
-    #   phonology: co.mês.se.mos, proparoxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('partiriam')
-    #   segmentation: [part]-[iriam]
-    #   pos: VERB
-    #   root: 'part'
-    #   verbal: conditional 3pl (conj 3)
-    #   phonology: par.ti.ri.am, paroxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('fizemos')
-    #   segmentation: [fizemos]
-    #   pos: VERB
-    #   root: 'fizemos'
-    #   verbal: pret_perf 1pl (conj ?)
-    #   irregular: fizemos → fazer
-    #   phonology: fi.ze.mos, paroxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('disseram')
-    #   segmentation: [disseram]
-    #   pos: VERB
-    #   root: 'disseram'
-    #   verbal: pret_perf 3pl (conj ?)
-    #   irregular: disseram → dizer
-    #   phonology: dis.se.ram, paroxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('dir-se-ia')
-    #   segmentation: [se]-[diria]
-    #   pos: NOUN
-    #   root: 'diria'
-    #   verbal: fut_ind ?? (conj ?)
-    #   irregular: dir → dizer
-    #   clitic: -se (mesoclitic)
-    #   phonology: dir.se.i.a, paroxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('fazer-te-ei')
-    #   segmentation: [te]-[faz]-[erei]
-    #   pos: NOUN
-    #   root: 'faz'
-    #   verbal: fut_ind 1sg (conj 2)
-    #   clitic: -te (mesoclitic)
-    #   phonology: fa.zer.te.ei, oxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('disse-lhe')
-    #   segmentation: [lhe]-[disse]
-    #   pos: VERB
-    #   root: 'disse'
-    #   verbal: pret_perf ?? (conj ?)
-    #   irregular: diss → dizer
-    #   clitic: -lhe (enclitic)
-    #   phonology: dis.se.lhe, paroxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('encontramo-nos')
-    #   segmentation: [nos]-[encontramo]
-    #   pos: NOUN
-    #   root: 'encontramo'
-    #   clitic: -nos (enclitic)
-    #   phonology: en.con.tra.mo.nos, paroxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('dá-lo')
-    #   segmentation: [lo]-[dá]
-    #   pos: NOUN
-    #   root: 'dá'
-    #   clitic: -lo (enclitic)
-    #   phonology: dá.lo, paroxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('guarda-chuva')
-    #   segmentation: [guarda]-[-]-[chuva]
-    #   pos: NOUN
-    #   root: 'chuva'
-    #   phonology: guar.da.chu.va, paroxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('segunda-feira')
-    #   segmentation: [segunda]-[-]-[feira]
-    #   pos: NOUN
-    #   root: 'feira'
-    #   phonology: se.gun.da.fei.ra, paroxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('sol')
-    #   segmentation: [sol]
-    #   pos: NOUN
-    #   root: 'sol'
-    #   phonology: sol, oxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('pôr')
-    #   segmentation: [pôr]
-    #   pos: VERB
-    #   root: 'pôr'
-    #   phonology: pôr, oxytone
-    #   feature vector len: 17
-    #
-    # ────────────────────────────────────────────────────────────
-    # MorphAnalysis('vou')
-    #   segmentation: [vou]
-    #   pos: AUX
-    #   root: 'vou'
-    #   verbal: pres_ind 1sg (conj ?)
-    #   irregular: vou → ir
-    #   phonology: vou, oxytone
-    #   feature vector len: 17
-    #
-    # ════════════════════════════════════════════════════════════════════════════════
-    # BATCH SEGMENTATION
-    # ════════════════════════════════════════════════════════════════════════════════
-    #   extraordinariamente       → [extra]-[ordinaria]-[mente]
-    #   anticonstitucional        → [anti]-[con]-[stitucion]-[al]
-    #   infelizmente              → [in]-[feliz]-[mente]
-    #   desfazer                  → [des]-[faz]-[er]
-    #   reutilização              → [re]-[util]-[ização]
-    #   biologia                  → [bio]-[logia]
-    #   impossibilidade           → [im]-[possibil]-[idade]
-    #   predeterminar             → [pre]-[determin]-[ar]
-    #   subdesenvolvimento        → [sub]-[des]-[envolv]-[imento]
-    #   cantávamos                → [cant]-[ávamos]
-    #   comêssemos                → [com]-[êssemos]
-    #   partiriam                 → [part]-[iriam]
-    #   fizemos                   → [fizemos]
-    #   disseram                  → [disseram]
-    #   dir-se-ia                 → [se]-[diria]
-    #   fazer-te-ei               → [te]-[faz]-[erei]
-    #   disse-lhe                 → [lhe]-[disse]
-    #   encontramo-nos            → [nos]-[encontramo]
-    #   dá-lo                     → [lo]-[dá]
-    #   guarda-chuva              → [guarda]-[-]-[chuva]
-    #   segunda-feira             → [segunda]-[-]-[feira]
-    #   sol                       → [sol]
-    #   pôr                       → [pôr]
-    #   vou                       → [vou]
-    #
-    # ════════════════════════════════════════════════════════════════════════════════
-    # JSON EXPORT (sample)
-    # ════════════════════════════════════════════════════════════════════════════════
-    # {
-    #   "word": "extraordinariamente",
-    #   "word_length": 19,
-    #   "vowel_count": 9,
-    #   "consonant_count": 10,
-    #   "is_capitalized": false,
-    #   "has_accent": false,
-    #   "has_hyphen": false,
-    #   "syllable_count": 9,
-    #   "syllables": [
-    #     "ex",
-    #     "tra",
-    #     "or",
-    #     "di",
-    #     "na",
-    #     "ri",
-    #     "a",
-    #     "men",
-    #     "te"
-    #   ],
-    #   "stressed_syllable_index": 7,
-    #   "stress_pattern": "paroxytone",
-    #   "has_nasal_diphthong": true,
-    #   "has_oral_diphthong": false,
-    #   "has_hiatus": true,
-    #   "n_prefixes": 1,
-    #   "prefix_types": [
-    #     "position"
-    #   ],
-    #   "root": "ordinaria",
-    #   "suffix_type": "adverb",
-    #   "has_clitic": false,
-    #   "clitic_position": "none",
-    #   "is_compound": false,
-    #   "n_morphemes": 3,
-    #   "pos_tag": "ADV"
-    # }
