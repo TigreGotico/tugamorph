@@ -17,13 +17,18 @@ requires-python = ">=3.11"
 dependencies = ["silabificador>=2.2.5a1"]
 
 [project.optional-dependencies]
-test = ["pytest"]
+# tugalex supplies the word list that decides whether a diminutive base exists.
+lexicon = ["tugalex>=3.0.1a1"]
+test = ["pytest", "tugalex>=3.0.1a1"]
 
 [project.urls]
 Homepage = "https://github.com/TigreGotico/tugamorph"
 
 [tool.setuptools.dynamic]
 version = {attr = "tugamorph.version.VERSION_STR"}
+
+[tool.setuptools.package-data]
+tugamorph = ["data/*.json"]
 
 [tool.setuptools.packages.find]
 include = ["tugamorph*"]

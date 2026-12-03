@@ -1,0 +1,1850 @@
+{
+"aduterino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/aduterino (no derivation from adútero)"
+},
+"agorinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/agorinha (no derivation from agora)"
+},
+"alanina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/alanina (no derivation from alana)"
+},
+"albina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/albina (no derivation from alba)"
+},
+"alcofinha": {
+"base": "alcofa",
+"source": "Priberam, https://dicionario.priberam.org/alcofinha (alcofa)"
+},
+"alfacinha": {
+"base": "alface",
+"source": "Priberam, https://dicionario.priberam.org/alfacinha (alface)"
+},
+"alminha": {
+"base": "alma",
+"source": "Priberam, https://dicionario.priberam.org/alminha (alma)"
+},
+"almofadinha": {
+"base": "almofada",
+"source": "Priberam, https://dicionario.priberam.org/almofadinha (almofada)"
+},
+"alvarinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/alvarinho (no derivation from alvar)"
+},
+"amarelinha": {
+"base": "amarela",
+"source": "Priberam, https://dicionario.priberam.org/amarelinha (amarelo)"
+},
+"amiguinha": {
+"base": "amiga",
+"source": "Priberam, https://dicionario.priberam.org/amiguinha (amiga, amigo)"
+},
+"amiguinho": {
+"base": "amigo",
+"source": "Priberam, https://dicionario.priberam.org/amiguinho (amigo)"
+},
+"andina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/andina (no derivation from anda)"
+},
+"andorinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/andorinha (no derivation from andor)"
+},
+"andorinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/andorinho (no derivation from andor)"
+},
+"animalzinho": {
+"base": "animal",
+"source": "Priberam, https://dicionario.priberam.org/animalzinho (animal)"
+},
+"anjinho": {
+"base": "anjo",
+"source": "Priberam, https://dicionario.priberam.org/anjinho (anjo)"
+},
+"aquilino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/aquilino (no derivation from aquilo)"
+},
+"arcaico": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/arcaico (no derivation from arção)"
+},
+"ardina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/ardina (no derivation from arda)"
+},
+"arranjinho": {
+"base": "arranjo",
+"source": "Priberam, https://dicionario.priberam.org/arranjinho (arranjo)"
+},
+"atrito": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/atrito (no derivation from atro)"
+},
+"augustino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/augustino (no derivation from augusto)"
+},
+"bacorinho": {
+"base": "bácoro",
+"source": "Priberam, https://dicionario.priberam.org/bacorinho (bácoro)"
+},
+"baixinho": {
+"base": "baixo",
+"source": "Priberam, https://dicionario.priberam.org/baixinho (baixo)"
+},
+"bambino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/bambino (no derivation from bambo)"
+},
+"bandeirinha": {
+"base": "bandeira",
+"source": "Priberam, https://dicionario.priberam.org/bandeirinha (bandeira)"
+},
+"baratinha": {
+"base": "barata",
+"source": "Priberam, https://dicionario.priberam.org/baratinha (barato)"
+},
+"barbadinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/barbadinho (no derivation from barbado)"
+},
+"barquinha": {
+"base": "barca",
+"source": "Priberam, https://dicionario.priberam.org/barquinha (barca)"
+},
+"barretina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/barretina (no derivation from barreta)"
+},
+"barrica": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/barrica (no derivation from barra)"
+},
+"barrinha": {
+"base": "barra",
+"source": "Priberam, https://dicionario.priberam.org/barrinha (barra)"
+},
+"bastardinho": {
+"base": "bastardo",
+"source": "Priberam, https://dicionario.priberam.org/bastardinho (bastardo)"
+},
+"batatinha": {
+"base": "batata",
+"source": "Priberam, https://dicionario.priberam.org/batatinha (batata)"
+},
+"batina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/batina (no derivation from bata)"
+},
+"beicinho": {
+"base": "beiço",
+"source": "Priberam, https://dicionario.priberam.org/beicinho (beiço)"
+},
+"beijinho": {
+"base": "beijo",
+"source": "Priberam, https://dicionario.priberam.org/beijinho (beijo)"
+},
+"beirinha": {
+"base": "beira",
+"source": "Priberam, https://dicionario.priberam.org/beirinha (beira)"
+},
+"bengalinha": {
+"base": "bengala",
+"source": "Priberam, https://dicionario.priberam.org/bengalinha (bengala)"
+},
+"betinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/betinho (no derivation from beto)"
+},
+"bichinha": {
+"base": "bicha",
+"source": "Priberam, https://dicionario.priberam.org/bichinha (bicha)"
+},
+"bichinho": {
+"base": "bicho",
+"source": "Priberam, https://dicionario.priberam.org/bichinho (bicho)"
+},
+"bigodinho": {
+"base": "bigode",
+"source": "Priberam, https://dicionario.priberam.org/bigodinho (bigode)"
+},
+"biquinho": {
+"base": "bico",
+"source": "Priberam, https://dicionario.priberam.org/biquinho (bico)"
+},
+"biscainha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/biscainha (no derivation from bisca)"
+},
+"biscainho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/biscainho (no derivation from bisca)"
+},
+"bobina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/bobina (no derivation from boba)"
+},
+"bocadinho": {
+"base": "bocado",
+"source": "Priberam, https://dicionario.priberam.org/bocadinho (bocado)"
+},
+"bolina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/bolina (no derivation from bola)"
+},
+"bolinha": {
+"base": "bola",
+"source": "Priberam, https://dicionario.priberam.org/bolinha (bola)"
+},
+"bolinho": {
+"base": "bolo",
+"source": "Priberam, https://dicionario.priberam.org/bolinho (bolo)"
+},
+"bolsinho": {
+"base": "bolso",
+"source": "Priberam, https://dicionario.priberam.org/bolsinho (bolso)"
+},
+"boquinha": {
+"base": "boca",
+"source": "Priberam, https://dicionario.priberam.org/boquinha (boca)"
+},
+"botica": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/botica (no derivation from bota)"
+},
+"botina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/botina (no derivation from bota)"
+},
+"braguinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/braguinha (no derivation from braga)"
+},
+"brinquinho": {
+"base": "brinco",
+"source": "Priberam, https://dicionario.priberam.org/brinquinho (brinco)"
+},
+"brônquico": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/brônquico (no derivation from bronco)"
+},
+"bufalino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/bufalino (no derivation from búfalo)"
+},
+"burrico": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/burrico (no derivation from burro)"
+},
+"burrinho": {
+"base": "burro",
+"source": "Priberam, https://dicionario.priberam.org/burrinho (burro)"
+},
+"cabacinha": {
+"base": "cabaça",
+"source": "Priberam, https://dicionario.priberam.org/cabacinha (cabaça)"
+},
+"cabecinha": {
+"base": "cabeça",
+"source": "Priberam, https://dicionario.priberam.org/cabecinha (cabeça)"
+},
+"cabelinho": {
+"base": "cabelo",
+"source": "Priberam, https://dicionario.priberam.org/cabelinho (cabelo)"
+},
+"cabina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/cabina (no derivation from caba)"
+},
+"cabrinha": {
+"base": "cabra",
+"source": "Priberam, https://dicionario.priberam.org/cabrinha (cabra)"
+},
+"cabrita": {
+"base": "cabra",
+"source": "Priberam, https://dicionario.priberam.org/cabrita (cabra)"
+},
+"cadeirinha": {
+"base": "cadeira",
+"source": "Priberam, https://dicionario.priberam.org/cadeirinha (cadeira)"
+},
+"cadelinha": {
+"base": "cadela",
+"source": "Priberam, https://dicionario.priberam.org/cadelinha (cadela)"
+},
+"cadinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/cadinho (no derivation from cado)"
+},
+"caipirinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/caipirinha (no derivation from caipira)"
+},
+"caixinha": {
+"base": "caixa",
+"source": "Priberam, https://dicionario.priberam.org/caixinha (caixa)"
+},
+"caladinho": {
+"base": "calado",
+"source": "Priberam, https://dicionario.priberam.org/caladinho (calado)"
+},
+"calcinha": {
+"base": "calça",
+"source": "Priberam, https://dicionario.priberam.org/calcinha (calça)"
+},
+"caldeirinha": {
+"base": "caldeira",
+"source": "Priberam, https://dicionario.priberam.org/caldeirinha (caldeira)"
+},
+"caldinho": {
+"base": "caldo",
+"source": "Priberam, https://dicionario.priberam.org/caldinho (caldo)"
+},
+"camarinha": {
+"base": "câmara",
+"source": "Priberam, https://dicionario.priberam.org/camarinha (câmara)"
+},
+"caminho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/caminho (no derivation from came)"
+},
+"camisinha": {
+"base": "camisa",
+"source": "Priberam, https://dicionario.priberam.org/camisinha (camisa)"
+},
+"campainha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/campainha (no derivation from campa)"
+},
+"campina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/campina (no derivation from campa)"
+},
+"campino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/campino (no derivation from campo)"
+},
+"camurcina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/camurcina (no derivation from camurça)"
+},
+"caninha": {
+"base": "cana",
+"source": "Priberam, https://dicionario.priberam.org/caninha (cana)"
+},
+"canino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/canino (no derivation from cano)"
+},
+"canito": {
+"base": "cano",
+"source": "Priberam, https://dicionario.priberam.org/canito (cano)"
+},
+"cantaridina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/cantaridina (no derivation from cantárida)"
+},
+"cantinho": {
+"base": "canto",
+"source": "Priberam, https://dicionario.priberam.org/cantinho (canto)"
+},
+"capachinho": {
+"base": "capacho",
+"source": "Priberam, https://dicionario.priberam.org/capachinho (capacho)"
+},
+"capelinha": {
+"base": "capela",
+"source": "Priberam, https://dicionario.priberam.org/capelinha (capela)"
+},
+"capinha": {
+"base": "capa",
+"source": "Priberam, https://dicionario.priberam.org/capinha (capa)"
+},
+"capuchinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/capuchinha (no derivation from capucha)"
+},
+"capuchinho": {
+"base": "capucho",
+"source": "Priberam, https://dicionario.priberam.org/capuchinho (capucho)"
+},
+"cardina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/cardina (no derivation from carda)"
+},
+"carica": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/carica (no derivation from cara)"
+},
+"carina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/carina (no derivation from cara)"
+},
+"carinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/carinho (no derivation from caro)"
+},
+"carito": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/carito (no derivation from caro)"
+},
+"carmina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/carmina (no derivation from carma)"
+},
+"carneirinho": {
+"base": "carneiro",
+"source": "Priberam, https://dicionario.priberam.org/carneirinho (carneiro)"
+},
+"carochinha": {
+"base": "carocha",
+"source": "Priberam, https://dicionario.priberam.org/carochinha (carocha)"
+},
+"carolina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/carolina (no derivation from carola)"
+},
+"carolino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/carolino (no derivation from carolo)"
+},
+"carrinho": {
+"base": "carro",
+"source": "Priberam, https://dicionario.priberam.org/carrinho (carro)"
+},
+"cartolina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/cartolina (no derivation from cartola)"
+},
+"carvalhinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/carvalhinha (no derivation from carvalha)"
+},
+"casinha": {
+"base": "casa",
+"source": "Priberam, https://dicionario.priberam.org/casinha (casa)"
+},
+"casino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/casino (no derivation from caso)"
+},
+"casquinha": {
+"base": "casca",
+"source": "Priberam, https://dicionario.priberam.org/casquinha (casca)"
+},
+"cassino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/cassino (no derivation from casso)"
+},
+"catarino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/catarino (no derivation from cátaro)"
+},
+"catita": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/catita (no derivation from cata)"
+},
+"cavalinha": {
+"base": "cavala",
+"source": "Priberam, https://dicionario.priberam.org/cavalinha (cavala)"
+},
+"cavalinho": {
+"base": "cavalo",
+"source": "Priberam, https://dicionario.priberam.org/cavalinho (cavalo)"
+},
+"cavaquinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/cavaquinho (no derivation from cavaco)"
+},
+"cebolinha": {
+"base": "cebola",
+"source": "Priberam, https://dicionario.priberam.org/cebolinha (cebola, cebolo)"
+},
+"cedinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/cedinho (no derivation from cedo)"
+},
+"celestina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/celestina (no derivation from celesta)"
+},
+"cerquinho": {
+"base": "cerco",
+"source": "Priberam, https://dicionario.priberam.org/cerquinho (cerco)"
+},
+"cheirinho": {
+"base": "cheiro",
+"source": "Priberam, https://dicionario.priberam.org/cheirinho (cheiro)"
+},
+"choradinho": {
+"base": "chorado",
+"source": "Priberam, https://dicionario.priberam.org/choradinho (chorado)"
+},
+"chuveirinho": {
+"base": "chuveiro",
+"source": "Priberam, https://dicionario.priberam.org/chuveirinho (chuveiro)"
+},
+"chuvinha": {
+"base": "chuva",
+"source": "Priberam, https://dicionario.priberam.org/chuvinha (chuva)"
+},
+"cilíndrico": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/cilíndrico (no derivation from cilindro)"
+},
+"cimbalino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/cimbalino (no derivation from címbalo)"
+},
+"citadina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/citadina (no derivation from citada)"
+},
+"citadino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/citadino (no derivation from citado)"
+},
+"cochino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/cochino (no derivation from cocho)"
+},
+"coelhinho": {
+"base": "coelho",
+"source": "Priberam, https://dicionario.priberam.org/coelhinho (coelho)"
+},
+"coitadinho": {
+"base": "coitado",
+"source": "Priberam, https://dicionario.priberam.org/coitadinho (coitado)"
+},
+"colarinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/colarinho (no derivation from colar)"
+},
+"colina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/colina (no derivation from cola)"
+},
+"colombino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/colombino (no derivation from colombo)"
+},
+"comidinha": {
+"base": "comida",
+"source": "Priberam, https://dicionario.priberam.org/comidinha (comida, comido)"
+},
+"cominho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/cominho (no derivation from como)"
+},
+"concertino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/concertino (no derivation from concerto)"
+},
+"conina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/conina (no derivation from cona)"
+},
+"contrita": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/contrita (no derivation from contra)"
+},
+"contrito": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/contrito (no derivation from contro)"
+},
+"copinho": {
+"base": "copo",
+"source": "Priberam, https://dicionario.priberam.org/copinho (copo)"
+},
+"cordelinho": {
+"base": "cordel",
+"source": "Priberam, https://dicionario.priberam.org/cordelinho (cordel)"
+},
+"corina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/corina (no derivation from cora)"
+},
+"corninho": {
+"base": "corno",
+"source": "Priberam, https://dicionario.priberam.org/corninho (corno)"
+},
+"corpinho": {
+"base": "corpo",
+"source": "Priberam, https://dicionario.priberam.org/corpinho (corpo)"
+},
+"corrica": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/corrica (no derivation from corra)"
+},
+"corrico": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/corrico (no derivation from corro)"
+},
+"corridinho": {
+"base": "corrido",
+"source": "Priberam, https://dicionario.priberam.org/corridinho (corrido)"
+},
+"cortina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/cortina (no derivation from corta)"
+},
+"cortinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/cortinha (no derivation from corta)"
+},
+"corvina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/corvina (no derivation from corva)"
+},
+"corvino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/corvino (no derivation from corvo)"
+},
+"cotica": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/cotica (no derivation from cota)"
+},
+"covinha": {
+"base": "cova",
+"source": "Priberam, https://dicionario.priberam.org/covinha (cova)"
+},
+"cravina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/cravina (no derivation from crava)"
+},
+"cravinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/cravinho (no derivation from cravo)"
+},
+"creatinina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/creatinina (no derivation from creatina)"
+},
+"cretina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/cretina (no derivation from creta)"
+},
+"criancinha": {
+"base": "criança",
+"source": "Priberam, https://dicionario.priberam.org/criancinha (criança)"
+},
+"criaturinha": {
+"base": "criatura",
+"source": "Priberam, https://dicionario.priberam.org/criaturinha (criatura)"
+},
+"cubinho": {
+"base": "cubo",
+"source": "Priberam, https://dicionario.priberam.org/cubinho (cubo)"
+},
+"daninho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/daninho (no derivation from dano)"
+},
+"descarinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/descarinho (no derivation from descaro)"
+},
+"devagarinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/devagarinho (no derivation from devagar)"
+},
+"direitinho": {
+"base": "direito",
+"source": "Priberam, https://dicionario.priberam.org/direitinho (direito)"
+},
+"ditinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/ditinho (no derivation from dito)"
+},
+"divina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/divina (no derivation from diva)"
+},
+"divino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/divino (no derivation from divo)"
+},
+"doninha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/doninha (no derivation from dona)"
+},
+"douradinha": {
+"base": "dourada",
+"source": "Priberam, https://dicionario.priberam.org/douradinha (dourada, dourado)"
+},
+"eléctrico": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/eléctrico (no derivation from electro)"
+},
+"ervinha": {
+"base": "erva",
+"source": "Priberam, https://dicionario.priberam.org/ervinha (erva)"
+},
+"escadinha": {
+"base": "escada",
+"source": "Priberam, https://dicionario.priberam.org/escadinha (escada)"
+},
+"escaninho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/escaninho (no derivation from escano)"
+},
+"escapadinha": {
+"base": "escapada",
+"source": "Priberam, https://dicionario.priberam.org/escapadinha (escapada)"
+},
+"escovinha": {
+"base": "escova",
+"source": "Priberam, https://dicionario.priberam.org/escovinha (escova)"
+},
+"espirita": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/espirita (no derivation from espira)"
+},
+"esquerdino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/esquerdino (no derivation from esquerdo)"
+},
+"estopinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/estopinha (no derivation from estopa)"
+},
+"estrelinha": {
+"base": "estrela",
+"source": "Priberam, https://dicionario.priberam.org/estrelinha (estrela)"
+},
+"estrito": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/estrito (no derivation from estro)"
+},
+"fabrico": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/fabrico (no derivation from fabro)"
+},
+"fadinho": {
+"base": "fado",
+"source": "Priberam, https://dicionario.priberam.org/fadinho (fado)"
+},
+"falinha": {
+"base": "fala",
+"source": "Priberam, https://dicionario.priberam.org/falinha (fala)"
+},
+"ferino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/ferino (no derivation from fero)"
+},
+"ferreirinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/ferreirinha (no derivation from ferreira)"
+},
+"ferreirinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/ferreirinho (no derivation from ferreiro)"
+},
+"ferrinho": {
+"base": "ferro",
+"source": "Priberam, https://dicionario.priberam.org/ferrinho (ferro)"
+},
+"fibrina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/fibrina (no derivation from fibra)"
+},
+"figurino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/figurino (no derivation from figuro)"
+},
+"fininha": {
+"base": "fina",
+"source": "Priberam, https://dicionario.priberam.org/fininha (fino)"
+},
+"fininho": {
+"base": "fino",
+"source": "Priberam, https://dicionario.priberam.org/fininho (fino)"
+},
+"finito": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/finito (no derivation from fino)"
+},
+"fitinha": {
+"base": "fita",
+"source": "Priberam, https://dicionario.priberam.org/fitinha (fita)"
+},
+"focinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/focinho (no derivation from foco)"
+},
+"fofinho": {
+"base": "fofo",
+"source": "Priberam, https://dicionario.priberam.org/fofinho (fofo)"
+},
+"folhinha": {
+"base": "folha",
+"source": "Priberam, https://dicionario.priberam.org/folhinha (folha)"
+},
+"formica": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/formica (no derivation from forma)"
+},
+"formosino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/formosino (no derivation from formoso)"
+},
+"fradinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/fradinho (no derivation from frade)"
+},
+"francesinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/francesinha (no derivation from francesa)"
+},
+"freirinha": {
+"base": "freira",
+"source": "Priberam, https://dicionario.priberam.org/freirinha (freira)"
+},
+"fulaninho": {
+"base": "fulano",
+"source": "Priberam, https://dicionario.priberam.org/fulaninho (fulano)"
+},
+"fáustico": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/fáustico (no derivation from fausto)"
+},
+"galaico": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/galaico (no derivation from galão)"
+},
+"galinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/galinha (no derivation from gala)"
+},
+"gambito": {
+"base": "gambo",
+"source": "Priberam, https://dicionario.priberam.org/gambito (gamba)"
+},
+"ganchinho": {
+"base": "gancho",
+"source": "Priberam, https://dicionario.priberam.org/ganchinho (gancho)"
+},
+"gandarinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/gandarinha (no derivation from gândara)"
+},
+"garrafinha": {
+"base": "garrafa",
+"source": "Priberam, https://dicionario.priberam.org/garrafinha (garrafa)"
+},
+"gatinha": {
+"base": "gata",
+"source": "Priberam, https://dicionario.priberam.org/gatinha (gato)"
+},
+"gentinha": {
+"base": "gente",
+"source": "Priberam, https://dicionario.priberam.org/gentinha (gente)"
+},
+"ginjinha": {
+"base": "ginja",
+"source": "Priberam, https://dicionario.priberam.org/ginjinha (ginja)"
+},
+"girino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/girino (no derivation from giro)"
+},
+"golfinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/golfinho (no derivation from golfo)"
+},
+"gostinho": {
+"base": "gosto",
+"source": "Priberam, https://dicionario.priberam.org/gostinho (gosto)"
+},
+"gracinha": {
+"base": "graça",
+"source": "Priberam, https://dicionario.priberam.org/gracinha (graça)"
+},
+"grafito": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/grafito (no derivation from grafo)"
+},
+"granadina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/granadina (no derivation from granada)"
+},
+"granita": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/granita (no derivation from grana)"
+},
+"gravatinha": {
+"base": "gravata",
+"source": "Priberam, https://dicionario.priberam.org/gravatinha (gravata)"
+},
+"grãozinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/grãozinho (no derivation from grão)"
+},
+"igrejinha": {
+"base": "igreja",
+"source": "Priberam, https://dicionario.priberam.org/igrejinha (igreja)"
+},
+"indino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/indino (no derivation from indo)"
+},
+"insulina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/insulina (no derivation from ínsula)"
+},
+"janelinha": {
+"base": "janela",
+"source": "Priberam, https://dicionario.priberam.org/janelinha (janela)"
+},
+"jarrinha": {
+"base": "jarra",
+"source": "Priberam, https://dicionario.priberam.org/jarrinha (jarra)"
+},
+"ladainha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/ladainha (no derivation from lada)"
+},
+"ladino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/ladino (no derivation from lado)"
+},
+"lagarinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/lagarinho (no derivation from lagar)"
+},
+"lameirinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/lameirinha (no derivation from lameira)"
+},
+"laranjinha": {
+"base": "laranja",
+"source": "Priberam, https://dicionario.priberam.org/laranjinha (laranja)"
+},
+"latina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/latina (no derivation from lata)"
+},
+"latino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/latino (no derivation from lato)"
+},
+"lencinho": {
+"base": "lenço",
+"source": "Priberam, https://dicionario.priberam.org/lencinho (lenço)"
+},
+"levantino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/levantino (no derivation from levanto)"
+},
+"levita": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/levita (no derivation from leva)"
+},
+"libertino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/libertino (no derivation from liberto)"
+},
+"linoleico": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/linoleico (no derivation from linóleo)"
+},
+"lobinho": {
+"base": "lobo",
+"source": "Priberam, https://dicionario.priberam.org/lobinho (lobo)"
+},
+"lobito": {
+"base": "lobo",
+"source": "Priberam, https://dicionario.priberam.org/lobito (lobo)"
+},
+"lombinho": {
+"base": "lombo",
+"source": "Priberam, https://dicionario.priberam.org/lombinho (lombo)"
+},
+"lucina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/lucina (no derivation from luca)"
+},
+"lulinha": {
+"base": "lula",
+"source": "Priberam, https://dicionario.priberam.org/lulinha (lula)"
+},
+"macaquinho": {
+"base": "macaco",
+"source": "Priberam, https://dicionario.priberam.org/macaquinho (macaco)"
+},
+"machadinha": {
+"base": "machada",
+"source": "Priberam, https://dicionario.priberam.org/machadinha (machada)"
+},
+"madrinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/madrinha (no derivation from madre)"
+},
+"malina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/malina (no derivation from mala)"
+},
+"malino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/malino (no derivation from malo)"
+},
+"manchinha": {
+"base": "mancha",
+"source": "Priberam, https://dicionario.priberam.org/manchinha (mancha)"
+},
+"maneirinho": {
+"base": "maneiro",
+"source": "Priberam, https://dicionario.priberam.org/maneirinho (maneiro)"
+},
+"manguito": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/manguito (no derivation from mango)"
+},
+"manhãzinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/manhãzinha (no derivation from manha)"
+},
+"maninha": {
+"base": "mana",
+"source": "Priberam, https://dicionario.priberam.org/maninha (mano)"
+},
+"maninho": {
+"base": "mano",
+"source": "Priberam, https://dicionario.priberam.org/maninho (mano)"
+},
+"manino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/manino (no derivation from mano)"
+},
+"manita": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/manita (no derivation from mana)"
+},
+"mansinho": {
+"base": "manso",
+"source": "Priberam, https://dicionario.priberam.org/mansinho (manso)"
+},
+"marinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/marinha (no derivation from maré)"
+},
+"marinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/marinho (no derivation from maro)"
+},
+"marino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/marino (no derivation from maro)"
+},
+"marquesinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/marquesinha (no derivation from marquesa)"
+},
+"martelinho": {
+"base": "martelo",
+"source": "Priberam, https://dicionario.priberam.org/martelinho (martelo)"
+},
+"masculino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/masculino (no derivation from másculo)"
+},
+"massinha": {
+"base": "massa",
+"source": "Priberam, https://dicionario.priberam.org/massinha (massa)"
+},
+"matina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/matina (no derivation from mata)"
+},
+"matutino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/matutino (no derivation from matuto)"
+},
+"medicina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/medicina (no derivation from médica)"
+},
+"medrica": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/medrica (no derivation from medra)"
+},
+"merino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/merino (no derivation from mero)"
+},
+"meteorito": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/meteorito (no derivation from meteoro)"
+},
+"miudinho": {
+"base": "miúdo",
+"source": "Priberam, https://dicionario.priberam.org/miudinho (miúdo)"
+},
+"mocinho": {
+"base": "moco",
+"source": "Priberam, https://dicionario.priberam.org/mocinho (moço)"
+},
+"modinha": {
+"base": "moda",
+"source": "Priberam, https://dicionario.priberam.org/modinha (moda)"
+},
+"mofina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/mofina (no derivation from mofa)"
+},
+"mofino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/mofino (no derivation from mofo)"
+},
+"molarinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/molarinho (no derivation from molar)"
+},
+"moleirinha": {
+"base": "moleira",
+"source": "Priberam, https://dicionario.priberam.org/moleirinha (moleiro)"
+},
+"molina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/molina (no derivation from mola)"
+},
+"montesinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/montesinho (no derivation from montês)"
+},
+"monárquica": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/monárquica (no derivation from monarca)"
+},
+"morabitino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/morabitino (no derivation from morabito)"
+},
+"morina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/morina (no derivation from mora)"
+},
+"morrinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/morrinha (no derivation from morra)"
+},
+"mosquito": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/mosquito (no derivation from mosco)"
+},
+"mulatinho": {
+"base": "mulato",
+"source": "Priberam, https://dicionario.priberam.org/mulatinho (mulato)"
+},
+"mulherzinha": {
+"base": "mulher",
+"source": "Priberam, https://dicionario.priberam.org/mulherzinha (mulher)"
+},
+"murino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/murino (no derivation from muro)"
+},
+"nadinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/nadinha (no derivation from nada)"
+},
+"namorico": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/namorico (no derivation from namoro)"
+},
+"negrinha": {
+"base": "negra",
+"source": "Priberam, https://dicionario.priberam.org/negrinha (negro)"
+},
+"negrinho": {
+"base": "negro",
+"source": "Priberam, https://dicionario.priberam.org/negrinho (negro)"
+},
+"negrita": {
+"base": "negra",
+"source": "Priberam, https://dicionario.priberam.org/negrita (negro)"
+},
+"negrito": {
+"base": "negro",
+"source": "Priberam, https://dicionario.priberam.org/negrito (negro)"
+},
+"neutrino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/neutrino (no derivation from neutro)"
+},
+"nitrito": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/nitrito (no derivation from nitro)"
+},
+"noitinha": {
+"base": "noite",
+"source": "Priberam, https://dicionario.priberam.org/noitinha (noite)"
+},
+"nominho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/nominho (no derivation from nomo)"
+},
+"nucleico": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/nucleico (no derivation from núcleo)"
+},
+"oleico": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/oleico (no derivation from óleo)"
+},
+"olivina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/olivina (no derivation from oliva)"
+},
+"ondina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/ondina (no derivation from onda)"
+},
+"padinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/padinha (no derivation from pada)"
+},
+"padrinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/padrinho (no derivation from padre)"
+},
+"palatino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/palatino (no derivation from palato)"
+},
+"palavrinha": {
+"base": "palavra",
+"source": "Priberam, https://dicionario.priberam.org/palavrinha (palavra)"
+},
+"palhinha": {
+"base": "palha",
+"source": "Priberam, https://dicionario.priberam.org/palhinha (palha)"
+},
+"palito": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/palito (no derivation from paló)"
+},
+"palminha": {
+"base": "palma",
+"source": "Priberam, https://dicionario.priberam.org/palminha (palma)"
+},
+"palminho": {
+"base": "palmo",
+"source": "Priberam, https://dicionario.priberam.org/palminho (palmo)"
+},
+"palmito": {
+"base": "palmo",
+"source": "Priberam, https://dicionario.priberam.org/palmito (palmo)"
+},
+"panelinha": {
+"base": "panela",
+"source": "Priberam, https://dicionario.priberam.org/panelinha (panela)"
+},
+"paninho": {
+"base": "pano",
+"source": "Priberam, https://dicionario.priberam.org/paninho (pano)"
+},
+"papelinho": {
+"base": "papel",
+"source": "Priberam, https://dicionario.priberam.org/papelinho (papel)"
+},
+"passarinho": {
+"base": "pássaro",
+"source": "Priberam, https://dicionario.priberam.org/passarinho (pássaro)"
+},
+"passarito": {
+"base": "pássaro",
+"source": "Priberam, https://dicionario.priberam.org/passarito (pássaro)"
+},
+"pastelinho": {
+"base": "pastel",
+"source": "Priberam, https://dicionario.priberam.org/pastelinho (pastel)"
+},
+"pastinha": {
+"base": "pasta",
+"source": "Priberam, https://dicionario.priberam.org/pastinha (pasta)"
+},
+"pastorinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/pastorinha (no derivation from pastora)"
+},
+"patinha": {
+"base": "pata",
+"source": "Priberam, https://dicionario.priberam.org/patinha (pata, pato)"
+},
+"patinho": {
+"base": "pato",
+"source": "Priberam, https://dicionario.priberam.org/patinho (pato)"
+},
+"pedreirinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/pedreirinho (no derivation from pedreiro)"
+},
+"pedrinha": {
+"base": "pedra",
+"source": "Priberam, https://dicionario.priberam.org/pedrinha (pedra)"
+},
+"peixinho": {
+"base": "peixe",
+"source": "Priberam, https://dicionario.priberam.org/peixinho (peixe)"
+},
+"peladinha": {
+"base": "pelada",
+"source": "Priberam, https://dicionario.priberam.org/peladinha (pelado)"
+},
+"pelica": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/pelica (no derivation from pela)"
+},
+"pelico": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/pelico (no derivation from pelo)"
+},
+"pelourinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/pelourinho (no derivation from pelouro)"
+},
+"penico": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/penico (no derivation from peno)"
+},
+"penina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/penina (no derivation from pena)"
+},
+"pepita": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/pepita (no derivation from pepa)"
+},
+"perita": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/perita (no derivation from pera)"
+},
+"perito": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/perito (no derivation from pero)"
+},
+"pescadinha": {
+"base": "pescada",
+"source": "Priberam, https://dicionario.priberam.org/pescadinha (pescada)"
+},
+"petinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/petinha (no derivation from peta)"
+},
+"pianinho": {
+"base": "piano",
+"source": "Priberam, https://dicionario.priberam.org/pianinho (piano)"
+},
+"picadinho": {
+"base": "picado",
+"source": "Priberam, https://dicionario.priberam.org/picadinho (picado)"
+},
+"pimentinha": {
+"base": "pimenta",
+"source": "Priberam, https://dicionario.priberam.org/pimentinha (pimenta)"
+},
+"pintainho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/pintainho (no derivation from pintão)"
+},
+"piscina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/piscina (no derivation from pisca)"
+},
+"plasticina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/plasticina (no derivation from plástica)"
+},
+"pobrezinho": {
+"base": "pobre",
+"source": "Priberam, https://dicionario.priberam.org/pobrezinho (pobre)"
+},
+"pombinha": {
+"base": "pomba",
+"source": "Priberam, https://dicionario.priberam.org/pombinha (pomba, pombo)"
+},
+"pombinho": {
+"base": "pombo",
+"source": "Priberam, https://dicionario.priberam.org/pombinho (pombo)"
+},
+"pontinha": {
+"base": "ponta",
+"source": "Priberam, https://dicionario.priberam.org/pontinha (ponta, ponto)"
+},
+"pontinho": {
+"base": "ponto",
+"source": "Priberam, https://dicionario.priberam.org/pontinho (ponto)"
+},
+"porcina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/porcina (no derivation from porca)"
+},
+"porcino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/porcino (no derivation from porco)"
+},
+"porquinho": {
+"base": "porco",
+"source": "Priberam, https://dicionario.priberam.org/porquinho (porco)"
+},
+"porrinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/porrinho (no derivation from porro)"
+},
+"pouquinho": {
+"base": "pouco",
+"source": "Priberam, https://dicionario.priberam.org/pouquinho (pouco)"
+},
+"povinho": {
+"base": "povo",
+"source": "Priberam, https://dicionario.priberam.org/povinho (povo)"
+},
+"pratinho": {
+"base": "prato",
+"source": "Priberam, https://dicionario.priberam.org/pratinho (prato)"
+},
+"pretinha": {
+"base": "preta",
+"source": "Priberam, https://dicionario.priberam.org/pretinha (preto)"
+},
+"pretinho": {
+"base": "preto",
+"source": "Priberam, https://dicionario.priberam.org/pretinho (preto)"
+},
+"purpurina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/purpurina (no derivation from púrpura)"
+},
+"quadradinho": {
+"base": "quadrado",
+"source": "Priberam, https://dicionario.priberam.org/quadradinho (quadrado)"
+},
+"quartinho": {
+"base": "quarto",
+"source": "Priberam, https://dicionario.priberam.org/quartinho (quarto)"
+},
+"quartzito": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/quartzito (no derivation from quarto)"
+},
+"queijinho": {
+"base": "queijo",
+"source": "Priberam, https://dicionario.priberam.org/queijinho (queijo)"
+},
+"quinino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/quinino (no derivation from quino)"
+},
+"rabino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/rabino (no derivation from rabo)"
+},
+"raivinha": {
+"base": "raiva",
+"source": "Priberam, https://dicionario.priberam.org/raivinha (raiva)"
+},
+"raminho": {
+"base": "ramo",
+"source": "Priberam, https://dicionario.priberam.org/raminho (ramo)"
+},
+"rapazinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/rapazinho (no derivation from rapa)"
+},
+"rapina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/rapina (no derivation from rapa)"
+},
+"raposinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/raposinho (no derivation from raposo)"
+},
+"rasteirinha": {
+"base": "rasteira",
+"source": "Priberam, https://dicionario.priberam.org/rasteirinha (rasteiro)"
+},
+"ratina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/ratina (no derivation from rata)"
+},
+"ratinha": {
+"base": "rata",
+"source": "Priberam, https://dicionario.priberam.org/ratinha (rato)"
+},
+"ratinho": {
+"base": "rato",
+"source": "Priberam, https://dicionario.priberam.org/ratinho (rato)"
+},
+"reatino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/reatino (no derivation from reato)"
+},
+"rechina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/rechina (no derivation from rechã)"
+},
+"redinha": {
+"base": "rede",
+"source": "Priberam, https://dicionario.priberam.org/redinha (rede)"
+},
+"regina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/regina (no derivation from rega)"
+},
+"remoinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/remoinho (no derivation from remo)"
+},
+"renina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/renina (no derivation from rena)"
+},
+"retina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/retina (no derivation from reta)"
+},
+"rezina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/rezina (no derivation from reza)"
+},
+"ribeirinho": {
+"base": "ribeiro",
+"source": "Priberam, https://dicionario.priberam.org/ribeirinho (ribeiro)"
+},
+"riscadinha": {
+"base": "riscada",
+"source": "Priberam, https://dicionario.priberam.org/riscadinha (riscado)"
+},
+"riscadinho": {
+"base": "riscado",
+"source": "Priberam, https://dicionario.priberam.org/riscadinho (riscado)"
+},
+"robalinho": {
+"base": "robalo",
+"source": "Priberam, https://dicionario.priberam.org/robalinho (robalo)"
+},
+"rosinha": {
+"base": "rosa",
+"source": "Priberam, https://dicionario.priberam.org/rosinha (rosa)"
+},
+"rotina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/rotina (no derivation from rota)"
+},
+"roupinha": {
+"base": "roupa",
+"source": "Priberam, https://dicionario.priberam.org/roupinha (roupa)"
+},
+"sabina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/sabina (no derivation from saba)"
+},
+"salgadinho": {
+"base": "salgado",
+"source": "Priberam, https://dicionario.priberam.org/salgadinho (salgado)"
+},
+"salgueirinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/salgueirinha (no derivation from salgueira)"
+},
+"salina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/salina (no derivation from sala)"
+},
+"salino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/salino (no derivation from salo)"
+},
+"saltinho": {
+"base": "salto",
+"source": "Priberam, https://dicionario.priberam.org/saltinho (salto)"
+},
+"santinho": {
+"base": "santo",
+"source": "Priberam, https://dicionario.priberam.org/santinho (santo)"
+},
+"sapatinho": {
+"base": "sapato",
+"source": "Priberam, https://dicionario.priberam.org/sapatinho (sapato)"
+},
+"saquinho": {
+"base": "saco",
+"source": "Priberam, https://dicionario.priberam.org/saquinho (saco)"
+},
+"saquito": {
+"base": "saco",
+"source": "Priberam, https://dicionario.priberam.org/saquito (saco)"
+},
+"sardinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/sardinha (no derivation from sarda)"
+},
+"saturnino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/saturnino (no derivation from saturno)"
+},
+"semicilíndrico": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/semicilíndrico (no derivation from semicilindro)"
+},
+"semita": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/semita (no derivation from sema)"
+},
+"senhorinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/senhorinha (no derivation from senhora)"
+},
+"senhorita": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/senhorita (no derivation from senhora)"
+},
+"servita": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/servita (no derivation from serva)"
+},
+"severino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/severino (no derivation from severo)"
+},
+"sextina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/sextina (no derivation from sexta)"
+},
+"sibilino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/sibilino (no derivation from sibilo)"
+},
+"silvina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/silvina (no derivation from silva)"
+},
+"sobregatinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/sobregatinha (no derivation from sobregata)"
+},
+"sobrinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/sobrinha (no derivation from sobra)"
+},
+"sobrinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/sobrinho (no derivation from sobro)"
+},
+"sombrinha": {
+"base": "sombra",
+"source": "Priberam, https://dicionario.priberam.org/sombrinha (sombra)"
+},
+"sonatina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/sonatina (no derivation from sonata)"
+},
+"sopranino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/sopranino (no derivation from soprano)"
+},
+"sovaquinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/sovaquinho (no derivation from sovaco)"
+},
+"sovina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/sovina (no derivation from sova)"
+},
+"surdina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/surdina (no derivation from surda)"
+},
+"tabelinha": {
+"base": "tabela",
+"source": "Priberam, https://dicionario.priberam.org/tabelinha (tabela)"
+},
+"tabuinha": {
+"base": "tabua",
+"source": "Priberam, https://dicionario.priberam.org/tabuinha (tábua)"
+},
+"talhinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/talhinha (no derivation from talha)"
+},
+"tamanhinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/tamanhinho (no derivation from tamanho)"
+},
+"tamanquinha": {
+"base": "tamanca",
+"source": "Priberam, https://dicionario.priberam.org/tamanquinha (tamanca)"
+},
+"tapinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/tapinha (no derivation from tapa)"
+},
+"tardinha": {
+"base": "tarde",
+"source": "Priberam, https://dicionario.priberam.org/tardinha (tarde)"
+},
+"tasquinha": {
+"base": "tasca",
+"source": "Priberam, https://dicionario.priberam.org/tasquinha (tasca)"
+},
+"terrina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/terrina (no derivation from terra)"
+},
+"tetina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/tetina (no derivation from teta)"
+},
+"tigelinha": {
+"base": "tigela",
+"source": "Priberam, https://dicionario.priberam.org/tigelinha (tigela)"
+},
+"tiquinho": {
+"base": "tico",
+"source": "Priberam, https://dicionario.priberam.org/tiquinho (tico)"
+},
+"titina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/titina (no derivation from titã)"
+},
+"tocatina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/tocatina (no derivation from tocata)"
+},
+"todinho": {
+"base": "todo",
+"source": "Priberam, https://dicionario.priberam.org/todinho (todo)"
+},
+"tolinha": {
+"base": "tola",
+"source": "Priberam, https://dicionario.priberam.org/tolinha (tolo)"
+},
+"toninha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/toninha (no derivation from tona)"
+},
+"toninho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/toninho (no derivation from tono)"
+},
+"torrinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/torrinha (no derivation from torra)"
+},
+"trancinha": {
+"base": "tranca",
+"source": "Priberam, https://dicionario.priberam.org/trancinha (trança)"
+},
+"trapinho": {
+"base": "trapo",
+"source": "Priberam, https://dicionario.priberam.org/trapinho (trapo)"
+},
+"traquina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/traquina (no derivation from traça)"
+},
+"triquina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/triquina (no derivation from trica)"
+},
+"triquito": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/triquito (no derivation from tricô)"
+},
+"trombina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/trombina (no derivation from tromba)"
+},
+"turbina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/turbina (no derivation from turba)"
+},
+"urbanita": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/urbanita (no derivation from urbana)"
+},
+"urzelina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/urzelina (no derivation from urzela)"
+},
+"uterino": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/uterino (no derivation from útero)"
+},
+"vacina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/vacina (no derivation from vaca)"
+},
+"vagina": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/vagina (no derivation from vaga)"
+},
+"vaquinha": {
+"base": "vaca",
+"source": "Priberam, https://dicionario.priberam.org/vaquinha (vaca)"
+},
+"varinha": {
+"base": "vara",
+"source": "Priberam, https://dicionario.priberam.org/varinha (vara)"
+},
+"vassourinha": {
+"base": "vassoura",
+"source": "Priberam, https://dicionario.priberam.org/vassourinha (vassoura)"
+},
+"velhinha": {
+"base": "velha",
+"source": "Priberam, https://dicionario.priberam.org/velhinha (velho)"
+},
+"velhinho": {
+"base": "velho",
+"source": "Priberam, https://dicionario.priberam.org/velhinho (velho)"
+},
+"velinha": {
+"base": "vela",
+"source": "Priberam, https://dicionario.priberam.org/velinha (vela)"
+},
+"ventoinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/ventoinha (no derivation from vento)"
+},
+"verguinha": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/verguinha (no derivation from verga)"
+},
+"vermelhinha": {
+"base": "vermelha",
+"source": "Priberam, https://dicionario.priberam.org/vermelhinha (vermelho)"
+},
+"vermelhinho": {
+"base": "vermelho",
+"source": "Priberam, https://dicionario.priberam.org/vermelhinho (vermelho)"
+},
+"videirinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/videirinho (no derivation from videiro)"
+},
+"vidinha": {
+"base": "vida",
+"source": "Priberam, https://dicionario.priberam.org/vidinha (vida)"
+},
+"vidrinho": {
+"base": "vidro",
+"source": "Priberam, https://dicionario.priberam.org/vidrinho (vidro)"
+},
+"vilarinho": {
+"base": null,
+"source": "Priberam, https://dicionario.priberam.org/vilarinho (no derivation from vilar)"
+},
+"viuvinha": {
+"base": "viúva",
+"source": "Priberam, https://dicionario.priberam.org/viuvinha (viúva)"
+}
+}

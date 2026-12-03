@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import json
 import re
+from pathlib import Path
+from functools import lru_cache
 from dataclasses import dataclass, field
 from enum import Enum, auto
 from typing import Dict, List, Optional, Tuple, Any
@@ -177,6 +179,9 @@ class MorphologicalAnalysis:
 
     # Top-level lemma guess (populated for verbs and derivational words)
     lemma_guess: Optional[str] = None
+
+    # 0 for a word that is no diminutive, 2 for pequenininho (base + -in- + -inho), 3 for a triple
+    diminutive_depth: int = 0
 
     def segmentation_str(self) -> str:
         """Return a human-readable morpheme segmentation like: [des]-[faz]-[er]"""
@@ -467,8 +472,6 @@ SUFFIX_TABLE: List[Tuple[str, SuffixCategory]] = [
     ('inha', SuffixCategory.DIMINUTIVE),
     ('zito', SuffixCategory.DIMINUTIVE),
     ('zita', SuffixCategory.DIMINUTIVE),
-    ('ito', SuffixCategory.DIMINUTIVE),
-    ('ita', SuffixCategory.DIMINUTIVE),
 
     # Augmentative
     ('alhão', SuffixCategory.AUGMENTATIVE),
@@ -868,6 +871,75 @@ _LEMMA_CATS = frozenset({
     SuffixCategory.SCIENTIFIC, SuffixCategory.GENTILICO,
 })
 
+# -ito/-ita, -ico/-ica and -ino/-ina end many non-diminutives (bonito, apito, histórico,
+# latino), so they count only after a cited base word or a base that Priberam links to the
+# word (data/diminutives.json). -inho/-inha/-zinho/-zinha/-zito/-zita may also take a base
+# from the optional tugalex word list.
+_DIMINUTIVE_SUFFIXES = ('zinho', 'zinha', 'zito', 'zita', 'inho', 'inha', 'ito', 'ita', 'ico', 'ica',
+                        'ino', 'ina')
+_LEXICON_SUFFIXES = frozenset({'zinho', 'zinha', 'zito', 'zita', 'inho', 'inha'})
+
+# Base words from the examples in Ribeiro 1885, Grammatica portugueza, par. 237-238
+# (gato, moça, irmã, colher, nariz, pagem, marfim, som, jejum, pae, boi, ladrão, abano);
+# Said Ali 1966, Gramática elementar, "Diminutivos" (livro, mesa, flor, rei, café, jardim,
+# homem, irmão, vintém, lugar, ração, cão); Said Ali 1931, Grammatica historica,
+# "Nomes diminutivos" (mesa pequena, jardim pequeno).
+DIMINUTIVE_BASES = frozenset({
+    'gato', 'moça', 'irmã', 'colher', 'nariz', 'pagem', 'marfim', 'som', 'jejum', 'pai',
+    'boi', 'ladrão', 'abano', 'livro', 'mesa', 'flor', 'rei', 'café', 'jardim', 'homem',
+    'irmão', 'vintém', 'lugar', 'ração', 'cão', 'pequeno', 'pequena',
+})
+# What may stand under each suffix, innermost last. Sources:
+# - -inho + -zinho (menininhazinha) and -zinho + -zinho (pouquinhozinhozinho): Ribeiro & Silva
+#   2024, Veredas 28(2) e45495, p.19; the order -zinho + -inho "não foi observada".
+# - -inho + -olo (bolinholo): Ribeiro 1885, par. 238.
+# - -ino/-ina: Nunes 1945, Compêndio de gramática histórica, par. 61 (menino, tamanino,
+#   pequenino), and owner ruling (native pt-PT speaker).
+# - -in- + -inho (pequenininho) and -it- + -inho (pequenitinho): owner ruling (native pt-PT
+#   speaker); Marangoni Junior & Monteiro 2024 give piquinininho.
+_INNER = {'zinho': ('inho', 'zinho'), 'zinha': ('inha', 'zinha'),
+          'inho': ('in', 'it'), 'inha': ('in', 'it'),
+          'olo': ('inho',), 'ola': ('inha',)}
+# Base-final material per suffix. A suffix in -o takes a base in -o, a suffix in -a a base
+# in -a; 'e' fits both (bigode, bigodinho). The empty string is a base that ends in a
+# consonant or a stressed vowel, which -inho and -zinho follow directly (lugarinho, cafezinho).
+_DIRECT = ('zinho', 'zinha', 'zito', 'zita', 'inho', 'inha')
+
+
+def _base_endings(sfx: str) -> Tuple[str, ...]:
+    gender = 'o' if sfx[-1] == 'o' else 'a'
+    if sfx[0] == 'z':
+        return ('', gender, 'e')
+    return (gender, 'e', '') if sfx in _DIRECT else (gender,)
+
+
+@lru_cache(maxsize=None)
+def _verified_diminutives() -> Dict[str, Optional[str]]:
+    """Word -> base, from data/diminutives.json. None marks a word that Priberam does not
+    link to a base, such as carinho or galinha."""
+    path = Path(__file__).with_name('data') / 'diminutives.json'
+    return {w: e['base'] for w, e in json.loads(path.read_text(encoding='utf8')).items()}
+
+
+_FOLD = str.maketrans('áàâãéêíóôõúüç', 'aaaaeeiooouuc')
+
+
+@lru_cache(maxsize=None)
+def _bases_by_key() -> Dict[str, Tuple[str, ...]]:
+    """Accent-folded key -> base words. The optional `tugalex` word list (Portugal)
+    adds to DIMINUTIVE_BASES; without it only the cited list applies."""
+    words = set(DIMINUTIVE_BASES)
+    try:
+        from tugalex import TugaLexicon
+        # A short word is too often a chance match (apito is not apo + -ito).
+        words.update(w for w in TugaLexicon().get_wordlist("lbx") if len(w) >= 4)
+    except ImportError:
+        pass
+    index: Dict[str, List[str]] = {}
+    for w in sorted(words, key=lambda w: (w not in DIMINUTIVE_BASES, w)):
+        index.setdefault(w.translate(_FOLD), []).append(w)
+    return {k: tuple(v) for k, v in index.items()}
+
 _FUNCTION_WORDS = {
     "o": "DET", "a": "DET", "os": "DET", "as": "DET", "um": "DET", "uma": "DET",
     "de": "ADP", "do": "ADP", "da": "ADP", "em": "ADP", "no": "ADP", "na": "ADP",
@@ -1153,7 +1225,8 @@ class PortugueseMorphAnalyzer:
         whole_word = working
 
         # 3. Prefixes (stacking up to max)
-        if self.config.extract_prefixes:
+        # A listed diminutive base is a whole word: irmã is not ir- + mã.
+        if self.config.extract_prefixes and not self._find_diminutive(working):
             working = self._extract_prefixes(working, result)
 
         # Acordo Ortográfico Base XVI 2.º a: after a vowel-final prefix, r and s double
@@ -1171,9 +1244,14 @@ class PortugueseMorphAnalyzer:
         # 5+6. Longest match wins between suffix and verbal ending. A trusted tag
         # (VERB/AUX → verbal, NOUN/PROPN/ADJ/ADV → suffix) overrides length.
         suffix_found = False
+        diminutive = None
         verb_found = False
         if not irr_found:
-            sfx_match = self._find_suffix(working) if self.config.extract_suffixes else None
+            diminutive = self._find_diminutive(working) if self.config.extract_suffixes else None
+            if diminutive:
+                sfx_match = (diminutive[0], SuffixCategory.DIMINUTIVE)
+            else:
+                sfx_match = self._find_suffix(working) if self.config.extract_suffixes else None
             vrb_match = self._find_verbal(working) if self.config.extract_verbal else None
 
             sfx_len = len(sfx_match[0]) if sfx_match else 0
@@ -1254,9 +1332,18 @@ class PortugueseMorphAnalyzer:
         elif suffix_found and result.suffix:
             sfx_form = result.suffix[0]
             root = working[:-len(sfx_form)] if working.endswith(sfx_form) else working
+            inner_sfx = diminutive[2] if diminutive else ()
+            if inner_sfx:
+                # -olo drops the vowel of the -inho under it: livr-inh-olo
+                root = root[:-sum(len(i) for i in inner_sfx) + (1 if sfx_form in ('olo', 'ola') else 0)]
             result.morphemes.append(Morpheme(root, MorphemeType.ROOT, label='derivational_root'))
+            for inner in reversed(inner_sfx):
+                result.morphemes.append(Morpheme(inner, MorphemeType.SUFFIX, label=str(SuffixCategory.DIMINUTIVE)))
             result.morphemes.append(Morpheme(sfx_form, MorphemeType.SUFFIX, label=str(result.suffix[1])))
-            if result.suffix[1] in _LEMMA_CATS and root:
+            if diminutive:
+                result.lemma_guess = diminutive[1]
+                result.diminutive_depth = 1 + len(diminutive[2])
+            elif result.suffix[1] in _LEMMA_CATS and root:
                 result.lemma_guess = root
         else:
             result.morphemes.append(Morpheme(working, MorphemeType.ROOT, label='root'))
@@ -1402,6 +1489,73 @@ class PortugueseMorphAnalyzer:
             ending = entry[0]
             if word.endswith(ending) and len(word) - len(ending) >= self.config.min_root_length:
                 return entry
+        return None
+
+    @staticmethod
+    def _find_diminutive(word: str) -> Optional[Tuple[str, str, Tuple[str, ...]]]:
+        """Return (suffix, base, inner suffixes) when `word` is a base plus diminutive suffixes.
+
+        The base may drop its final vowel (gato, gatinho) and may lose an accent or a
+        cedilla (café, cafezinho; moça, mocita). The inner suffixes of a stack come
+        outermost first (pequen-in-inho gives ('in',)).
+        """
+        verified = _verified_diminutives()
+        if word in verified:
+            base = verified[word]
+            if base:
+                return next((sfx, base, ()) for sfx in _DIMINUTIVE_SUFFIXES if word.endswith(sfx))
+        lexicon = word not in verified
+        for sfx in _DIMINUTIVE_SUFFIXES + ('olo', 'ola'):
+            if word.endswith(sfx):
+                found = PortugueseMorphAnalyzer._resolve_diminutive(
+                    word[:-len(sfx)], sfx, lexicon and sfx in _LEXICON_SUFFIXES, sfx in ('olo', 'ola'))
+                if found:
+                    return sfx, found[0], found[1]
+        return None
+
+    @staticmethod
+    def _resolve_diminutive(stem: str, sfx: str, lexicon: bool, stacked_only: bool):
+        """Find the base under `stem` after outer suffix `sfx`; returns (base, inner suffixes).
+
+        A stack is tried before the single reading: pequenino is a base word too.
+        """
+        bases = _bases_by_key()
+        folded = stem.translate(_FOLD)
+        if stacked_only:
+            folded += sfx[-1]  # -olo follows -inho and drops its vowel: bolinh + olo
+        for inner in _INNER.get(sfx, ()):
+            if not folded.endswith(inner):
+                continue
+            rest = folded[:-len(inner)]
+            if inner in ('in', 'it'):
+                for vowel in _base_endings(sfx)[:1]:
+                    found = PortugueseMorphAnalyzer._base(bases, rest + vowel, lexicon)
+                    if found:
+                        return found, (inner,)
+            else:
+                found = PortugueseMorphAnalyzer._resolve_diminutive(rest, inner, lexicon, False)
+                if found:
+                    return found[0], (inner,) + found[1]
+        if stacked_only:
+            return None
+        if any(c in 'áéíóúâêô' for c in stem[-3:]) and sfx not in _DIRECT:
+            return None  # proparoxytone: político, música
+        for vowel in _base_endings(sfx):
+            found = PortugueseMorphAnalyzer._base(bases, folded + vowel, lexicon)
+            if found:
+                return found, ()
+        return None
+
+    @staticmethod
+    def _base(bases, key: str, lexicon: bool) -> Optional[str]:
+        """The cited base for `key`; any word of the tugalex list when `lexicon` is true."""
+        # c and g keep their sound before -i- as qu and gu (pouco, pouquinho; amigo, amiguinho)
+        keys = [key] + [key[:-3] + hard + key[-1] for soft, hard in (('qu', 'c'), ('gu', 'g'))
+                        if key[-3:-1] == soft]
+        for k in keys:
+            for word in bases.get(k, ()):
+                if lexicon or word in DIMINUTIVE_BASES:
+                    return word
         return None
 
     def _find_suffix(self, word: str) -> Optional[Tuple[str, SuffixCategory]]:
