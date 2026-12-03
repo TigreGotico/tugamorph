@@ -356,13 +356,6 @@
  ],
  "gold_pos": [
   {
-   "form": "lei",
-   "gold": "lei",
-   "predicted": "ler",
-   "upos": "PROPN",
-   "count": 68
-  },
-  {
    "form": "art.",
    "gold": "artigo",
    "predicted": "art.",
@@ -512,7 +505,7 @@
   {
    "form": "autor",
    "gold": "autor",
-   "predicted": "auter",
+   "predicted": "utor",
    "upos": "NOUN",
    "count": 18
   },
@@ -531,25 +524,11 @@
    "count": 17
   },
   {
-   "form": "pedido",
-   "gold": "pedido",
-   "predicted": "pedir",
-   "upos": "NOUN",
-   "count": 17
-  },
-  {
    "form": "público",
    "gold": "público",
    "predicted": "públ",
    "upos": "ADJ",
    "count": 17
-  },
-  {
-   "form": "família",
-   "gold": "família",
-   "predicted": "famíl",
-   "upos": "NOUN",
-   "count": 16
   },
   {
    "form": "foi",
@@ -576,13 +555,6 @@
    "form": "exercício",
    "gold": "exercício",
    "predicted": "ercício",
-   "upos": "NOUN",
-   "count": 15
-  },
-  {
-   "form": "valor",
-   "gold": "valor",
-   "predicted": "valer",
    "upos": "NOUN",
    "count": 15
   },
@@ -631,7 +603,7 @@
   {
    "form": "ações",
    "gold": "ação",
-   "predicted": "açõer",
+   "predicted": "ções",
    "upos": "NOUN",
    "count": 13
   },
@@ -652,7 +624,7 @@
   {
    "form": "pessoas",
    "gold": "pessoa",
-   "predicted": "pessoar",
+   "predicted": "pessoas",
    "upos": "NOUN",
    "count": 13
   },
@@ -694,15 +666,43 @@
   {
    "form": "informações",
    "gold": "informação",
-   "predicted": "informaçõer",
+   "predicted": "formações",
    "upos": "NOUN",
    "count": 12
   },
   {
    "form": "medidas",
    "gold": "medida",
-   "predicted": "medir",
+   "predicted": "medidas",
    "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "policial",
+   "gold": "policial",
+   "predicted": "ci",
+   "upos": "ADJ",
+   "count": 12
+  },
+  {
+   "form": "programas",
+   "gold": "programa",
+   "predicted": "programas",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "prática",
+   "gold": "prática",
+   "predicted": "prát",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "pública",
+   "gold": "público",
+   "predicted": "públ",
+   "upos": "ADJ",
    "count": 12
   }
  ]

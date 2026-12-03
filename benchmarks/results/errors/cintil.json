@@ -470,7 +470,7 @@
   {
    "form": "acções",
    "gold": "acção",
-   "predicted": "acçõer",
+   "predicted": "acções",
    "upos": "NOUN",
    "count": 53
   },
@@ -505,7 +505,7 @@
   {
    "form": "pessoas",
    "gold": "pessoa",
-   "predicted": "pessoar",
+   "predicted": "pessoas",
    "upos": "NOUN",
    "count": 51
   },
@@ -533,7 +533,7 @@
   {
    "form": "empresas",
    "gold": "empresa",
-   "predicted": "empresar",
+   "predicted": "empresas",
    "upos": "NOUN",
    "count": 46
   },
@@ -624,9 +624,16 @@
   {
    "form": "grandes",
    "gold": "grande",
-   "predicted": "grander",
+   "predicted": "grandes",
    "upos": "ADJ",
    "count": 37
+  },
+  {
+   "form": "dólares",
+   "gold": "dólar",
+   "predicted": "dólares",
+   "upos": "NOUN",
+   "count": 36
   },
   {
    "form": "questão",
@@ -645,7 +652,7 @@
   {
    "form": "resultados",
    "gold": "resultado",
-   "predicted": "resultar",
+   "predicted": "sultados",
    "upos": "NOUN",
    "count": 35
   },
@@ -697,13 +704,6 @@
    "predicted": "ços",
    "upos": "NOUN",
    "count": 32
-  },
-  {
-   "form": "dias",
-   "gold": "dia",
-   "predicted": "as",
-   "upos": "NOUN",
-   "count": 31
   }
  ]
 }

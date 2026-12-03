@@ -102,20 +102,6 @@
    "count": 13
   },
   {
-   "form": "história",
-   "gold": "história",
-   "predicted": "histó",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
-   "form": "maioria",
-   "gold": "maioria",
-   "predicted": "maio",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
    "form": "novos",
    "gold": "novo",
    "predicted": "novos",
@@ -352,6 +338,20 @@
    "predicted": "filmer",
    "upos": "NOUN",
    "count": 7
+  },
+  {
+   "form": "frança",
+   "gold": "frança",
+   "predicted": "fr",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "frente",
+   "gold": "frente",
+   "predicted": "fr",
+   "upos": "NOUN",
+   "count": 7
   }
  ],
  "gold_pos": [
@@ -365,7 +365,7 @@
   {
    "form": "pessoas",
    "gold": "pessoa",
-   "predicted": "pessoar",
+   "predicted": "pessoas",
    "upos": "NOUN",
    "count": 30
   },
@@ -419,13 +419,6 @@
    "count": 18
   },
   {
-   "form": "maior",
-   "gold": "maior",
-   "predicted": "maier",
-   "upos": "ADJ",
-   "count": 16
-  },
-  {
    "form": "nova",
    "gold": "novo",
    "predicted": "nova",
@@ -449,23 +442,9 @@
   {
    "form": "vezes",
    "gold": "vez",
-   "predicted": "vezer",
+   "predicted": "vezes",
    "upos": "NOUN",
    "count": 13
-  },
-  {
-   "form": "história",
-   "gold": "história",
-   "predicted": "histó",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
-   "form": "maioria",
-   "gold": "maioria",
-   "predicted": "maio",
-   "upos": "NOUN",
-   "count": 12
   },
   {
    "form": "novos",
@@ -482,13 +461,6 @@
    "count": 12
   },
   {
-   "form": "polícia",
-   "gold": "polícia",
-   "predicted": "políc",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
    "form": "exército",
    "gold": "exército",
    "predicted": "ército",
@@ -498,7 +470,7 @@
   {
    "form": "grandes",
    "gold": "grande",
-   "predicted": "grander",
+   "predicted": "grandes",
    "upos": "ADJ",
    "count": 11
   },
@@ -526,7 +498,7 @@
   {
    "form": "últimos",
    "gold": "último",
-   "predicted": "últir",
+   "predicted": "últimos",
    "upos": "ADJ",
    "count": 10
   },
@@ -547,7 +519,7 @@
   {
    "form": "estados",
    "gold": "estado",
-   "predicted": "estar",
+   "predicted": "estados",
    "upos": "NOUN",
    "count": 9
   },
@@ -568,7 +540,7 @@
   {
    "form": "meses",
    "gold": "mês",
-   "predicted": "meser",
+   "predicted": "meses",
    "upos": "NOUN",
    "count": 9
   },
@@ -596,7 +568,7 @@
   {
    "form": "ações",
    "gold": "ação",
-   "predicted": "açõer",
+   "predicted": "ções",
    "upos": "NOUN",
    "count": 8
   },
@@ -645,7 +617,7 @@
   {
    "form": "terras",
    "gold": "terra",
-   "predicted": "terrar",
+   "predicted": "terras",
    "upos": "NOUN",
    "count": 8
   },
@@ -659,7 +631,7 @@
   {
    "form": "austrália",
    "gold": "austrália",
-   "predicted": "ustrál",
+   "predicted": "ustrália",
    "upos": "PROPN",
    "count": 7
   },
@@ -687,7 +659,7 @@
   {
    "form": "empresas",
    "gold": "empresa",
-   "predicted": "empresar",
+   "predicted": "empresas",
    "upos": "NOUN",
    "count": 7
   },
@@ -701,7 +673,35 @@
   {
    "form": "filmes",
    "gold": "filme",
-   "predicted": "filmer",
+   "predicted": "filmes",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "frança",
+   "gold": "frança",
+   "predicted": "fr",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "frente",
+   "gold": "frente",
+   "predicted": "fr",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "inverno",
+   "gold": "inverno",
+   "predicted": "verno",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "investidores",
+   "gold": "investidor",
+   "predicted": "vestidores",
    "upos": "NOUN",
    "count": 7
   }

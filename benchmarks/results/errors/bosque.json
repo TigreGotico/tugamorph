@@ -407,7 +407,7 @@
   {
    "form": "pessoas",
    "gold": "pessoa",
-   "predicted": "pessoar",
+   "predicted": "pessoas",
    "upos": "NOUN",
    "count": 20
   },
@@ -463,21 +463,14 @@
   {
    "form": "vezes",
    "gold": "vez",
-   "predicted": "vezer",
+   "predicted": "vezes",
    "upos": "NOUN",
    "count": 15
   },
   {
-   "form": "polícia",
-   "gold": "polícia",
-   "predicted": "políc",
-   "upos": "NOUN",
-   "count": 14
-  },
-  {
    "form": "coisas",
    "gold": "coisa",
-   "predicted": "coisar",
+   "predicted": "isas",
    "upos": "NOUN",
    "count": 13
   },
@@ -505,7 +498,7 @@
   {
    "form": "situações",
    "gold": "situação",
-   "predicted": "situaçõer",
+   "predicted": "situações",
    "upos": "NOUN",
    "count": 13
   },
@@ -528,13 +521,6 @@
    "gold": "dever",
    "predicted": "deve",
    "upos": "VERB",
-   "count": 12
-  },
-  {
-   "form": "estados",
-   "gold": "estados",
-   "predicted": "estar",
-   "upos": "PROPN",
    "count": 12
   },
   {
@@ -596,7 +582,7 @@
   {
    "form": "empresas",
    "gold": "empresa",
-   "predicted": "empresar",
+   "predicted": "empresas",
    "upos": "NOUN",
    "count": 11
   },
@@ -610,14 +596,7 @@
   {
    "form": "grandes",
    "gold": "grande",
-   "predicted": "grander",
-   "upos": "ADJ",
-   "count": 11
-  },
-  {
-   "form": "melhor",
-   "gold": "melhor",
-   "predicted": "melher",
+   "predicted": "grandes",
    "upos": "ADJ",
    "count": 11
   },
@@ -631,7 +610,7 @@
   {
    "form": "meses",
    "gold": "mês",
-   "predicted": "meser",
+   "predicted": "meses",
    "upos": "NOUN",
    "count": 11
   },
@@ -645,7 +624,7 @@
   {
    "form": "problemas",
    "gold": "problema",
-   "predicted": "problemar",
+   "predicted": "problemas",
    "upos": "NOUN",
    "count": 11
   },
@@ -704,6 +683,27 @@
    "predicted": "públ",
    "upos": "NOUN",
    "count": 10
+  },
+  {
+   "form": "público",
+   "gold": "público",
+   "predicted": "públ",
+   "upos": "PROPN",
+   "count": 10
+  },
+  {
+   "form": "relação",
+   "gold": "relação",
+   "predicted": "la",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "final",
+   "gold": "final",
+   "predicted": "fin",
+   "upos": "NOUN",
+   "count": 9
   }
  ]
 }

@@ -398,13 +398,6 @@
    "count": 19
   },
   {
-   "form": "homem",
-   "gold": "homem",
-   "predicted": "homer",
-   "upos": "NOUN",
-   "count": 19
-  },
-  {
    "form": "foi",
    "gold": "ser",
    "predicted": "ser/ir",
@@ -431,20 +424,6 @@
    "predicted": "tinha",
    "upos": "VERB",
    "count": 14
-  },
-  {
-   "form": "soares",
-   "gold": "soares",
-   "predicted": "soar",
-   "upos": "PROPN",
-   "count": 12
-  },
-  {
-   "form": "ideia",
-   "gold": "ideia",
-   "predicted": "id",
-   "upos": "NOUN",
-   "count": 11
   },
   {
    "form": "olhos",
@@ -484,7 +463,7 @@
   {
    "form": "meses",
    "gold": "mês",
-   "predicted": "meser",
+   "predicted": "meses",
    "upos": "NOUN",
    "count": 9
   },
@@ -494,13 +473,6 @@
    "predicted": "nova",
    "upos": "ADJ",
    "count": 9
-  },
-  {
-   "form": "melhor",
-   "gold": "melhor",
-   "predicted": "melher",
-   "upos": "ADJ",
-   "count": 8
   },
   {
    "form": "muita",
@@ -545,13 +517,6 @@
    "count": 7
   },
   {
-   "form": "marido",
-   "gold": "marido",
-   "predicted": "mar",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
    "form": "mesma",
    "gold": "mesmo",
    "predicted": "mesma",
@@ -568,7 +533,7 @@
   {
    "form": "pessoas",
    "gold": "pessoa",
-   "predicted": "pessoar",
+   "predicted": "pessoas",
    "upos": "NOUN",
    "count": 7
   },
@@ -603,7 +568,7 @@
   {
    "form": "grandes",
    "gold": "grande",
-   "predicted": "grander",
+   "predicted": "grandes",
    "upos": "ADJ",
    "count": 6
   },
@@ -622,13 +587,6 @@
    "count": 6
   },
   {
-   "form": "lopes",
-   "gold": "lopes",
-   "predicted": "loper",
-   "upos": "PROPN",
-   "count": 6
-  },
-  {
    "form": "loucura",
    "gold": "loucura",
    "predicted": "louc",
@@ -639,13 +597,6 @@
    "form": "lugar",
    "gold": "lugar",
    "predicted": "lug",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
-   "form": "ordem",
-   "gold": "ordem",
-   "predicted": "order",
    "upos": "NOUN",
    "count": 6
   },
@@ -664,13 +615,6 @@
    "count": 6
   },
   {
-   "form": "terror",
-   "gold": "terror",
-   "predicted": "terrer",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
    "form": "verdade",
    "gold": "verdade",
    "predicted": "ver",
@@ -680,7 +624,7 @@
   {
    "form": "vereadores",
    "gold": "vereador",
-   "predicted": "vereadorer",
+   "predicted": "vereadores",
    "upos": "NOUN",
    "count": 6
   },
@@ -699,11 +643,67 @@
    "count": 5
   },
   {
-   "form": "canjicas",
-   "gold": "canjicas",
-   "predicted": "canjicar",
-   "upos": "PROPN",
+   "form": "cousas",
+   "gold": "cousa",
+   "predicted": "usas",
+   "upos": "NOUN",
    "count": 5
+  },
+  {
+   "form": "indignação",
+   "gold": "indignação",
+   "predicted": "gna",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "janelas",
+   "gold": "janela",
+   "predicted": "janelas",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "perfeitamente",
+   "gold": "perfeitamente",
+   "predicted": "feita",
+   "upos": "ADV",
+   "count": 5
+  },
+  {
+   "form": "preciso",
+   "gold": "preciso",
+   "predicted": "ciso",
+   "upos": "ADJ",
+   "count": 5
+  },
+  {
+   "form": "primeiro",
+   "gold": "primeiro",
+   "predicted": "prim",
+   "upos": "ADJ",
+   "count": 5
+  },
+  {
+   "form": "rebelião",
+   "gold": "rebelião",
+   "predicted": "beli",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "vereador",
+   "gold": "vereador",
+   "predicted": "verea",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "atos",
+   "gold": "ato",
+   "predicted": "tos",
+   "upos": "NOUN",
+   "count": 4
   }
  ]
 }

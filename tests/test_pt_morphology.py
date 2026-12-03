@@ -370,7 +370,7 @@ class TestVerbalParadigm(unittest.TestCase):
 
     # Condicional
     def test_conditional_1sg(self):
-        self._assert_verbal("cantaria", "conditional", person=1, number="sg")
+        self._assert_verbal("falaria", "conditional", person=1, number="sg")  # cantaria is a listed noun
 
     def test_conditional_3pl(self):
         self._assert_verbal("cantariam", "conditional", person=3, number="pl")

@@ -256,13 +256,6 @@
    "count": 12
   },
   {
-   "form": "história",
-   "gold": "história",
-   "predicted": "histó",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
    "form": "público",
    "gold": "público",
    "predicted": "públ",
@@ -352,6 +345,13 @@
    "predicted": "hav",
    "upos": "VERB",
    "count": 10
+  },
+  {
+   "form": "início",
+   "gold": "início",
+   "predicted": "ício",
+   "upos": "NOUN",
+   "count": 10
   }
  ],
  "gold_pos": [
@@ -386,7 +386,7 @@
   {
    "form": "pessoas",
    "gold": "pessoa",
-   "predicted": "pessoar",
+   "predicted": "pessoas",
    "upos": "NOUN",
    "count": 32
   },
@@ -421,16 +421,9 @@
   {
    "form": "empresas",
    "gold": "empresa",
-   "predicted": "empresar",
+   "predicted": "empresas",
    "upos": "NOUN",
    "count": 24
-  },
-  {
-   "form": "maior",
-   "gold": "maior",
-   "predicted": "maier",
-   "upos": "ADJ",
-   "count": 23
   },
   {
    "form": "afirma",
@@ -491,7 +484,7 @@
   {
    "form": "últimos",
    "gold": "último",
-   "predicted": "últir",
+   "predicted": "últimos",
    "upos": "ADJ",
    "count": 17
   },
@@ -519,7 +512,7 @@
   {
    "form": "meses",
    "gold": "mês",
-   "predicted": "meser",
+   "predicted": "meses",
    "upos": "NOUN",
    "count": 15
   },
@@ -538,23 +531,16 @@
    "count": 14
   },
   {
-   "form": "melhor",
-   "gold": "melhor",
-   "predicted": "melher",
-   "upos": "ADJ",
-   "count": 14
-  },
-  {
    "form": "milhões",
    "gold": "milhão",
-   "predicted": "milhõer",
+   "predicted": "milhões",
    "upos": "NOUN",
    "count": 14
   },
   {
    "form": "problemas",
    "gold": "problema",
-   "predicted": "problemar",
+   "predicted": "problemas",
    "upos": "NOUN",
    "count": 14
   },
@@ -575,14 +561,7 @@
   {
    "form": "países",
    "gold": "país",
-   "predicted": "paíser",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
-   "form": "polícia",
-   "gold": "polícia",
-   "predicted": "políc",
+   "predicted": "países",
    "upos": "NOUN",
    "count": 13
   },
@@ -596,15 +575,8 @@
   {
    "form": "grandes",
    "gold": "grande",
-   "predicted": "grander",
+   "predicted": "grandes",
    "upos": "ADJ",
-   "count": 12
-  },
-  {
-   "form": "história",
-   "gold": "história",
-   "predicted": "histó",
-   "upos": "NOUN",
    "count": 12
   },
   {
@@ -699,11 +671,39 @@
    "count": 10
   },
   {
-   "form": "lei",
-   "gold": "lei",
-   "predicted": "ler",
+   "form": "lo",
+   "gold": "lo",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 10
+  },
+  {
+   "form": "negócios",
+   "gold": "negócio",
+   "predicted": "negócios",
    "upos": "NOUN",
    "count": 10
+  },
+  {
+   "form": "seleção",
+   "gold": "seleção",
+   "predicted": "sele",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "sendo",
+   "gold": "ser",
+   "predicted": "sendo",
+   "upos": "AUX",
+   "count": 10
+  },
+  {
+   "form": "agosto",
+   "gold": "agosto",
+   "predicted": "gosto",
+   "upos": "NOUN",
+   "count": 9
   }
  ]
 }

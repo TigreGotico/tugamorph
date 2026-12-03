@@ -347,10 +347,10 @@
    "count": 8
   },
   {
-   "form": "história",
-   "gold": "história",
-   "predicted": "histó",
-   "upos": "NOUN",
+   "form": "importante",
+   "gold": "importante",
+   "predicted": "port",
+   "upos": "ADJ",
    "count": 8
   }
  ],
@@ -363,16 +363,9 @@
    "count": 150
   },
   {
-   "form": "flor",
-   "gold": "flor",
-   "predicted": "fler",
-   "upos": "NOUN",
-   "count": 53
-  },
-  {
    "form": "estrelas",
    "gold": "estrela",
-   "predicted": "estrelar",
+   "predicted": "estrelas",
    "upos": "NOUN",
    "count": 39
   },
@@ -398,13 +391,6 @@
    "count": 32
   },
   {
-   "form": "rei",
-   "gold": "rei",
-   "predicted": "er",
-   "upos": "NOUN",
-   "count": 32
-  },
-  {
    "form": "foi",
    "gold": "ser",
    "predicted": "ser/ir",
@@ -414,7 +400,7 @@
   {
    "form": "grandes",
    "gold": "grande",
-   "predicted": "grander",
+   "predicted": "grandes",
    "upos": "ADJ",
    "count": 24
   },
@@ -428,14 +414,14 @@
   {
    "form": "milhões",
    "gold": "milhão",
-   "predicted": "milhõer",
+   "predicted": "milhões",
    "upos": "NOUN",
    "count": 20
   },
   {
    "form": "pessoas",
    "gold": "pessoa",
-   "predicted": "pessoar",
+   "predicted": "pessoas",
    "upos": "NOUN",
    "count": 20
   },
@@ -466,13 +452,6 @@
    "predicted": "enho",
    "upos": "NOUN",
    "count": 18
-  },
-  {
-   "form": "homem",
-   "gold": "homem",
-   "predicted": "homer",
-   "upos": "NOUN",
-   "count": 16
   },
   {
    "form": "amigo",
@@ -533,7 +512,7 @@
   {
    "form": "flores",
    "gold": "flor",
-   "predicted": "florer",
+   "predicted": "flores",
    "upos": "NOUN",
    "count": 12
   },
@@ -554,14 +533,14 @@
   {
    "form": "vezes",
    "gold": "vez",
-   "predicted": "vezer",
+   "predicted": "vezes",
    "upos": "NOUN",
    "count": 12
   },
   {
    "form": "vulcões",
    "gold": "vulcão",
-   "predicted": "vulcõer",
+   "predicted": "vulcões",
    "upos": "NOUN",
    "count": 12
   },
@@ -629,13 +608,6 @@
    "count": 9
   },
   {
-   "form": "idéia",
-   "gold": "idéia",
-   "predicted": "idé",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
    "form": "primeiro",
    "gold": "primeiro",
    "predicted": "prim",
@@ -666,7 +638,7 @@
   {
    "form": "coisas",
    "gold": "coisa",
-   "predicted": "coisar",
+   "predicted": "isas",
    "upos": "NOUN",
    "count": 8
   },
@@ -680,14 +652,7 @@
   {
    "form": "guarda-chaves",
    "gold": "guarda-chaves",
-   "predicted": "chaver",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "história",
-   "gold": "história",
-   "predicted": "histó",
+   "predicted": "chaves",
    "upos": "NOUN",
    "count": 8
   },
@@ -703,6 +668,41 @@
    "gold": "inteiramente",
    "predicted": "teira",
    "upos": "ADV",
+   "count": 8
+  },
+  {
+   "form": "la",
+   "gold": "lo",
+   "predicted": "la",
+   "upos": "PRON",
+   "count": 8
+  },
+  {
+   "form": "lampiões",
+   "gold": "lampião",
+   "predicted": "lampiões",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "negócios",
+   "gold": "negócio",
+   "predicted": "negócios",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "pergunta",
+   "gold": "pergunta",
+   "predicted": "gunta",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "pôr-do-sol",
+   "gold": "pôr-do-sol",
+   "predicted": "sol",
+   "upos": "NOUN",
    "count": 8
   }
  ]

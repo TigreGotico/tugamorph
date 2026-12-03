@@ -931,7 +931,37 @@ def _function_words() -> Dict[str, List[List[str]]]:
     return json.loads(path.read_text(encoding='utf8'))['words']
 
 
+# Finite endings that plural nouns (animais, papéis) and -aria nouns (padaria) share. -as and -es
+# stay out: they end the 2nd person singular of common verbs (sabes, falas) as often as a plural.
+_NOUN_LIKE_ENDINGS = frozenset({'is', 'ais', 'eis', 'aria', 'eria', 'iria', 'ria'})
+_PLURAL_TO_SINGULAR = (('ais', 'al'), ('éis', 'el'), ('eis', 'el'), ('óis', 'ol'), ('is', 'il'), ('s', ''))
+
+
+def _reads_as_noun(word: str, ending: str) -> bool:
+    """True when an untagged `word` with a noun-like verbal `ending` is a noun: its singular
+    (or the word itself, for -aria) is a listed word. Without the list the ending decides."""
+    if ending not in _NOUN_LIKE_ENDINGS:
+        return False
+    listed = _lexicon_words()
+    if listed is None:
+        return True
+    if ending.endswith('ria'):
+        return word in listed
+    return any(word.endswith(plural) and word[:-len(plural)] + singular in listed
+               for plural, singular in _PLURAL_TO_SINGULAR)
+
+
 _FOLD = str.maketrans('áàâãéêíóôõúüç', 'aaaaeeiooouuc')
+
+
+@lru_cache(maxsize=None)
+def _lexicon_words() -> Optional[frozenset]:
+    """The tugalex word list (Portugal), or None when the optional `tugalex` is not installed."""
+    try:
+        from tugalex import TugaLexicon
+    except ImportError:
+        return None
+    return frozenset(TugaLexicon().get_wordlist("lbx"))
 
 
 @lru_cache(maxsize=None)
@@ -939,12 +969,8 @@ def _bases_by_key() -> Dict[str, Tuple[str, ...]]:
     """Accent-folded key -> base words. The optional `tugalex` word list (Portugal)
     adds to DIMINUTIVE_BASES; without it only the cited list applies."""
     words = set(DIMINUTIVE_BASES)
-    try:
-        from tugalex import TugaLexicon
-        # A short word is too often a chance match (apito is not apo + -ito).
-        words.update(w for w in TugaLexicon().get_wordlist("lbx") if len(w) >= 4)
-    except ImportError:
-        pass
+    # A short word is too often a chance match (apito is not apo + -ito).
+    words.update(w for w in _lexicon_words() or () if len(w) >= 4)
     index: Dict[str, List[str]] = {}
     for w in sorted(words, key=lambda w: (w not in DIMINUTIVE_BASES, w)):
         index.setdefault(w.translate(_FOLD), []).append(w)
@@ -1277,10 +1303,15 @@ class PortugueseMorphAnalyzer:
                 sfx_match = self._find_suffix(working) if self.config.extract_suffixes else None
             vrb_match = self._find_verbal(working) if self.config.extract_verbal else None
 
+            tag_decides = pos_trusted and self.config.pos_disambiguate
+            # A noun, adjective or adverb tag, or a noun-like ending on a listed noun, is no evidence of a verb.
+            if vrb_match and ((tag_decides and pos_tag in _NOMINAL_POS)
+                              or (not pos_trusted and _reads_as_noun(working, vrb_match[0]))):
+                vrb_match = None
+
             sfx_len = len(sfx_match[0]) if sfx_match else 0
             vrb_len = len(vrb_match[0]) if vrb_match else 0
 
-            tag_decides = pos_trusted and self.config.pos_disambiguate
             pos_prefers_verbal = tag_decides and pos_tag in _VERBAL_POS
             pos_prefers_nominal = tag_decides and pos_tag in _NOMINAL_POS
 

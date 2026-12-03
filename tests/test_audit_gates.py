@@ -50,9 +50,10 @@ def test_ia_nouns_get_no_verb_lemma(word, tag):
 
 
 @pytest.mark.parametrize("word", [
-    pytest.param(w, marks=pytest.mark.xfail(
-        strict=True, reason="TigreGotico/tugamorph#15"))
-    for w in ("casas", "animais", "papéis", "padaria", "livraria")])
+    pytest.param("casas", marks=pytest.mark.xfail(
+        strict=True, reason="TigreGotico/tugamorph#15: casar is a listed verb, and a noun-like "
+                            "-as drops sabes, falas and deves on PPrincipe")),
+    "animais", "papéis", "padaria", "livraria"])
 def test_noun_has_no_verbal_reading(word):
     r = A.analyze(word)
     assert r.verbal is None or r.verbal.tense_mood == "none"

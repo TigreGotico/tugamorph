@@ -114,13 +114,13 @@
   },
   "no_pos": {
    "tokens": 10099,
-   "all": 75.56,
+   "all": 75.71,
    "content_tokens": 4514,
-   "content": 53.3,
+   "content": 53.63,
    "by_upos": {
     "NOUN": {
      "tokens": 1723,
-     "accuracy": 32.56
+     "accuracy": 33.43
     },
     "VERB": {
      "tokens": 1109,
@@ -174,7 +174,7 @@
     },
     "NOUN": {
      "tokens": 1723,
-     "wrong": 1162
+     "wrong": 1147
     },
     "NUM": {
      "tokens": 95,
@@ -212,13 +212,13 @@
   },
   "gold_pos": {
    "tokens": 10099,
-   "all": 78.62,
+   "all": 80.23,
    "content_tokens": 4514,
-   "content": 54.92,
+   "content": 58.51,
    "by_upos": {
     "NOUN": {
      "tokens": 1723,
-     "accuracy": 32.04
+     "accuracy": 38.19
     },
     "VERB": {
      "tokens": 1109,
@@ -226,11 +226,11 @@
     },
     "ADJ": {
      "tokens": 543,
-     "accuracy": 19.15
+     "accuracy": 22.65
     },
     "ADV": {
      "tokens": 502,
-     "accuracy": 91.43
+     "accuracy": 91.63
     },
     "AUX": {
      "tokens": 249,
@@ -238,13 +238,13 @@
     },
     "PROPN": {
      "tokens": 388,
-     "accuracy": 66.75
+     "accuracy": 76.03
     }
    },
    "by_gold_upos": {
     "ADJ": {
      "tokens": 543,
-     "wrong": 439
+     "wrong": 420
     },
     "ADP": {
      "tokens": 1189,
@@ -252,7 +252,7 @@
     },
     "ADV": {
      "tokens": 502,
-     "wrong": 43
+     "wrong": 42
     },
     "AUX": {
      "tokens": 249,
@@ -272,7 +272,7 @@
     },
     "NOUN": {
      "tokens": 1723,
-     "wrong": 1171
+     "wrong": 1065
     },
     "NUM": {
      "tokens": 95,
@@ -284,7 +284,7 @@
     },
     "PROPN": {
      "tokens": 388,
-     "wrong": 129
+     "wrong": 93
     },
     "PUNCT": {
      "tokens": 1502,
@@ -379,15 +379,15 @@
  "coverage": {
   "content_tokens": 4514,
   "lemma_equals_form": {
-   "no_pos": 42.84,
-   "gold_pos": 42.62
+   "no_pos": 43.58,
+   "gold_pos": 51.75
   },
-  "no_analysis": 28.47,
+  "no_analysis": 29.2,
   "verbal_reading_of_non_verbs": {
    "no_pos": {
     "NOUN": {
      "tokens": 1723,
-     "share": 23.85
+     "share": 22.4
     },
     "PROPN": {
      "tokens": 388,
@@ -395,7 +395,7 @@
     },
     "ADJ": {
      "tokens": 543,
-     "share": 26.89
+     "share": 25.41
     },
     "ADV": {
      "tokens": 502,
@@ -405,19 +405,19 @@
    "gold_pos": {
     "NOUN": {
      "tokens": 1723,
-     "share": 21.76
+     "share": 0.06
     },
     "PROPN": {
      "tokens": 388,
-     "share": 9.79
+     "share": 0.0
     },
     "ADJ": {
      "tokens": 543,
-     "share": 18.97
+     "share": 0.18
     },
     "ADV": {
      "tokens": 502,
-     "share": 0.4
+     "share": 0.0
     }
    }
   },
