@@ -182,6 +182,8 @@ class MorphologicalAnalysis:
 
     # 0 for a word that is no diminutive, 2 for pequenininho (base + -in- + -inho), 3 for a triple
     diminutive_depth: int = 0
+    # The word a diminutive derives from (cafezinho -> "café"), None for any other word
+    base: Optional[str] = None
 
     def segmentation_str(self) -> str:
         """Return a human-readable morpheme segmentation like: [des]-[faz]-[er]"""
@@ -1395,7 +1397,7 @@ class PortugueseMorphAnalyzer:
                 result.morphemes.append(Morpheme(inner, MorphemeType.SUFFIX, label=str(SuffixCategory.DIMINUTIVE)))
             result.morphemes.append(Morpheme(sfx_form, MorphemeType.SUFFIX, label=str(result.suffix[1])))
             if diminutive:
-                result.lemma_guess = diminutive[1]
+                result.lemma_guess = result.base = diminutive[1]
                 result.diminutive_depth = 1 + len(diminutive[2])
             elif result.suffix[1] in _LEMMA_CATS and root:
                 result.lemma_guess = root
