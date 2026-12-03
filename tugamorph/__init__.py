@@ -563,7 +563,7 @@ _OTHER_INFINITIVES = frozenset({
 # A Portuguese word does not begin with these consonant pairs ("lm" in
 # "realmente" is the end of "real", not a root).
 _VALID_ONSET = re.compile(r'[^aeiouáàâãéêíóôõú]{2}')
-_ONSET_PAIRS = re.compile(r'[pbtdcgfv][lr]|ch|lh|nh|qu|gu|[sxk][tpcmn]|ps|pn|gn|mn|tm|tl')
+_ONSET_PAIRS = re.compile(r'[pbtdcgfv][lr]|ch|lh|nh|qu|gu|[sxk][tpcmn]|ps|pn|gn|mn|tm|tl|rr|ss')
 
 _IRREGULAR_FUTURE_STEMS = {'ter': 'ter', 'ser': 'ser', 'pôr': 'por', 'vir': 'vir'}
 _FUTURE_ENDINGS = (('ei', 1, 'sg'), ('ás', 2, 'sg'), ('á', 3, 'sg'),

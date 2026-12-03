@@ -106,3 +106,12 @@ def test_lookalike_words_get_no_verb_lemma(word):
 
 def test_via_stays_ver():
     assert A.analyze("via").lemma_guess == "ver"
+
+
+def test_prefix_before_doubled_rr_ss_is_kept():
+    # Under the 1990 Agreement, r/s after a vowel-final prefix doubles (antissocial, ultrassom).
+    from tugamorph import PortugueseMorphAnalyzer
+    a = PortugueseMorphAnalyzer()
+    assert a.analyze('antissocial').segmentation_str().startswith('[anti]-[ssoci]')
+    assert a.analyze('ultrassom').segmentation_str().startswith('[ultra]-')
+    assert a.analyze('contrarregra').segmentation_str().startswith('[contra]-')
