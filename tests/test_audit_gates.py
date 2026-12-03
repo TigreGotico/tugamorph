@@ -1,0 +1,53 @@
+"""Strict-xfail gates for known lemma and segmentation defects."""
+import pytest
+
+from tugamorph import PortugueseMorphAnalyzer
+
+A = PortugueseMorphAnalyzer()
+
+
+def _gate(issue, cases):
+    return pytest.mark.parametrize(
+        "word,lemma",
+        [pytest.param(w, l, marks=pytest.mark.xfail(
+            strict=True, reason=f"TigreGotico/tugamorph#{issue}")) for w, l in cases],
+    )
+
+
+@_gate(13, [("dá-lo-ei", "dar"), ("fá-lo-ia", "fazer"), ("vê-lo", "ver"),
+            ("dá-mo", "dar"), ("encontramo-nos", "encontrar")])
+def test_clitic_host_lemma(word, lemma):
+    assert A.analyze(word).lemma_guess == lemma
+
+
+@_gate(14, [("vendia", "vender"), ("partia", "partir"), ("terei", "ter"),
+            ("teria", "ter"), ("porei", "pôr"), ("seria", "ser")])
+def test_imperfect_future_conditional_lemma(word, lemma):
+    assert A.analyze(word).lemma_guess == lemma
+
+
+@pytest.mark.parametrize("word", [
+    pytest.param(w, marks=pytest.mark.xfail(
+        strict=True, reason="TigreGotico/tugamorph#15"))
+    for w in ("casas", "animais", "papéis", "padaria", "livraria")])
+def test_noun_has_no_verbal_reading(word):
+    r = A.analyze(word)
+    assert r.verbal is None or r.verbal.tense_mood == "none"
+
+
+@pytest.mark.xfail(strict=True, reason="TigreGotico/tugamorph#16")
+def test_realmente_has_no_re_prefix():
+    r = A.analyze("realmente")
+    assert not r.prefixes
+    assert "[re]" not in r.segmentation_str()
+
+
+@_gate(16, [("prever", "prever"), ("supor", "supor"), ("vir", "vir")])
+def test_own_infinitive_lemma(word, lemma):
+    assert A.analyze(word).lemma_guess == lemma
+
+
+@_gate(17, [("vinha", "vir"), ("vindo", "vir"), ("virei", "vir"),
+            ("virá", "vir"), ("viria", "vir")])
+def test_vir_forms_lemma(word, lemma):
+    assert A.analyze(word).lemma_guess == lemma
