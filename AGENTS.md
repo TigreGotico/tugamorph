@@ -26,6 +26,7 @@ None configured.
 ## Layout
 
 - `tugamorph/__init__.py` — the entire package in one module (~1740 lines): enums (`MorphemeType`, `PrefixCategory`, `SuffixCategory`, `StressPattern`, `CliticPosition`), dataclasses (`Morpheme`, `CliticInfo`, `VerbalAnalysis`, `PhonologicalFeatures`, `MorphologicalAnalysis`, `AnalysisConfig`), the lexical data tables (`PREFIX_TABLE`, `SUFFIX_TABLE`, `IRREGULAR_STEMS`, irregular whole-word table, clitic table), and the `PortugueseMorphAnalyzer` orchestrator.
+- `benchmarks/` — UD treebank benchmark (`python -m benchmarks.run`, then `python -m benchmarks.report`); results in `benchmarks/results/`, page `docs/benchmarks.md`.
 - `tugamorph/version.py` — semver block managed by gh-automations.
 - `tests/test_pt_morphology.py` — single unittest module.
 - `setup.py` — packaging.

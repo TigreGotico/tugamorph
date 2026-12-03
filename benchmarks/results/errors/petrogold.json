@@ -1,0 +1,709 @@
+{
+ "dataset": "petrogold",
+ "release": "r2.19",
+ "note": "Forms and lemmas only, most frequent first.",
+ "no_pos": [
+  {
+   "form": "a",
+   "gold": "o",
+   "predicted": "a",
+   "upos": "DET",
+   "count": 1586
+  },
+  {
+   "form": "os",
+   "gold": "o",
+   "predicted": "os",
+   "upos": "DET",
+   "count": 534
+  },
+  {
+   "form": "as",
+   "gold": "o",
+   "predicted": "as",
+   "upos": "DET",
+   "count": 296
+  },
+  {
+   "form": "fluido",
+   "gold": "fluido",
+   "predicted": "fluir",
+   "upos": "NOUN",
+   "count": 274
+  },
+  {
+   "form": "fluidos",
+   "gold": "fluido",
+   "predicted": "fluir",
+   "upos": "NOUN",
+   "count": 205
+  },
+  {
+   "form": "uma",
+   "gold": "um",
+   "predicted": "uma",
+   "upos": "DET",
+   "count": 163
+  },
+  {
+   "form": "foi",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 141
+  },
+  {
+   "form": "perfuração",
+   "gold": "perfuração",
+   "predicted": "fura",
+   "upos": "NOUN",
+   "count": 125
+  },
+  {
+   "form": "concentração",
+   "gold": "concentração",
+   "predicted": "centra",
+   "upos": "NOUN",
+   "count": 92
+  },
+  {
+   "form": "figura",
+   "gold": "figura",
+   "predicted": "fig",
+   "upos": "NOUN",
+   "count": 88
+  },
+  {
+   "form": "formação",
+   "gold": "formação",
+   "predicted": "forma",
+   "upos": "NOUN",
+   "count": 88
+  },
+  {
+   "form": "como",
+   "gold": "como",
+   "predicted": "mo",
+   "upos": "ADP",
+   "count": 83
+  },
+  {
+   "form": "invasão",
+   "gold": "invasão",
+   "predicted": "va",
+   "upos": "NOUN",
+   "count": 81
+  },
+  {
+   "form": "maior",
+   "gold": "maior",
+   "predicted": "maier",
+   "upos": "ADJ",
+   "count": 79
+  },
+  {
+   "form": "mais",
+   "gold": "mais",
+   "predicted": "mir",
+   "upos": "ADV",
+   "count": 73
+  },
+  {
+   "form": "amostra",
+   "gold": "amostra",
+   "predicted": "mostra",
+   "upos": "NOUN",
+   "count": 72
+  },
+  {
+   "form": "vazão",
+   "gold": "vazão",
+   "predicted": "vaz",
+   "upos": "NOUN",
+   "count": 69
+  },
+  {
+   "form": "foram",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 68
+  },
+  {
+   "form": "tensoativo",
+   "gold": "tensoativo",
+   "predicted": "tensoat",
+   "upos": "NOUN",
+   "count": 62
+  },
+  {
+   "form": "extração",
+   "gold": "extração",
+   "predicted": "ção",
+   "upos": "NOUN",
+   "count": 58
+  },
+  {
+   "form": "viscosidade",
+   "gold": "viscosidade",
+   "predicted": "viscos",
+   "upos": "NOUN",
+   "count": 57
+  },
+  {
+   "form": "produção",
+   "gold": "produção",
+   "predicted": "produ",
+   "upos": "NOUN",
+   "count": 51
+  },
+  {
+   "form": "quando",
+   "gold": "quando",
+   "predicted": "quar",
+   "upos": "SCONJ",
+   "count": 50
+  },
+  {
+   "form": "retorno",
+   "gold": "retorno",
+   "predicted": "torno",
+   "upos": "NOUN",
+   "count": 50
+  },
+  {
+   "form": "amostras",
+   "gold": "amostra",
+   "predicted": "amostrar",
+   "upos": "NOUN",
+   "count": 49
+  },
+  {
+   "form": "produtividade",
+   "gold": "produtividade",
+   "predicted": "produtiv",
+   "upos": "NOUN",
+   "count": 49
+  },
+  {
+   "form": "menor",
+   "gold": "menor",
+   "predicted": "mener",
+   "upos": "ADJ",
+   "count": 48
+  },
+  {
+   "form": "sólidos",
+   "gold": "sólido",
+   "predicted": "sól",
+   "upos": "NOUN",
+   "count": 48
+  },
+  {
+   "form": "filtração",
+   "gold": "filtração",
+   "predicted": "filtra",
+   "upos": "NOUN",
+   "count": 47
+  },
+  {
+   "form": "poroso",
+   "gold": "poroso",
+   "predicted": "por",
+   "upos": "ADJ",
+   "count": 47
+  },
+  {
+   "form": "esta",
+   "gold": "este",
+   "predicted": "esta",
+   "upos": "DET",
+   "count": 45
+  },
+  {
+   "form": "filtrado",
+   "gold": "filtrado",
+   "predicted": "filtrar",
+   "upos": "NOUN",
+   "count": 44
+  },
+  {
+   "form": "sendo",
+   "gold": "ser",
+   "predicted": "sendo",
+   "upos": "AUX",
+   "count": 44
+  },
+  {
+   "form": "experimentos",
+   "gold": "experimento",
+   "predicted": "mentos",
+   "upos": "NOUN",
+   "count": 41
+  },
+  {
+   "form": "cisalhamento",
+   "gold": "cisalhamento",
+   "predicted": "cisalh",
+   "upos": "NOUN",
+   "count": 40
+  },
+  {
+   "form": "resultados",
+   "gold": "resultado",
+   "predicted": "resultar",
+   "upos": "NOUN",
+   "count": 40
+  },
+  {
+   "form": "escoamento",
+   "gold": "escoamento",
+   "predicted": "esco",
+   "upos": "NOUN",
+   "count": 37
+  },
+  {
+   "form": "através",
+   "gold": "através",
+   "predicted": "través",
+   "upos": "ADV",
+   "count": 36
+  },
+  {
+   "form": "curvas",
+   "gold": "curva",
+   "predicted": "curvar",
+   "upos": "NOUN",
+   "count": 35
+  },
+  {
+   "form": "permeabilidade",
+   "gold": "permeabilidade",
+   "predicted": "meabil",
+   "upos": "NOUN",
+   "count": 35
+  },
+  {
+   "form": "relativa",
+   "gold": "relativo",
+   "predicted": "lat",
+   "upos": "ADJ",
+   "count": 35
+  },
+  {
+   "form": "sua",
+   "gold": "seu",
+   "predicted": "sua",
+   "upos": "DET",
+   "count": 35
+  },
+  {
+   "form": "razão",
+   "gold": "razão",
+   "predicted": "raz",
+   "upos": "NOUN",
+   "count": 34
+  },
+  {
+   "form": "bentonita",
+   "gold": "bentonita",
+   "predicted": "benton",
+   "upos": "NOUN",
+   "count": 33
+  },
+  {
+   "form": "durante",
+   "gold": "durante",
+   "predicted": "dur",
+   "upos": "ADP",
+   "count": 31
+  },
+  {
+   "form": "observa",
+   "gold": "observar",
+   "predicted": "observa",
+   "upos": "VERB",
+   "count": 31
+  },
+  {
+   "form": "testes",
+   "gold": "teste",
+   "predicted": "tester",
+   "upos": "NOUN",
+   "count": 31
+  },
+  {
+   "form": "valores",
+   "gold": "valor",
+   "predicted": "valorer",
+   "upos": "NOUN",
+   "count": 31
+  },
+  {
+   "form": "assim",
+   "gold": "assim",
+   "predicted": "ssim",
+   "upos": "ADV",
+   "count": 30
+  },
+  {
+   "form": "compostos",
+   "gold": "composto",
+   "predicted": "os",
+   "upos": "NOUN",
+   "count": 30
+  }
+ ],
+ "gold_pos": [
+  {
+   "form": "a",
+   "gold": "o",
+   "predicted": "a",
+   "upos": "DET",
+   "count": 1586
+  },
+  {
+   "form": "os",
+   "gold": "o",
+   "predicted": "os",
+   "upos": "DET",
+   "count": 534
+  },
+  {
+   "form": "as",
+   "gold": "o",
+   "predicted": "as",
+   "upos": "DET",
+   "count": 296
+  },
+  {
+   "form": "fluido",
+   "gold": "fluido",
+   "predicted": "fluir",
+   "upos": "NOUN",
+   "count": 274
+  },
+  {
+   "form": "fluidos",
+   "gold": "fluido",
+   "predicted": "fluir",
+   "upos": "NOUN",
+   "count": 205
+  },
+  {
+   "form": "uma",
+   "gold": "um",
+   "predicted": "uma",
+   "upos": "DET",
+   "count": 163
+  },
+  {
+   "form": "foi",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 141
+  },
+  {
+   "form": "perfuração",
+   "gold": "perfuração",
+   "predicted": "fura",
+   "upos": "NOUN",
+   "count": 125
+  },
+  {
+   "form": "concentração",
+   "gold": "concentração",
+   "predicted": "centra",
+   "upos": "NOUN",
+   "count": 92
+  },
+  {
+   "form": "figura",
+   "gold": "figura",
+   "predicted": "fig",
+   "upos": "NOUN",
+   "count": 88
+  },
+  {
+   "form": "formação",
+   "gold": "formação",
+   "predicted": "forma",
+   "upos": "NOUN",
+   "count": 88
+  },
+  {
+   "form": "como",
+   "gold": "como",
+   "predicted": "mo",
+   "upos": "ADP",
+   "count": 83
+  },
+  {
+   "form": "invasão",
+   "gold": "invasão",
+   "predicted": "va",
+   "upos": "NOUN",
+   "count": 81
+  },
+  {
+   "form": "maior",
+   "gold": "maior",
+   "predicted": "maier",
+   "upos": "ADJ",
+   "count": 79
+  },
+  {
+   "form": "mais",
+   "gold": "mais",
+   "predicted": "mir",
+   "upos": "ADV",
+   "count": 73
+  },
+  {
+   "form": "amostra",
+   "gold": "amostra",
+   "predicted": "mostra",
+   "upos": "NOUN",
+   "count": 72
+  },
+  {
+   "form": "vazão",
+   "gold": "vazão",
+   "predicted": "vaz",
+   "upos": "NOUN",
+   "count": 69
+  },
+  {
+   "form": "foram",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 68
+  },
+  {
+   "form": "tensoativo",
+   "gold": "tensoativo",
+   "predicted": "tensoat",
+   "upos": "NOUN",
+   "count": 62
+  },
+  {
+   "form": "extração",
+   "gold": "extração",
+   "predicted": "ção",
+   "upos": "NOUN",
+   "count": 58
+  },
+  {
+   "form": "viscosidade",
+   "gold": "viscosidade",
+   "predicted": "viscos",
+   "upos": "NOUN",
+   "count": 57
+  },
+  {
+   "form": "produção",
+   "gold": "produção",
+   "predicted": "produ",
+   "upos": "NOUN",
+   "count": 51
+  },
+  {
+   "form": "quando",
+   "gold": "quando",
+   "predicted": "quar",
+   "upos": "SCONJ",
+   "count": 50
+  },
+  {
+   "form": "retorno",
+   "gold": "retorno",
+   "predicted": "torno",
+   "upos": "NOUN",
+   "count": 50
+  },
+  {
+   "form": "amostras",
+   "gold": "amostra",
+   "predicted": "amostrar",
+   "upos": "NOUN",
+   "count": 49
+  },
+  {
+   "form": "produtividade",
+   "gold": "produtividade",
+   "predicted": "produtiv",
+   "upos": "NOUN",
+   "count": 49
+  },
+  {
+   "form": "menor",
+   "gold": "menor",
+   "predicted": "mener",
+   "upos": "ADJ",
+   "count": 48
+  },
+  {
+   "form": "sólidos",
+   "gold": "sólido",
+   "predicted": "sól",
+   "upos": "NOUN",
+   "count": 48
+  },
+  {
+   "form": "filtração",
+   "gold": "filtração",
+   "predicted": "filtra",
+   "upos": "NOUN",
+   "count": 47
+  },
+  {
+   "form": "poroso",
+   "gold": "poroso",
+   "predicted": "por",
+   "upos": "ADJ",
+   "count": 47
+  },
+  {
+   "form": "esta",
+   "gold": "este",
+   "predicted": "esta",
+   "upos": "DET",
+   "count": 45
+  },
+  {
+   "form": "filtrado",
+   "gold": "filtrado",
+   "predicted": "filtr",
+   "upos": "NOUN",
+   "count": 44
+  },
+  {
+   "form": "sendo",
+   "gold": "ser",
+   "predicted": "sendo",
+   "upos": "AUX",
+   "count": 44
+  },
+  {
+   "form": "experimentos",
+   "gold": "experimento",
+   "predicted": "mentos",
+   "upos": "NOUN",
+   "count": 41
+  },
+  {
+   "form": "cisalhamento",
+   "gold": "cisalhamento",
+   "predicted": "cisalh",
+   "upos": "NOUN",
+   "count": 40
+  },
+  {
+   "form": "resultados",
+   "gold": "resultado",
+   "predicted": "resultar",
+   "upos": "NOUN",
+   "count": 40
+  },
+  {
+   "form": "escoamento",
+   "gold": "escoamento",
+   "predicted": "esco",
+   "upos": "NOUN",
+   "count": 37
+  },
+  {
+   "form": "através",
+   "gold": "através",
+   "predicted": "través",
+   "upos": "ADV",
+   "count": 36
+  },
+  {
+   "form": "curvas",
+   "gold": "curva",
+   "predicted": "curvar",
+   "upos": "NOUN",
+   "count": 35
+  },
+  {
+   "form": "permeabilidade",
+   "gold": "permeabilidade",
+   "predicted": "meabil",
+   "upos": "NOUN",
+   "count": 35
+  },
+  {
+   "form": "relativa",
+   "gold": "relativo",
+   "predicted": "lat",
+   "upos": "ADJ",
+   "count": 35
+  },
+  {
+   "form": "sua",
+   "gold": "seu",
+   "predicted": "sua",
+   "upos": "DET",
+   "count": 35
+  },
+  {
+   "form": "razão",
+   "gold": "razão",
+   "predicted": "raz",
+   "upos": "NOUN",
+   "count": 34
+  },
+  {
+   "form": "bentonita",
+   "gold": "bentonita",
+   "predicted": "benton",
+   "upos": "NOUN",
+   "count": 33
+  },
+  {
+   "form": "durante",
+   "gold": "durante",
+   "predicted": "dur",
+   "upos": "ADP",
+   "count": 31
+  },
+  {
+   "form": "observa",
+   "gold": "observar",
+   "predicted": "observa",
+   "upos": "VERB",
+   "count": 31
+  },
+  {
+   "form": "testes",
+   "gold": "teste",
+   "predicted": "tester",
+   "upos": "NOUN",
+   "count": 31
+  },
+  {
+   "form": "valores",
+   "gold": "valor",
+   "predicted": "valorer",
+   "upos": "NOUN",
+   "count": 31
+  },
+  {
+   "form": "assim",
+   "gold": "assim",
+   "predicted": "ssim",
+   "upos": "ADV",
+   "count": 30
+  },
+  {
+   "form": "compostos",
+   "gold": "composto",
+   "predicted": "os",
+   "upos": "NOUN",
+   "count": 30
+  }
+ ]
+}

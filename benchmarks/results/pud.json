@@ -1,0 +1,212 @@
+{
+ "dataset": "pud",
+ "treebank": "UD_Portuguese-PUD",
+ "release": "r2.19",
+ "split": "test",
+ "license": "CC BY-SA 3.0",
+ "variety": "unspecified",
+ "variety_evidence": "README names no variety. It is the 1000-sentence parallel PUD set",
+ "words": "syntactic words (multiword tokens split)",
+ "versions": {
+  "tugamorph": "0.0.7a1",
+  "silabificador": "2.2.6a1"
+ },
+ "sentences": 1000,
+ "tokens": 23407,
+ "lemma": {
+  "baseline": {
+   "tokens": 18923,
+   "all": 71.97,
+   "content_tokens": 9339,
+   "content": 63.78,
+   "by_upos": {
+    "NOUN": {
+     "tokens": 4289,
+     "accuracy": 70.32
+    },
+    "VERB": {
+     "tokens": 981,
+     "accuracy": 1.12
+    },
+    "ADJ": {
+     "tokens": 1456,
+     "accuracy": 47.94
+    },
+    "ADV": {
+     "tokens": 829,
+     "accuracy": 100.0
+    },
+    "AUX": {
+     "tokens": 391,
+     "accuracy": 2.3
+    },
+    "PROPN": {
+     "tokens": 1393,
+     "accuracy": 100.0
+    }
+   }
+  },
+  "no_pos": {
+   "tokens": 18923,
+   "all": 60.63,
+   "content_tokens": 9339,
+   "content": 42.24,
+   "by_upos": {
+    "NOUN": {
+     "tokens": 4289,
+     "accuracy": 31.29
+    },
+    "VERB": {
+     "tokens": 981,
+     "accuracy": 76.15
+    },
+    "ADJ": {
+     "tokens": 1456,
+     "accuracy": 13.39
+    },
+    "ADV": {
+     "tokens": 829,
+     "accuracy": 39.93
+    },
+    "AUX": {
+     "tokens": 391,
+     "accuracy": 85.42
+    },
+    "PROPN": {
+     "tokens": 1393,
+     "accuracy": 71.5
+    }
+   }
+  },
+  "gold_pos": {
+   "tokens": 18923,
+   "all": 60.38,
+   "content_tokens": 9339,
+   "content": 41.73,
+   "by_upos": {
+    "NOUN": {
+     "tokens": 4289,
+     "accuracy": 30.8
+    },
+    "VERB": {
+     "tokens": 981,
+     "accuracy": 76.15
+    },
+    "ADJ": {
+     "tokens": 1456,
+     "accuracy": 12.57
+    },
+    "ADV": {
+     "tokens": 829,
+     "accuracy": 39.2
+    },
+    "AUX": {
+     "tokens": 391,
+     "accuracy": 86.7
+    },
+    "PROPN": {
+     "tokens": 1393,
+     "accuracy": 70.5
+    }
+   }
+  }
+ },
+ "verb_features": {
+  "tokens": 9,
+  "excluded_without_gold_features": 2830,
+  "no_verbal_reading": 2,
+  "exact_match": 66.67,
+  "features": {
+   "Mood": {
+    "tokens": 6,
+    "accuracy": 83.33
+   },
+   "Tense": {
+    "tokens": 6,
+    "accuracy": 83.33
+   },
+   "VerbForm": {
+    "tokens": 9,
+    "accuracy": 77.78
+   },
+   "Person": {
+    "tokens": 7,
+    "accuracy": 71.43
+   },
+   "Number": {
+    "tokens": 7,
+    "accuracy": 71.43
+   }
+  },
+  "gold_values": {
+   "Mood=Ind": 6,
+   "Number=Plur": 2,
+   "Number=Sing": 5,
+   "Person=3": 7,
+   "Tense=Pres": 6,
+   "VerbForm=Fin": 6,
+   "VerbForm=Inf": 2,
+   "VerbForm=Part": 1
+  },
+  "emitted_values": {
+   "Mood=Ind": 5,
+   "Number=Plur": 2,
+   "Number=Sing": 3,
+   "Person=3": 5,
+   "Tense=Pres": 5,
+   "VerbForm=Fin": 5,
+   "VerbForm=Inf": 2
+  }
+ },
+ "coverage": {
+  "content_tokens": 11225,
+  "lemma_equals_form": {
+   "no_pos": 37.21,
+   "gold_pos": 36.72
+  },
+  "no_analysis": 32.76,
+  "verbal_reading_of_non_verbs": {
+   "no_pos": {
+    "NOUN": {
+     "tokens": 4600,
+     "share": 26.74
+    },
+    "PROPN": {
+     "tokens": 1393,
+     "share": 20.24
+    },
+    "ADJ": {
+     "tokens": 1550,
+     "share": 34.19
+    },
+    "ADV": {
+     "tokens": 843,
+     "share": 20.52
+    }
+   },
+   "gold_pos": {
+    "NOUN": {
+     "tokens": 4600,
+     "share": 23.54
+    },
+    "PROPN": {
+     "tokens": 1393,
+     "share": 18.66
+    },
+    "ADJ": {
+     "tokens": 1550,
+     "share": 27.74
+    },
+    "ADV": {
+     "tokens": 843,
+     "share": 19.69
+    }
+   }
+  },
+  "clitic_hosts": {
+   "tokens": 0,
+   "no_lemma": null,
+   "lemma_correct": null
+  }
+ }
+}

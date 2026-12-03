@@ -1,0 +1,232 @@
+{
+ "dataset": "alienista",
+ "treebank": "UD_Portuguese-Alienista",
+ "release": "r2.19",
+ "split": "test",
+ "license": "CC BY-SA 4.0",
+ "variety": "pt-BR (inferred)",
+ "variety_evidence": "Literary portion of Porttinari (O Alienista). The README cites Porttinari as 'a large multi-genre treebank for brazilian portuguese' and names no variety itself",
+ "words": "syntactic words (multiword tokens split)",
+ "versions": {
+  "tugamorph": "0.0.7a1",
+  "silabificador": "2.2.6a1"
+ },
+ "sentences": 400,
+ "tokens": 10099,
+ "lemma": {
+  "baseline": {
+   "tokens": 10099,
+   "all": 72.13,
+   "content_tokens": 4514,
+   "content": 60.12,
+   "by_upos": {
+    "NOUN": {
+     "tokens": 1723,
+     "accuracy": 76.9
+    },
+    "VERB": {
+     "tokens": 1109,
+     "accuracy": 18.58
+    },
+    "ADJ": {
+     "tokens": 543,
+     "accuracy": 50.83
+    },
+    "ADV": {
+     "tokens": 502,
+     "accuracy": 99.6
+    },
+    "AUX": {
+     "tokens": 249,
+     "accuracy": 7.63
+    },
+    "PROPN": {
+     "tokens": 388,
+     "accuracy": 100.0
+    }
+   }
+  },
+  "no_pos": {
+   "tokens": 10099,
+   "all": 66.12,
+   "content_tokens": 4514,
+   "content": 49.16,
+   "by_upos": {
+    "NOUN": {
+     "tokens": 1723,
+     "accuracy": 31.75
+    },
+    "VERB": {
+     "tokens": 1109,
+     "accuracy": 74.03
+    },
+    "ADJ": {
+     "tokens": 543,
+     "accuracy": 19.52
+    },
+    "ADV": {
+     "tokens": 502,
+     "accuracy": 57.37
+    },
+    "AUX": {
+     "tokens": 249,
+     "accuracy": 79.92
+    },
+    "PROPN": {
+     "tokens": 388,
+     "accuracy": 66.49
+    }
+   }
+  },
+  "gold_pos": {
+   "tokens": 10099,
+   "all": 66.77,
+   "content_tokens": 4514,
+   "content": 50.62,
+   "by_upos": {
+    "NOUN": {
+     "tokens": 1723,
+     "accuracy": 31.22
+    },
+    "VERB": {
+     "tokens": 1109,
+     "accuracy": 81.61
+    },
+    "ADJ": {
+     "tokens": 543,
+     "accuracy": 18.23
+    },
+    "ADV": {
+     "tokens": 502,
+     "accuracy": 56.77
+    },
+    "AUX": {
+     "tokens": 249,
+     "accuracy": 80.32
+    },
+    "PROPN": {
+     "tokens": 388,
+     "accuracy": 66.49
+    }
+   }
+  }
+ },
+ "verb_features": {
+  "tokens": 1358,
+  "excluded_without_gold_features": 0,
+  "no_verbal_reading": 233,
+  "exact_match": 57.66,
+  "features": {
+   "Mood": {
+    "tokens": 1003,
+    "accuracy": 80.36
+   },
+   "Tense": {
+    "tokens": 983,
+    "accuracy": 74.26
+   },
+   "VerbForm": {
+    "tokens": 1358,
+    "accuracy": 82.33
+   },
+   "Person": {
+    "tokens": 998,
+    "accuracy": 52.0
+   },
+   "Number": {
+    "tokens": 1073,
+    "accuracy": 79.59
+   }
+  },
+  "gold_values": {
+   "Mood=Cnd": 19,
+   "Mood=Imp": 5,
+   "Mood=Ind": 911,
+   "Mood=Sub": 61,
+   "Number=Plur": 153,
+   "Number=Sing": 920,
+   "Person=1": 43,
+   "Person=2": 12,
+   "Person=3": 942,
+   "Tense=Fut": 8,
+   "Tense=Imp": 309,
+   "Tense=Past": 420,
+   "Tense=Pqp": 35,
+   "Tense=Pres": 200,
+   "VerbForm=Fin": 996,
+   "VerbForm=Ger": 62,
+   "VerbForm=Inf": 224,
+   "VerbForm=Part": 76
+  },
+  "emitted_values": {
+   "Mood=Cnd": 23,
+   "Mood=Ind": 754,
+   "Mood=Sub": 65,
+   "Number=Plur": 140,
+   "Number=Sing": 717,
+   "Person=1": 299,
+   "Person=2": 9,
+   "Person=3": 491,
+   "Tense=Fut": 11,
+   "Tense=Imp": 294,
+   "Tense=Past": 362,
+   "Tense=Pqp": 1,
+   "Tense=Pres": 151,
+   "VerbForm=Fin": 842,
+   "VerbForm=Ger": 58,
+   "VerbForm=Inf": 167,
+   "VerbForm=Part": 58
+  }
+ },
+ "coverage": {
+  "content_tokens": 4514,
+  "lemma_equals_form": {
+   "no_pos": 38.44,
+   "gold_pos": 38.04
+  },
+  "no_analysis": 33.85,
+  "verbal_reading_of_non_verbs": {
+   "no_pos": {
+    "NOUN": {
+     "tokens": 1723,
+     "share": 23.85
+    },
+    "PROPN": {
+     "tokens": 388,
+     "share": 9.79
+    },
+    "ADJ": {
+     "tokens": 543,
+     "share": 27.07
+    },
+    "ADV": {
+     "tokens": 502,
+     "share": 18.33
+    }
+   },
+   "gold_pos": {
+    "NOUN": {
+     "tokens": 1723,
+     "share": 21.76
+    },
+    "PROPN": {
+     "tokens": 388,
+     "share": 9.79
+    },
+    "ADJ": {
+     "tokens": 543,
+     "share": 18.97
+    },
+    "ADV": {
+     "tokens": 502,
+     "share": 17.73
+    }
+   }
+  },
+  "clitic_hosts": {
+   "tokens": 133,
+   "no_lemma": 36.84,
+   "lemma_correct": 63.16
+  }
+ }
+}
