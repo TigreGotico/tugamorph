@@ -1,11 +1,12 @@
 # Changelog
 
-## [Unreleased](https://github.com/TigreGotico/tugamorph/tree/HEAD)
+## [0.0.4a2](https://github.com/TigreGotico/tugamorph/tree/0.0.4a2) (2026-12-03)
 
-[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.0.2a1...HEAD)
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.0.2a1...0.0.4a2)
 
 **Merged pull requests:**
 
+- ci: call the shared OpenVoiceOS release workflows [\#19](https://github.com/TigreGotico/tugamorph/pull/19) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - docs: add docs/index.md [\#12](https://github.com/TigreGotico/tugamorph/pull/12) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: an irregular stem fires only before an ending of its own paradigm [\#11](https://github.com/TigreGotico/tugamorph/pull/11) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: only a caller's POS tag breaks a suffix/verbal tie [\#7](https://github.com/TigreGotico/tugamorph/pull/7) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
