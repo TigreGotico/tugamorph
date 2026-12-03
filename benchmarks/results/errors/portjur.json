@@ -1,0 +1,709 @@
+{
+ "dataset": "portjur",
+ "release": "r2.19",
+ "note": "Forms and lemmas only, most frequent first.",
+ "no_pos": [
+  {
+   "form": "a",
+   "gold": "o",
+   "predicted": "a",
+   "upos": "DET",
+   "count": 1173
+  },
+  {
+   "form": "os",
+   "gold": "o",
+   "predicted": "os",
+   "upos": "DET",
+   "count": 324
+  },
+  {
+   "form": "as",
+   "gold": "o",
+   "predicted": "as",
+   "upos": "DET",
+   "count": 188
+  },
+  {
+   "form": "lei",
+   "gold": "lei",
+   "predicted": "ler",
+   "upos": "PROPN",
+   "count": 68
+  },
+  {
+   "form": "sua",
+   "gold": "seu",
+   "predicted": "sua",
+   "upos": "DET",
+   "count": 54
+  },
+  {
+   "form": "art.",
+   "gold": "artigo",
+   "predicted": "art.",
+   "upos": "NOUN",
+   "count": 50
+  },
+  {
+   "form": "esta",
+   "gold": "este",
+   "predicted": "esta",
+   "upos": "DET",
+   "count": 35
+  },
+  {
+   "form": "direitos",
+   "gold": "direito",
+   "predicted": "direitos",
+   "upos": "NOUN",
+   "count": 30
+  },
+  {
+   "form": "criança",
+   "gold": "criança",
+   "predicted": "cri",
+   "upos": "NOUN",
+   "count": 29
+  },
+  {
+   "form": "direito",
+   "gold": "direito",
+   "predicted": "dire",
+   "upos": "NOUN",
+   "count": 28
+  },
+  {
+   "form": "seus",
+   "gold": "seu",
+   "predicted": "seus",
+   "upos": "DET",
+   "count": 27
+  },
+  {
+   "form": "idosa",
+   "gold": "idoso",
+   "predicted": "id",
+   "upos": "ADJ",
+   "count": 26
+  },
+  {
+   "form": "internet",
+   "gold": "internet",
+   "predicted": "net",
+   "upos": "NOUN",
+   "count": 26
+  },
+  {
+   "form": "público",
+   "gold": "público",
+   "predicted": "públ",
+   "upos": "PROPN",
+   "count": 26
+  },
+  {
+   "form": "contra",
+   "gold": "contra",
+   "predicted": "tra",
+   "upos": "ADP",
+   "count": 25
+  },
+  {
+   "form": "quando",
+   "gold": "quando",
+   "predicted": "quar",
+   "upos": "SCONJ",
+   "count": 25
+  },
+  {
+   "form": "termos",
+   "gold": "termo",
+   "predicted": "termos",
+   "upos": "NOUN",
+   "count": 25
+  },
+  {
+   "form": "adoção",
+   "gold": "adoção",
+   "predicted": "oç",
+   "upos": "NOUN",
+   "count": 24
+  },
+  {
+   "form": "autoridade",
+   "gold": "autoridade",
+   "predicted": "utor",
+   "upos": "NOUN",
+   "count": 24
+  },
+  {
+   "form": "ministério",
+   "gold": "ministério",
+   "predicted": "stério",
+   "upos": "PROPN",
+   "count": 24
+  },
+  {
+   "form": "adolescente",
+   "gold": "adolescente",
+   "predicted": "olesc",
+   "upos": "NOUN",
+   "count": 23
+  },
+  {
+   "form": "nº",
+   "gold": "número",
+   "predicted": "nº",
+   "upos": "NOUN",
+   "count": 23
+  },
+  {
+   "form": "anos",
+   "gold": "ano",
+   "predicted": "os",
+   "upos": "NOUN",
+   "count": 21
+  },
+  {
+   "form": "execução",
+   "gold": "execução",
+   "predicted": "ecu",
+   "upos": "NOUN",
+   "count": 21
+  },
+  {
+   "form": "uma",
+   "gold": "um",
+   "predicted": "uma",
+   "upos": "DET",
+   "count": 21
+  },
+  {
+   "form": "atendimento",
+   "gold": "atendimento",
+   "predicted": "tend",
+   "upos": "NOUN",
+   "count": 20
+  },
+  {
+   "form": "ação",
+   "gold": "ação",
+   "predicted": "ção",
+   "upos": "NOUN",
+   "count": 20
+  },
+  {
+   "form": "como",
+   "gold": "como",
+   "predicted": "mo",
+   "upos": "ADP",
+   "count": 20
+  },
+  {
+   "form": "iii",
+   "gold": "iii",
+   "predicted": "iier",
+   "upos": "X",
+   "count": 20
+  },
+  {
+   "form": "ano",
+   "gold": "ano",
+   "predicted": "no",
+   "upos": "NOUN",
+   "count": 19
+  },
+  {
+   "form": "competente",
+   "gold": "competente",
+   "predicted": "pet",
+   "upos": "ADJ",
+   "count": 19
+  },
+  {
+   "form": "federal",
+   "gold": "federal",
+   "predicted": "feder",
+   "upos": "PROPN",
+   "count": 19
+  },
+  {
+   "form": "sobre",
+   "gold": "sobre",
+   "predicted": "re",
+   "upos": "ADP",
+   "count": 19
+  },
+  {
+   "form": "após",
+   "gold": "após",
+   "predicted": "pós",
+   "upos": "ADP",
+   "count": 18
+  },
+  {
+   "form": "autor",
+   "gold": "autor",
+   "predicted": "auter",
+   "upos": "NOUN",
+   "count": 18
+  },
+  {
+   "form": "violência",
+   "gold": "violência",
+   "predicted": "viol",
+   "upos": "NOUN",
+   "count": 18
+  },
+  {
+   "form": "doméstica",
+   "gold": "doméstico",
+   "predicted": "domést",
+   "upos": "ADJ",
+   "count": 17
+  },
+  {
+   "form": "pedido",
+   "gold": "pedido",
+   "predicted": "pedir",
+   "upos": "NOUN",
+   "count": 17
+  },
+  {
+   "form": "público",
+   "gold": "público",
+   "predicted": "públ",
+   "upos": "ADJ",
+   "count": 17
+  },
+  {
+   "form": "família",
+   "gold": "família",
+   "predicted": "famíl",
+   "upos": "NOUN",
+   "count": 16
+  },
+  {
+   "form": "foi",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 16
+  },
+  {
+   "form": "imóvel",
+   "gold": "imóvel",
+   "predicted": "óvel",
+   "upos": "NOUN",
+   "count": 16
+  },
+  {
+   "form": "conteúdo",
+   "gold": "conteúdo",
+   "predicted": "teúdo",
+   "upos": "NOUN",
+   "count": 15
+  },
+  {
+   "form": "exercício",
+   "gold": "exercício",
+   "predicted": "ercício",
+   "upos": "NOUN",
+   "count": 15
+  },
+  {
+   "form": "mediante",
+   "gold": "mediante",
+   "predicted": "medi",
+   "upos": "ADP",
+   "count": 15
+  },
+  {
+   "form": "valor",
+   "gold": "valor",
+   "predicted": "valer",
+   "upos": "NOUN",
+   "count": 15
+  },
+  {
+   "form": "a",
+   "gold": "o",
+   "predicted": "a",
+   "upos": "PRON",
+   "count": 14
+  },
+  {
+   "form": "medida",
+   "gold": "medida",
+   "predicted": "medir",
+   "upos": "NOUN",
+   "count": 14
+  },
+  {
+   "form": "proteção",
+   "gold": "proteção",
+   "predicted": "prote",
+   "upos": "NOUN",
+   "count": 14
+  },
+  {
+   "form": "qual",
+   "gold": "qual",
+   "predicted": "qu",
+   "upos": "PRON",
+   "count": 14
+  }
+ ],
+ "gold_pos": [
+  {
+   "form": "a",
+   "gold": "o",
+   "predicted": "a",
+   "upos": "DET",
+   "count": 1173
+  },
+  {
+   "form": "os",
+   "gold": "o",
+   "predicted": "os",
+   "upos": "DET",
+   "count": 324
+  },
+  {
+   "form": "as",
+   "gold": "o",
+   "predicted": "as",
+   "upos": "DET",
+   "count": 188
+  },
+  {
+   "form": "lei",
+   "gold": "lei",
+   "predicted": "ler",
+   "upos": "PROPN",
+   "count": 68
+  },
+  {
+   "form": "sua",
+   "gold": "seu",
+   "predicted": "sua",
+   "upos": "DET",
+   "count": 54
+  },
+  {
+   "form": "art.",
+   "gold": "artigo",
+   "predicted": "art.",
+   "upos": "NOUN",
+   "count": 50
+  },
+  {
+   "form": "esta",
+   "gold": "este",
+   "predicted": "esta",
+   "upos": "DET",
+   "count": 35
+  },
+  {
+   "form": "familiar",
+   "gold": "familiar",
+   "predicted": "famili",
+   "upos": "ADJ",
+   "count": 31
+  },
+  {
+   "form": "direitos",
+   "gold": "direito",
+   "predicted": "direitos",
+   "upos": "NOUN",
+   "count": 30
+  },
+  {
+   "form": "criança",
+   "gold": "criança",
+   "predicted": "cri",
+   "upos": "NOUN",
+   "count": 29
+  },
+  {
+   "form": "direito",
+   "gold": "direito",
+   "predicted": "dire",
+   "upos": "NOUN",
+   "count": 28
+  },
+  {
+   "form": "seus",
+   "gold": "seu",
+   "predicted": "seus",
+   "upos": "DET",
+   "count": 27
+  },
+  {
+   "form": "idosa",
+   "gold": "idoso",
+   "predicted": "id",
+   "upos": "ADJ",
+   "count": 26
+  },
+  {
+   "form": "internet",
+   "gold": "internet",
+   "predicted": "net",
+   "upos": "NOUN",
+   "count": 26
+  },
+  {
+   "form": "público",
+   "gold": "público",
+   "predicted": "públ",
+   "upos": "PROPN",
+   "count": 26
+  },
+  {
+   "form": "contra",
+   "gold": "contra",
+   "predicted": "tra",
+   "upos": "ADP",
+   "count": 25
+  },
+  {
+   "form": "quando",
+   "gold": "quando",
+   "predicted": "quar",
+   "upos": "SCONJ",
+   "count": 25
+  },
+  {
+   "form": "termos",
+   "gold": "termo",
+   "predicted": "termos",
+   "upos": "NOUN",
+   "count": 25
+  },
+  {
+   "form": "adoção",
+   "gold": "adoção",
+   "predicted": "oç",
+   "upos": "NOUN",
+   "count": 24
+  },
+  {
+   "form": "autoridade",
+   "gold": "autoridade",
+   "predicted": "utor",
+   "upos": "NOUN",
+   "count": 24
+  },
+  {
+   "form": "ministério",
+   "gold": "ministério",
+   "predicted": "stério",
+   "upos": "PROPN",
+   "count": 24
+  },
+  {
+   "form": "adolescente",
+   "gold": "adolescente",
+   "predicted": "olesc",
+   "upos": "NOUN",
+   "count": 23
+  },
+  {
+   "form": "nº",
+   "gold": "número",
+   "predicted": "nº",
+   "upos": "NOUN",
+   "count": 23
+  },
+  {
+   "form": "anos",
+   "gold": "ano",
+   "predicted": "os",
+   "upos": "NOUN",
+   "count": 21
+  },
+  {
+   "form": "execução",
+   "gold": "execução",
+   "predicted": "ecu",
+   "upos": "NOUN",
+   "count": 21
+  },
+  {
+   "form": "uma",
+   "gold": "um",
+   "predicted": "uma",
+   "upos": "DET",
+   "count": 21
+  },
+  {
+   "form": "atendimento",
+   "gold": "atendimento",
+   "predicted": "tend",
+   "upos": "NOUN",
+   "count": 20
+  },
+  {
+   "form": "ação",
+   "gold": "ação",
+   "predicted": "ção",
+   "upos": "NOUN",
+   "count": 20
+  },
+  {
+   "form": "como",
+   "gold": "como",
+   "predicted": "mo",
+   "upos": "ADP",
+   "count": 20
+  },
+  {
+   "form": "iii",
+   "gold": "iii",
+   "predicted": "iier",
+   "upos": "X",
+   "count": 20
+  },
+  {
+   "form": "ano",
+   "gold": "ano",
+   "predicted": "no",
+   "upos": "NOUN",
+   "count": 19
+  },
+  {
+   "form": "competente",
+   "gold": "competente",
+   "predicted": "pet",
+   "upos": "ADJ",
+   "count": 19
+  },
+  {
+   "form": "federal",
+   "gold": "federal",
+   "predicted": "feder",
+   "upos": "PROPN",
+   "count": 19
+  },
+  {
+   "form": "sobre",
+   "gold": "sobre",
+   "predicted": "re",
+   "upos": "ADP",
+   "count": 19
+  },
+  {
+   "form": "após",
+   "gold": "após",
+   "predicted": "pós",
+   "upos": "ADP",
+   "count": 18
+  },
+  {
+   "form": "autor",
+   "gold": "autor",
+   "predicted": "auter",
+   "upos": "NOUN",
+   "count": 18
+  },
+  {
+   "form": "violência",
+   "gold": "violência",
+   "predicted": "viol",
+   "upos": "NOUN",
+   "count": 18
+  },
+  {
+   "form": "doméstica",
+   "gold": "doméstico",
+   "predicted": "domést",
+   "upos": "ADJ",
+   "count": 17
+  },
+  {
+   "form": "pedido",
+   "gold": "pedido",
+   "predicted": "pedir",
+   "upos": "NOUN",
+   "count": 17
+  },
+  {
+   "form": "público",
+   "gold": "público",
+   "predicted": "públ",
+   "upos": "ADJ",
+   "count": 17
+  },
+  {
+   "form": "família",
+   "gold": "família",
+   "predicted": "famíl",
+   "upos": "NOUN",
+   "count": 16
+  },
+  {
+   "form": "foi",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 16
+  },
+  {
+   "form": "imóvel",
+   "gold": "imóvel",
+   "predicted": "óvel",
+   "upos": "NOUN",
+   "count": 16
+  },
+  {
+   "form": "conteúdo",
+   "gold": "conteúdo",
+   "predicted": "teúdo",
+   "upos": "NOUN",
+   "count": 15
+  },
+  {
+   "form": "exercício",
+   "gold": "exercício",
+   "predicted": "ercício",
+   "upos": "NOUN",
+   "count": 15
+  },
+  {
+   "form": "mediante",
+   "gold": "mediante",
+   "predicted": "medi",
+   "upos": "ADP",
+   "count": 15
+  },
+  {
+   "form": "valor",
+   "gold": "valor",
+   "predicted": "valer",
+   "upos": "NOUN",
+   "count": 15
+  },
+  {
+   "form": "a",
+   "gold": "o",
+   "predicted": "a",
+   "upos": "PRON",
+   "count": 14
+  },
+  {
+   "form": "medida",
+   "gold": "medida",
+   "predicted": "med",
+   "upos": "NOUN",
+   "count": 14
+  },
+  {
+   "form": "proteção",
+   "gold": "proteção",
+   "predicted": "prote",
+   "upos": "NOUN",
+   "count": 14
+  }
+ ]
+}
