@@ -1550,7 +1550,12 @@ class PortugueseMorphAnalyzer:
                         continue
                     result.prefixes.append((prefix, cat))
                     result.morphemes.append(Morpheme(prefix, MorphemeType.PREFIX, label=str(cat)))
-                    remaining = remaining[len(prefix):]
+                    remaining = rest
+                    # 1990 Agreement: r and s double after a vowel-final prefix.
+                    # One- and two-letter prefixes (a-, re-) are excluded: arroz,
+                    # assar and ressaca are not a+roz, a+sar or re+saca.
+                    if len(prefix) > 2 and prefix[-1] in 'aeiou' and rest[:2] in ('rr', 'ss'):
+                        remaining = rest[1:]
                     matched = True
                     break
             if not matched:

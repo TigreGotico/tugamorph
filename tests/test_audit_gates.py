@@ -108,10 +108,18 @@ def test_via_stays_ver():
     assert A.analyze("via").lemma_guess == "ver"
 
 
-def test_prefix_before_doubled_rr_ss_is_kept():
+def test_prefix_before_doubled_rr_ss_drops_one():
     # Under the 1990 Agreement, r/s after a vowel-final prefix doubles (antissocial, ultrassom).
     from tugamorph import PortugueseMorphAnalyzer
     a = PortugueseMorphAnalyzer()
-    assert a.analyze('antissocial').segmentation_str().startswith('[anti]-[ssoci]')
+    assert a.analyze('antissocial').segmentation_str().startswith('[anti]-[soci]')
     assert a.analyze('ultrassom').segmentation_str().startswith('[ultra]-')
     assert a.analyze('contrarregra').segmentation_str().startswith('[contra]-')
+
+
+@pytest.mark.parametrize("word,base", [
+    ("antissocial", "social"), ("ultrassom", "som"), ("contrarregra", "regra"),
+    ("antirracismo", "racismo"), ("contrarrevolução", "revolução")])
+def test_prefix_before_doubled_letter_leaves_the_base_word(word, base):
+    forms = [m.form for m in A.analyze(word).morphemes]
+    assert "".join(forms[1:]) == base
