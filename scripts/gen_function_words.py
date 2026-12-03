@@ -74,9 +74,7 @@ def build(lines):
             continue
         kept = [k for k, n in sorted(closed.items(), key=lambda kv: (-kv[1], kv[0]))
                 if n / closed_total >= MIN_READING_SHARE]
-        kept = [k for k in kept if k[1] == form]
-        if kept:
-            words[form] = [list(k) for k in kept]
+        words[form] = [list(k) for k in kept]
     for form, readings in contractions.items():
         if sum(readings.values()) >= DEFAULT_MIN:
             words[form] = [list(max(readings, key=readings.get))]

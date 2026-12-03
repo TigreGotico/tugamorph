@@ -4,6 +4,41 @@
  "note": "Forms and lemmas only, most frequent first.",
  "no_pos": [
   {
+   "form": "a",
+   "gold": "a",
+   "predicted": "o",
+   "upos": "DET",
+   "count": 3937
+  },
+  {
+   "form": "os",
+   "gold": "os",
+   "predicted": "o",
+   "upos": "DET",
+   "count": 1523
+  },
+  {
+   "form": "as",
+   "gold": "as",
+   "predicted": "o",
+   "upos": "DET",
+   "count": 984
+  },
+  {
+   "form": "a",
+   "gold": "a",
+   "predicted": "o",
+   "upos": "ADP",
+   "count": 797
+  },
+  {
+   "form": "uma",
+   "gold": "uma",
+   "predicted": "um",
+   "upos": "DET",
+   "count": 744
+  },
+  {
    "form": "foi",
    "gold": "ser",
    "predicted": "ser/ir",
@@ -11,11 +46,25 @@
    "count": 259
   },
   {
+   "form": "sua",
+   "gold": "sua",
+   "predicted": "seu",
+   "upos": "PRON",
+   "count": 160
+  },
+  {
    "form": "anos",
    "gold": "ano",
    "predicted": "os",
    "upos": "NOUN",
    "count": 116
+  },
+  {
+   "form": "esta",
+   "gold": "esta",
+   "predicted": "este",
+   "upos": "DET",
+   "count": 112
   },
   {
    "form": "presidente",
@@ -60,6 +109,20 @@
    "count": 61
   },
   {
+   "form": "seus",
+   "gold": "seus",
+   "predicted": "seu",
+   "upos": "PRON",
+   "count": 59
+  },
+  {
+   "form": "todos",
+   "gold": "todos",
+   "predicted": "todo",
+   "upos": "DET",
+   "count": 54
+  },
+  {
    "form": "acções",
    "gold": "acção",
    "predicted": "acçõer",
@@ -67,9 +130,23 @@
    "count": 53
   },
   {
+   "form": "alguns",
+   "gold": "alguns",
+   "predicted": "algum",
+   "upos": "DET",
+   "count": 53
+  },
+  {
+   "form": "essa",
+   "gold": "essa",
+   "predicted": "esse",
+   "upos": "DET",
+   "count": 53
+  },
+  {
    "form": "duas",
    "gold": "duas",
-   "predicted": "duar",
+   "predicted": "dois",
    "upos": "NUM",
    "count": 52
   },
@@ -174,9 +251,16 @@
   {
    "form": "suas",
    "gold": "suas",
-   "predicted": "suar",
+   "predicted": "seu",
    "upos": "PRON",
    "count": 39
+  },
+  {
+   "form": "eles",
+   "gold": "eles",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 38
   },
   {
    "form": "final",
@@ -188,7 +272,7 @@
   {
    "form": "estes",
    "gold": "estes",
-   "predicted": "ester",
+   "predicted": "este",
    "upos": "DET",
    "count": 37
   },
@@ -223,14 +307,14 @@
   {
    "form": "todas",
    "gold": "todas",
-   "predicted": "todar",
+   "predicted": "todo",
    "upos": "DET",
    "count": 35
   },
   {
    "form": "algumas",
    "gold": "algumas",
-   "predicted": "algumar",
+   "predicted": "algum",
    "upos": "DET",
    "count": 34
   },
@@ -256,105 +340,49 @@
    "count": 33
   },
   {
+   "form": "outros",
+   "gold": "outros",
+   "predicted": "outro",
+   "upos": "PRON",
+   "count": 33
+  },
+  {
    "form": "preços",
    "gold": "preço",
    "predicted": "ços",
    "upos": "NOUN",
    "count": 32
-  },
-  {
-   "form": "dias",
-   "gold": "dia",
-   "predicted": "as",
-   "upos": "NOUN",
-   "count": 31
-  },
-  {
-   "form": "meses",
-   "gold": "mês",
-   "predicted": "meser",
-   "upos": "NOUN",
-   "count": 31
-  },
-  {
-   "form": "semana",
-   "gold": "semana",
-   "predicted": "sem",
-   "upos": "NOUN",
-   "count": 31
-  },
-  {
-   "form": "estas",
-   "gold": "estas",
-   "predicted": "estar",
-   "upos": "DET",
-   "count": 30
-  },
-  {
-   "form": "finanças",
-   "gold": "finanças",
-   "predicted": "finançar",
-   "upos": "PROPN",
-   "count": 30
-  },
-  {
-   "form": "países",
-   "gold": "país",
-   "predicted": "paíser",
-   "upos": "NOUN",
-   "count": 30
-  },
-  {
-   "form": "altura",
-   "gold": "altura",
-   "predicted": "al",
-   "upos": "NOUN",
-   "count": 29
-  },
-  {
-   "form": "decisão",
-   "gold": "decisão",
-   "predicted": "deci",
-   "upos": "NOUN",
-   "count": 29
-  },
-  {
-   "form": "nacional",
-   "gold": "nacional",
-   "predicted": "nacion",
-   "upos": "ADJ",
-   "count": 29
-  },
-  {
-   "form": "maioria",
-   "gold": "maioria",
-   "predicted": "maio",
-   "upos": "NOUN",
-   "count": 28
-  },
-  {
-   "form": "fundos",
-   "gold": "fundo",
-   "predicted": "fundos",
-   "upos": "NOUN",
-   "count": 27
-  },
-  {
-   "form": "investidores",
-   "gold": "investidor",
-   "predicted": "investidorer",
-   "upos": "NOUN",
-   "count": 27
-  },
-  {
-   "form": "segunda-feira",
-   "gold": "segunda-feira",
-   "predicted": "feira",
-   "upos": "NOUN",
-   "count": 27
   }
  ],
  "gold_pos": [
+  {
+   "form": "a",
+   "gold": "a",
+   "predicted": "o",
+   "upos": "DET",
+   "count": 3937
+  },
+  {
+   "form": "os",
+   "gold": "os",
+   "predicted": "o",
+   "upos": "DET",
+   "count": 1523
+  },
+  {
+   "form": "as",
+   "gold": "as",
+   "predicted": "o",
+   "upos": "DET",
+   "count": 984
+  },
+  {
+   "form": "uma",
+   "gold": "uma",
+   "predicted": "um",
+   "upos": "DET",
+   "count": 744
+  },
   {
    "form": "foi",
    "gold": "ser",
@@ -363,11 +391,25 @@
    "count": 259
   },
   {
+   "form": "sua",
+   "gold": "sua",
+   "predicted": "seu",
+   "upos": "PRON",
+   "count": 160
+  },
+  {
    "form": "anos",
    "gold": "ano",
    "predicted": "os",
    "upos": "NOUN",
    "count": 116
+  },
+  {
+   "form": "esta",
+   "gold": "esta",
+   "predicted": "este",
+   "upos": "DET",
+   "count": 112
   },
   {
    "form": "presidente",
@@ -412,6 +454,20 @@
    "count": 61
   },
   {
+   "form": "seus",
+   "gold": "seus",
+   "predicted": "seu",
+   "upos": "PRON",
+   "count": 59
+  },
+  {
+   "form": "todos",
+   "gold": "todos",
+   "predicted": "todo",
+   "upos": "DET",
+   "count": 54
+  },
+  {
    "form": "acções",
    "gold": "acção",
    "predicted": "acçõer",
@@ -419,9 +475,23 @@
    "count": 53
   },
   {
+   "form": "alguns",
+   "gold": "alguns",
+   "predicted": "algum",
+   "upos": "DET",
+   "count": 53
+  },
+  {
+   "form": "essa",
+   "gold": "essa",
+   "predicted": "esse",
+   "upos": "DET",
+   "count": 53
+  },
+  {
    "form": "duas",
    "gold": "duas",
-   "predicted": "duar",
+   "predicted": "dois",
    "upos": "NUM",
    "count": 52
   },
@@ -526,9 +596,16 @@
   {
    "form": "suas",
    "gold": "suas",
-   "predicted": "suar",
+   "predicted": "seu",
    "upos": "PRON",
    "count": 39
+  },
+  {
+   "form": "eles",
+   "gold": "eles",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 38
   },
   {
    "form": "final",
@@ -540,7 +617,7 @@
   {
    "form": "estes",
    "gold": "estes",
-   "predicted": "ester",
+   "predicted": "este",
    "upos": "DET",
    "count": 37
   },
@@ -575,14 +652,14 @@
   {
    "form": "todas",
    "gold": "todas",
-   "predicted": "todar",
+   "predicted": "todo",
    "upos": "DET",
    "count": 35
   },
   {
    "form": "algumas",
    "gold": "algumas",
-   "predicted": "algumar",
+   "predicted": "algum",
    "upos": "DET",
    "count": 34
   },
@@ -608,6 +685,13 @@
    "count": 33
   },
   {
+   "form": "outros",
+   "gold": "outros",
+   "predicted": "outro",
+   "upos": "PRON",
+   "count": 33
+  },
+  {
    "form": "preços",
    "gold": "preço",
    "predicted": "ços",
@@ -620,90 +704,6 @@
    "predicted": "as",
    "upos": "NOUN",
    "count": 31
-  },
-  {
-   "form": "meses",
-   "gold": "mês",
-   "predicted": "meser",
-   "upos": "NOUN",
-   "count": 31
-  },
-  {
-   "form": "semana",
-   "gold": "semana",
-   "predicted": "sem",
-   "upos": "NOUN",
-   "count": 31
-  },
-  {
-   "form": "estas",
-   "gold": "estas",
-   "predicted": "estar",
-   "upos": "DET",
-   "count": 30
-  },
-  {
-   "form": "finanças",
-   "gold": "finanças",
-   "predicted": "finançar",
-   "upos": "PROPN",
-   "count": 30
-  },
-  {
-   "form": "países",
-   "gold": "país",
-   "predicted": "paíser",
-   "upos": "NOUN",
-   "count": 30
-  },
-  {
-   "form": "altura",
-   "gold": "altura",
-   "predicted": "al",
-   "upos": "NOUN",
-   "count": 29
-  },
-  {
-   "form": "decisão",
-   "gold": "decisão",
-   "predicted": "deci",
-   "upos": "NOUN",
-   "count": 29
-  },
-  {
-   "form": "nacional",
-   "gold": "nacional",
-   "predicted": "nacion",
-   "upos": "ADJ",
-   "count": 29
-  },
-  {
-   "form": "maioria",
-   "gold": "maioria",
-   "predicted": "maio",
-   "upos": "NOUN",
-   "count": 28
-  },
-  {
-   "form": "fundos",
-   "gold": "fundo",
-   "predicted": "fundos",
-   "upos": "NOUN",
-   "count": 27
-  },
-  {
-   "form": "investidores",
-   "gold": "investidor",
-   "predicted": "investidorer",
-   "upos": "NOUN",
-   "count": 27
-  },
-  {
-   "form": "segunda-feira",
-   "gold": "segunda-feira",
-   "predicted": "feira",
-   "upos": "NOUN",
-   "count": 27
   }
  ]
 }

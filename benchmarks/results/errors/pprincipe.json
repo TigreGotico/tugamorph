@@ -5,17 +5,10 @@
  "no_pos": [
   {
    "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "DET",
-   "count": 395
-  },
-  {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "DET",
-   "count": 151
+   "gold": "a",
+   "predicted": "o",
+   "upos": "ADP",
+   "count": 187
   },
   {
    "form": "principezinho",
@@ -23,20 +16,6 @@
    "predicted": "príncipe",
    "upos": "NOUN",
    "count": 150
-  },
-  {
-   "form": "as",
-   "gold": "o",
-   "predicted": "as",
-   "upos": "DET",
-   "count": 147
-  },
-  {
-   "form": "uma",
-   "gold": "um",
-   "predicted": "uma",
-   "upos": "DET",
-   "count": 139
   },
   {
    "form": "flor",
@@ -53,11 +32,11 @@
    "count": 39
   },
   {
-   "form": "ela",
-   "gold": "ele",
-   "predicted": "ela",
+   "form": "lhe",
+   "gold": "lhe",
+   "predicted": "ele",
    "upos": "PRON",
-   "count": 37
+   "count": 36
   },
   {
    "form": "raposa",
@@ -65,13 +44,6 @@
    "predicted": "rap",
    "upos": "NOUN",
    "count": 35
-  },
-  {
-   "form": "minha",
-   "gold": "meu",
-   "predicted": "minha",
-   "upos": "DET",
-   "count": 34
   },
   {
    "form": "carneiro",
@@ -102,24 +74,10 @@
    "count": 24
   },
   {
-   "form": "sua",
-   "gold": "seu",
-   "predicted": "sua",
-   "upos": "DET",
-   "count": 24
-  },
-  {
    "form": "coisa",
    "gold": "coisa",
    "predicted": "isa",
    "upos": "NOUN",
-   "count": 22
-  },
-  {
-   "form": "elas",
-   "gold": "ele",
-   "predicted": "elas",
-   "upos": "PRON",
    "count": 22
   },
   {
@@ -151,32 +109,18 @@
    "count": 19
   },
   {
+   "form": "lo",
+   "gold": "lo",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 19
+  },
+  {
    "form": "desenho",
    "gold": "desenho",
    "predicted": "enho",
    "upos": "NOUN",
    "count": 18
-  },
-  {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "PRON",
-   "count": 17
-  },
-  {
-   "form": "uma",
-   "gold": "um",
-   "predicted": "uma",
-   "upos": "NUM",
-   "count": 17
-  },
-  {
-   "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "PRON",
-   "count": 16
   },
   {
    "form": "homem",
@@ -221,16 +165,9 @@
    "count": 13
   },
   {
-   "form": "essa",
-   "gold": "esse",
-   "predicted": "essa",
-   "upos": "DET",
-   "count": 13
-  },
-  {
    "form": "lhes",
    "gold": "lhe",
-   "predicted": "lher",
+   "predicted": "eles",
    "upos": "PRON",
    "count": 13
   },
@@ -242,24 +179,10 @@
    "count": 13
   },
   {
-   "form": "todas",
-   "gold": "todo",
-   "predicted": "todar",
-   "upos": "DET",
-   "count": 13
-  },
-  {
    "form": "deserto",
    "gold": "deserto",
    "predicted": "erto",
    "upos": "NOUN",
-   "count": 12
-  },
-  {
-   "form": "eles",
-   "gold": "ele",
-   "predicted": "eles",
-   "upos": "PRON",
    "count": 12
   },
   {
@@ -289,13 +212,6 @@
    "predicted": "vulcõer",
    "upos": "NOUN",
    "count": 12
-  },
-  {
-   "form": "as",
-   "gold": "o",
-   "predicted": "as",
-   "upos": "PRON",
-   "count": 11
   },
   {
    "form": "olhos",
@@ -340,55 +256,111 @@
    "count": 10
   },
   {
-   "form": "alguma",
-   "gold": "algum",
-   "predicted": "alguma",
-   "upos": "DET",
-   "count": 9
-  },
-  {
    "form": "areia",
    "gold": "areia",
    "predicted": "ia",
    "upos": "NOUN",
    "count": 9
+  },
+  {
+   "form": "coração",
+   "gold": "coração",
+   "predicted": "ção",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "dias",
+   "gold": "dia",
+   "predicted": "as",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "espinhos",
+   "gold": "espinho",
+   "predicted": "espinhos",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "havia",
+   "gold": "haver",
+   "predicted": "hav",
+   "upos": "AUX",
+   "count": 9
+  },
+  {
+   "form": "idéia",
+   "gold": "idéia",
+   "predicted": "idé",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "primeiro",
+   "gold": "primeiro",
+   "predicted": "prim",
+   "upos": "ADJ",
+   "count": 9
+  },
+  {
+   "form": "regulamento",
+   "gold": "regulamento",
+   "predicted": "gul",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "sabe",
+   "gold": "saber",
+   "predicted": "sabe",
+   "upos": "VERB",
+   "count": 9
+  },
+  {
+   "form": "basta",
+   "gold": "bastar",
+   "predicted": "basta",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "coisas",
+   "gold": "coisa",
+   "predicted": "coisar",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "gosto",
+   "gold": "gostar",
+   "predicted": "gosto",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "guarda-chaves",
+   "gold": "guarda-chaves",
+   "predicted": "chaver",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "história",
+   "gold": "história",
+   "predicted": "histó",
+   "upos": "NOUN",
+   "count": 8
   }
  ],
  "gold_pos": [
-  {
-   "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "DET",
-   "count": 395
-  },
-  {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "DET",
-   "count": 151
-  },
   {
    "form": "principezinho",
    "gold": "principezinho",
    "predicted": "príncipe",
    "upos": "NOUN",
    "count": 150
-  },
-  {
-   "form": "as",
-   "gold": "o",
-   "predicted": "as",
-   "upos": "DET",
-   "count": 147
-  },
-  {
-   "form": "uma",
-   "gold": "um",
-   "predicted": "uma",
-   "upos": "DET",
-   "count": 139
   },
   {
    "form": "flor",
@@ -405,11 +377,11 @@
    "count": 39
   },
   {
-   "form": "ela",
-   "gold": "ele",
-   "predicted": "ela",
+   "form": "lhe",
+   "gold": "lhe",
+   "predicted": "ele",
    "upos": "PRON",
-   "count": 37
+   "count": 36
   },
   {
    "form": "raposa",
@@ -417,13 +389,6 @@
    "predicted": "rap",
    "upos": "NOUN",
    "count": 35
-  },
-  {
-   "form": "minha",
-   "gold": "meu",
-   "predicted": "minha",
-   "upos": "DET",
-   "count": 34
   },
   {
    "form": "carneiro",
@@ -454,24 +419,10 @@
    "count": 24
   },
   {
-   "form": "sua",
-   "gold": "seu",
-   "predicted": "sua",
-   "upos": "DET",
-   "count": 24
-  },
-  {
    "form": "coisa",
    "gold": "coisa",
    "predicted": "isa",
    "upos": "NOUN",
-   "count": 22
-  },
-  {
-   "form": "elas",
-   "gold": "ele",
-   "predicted": "elas",
-   "upos": "PRON",
    "count": 22
   },
   {
@@ -503,32 +454,18 @@
    "count": 19
   },
   {
+   "form": "lo",
+   "gold": "lo",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 19
+  },
+  {
    "form": "desenho",
    "gold": "desenho",
    "predicted": "enho",
    "upos": "NOUN",
    "count": 18
-  },
-  {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "PRON",
-   "count": 17
-  },
-  {
-   "form": "uma",
-   "gold": "um",
-   "predicted": "uma",
-   "upos": "NUM",
-   "count": 17
-  },
-  {
-   "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "PRON",
-   "count": 16
   },
   {
    "form": "homem",
@@ -573,16 +510,9 @@
    "count": 13
   },
   {
-   "form": "essa",
-   "gold": "esse",
-   "predicted": "essa",
-   "upos": "DET",
-   "count": 13
-  },
-  {
    "form": "lhes",
    "gold": "lhe",
-   "predicted": "lher",
+   "predicted": "eles",
    "upos": "PRON",
    "count": 13
   },
@@ -594,24 +524,10 @@
    "count": 13
   },
   {
-   "form": "todas",
-   "gold": "todo",
-   "predicted": "todar",
-   "upos": "DET",
-   "count": 13
-  },
-  {
    "form": "deserto",
    "gold": "deserto",
    "predicted": "erto",
    "upos": "NOUN",
-   "count": 12
-  },
-  {
-   "form": "eles",
-   "gold": "ele",
-   "predicted": "eles",
-   "upos": "PRON",
    "count": 12
   },
   {
@@ -650,13 +566,6 @@
    "count": 12
   },
   {
-   "form": "as",
-   "gold": "o",
-   "predicted": "as",
-   "upos": "PRON",
-   "count": 11
-  },
-  {
    "form": "olhos",
    "gold": "olho",
    "predicted": "olhos",
@@ -692,18 +601,109 @@
    "count": 10
   },
   {
-   "form": "alguma",
-   "gold": "algum",
-   "predicted": "alguma",
-   "upos": "DET",
-   "count": 9
-  },
-  {
    "form": "areia",
    "gold": "areia",
    "predicted": "ia",
    "upos": "NOUN",
    "count": 9
+  },
+  {
+   "form": "coração",
+   "gold": "coração",
+   "predicted": "ção",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "dias",
+   "gold": "dia",
+   "predicted": "as",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "espinhos",
+   "gold": "espinho",
+   "predicted": "espinhos",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "idéia",
+   "gold": "idéia",
+   "predicted": "idé",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "primeiro",
+   "gold": "primeiro",
+   "predicted": "prim",
+   "upos": "ADJ",
+   "count": 9
+  },
+  {
+   "form": "regulamento",
+   "gold": "regulamento",
+   "predicted": "gul",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "sabe",
+   "gold": "saber",
+   "predicted": "sabe",
+   "upos": "VERB",
+   "count": 9
+  },
+  {
+   "form": "basta",
+   "gold": "bastar",
+   "predicted": "basta",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "coisas",
+   "gold": "coisa",
+   "predicted": "coisar",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "gosto",
+   "gold": "gostar",
+   "predicted": "gosto",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "guarda-chaves",
+   "gold": "guarda-chaves",
+   "predicted": "chaver",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "história",
+   "gold": "história",
+   "predicted": "histó",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "importante",
+   "gold": "importante",
+   "predicted": "port",
+   "upos": "ADJ",
+   "count": 8
+  },
+  {
+   "form": "inteiramente",
+   "gold": "inteiramente",
+   "predicted": "teira",
+   "upos": "ADV",
+   "count": 8
   }
  ]
 }

@@ -5,24 +5,10 @@
  "no_pos": [
   {
    "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "DET",
-   "count": 1173
-  },
-  {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "DET",
-   "count": 324
-  },
-  {
-   "form": "as",
-   "gold": "o",
-   "predicted": "as",
-   "upos": "DET",
-   "count": 188
+   "gold": "a",
+   "predicted": "o",
+   "upos": "ADP",
+   "count": 462
   },
   {
    "form": "lei",
@@ -32,25 +18,11 @@
    "count": 68
   },
   {
-   "form": "sua",
-   "gold": "seu",
-   "predicted": "sua",
-   "upos": "DET",
-   "count": 54
-  },
-  {
    "form": "art.",
    "gold": "artigo",
    "predicted": "art.",
    "upos": "NOUN",
    "count": 50
-  },
-  {
-   "form": "esta",
-   "gold": "este",
-   "predicted": "esta",
-   "upos": "DET",
-   "count": 35
   },
   {
    "form": "direitos",
@@ -65,13 +37,6 @@
    "predicted": "cri",
    "upos": "NOUN",
    "count": 29
-  },
-  {
-   "form": "seus",
-   "gold": "seu",
-   "predicted": "seus",
-   "upos": "DET",
-   "count": 27
   },
   {
    "form": "idosa",
@@ -148,13 +113,6 @@
    "gold": "execução",
    "predicted": "ecu",
    "upos": "NOUN",
-   "count": 21
-  },
-  {
-   "form": "uma",
-   "gold": "um",
-   "predicted": "uma",
-   "upos": "DET",
    "count": 21
   },
   {
@@ -275,13 +233,6 @@
    "predicted": "valer",
    "upos": "NOUN",
    "count": 15
-  },
-  {
-   "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "PRON",
-   "count": 14
   },
   {
    "form": "medida",
@@ -347,35 +298,63 @@
    "count": 13
   },
   {
-   "form": "essa",
-   "gold": "esse",
-   "predicted": "essa",
-   "upos": "DET",
+   "form": "pessoas",
+   "gold": "pessoa",
+   "predicted": "pessoar",
+   "upos": "NOUN",
    "count": 13
+  },
+  {
+   "form": "social",
+   "gold": "social",
+   "predicted": "soci",
+   "upos": "ADJ",
+   "count": 13
+  },
+  {
+   "form": "tribunal",
+   "gold": "tribunal",
+   "predicted": "bun",
+   "upos": "PROPN",
+   "count": 13
+  },
+  {
+   "form": "arts.",
+   "gold": "artigo",
+   "predicted": "arts.",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "eleitoral",
+   "gold": "eleitoral",
+   "predicted": "eleitor",
+   "upos": "PROPN",
+   "count": 12
+  },
+  {
+   "form": "inciso",
+   "gold": "inciso",
+   "predicted": "ciso",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "informações",
+   "gold": "informação",
+   "predicted": "informaçõer",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "medidas",
+   "gold": "medida",
+   "predicted": "medir",
+   "upos": "NOUN",
+   "count": 12
   }
  ],
  "gold_pos": [
-  {
-   "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "DET",
-   "count": 1173
-  },
-  {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "DET",
-   "count": 324
-  },
-  {
-   "form": "as",
-   "gold": "o",
-   "predicted": "as",
-   "upos": "DET",
-   "count": 188
-  },
   {
    "form": "lei",
    "gold": "lei",
@@ -384,25 +363,11 @@
    "count": 68
   },
   {
-   "form": "sua",
-   "gold": "seu",
-   "predicted": "sua",
-   "upos": "DET",
-   "count": 54
-  },
-  {
    "form": "art.",
    "gold": "artigo",
    "predicted": "art.",
    "upos": "NOUN",
    "count": 50
-  },
-  {
-   "form": "esta",
-   "gold": "este",
-   "predicted": "esta",
-   "upos": "DET",
-   "count": 35
   },
   {
    "form": "familiar",
@@ -424,13 +389,6 @@
    "predicted": "cri",
    "upos": "NOUN",
    "count": 29
-  },
-  {
-   "form": "seus",
-   "gold": "seu",
-   "predicted": "seus",
-   "upos": "DET",
-   "count": 27
   },
   {
    "form": "idosa",
@@ -507,13 +465,6 @@
    "gold": "execução",
    "predicted": "ecu",
    "upos": "NOUN",
-   "count": 21
-  },
-  {
-   "form": "uma",
-   "gold": "um",
-   "predicted": "uma",
-   "upos": "DET",
    "count": 21
   },
   {
@@ -636,13 +587,6 @@
    "count": 15
   },
   {
-   "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "PRON",
-   "count": 14
-  },
-  {
    "form": "medida",
    "gold": "medida",
    "predicted": "med",
@@ -704,6 +648,62 @@
    "predicted": "as",
    "upos": "NOUN",
    "count": 13
+  },
+  {
+   "form": "pessoas",
+   "gold": "pessoa",
+   "predicted": "pessoar",
+   "upos": "NOUN",
+   "count": 13
+  },
+  {
+   "form": "social",
+   "gold": "social",
+   "predicted": "soci",
+   "upos": "ADJ",
+   "count": 13
+  },
+  {
+   "form": "tribunal",
+   "gold": "tribunal",
+   "predicted": "bun",
+   "upos": "PROPN",
+   "count": 13
+  },
+  {
+   "form": "arts.",
+   "gold": "artigo",
+   "predicted": "arts.",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "eleitoral",
+   "gold": "eleitoral",
+   "predicted": "eleitor",
+   "upos": "PROPN",
+   "count": 12
+  },
+  {
+   "form": "inciso",
+   "gold": "inciso",
+   "predicted": "ciso",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "informações",
+   "gold": "informação",
+   "predicted": "informaçõer",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "medidas",
+   "gold": "medida",
+   "predicted": "medir",
+   "upos": "NOUN",
+   "count": 12
   }
  ]
 }

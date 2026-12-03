@@ -106,9 +106,9 @@
   },
   "no_pos": {
    "tokens": 16800,
-   "all": 75.42,
+   "all": 81.08,
    "content_tokens": 7301,
-   "content": 60.7,
+   "content": 60.72,
    "by_upos": {
     "NOUN": {
      "tokens": 2585,
@@ -120,7 +120,7 @@
     },
     "ADJ": {
      "tokens": 720,
-     "accuracy": 30.0
+     "accuracy": 30.28
     },
     "ADV": {
      "tokens": 1105,
@@ -132,17 +132,17 @@
     },
     "PROPN": {
      "tokens": 66,
-     "accuracy": 63.64
+     "accuracy": 62.12
     }
    },
    "by_gold_upos": {
     "ADJ": {
      "tokens": 720,
-     "wrong": 504
+     "wrong": 502
     },
     "ADP": {
      "tokens": 1466,
-     "wrong": 0
+     "wrong": 187
     },
     "ADV": {
      "tokens": 1105,
@@ -158,7 +158,7 @@
     },
     "DET": {
      "tokens": 2093,
-     "wrong": 1023
+     "wrong": 16
     },
     "INTJ": {
      "tokens": 45,
@@ -170,15 +170,15 @@
     },
     "NUM": {
      "tokens": 244,
-     "wrong": 24
+     "wrong": 1
     },
     "PRON": {
      "tokens": 1470,
-     "wrong": 207
+     "wrong": 100
     },
     "PROPN": {
      "tokens": 66,
-     "wrong": 24
+     "wrong": 25
     },
     "PUNCT": {
      "tokens": 3323,
@@ -196,7 +196,7 @@
   },
   "gold_pos": {
    "tokens": 16800,
-   "all": 75.8,
+   "all": 82.57,
    "content_tokens": 7301,
    "content": 61.59,
    "by_upos": {
@@ -248,7 +248,7 @@
     },
     "DET": {
      "tokens": 2093,
-     "wrong": 1023
+     "wrong": 16
     },
     "INTJ": {
      "tokens": 45,
@@ -260,11 +260,11 @@
     },
     "NUM": {
      "tokens": 244,
-     "wrong": 24
+     "wrong": 1
     },
     "PRON": {
      "tokens": 1470,
-     "wrong": 207
+     "wrong": 100
     },
     "PROPN": {
      "tokens": 66,
@@ -355,10 +355,10 @@
  "coverage": {
   "content_tokens": 7301,
   "lemma_equals_form": {
-   "no_pos": 43.75,
+   "no_pos": 43.72,
    "gold_pos": 43.38
   },
-  "no_analysis": 24.72,
+  "no_analysis": 24.71,
   "verbal_reading_of_non_verbs": {
    "no_pos": {
     "NOUN": {
@@ -371,7 +371,7 @@
     },
     "ADJ": {
      "tokens": 720,
-     "share": 26.53
+     "share": 26.25
     },
     "ADV": {
      "tokens": 1105,

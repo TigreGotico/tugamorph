@@ -114,9 +114,9 @@
   },
   "no_pos": {
    "tokens": 33580,
-   "all": 66.82,
+   "all": 74.55,
    "content_tokens": 15817,
-   "content": 49.12,
+   "content": 49.07,
    "by_upos": {
     "NOUN": {
      "tokens": 6309,
@@ -140,7 +140,7 @@
     },
     "PROPN": {
      "tokens": 2209,
-     "accuracy": 59.3
+     "accuracy": 58.94
     }
    },
    "by_gold_upos": {
@@ -150,7 +150,7 @@
     },
     "ADP": {
      "tokens": 5019,
-     "wrong": 0
+     "wrong": 391
     },
     "ADV": {
      "tokens": 1272,
@@ -166,11 +166,11 @@
     },
     "DET": {
      "tokens": 4904,
-     "wrong": 2765
+     "wrong": 13
     },
     "INTJ": {
      "tokens": 5,
-     "wrong": 0
+     "wrong": 2
     },
     "NOUN": {
      "tokens": 6309,
@@ -178,15 +178,15 @@
     },
     "NUM": {
      "tokens": 622,
-     "wrong": 63
+     "wrong": 9
     },
     "PRON": {
      "tokens": 1286,
-     "wrong": 233
+     "wrong": 43
     },
     "PROPN": {
      "tokens": 2209,
-     "wrong": 899
+     "wrong": 907
     },
     "PUNCT": {
      "tokens": 4443,
@@ -212,7 +212,7 @@
   },
   "gold_pos": {
    "tokens": 33580,
-   "all": 66.76,
+   "all": 75.68,
    "content_tokens": 15817,
    "content": 48.99,
    "by_upos": {
@@ -264,11 +264,11 @@
     },
     "DET": {
      "tokens": 4904,
-     "wrong": 2765
+     "wrong": 13
     },
     "INTJ": {
      "tokens": 5,
-     "wrong": 0
+     "wrong": 2
     },
     "NOUN": {
      "tokens": 6309,
@@ -276,11 +276,11 @@
     },
     "NUM": {
      "tokens": 622,
-     "wrong": 63
+     "wrong": 9
     },
     "PRON": {
      "tokens": 1286,
-     "wrong": 233
+     "wrong": 43
     },
     "PROPN": {
      "tokens": 2209,
@@ -378,10 +378,10 @@
  "coverage": {
   "content_tokens": 15817,
   "lemma_equals_form": {
-   "no_pos": 40.9,
+   "no_pos": 40.85,
    "gold_pos": 40.43
   },
-  "no_analysis": 28.06,
+  "no_analysis": 28.04,
   "verbal_reading_of_non_verbs": {
    "no_pos": {
     "NOUN": {

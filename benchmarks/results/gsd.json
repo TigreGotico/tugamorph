@@ -110,9 +110,9 @@
   },
   "no_pos": {
    "tokens": 25604,
-   "all": 67.59,
+   "all": 75.79,
    "content_tokens": 11348,
-   "content": 48.37,
+   "content": 48.29,
    "by_upos": {
     "NOUN": {
      "tokens": 5291,
@@ -136,7 +136,7 @@
     },
     "PROPN": {
      "tokens": 541,
-     "accuracy": 63.77
+     "accuracy": 62.11
     }
    },
    "by_gold_upos": {
@@ -146,7 +146,7 @@
     },
     "ADP": {
      "tokens": 4293,
-     "wrong": 0
+     "wrong": 272
     },
     "ADV": {
      "tokens": 935,
@@ -162,7 +162,7 @@
     },
     "DET": {
      "tokens": 4305,
-     "wrong": 2412
+     "wrong": 5
     },
     "NOUN": {
      "tokens": 5291,
@@ -170,15 +170,15 @@
     },
     "NUM": {
      "tokens": 620,
-     "wrong": 11
+     "wrong": 8
     },
     "PRON": {
      "tokens": 132,
-     "wrong": 15
+     "wrong": 12
     },
     "PROPN": {
      "tokens": 541,
-     "wrong": 196
+     "wrong": 205
     },
     "PUNCT": {
      "tokens": 3920,
@@ -186,7 +186,7 @@
     },
     "SCONJ": {
      "tokens": 120,
-     "wrong": 0
+     "wrong": 34
     },
     "SYM": {
      "tokens": 10,
@@ -204,7 +204,7 @@
   },
   "gold_pos": {
    "tokens": 25604,
-   "all": 67.52,
+   "all": 76.82,
    "content_tokens": 11348,
    "content": 48.21,
    "by_upos": {
@@ -256,7 +256,7 @@
     },
     "DET": {
      "tokens": 4305,
-     "wrong": 2412
+     "wrong": 5
     },
     "NOUN": {
      "tokens": 5291,
@@ -264,11 +264,11 @@
     },
     "NUM": {
      "tokens": 620,
-     "wrong": 11
+     "wrong": 8
     },
     "PRON": {
      "tokens": 132,
-     "wrong": 15
+     "wrong": 12
     },
     "PROPN": {
      "tokens": 541,
@@ -280,7 +280,7 @@
     },
     "SCONJ": {
      "tokens": 120,
-     "wrong": 0
+     "wrong": 34
     },
     "SYM": {
      "tokens": 10,
@@ -363,10 +363,10 @@
  "coverage": {
   "content_tokens": 14705,
   "lemma_equals_form": {
-   "no_pos": 41.17,
+   "no_pos": 41.09,
    "gold_pos": 40.69
   },
-  "no_analysis": 31.47,
+  "no_analysis": 31.4,
   "verbal_reading_of_non_verbs": {
    "no_pos": {
     "NOUN": {

@@ -28,6 +28,8 @@ TAGGED = [
     ("quando", "ADV", "quando"), ("depois", "ADV", "depois"), ("agora", "ADV", "agora"),
     ("do", "ADP", "de"), ("na", "ADP", "em"), ("pelo", "ADP", "por"), ("ao", "ADP", "a"),
     ("dum", "ADP", "de"), ("nesta", "ADP", "em"),
+    ("as", "DET", "o"), ("os", "DET", "o"), ("uma", "DET", "um"), ("estas", "DET", "este"),
+    ("minhas", "DET", "meu"), ("aquela", "DET", "aquele"), ("sua", "DET", "seu"),
 ]
 
 
@@ -37,7 +39,8 @@ def test_closed_class_lemma_with_gold_pos(analyzer, form, pos, lemma):
 
 
 @pytest.mark.parametrize("form,lemma", [
-    ("mais", "mais"), ("como", "como"), ("ainda", "ainda"), ("na", "em")])
+    ("mais", "mais"), ("como", "como"), ("ainda", "ainda"), ("na", "em"),
+    ("as", "o"), ("uma", "um"), ("estas", "este"), ("minhas", "meu")])
 def test_closed_class_lemma_without_pos(analyzer, form, lemma):
     assert analyzer.lemmatize(form) == lemma
 
@@ -60,7 +63,7 @@ def test_data_file_names_its_source_and_a_reading_per_word():
     data = json.loads((ROOT / "tugamorph" / "data" / "function_words.json").read_text(encoding="utf8"))
     assert "train splits" in data["source"] and "Bosque" in data["source"]
     assert "first word" in data["convention"]
-    assert data["words"]["mais"][0] == ["ADV", "mais"]
+    assert data["words"]["as"][0] == ["DET", "o"]
     assert all(readings and all(len(r) == 2 for r in readings) for readings in data["words"].values())
 
 
@@ -73,16 +76,16 @@ def test_generator_reads_counts_and_contractions():
         "1-2\tdo\t_\t_\t_\t_\t_\t_\t_\t_\n"
         "1\tde\tde\tADP\t_\t_\t0\t_\t_\t_\n"
         "2\to\to\tDET\t_\t_\t0\t_\t_\t_\n"
-        "3\tSobre\tsobre\tADP\t_\t_\t0\t_\t_\t_\n"
+        "3\tAs\to\tDET\t_\t_\t0\t_\t_\t_\n"
         "4\tcasas\tcasa\tNOUN\t_\t_\t0\t_\t_\t_\n"
         "\n"
         "# sent_id = 2\n"
         "1-2\tdo\t_\t_\t_\t_\t_\t_\t_\t_\n"
         "1\tde\tde\tADP\t_\t_\t0\t_\t_\t_\n"
         "2\to\to\tDET\t_\t_\t0\t_\t_\t_\n"
-        "3\tsobre\tsobre\tADP\t_\t_\t0\t_\t_\t_\n"
+        "3\tas\to\tDET\t_\t_\t0\t_\t_\t_\n"
         "4\tcasas\tcasa\tNOUN\t_\t_\t0\t_\t_\t_\n\n")
     words = gen.build(conllu.splitlines())
-    assert words["sobre"] == [["ADP", "sobre"]]
+    assert words["as"] == [["DET", "o"]]
     assert words["do"] == [["ADP", "de"]]
     assert "casas" not in words

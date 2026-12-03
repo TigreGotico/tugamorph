@@ -5,31 +5,10 @@
  "no_pos": [
   {
    "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "DET",
-   "count": 1078
-  },
-  {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "DET",
-   "count": 384
-  },
-  {
-   "form": "as",
-   "gold": "o",
-   "predicted": "as",
-   "upos": "DET",
-   "count": 222
-  },
-  {
-   "form": "uma",
-   "gold": "um",
-   "predicted": "uma",
-   "upos": "DET",
-   "count": 187
+   "gold": "a",
+   "predicted": "o",
+   "upos": "ADP",
+   "count": 154
   },
   {
    "form": "anos",
@@ -107,13 +86,6 @@
    "predicted": "nova",
    "upos": "ADJ",
    "count": 16
-  },
-  {
-   "form": "esta",
-   "gold": "este",
-   "predicted": "esta",
-   "upos": "DET",
-   "count": 14
   },
   {
    "form": "presidente",
@@ -352,37 +324,37 @@
    "predicted": "as",
    "upos": "NOUN",
    "count": 7
+  },
+  {
+   "form": "eles",
+   "gold": "eles",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 7
+  },
+  {
+   "form": "empresas",
+   "gold": "empresa",
+   "predicted": "empresar",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "euros",
+   "gold": "euro",
+   "predicted": "euros",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "filmes",
+   "gold": "filme",
+   "predicted": "filmer",
+   "upos": "NOUN",
+   "count": 7
   }
  ],
  "gold_pos": [
-  {
-   "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "DET",
-   "count": 1078
-  },
-  {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "DET",
-   "count": 384
-  },
-  {
-   "form": "as",
-   "gold": "o",
-   "predicted": "as",
-   "upos": "DET",
-   "count": 222
-  },
-  {
-   "form": "uma",
-   "gold": "um",
-   "predicted": "uma",
-   "upos": "DET",
-   "count": 187
-  },
   {
    "form": "anos",
    "gold": "ano",
@@ -466,13 +438,6 @@
    "predicted": "lug",
    "upos": "NOUN",
    "count": 15
-  },
-  {
-   "form": "esta",
-   "gold": "este",
-   "predicted": "esta",
-   "upos": "DET",
-   "count": 14
   },
   {
    "form": "presidente",
@@ -702,6 +667,41 @@
    "form": "conselho",
    "gold": "conselho",
    "predicted": "selho",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "dias",
+   "gold": "dia",
+   "predicted": "as",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "eles",
+   "gold": "eles",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 7
+  },
+  {
+   "form": "empresas",
+   "gold": "empresa",
+   "predicted": "empresar",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "euros",
+   "gold": "euro",
+   "predicted": "euros",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "filmes",
+   "gold": "filme",
+   "predicted": "filmer",
    "upos": "NOUN",
    "count": 7
   }

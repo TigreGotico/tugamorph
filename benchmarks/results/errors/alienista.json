@@ -5,31 +5,17 @@
  "no_pos": [
   {
    "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "DET",
-   "count": 469
+   "gold": "a",
+   "predicted": "o",
+   "upos": "ADP",
+   "count": 236
   },
   {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "DET",
-   "count": 131
-  },
-  {
-   "form": "as",
-   "gold": "o",
-   "predicted": "as",
-   "upos": "DET",
-   "count": 88
-  },
-  {
-   "form": "uma",
-   "gold": "um",
-   "predicted": "uma",
-   "upos": "DET",
-   "count": 59
+   "form": "lhe",
+   "gold": "lhe",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 74
   },
   {
    "form": "alienista",
@@ -58,20 +44,6 @@
    "predicted": "sim",
    "upos": "PROPN",
    "count": 24
-  },
-  {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "PRON",
-   "count": 22
-  },
-  {
-   "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "PRON",
-   "count": 21
   },
   {
    "form": "boticário",
@@ -123,13 +95,6 @@
    "count": 14
   },
   {
-   "form": "todos",
-   "gold": "todo",
-   "predicted": "todos",
-   "upos": "DET",
-   "count": 14
-  },
-  {
    "form": "dizia",
    "gold": "dizer",
    "predicted": "diz",
@@ -137,31 +102,10 @@
    "count": 12
   },
   {
-   "form": "ela",
-   "gold": "ele",
-   "predicted": "ela",
-   "upos": "PRON",
-   "count": 12
-  },
-  {
-   "form": "outra",
-   "gold": "outro",
-   "predicted": "outra",
-   "upos": "DET",
-   "count": 12
-  },
-  {
    "form": "soares",
    "gold": "soares",
    "predicted": "soar",
    "upos": "PROPN",
-   "count": 12
-  },
-  {
-   "form": "todas",
-   "gold": "todo",
-   "predicted": "todar",
-   "upos": "DET",
    "count": 12
   },
   {
@@ -193,13 +137,6 @@
    "count": 10
   },
   {
-   "form": "esta",
-   "gold": "este",
-   "predicted": "esta",
-   "upos": "DET",
-   "count": 10
-  },
-  {
    "form": "amigos",
    "gold": "amigo",
    "predicted": "migos",
@@ -207,10 +144,10 @@
    "count": 9
   },
   {
-   "form": "duas",
-   "gold": "dois",
-   "predicted": "duar",
-   "upos": "NUM",
+   "form": "lo",
+   "gold": "lo",
+   "predicted": "ele",
+   "upos": "PRON",
    "count": 9
   },
   {
@@ -226,20 +163,6 @@
    "predicted": "nova",
    "upos": "ADJ",
    "count": 9
-  },
-  {
-   "form": "toda",
-   "gold": "todo",
-   "predicted": "toda",
-   "upos": "DET",
-   "count": 9
-  },
-  {
-   "form": "essa",
-   "gold": "esse",
-   "predicted": "essa",
-   "upos": "DET",
-   "count": 8
   },
   {
    "form": "melhor",
@@ -261,20 +184,6 @@
    "predicted": "dão",
    "upos": "NOUN",
    "count": 8
-  },
-  {
-   "form": "seus",
-   "gold": "seu",
-   "predicted": "seus",
-   "upos": "DET",
-   "count": 8
-  },
-  {
-   "form": "alguma",
-   "gold": "algum",
-   "predicted": "alguma",
-   "upos": "DET",
-   "count": 7
   },
   {
    "form": "dias",
@@ -326,13 +235,6 @@
    "count": 7
   },
   {
-   "form": "outros",
-   "gold": "outro",
-   "predicted": "outros",
-   "upos": "PRON",
-   "count": 7
-  },
-  {
    "form": "pessoas",
    "gold": "pessoa",
    "predicted": "pessoar",
@@ -352,36 +254,113 @@
    "predicted": "científ",
    "upos": "ADJ",
    "count": 6
+  },
+  {
+   "form": "esposa",
+   "gold": "esposo",
+   "predicted": "esp",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "fosse",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 6
+  },
+  {
+   "form": "grandes",
+   "gold": "grande",
+   "predicted": "grander",
+   "upos": "ADJ",
+   "count": 6
+  },
+  {
+   "form": "ia",
+   "gold": "ir",
+   "predicted": "ia",
+   "upos": "AUX",
+   "count": 6
+  },
+  {
+   "form": "lhes",
+   "gold": "lhe",
+   "predicted": "eles",
+   "upos": "PRON",
+   "count": 6
+  },
+  {
+   "form": "lopes",
+   "gold": "lopes",
+   "predicted": "loper",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "loucura",
+   "gold": "loucura",
+   "predicted": "louc",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "ordem",
+   "gold": "ordem",
+   "predicted": "order",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "perfeito",
+   "gold": "perfeito",
+   "predicted": "feito",
+   "upos": "ADJ",
+   "count": 6
+  },
+  {
+   "form": "presidente",
+   "gold": "presidente",
+   "predicted": "sid",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "terror",
+   "gold": "terror",
+   "predicted": "terrer",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "verdade",
+   "gold": "verdade",
+   "predicted": "ver",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "vereadores",
+   "gold": "vereador",
+   "predicted": "vereadorer",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "vigário",
+   "gold": "vigário",
+   "predicted": "vig",
+   "upos": "NOUN",
+   "count": 6
   }
  ],
  "gold_pos": [
   {
-   "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "DET",
-   "count": 469
-  },
-  {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "DET",
-   "count": 131
-  },
-  {
-   "form": "as",
-   "gold": "o",
-   "predicted": "as",
-   "upos": "DET",
-   "count": 88
-  },
-  {
-   "form": "uma",
-   "gold": "um",
-   "predicted": "uma",
-   "upos": "DET",
-   "count": 59
+   "form": "lhe",
+   "gold": "lhe",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 74
   },
   {
    "form": "alienista",
@@ -410,20 +389,6 @@
    "predicted": "sim",
    "upos": "PROPN",
    "count": 24
-  },
-  {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "PRON",
-   "count": 22
-  },
-  {
-   "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "PRON",
-   "count": 21
   },
   {
    "form": "boticário",
@@ -468,38 +433,10 @@
    "count": 14
   },
   {
-   "form": "todos",
-   "gold": "todo",
-   "predicted": "todos",
-   "upos": "DET",
-   "count": 14
-  },
-  {
-   "form": "ela",
-   "gold": "ele",
-   "predicted": "ela",
-   "upos": "PRON",
-   "count": 12
-  },
-  {
-   "form": "outra",
-   "gold": "outro",
-   "predicted": "outra",
-   "upos": "DET",
-   "count": 12
-  },
-  {
    "form": "soares",
    "gold": "soares",
    "predicted": "soar",
    "upos": "PROPN",
-   "count": 12
-  },
-  {
-   "form": "todas",
-   "gold": "todo",
-   "predicted": "todar",
-   "upos": "DET",
    "count": 12
   },
   {
@@ -531,13 +468,6 @@
    "count": 10
   },
   {
-   "form": "esta",
-   "gold": "este",
-   "predicted": "esta",
-   "upos": "DET",
-   "count": 10
-  },
-  {
    "form": "amigos",
    "gold": "amigo",
    "predicted": "migos",
@@ -545,10 +475,10 @@
    "count": 9
   },
   {
-   "form": "duas",
-   "gold": "dois",
-   "predicted": "duar",
-   "upos": "NUM",
+   "form": "lo",
+   "gold": "lo",
+   "predicted": "ele",
+   "upos": "PRON",
    "count": 9
   },
   {
@@ -564,20 +494,6 @@
    "predicted": "nova",
    "upos": "ADJ",
    "count": 9
-  },
-  {
-   "form": "toda",
-   "gold": "todo",
-   "predicted": "toda",
-   "upos": "DET",
-   "count": 9
-  },
-  {
-   "form": "essa",
-   "gold": "esse",
-   "predicted": "essa",
-   "upos": "DET",
-   "count": 8
   },
   {
    "form": "melhor",
@@ -599,20 +515,6 @@
    "predicted": "dão",
    "upos": "NOUN",
    "count": 8
-  },
-  {
-   "form": "seus",
-   "gold": "seu",
-   "predicted": "seus",
-   "upos": "DET",
-   "count": 8
-  },
-  {
-   "form": "alguma",
-   "gold": "algum",
-   "predicted": "alguma",
-   "upos": "DET",
-   "count": 7
   },
   {
    "form": "dias",
@@ -664,13 +566,6 @@
    "count": 7
   },
   {
-   "form": "outros",
-   "gold": "outro",
-   "predicted": "outros",
-   "upos": "PRON",
-   "count": 7
-  },
-  {
    "form": "pessoas",
    "gold": "pessoa",
    "predicted": "pessoar",
@@ -704,6 +599,111 @@
    "predicted": "ser/ir",
    "upos": "AUX",
    "count": 6
+  },
+  {
+   "form": "grandes",
+   "gold": "grande",
+   "predicted": "grander",
+   "upos": "ADJ",
+   "count": 6
+  },
+  {
+   "form": "ia",
+   "gold": "ir",
+   "predicted": "ia",
+   "upos": "AUX",
+   "count": 6
+  },
+  {
+   "form": "lhes",
+   "gold": "lhe",
+   "predicted": "eles",
+   "upos": "PRON",
+   "count": 6
+  },
+  {
+   "form": "lopes",
+   "gold": "lopes",
+   "predicted": "loper",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "loucura",
+   "gold": "loucura",
+   "predicted": "louc",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "lugar",
+   "gold": "lugar",
+   "predicted": "lug",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "ordem",
+   "gold": "ordem",
+   "predicted": "order",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "perfeito",
+   "gold": "perfeito",
+   "predicted": "feito",
+   "upos": "ADJ",
+   "count": 6
+  },
+  {
+   "form": "presidente",
+   "gold": "presidente",
+   "predicted": "sid",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "terror",
+   "gold": "terror",
+   "predicted": "terrer",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "verdade",
+   "gold": "verdade",
+   "predicted": "ver",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "vereadores",
+   "gold": "vereador",
+   "predicted": "vereadorer",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "vigário",
+   "gold": "vigário",
+   "predicted": "vig",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "albardeiro",
+   "gold": "albardeiro",
+   "predicted": "albard",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "canjicas",
+   "gold": "canjicas",
+   "predicted": "canjicar",
+   "upos": "PROPN",
+   "count": 5
   }
  ]
 }

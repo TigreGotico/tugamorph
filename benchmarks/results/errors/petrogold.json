@@ -5,24 +5,10 @@
  "no_pos": [
   {
    "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "DET",
-   "count": 1586
-  },
-  {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "DET",
-   "count": 534
-  },
-  {
-   "form": "as",
-   "gold": "o",
-   "predicted": "as",
-   "upos": "DET",
-   "count": 296
+   "gold": "a",
+   "predicted": "o",
+   "upos": "ADP",
+   "count": 353
   },
   {
    "form": "fluido",
@@ -37,13 +23,6 @@
    "predicted": "fluir",
    "upos": "NOUN",
    "count": 205
-  },
-  {
-   "form": "uma",
-   "gold": "um",
-   "predicted": "uma",
-   "upos": "DET",
-   "count": 163
   },
   {
    "form": "foi",
@@ -191,13 +170,6 @@
    "predicted": "por",
    "upos": "ADJ",
    "count": 47
-  },
-  {
-   "form": "esta",
-   "gold": "este",
-   "predicted": "esta",
-   "upos": "DET",
-   "count": 45
   },
   {
    "form": "filtrado",
@@ -263,13 +235,6 @@
    "count": 35
   },
   {
-   "form": "sua",
-   "gold": "seu",
-   "predicted": "sua",
-   "upos": "DET",
-   "count": 35
-  },
-  {
    "form": "razão",
    "gold": "razão",
    "predicted": "raz",
@@ -352,30 +317,44 @@
    "predicted": "mo",
    "upos": "NOUN",
    "count": 28
+  },
+  {
+   "form": "reverso",
+   "gold": "reverso",
+   "predicted": "verso",
+   "upos": "ADJ",
+   "count": 28
+  },
+  {
+   "form": "tensoativos",
+   "gold": "tensoativo",
+   "predicted": "tensoativos",
+   "upos": "NOUN",
+   "count": 26
+  },
+  {
+   "form": "relação",
+   "gold": "relação",
+   "predicted": "la",
+   "upos": "NOUN",
+   "count": 25
+  },
+  {
+   "form": "propriedades",
+   "gold": "propriedade",
+   "predicted": "propriedader",
+   "upos": "NOUN",
+   "count": 24
+  },
+  {
+   "form": "características",
+   "gold": "característica",
+   "predicted": "característicar",
+   "upos": "NOUN",
+   "count": 23
   }
  ],
  "gold_pos": [
-  {
-   "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "DET",
-   "count": 1586
-  },
-  {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "DET",
-   "count": 534
-  },
-  {
-   "form": "as",
-   "gold": "o",
-   "predicted": "as",
-   "upos": "DET",
-   "count": 296
-  },
   {
    "form": "fluido",
    "gold": "fluido",
@@ -389,13 +368,6 @@
    "predicted": "fluir",
    "upos": "NOUN",
    "count": 205
-  },
-  {
-   "form": "uma",
-   "gold": "um",
-   "predicted": "uma",
-   "upos": "DET",
-   "count": 163
   },
   {
    "form": "foi",
@@ -545,13 +517,6 @@
    "count": 47
   },
   {
-   "form": "esta",
-   "gold": "este",
-   "predicted": "esta",
-   "upos": "DET",
-   "count": 45
-  },
-  {
    "form": "filtrado",
    "gold": "filtrado",
    "predicted": "filtr",
@@ -612,13 +577,6 @@
    "gold": "relativo",
    "predicted": "lat",
    "upos": "ADJ",
-   "count": 35
-  },
-  {
-   "form": "sua",
-   "gold": "seu",
-   "predicted": "sua",
-   "upos": "DET",
    "count": 35
   },
   {
@@ -704,6 +662,48 @@
    "predicted": "mo",
    "upos": "NOUN",
    "count": 28
+  },
+  {
+   "form": "reverso",
+   "gold": "reverso",
+   "predicted": "verso",
+   "upos": "ADJ",
+   "count": 28
+  },
+  {
+   "form": "tensoativos",
+   "gold": "tensoativo",
+   "predicted": "tensoativos",
+   "upos": "NOUN",
+   "count": 26
+  },
+  {
+   "form": "relação",
+   "gold": "relação",
+   "predicted": "la",
+   "upos": "NOUN",
+   "count": 25
+  },
+  {
+   "form": "propriedades",
+   "gold": "propriedade",
+   "predicted": "propriedader",
+   "upos": "NOUN",
+   "count": 24
+  },
+  {
+   "form": "características",
+   "gold": "característica",
+   "predicted": "característicar",
+   "upos": "NOUN",
+   "count": 23
+  },
+  {
+   "form": "reservatório",
+   "gold": "reservatório",
+   "predicted": "servat",
+   "upos": "NOUN",
+   "count": 23
   }
  ]
 }

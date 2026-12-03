@@ -5,10 +5,10 @@
  "no_pos": [
   {
    "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "DET",
-   "count": 339
+   "gold": "a",
+   "predicted": "o",
+   "upos": "ADP",
+   "count": 76
   },
   {
    "form": "ações",
@@ -16,20 +16,6 @@
    "predicted": "açõer",
    "upos": "NOUN",
    "count": 70
-  },
-  {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "DET",
-   "count": 60
-  },
-  {
-   "form": "as",
-   "gold": "o",
-   "predicted": "as",
-   "upos": "DET",
-   "count": 47
   },
   {
    "form": "gráfico",
@@ -81,13 +67,6 @@
    "count": 26
   },
   {
-   "form": "uma",
-   "gold": "um",
-   "predicted": "uma",
-   "upos": "DET",
-   "count": 24
-  },
-  {
    "form": "confira",
    "gold": "conferir",
    "predicted": "fira",
@@ -107,13 +86,6 @@
    "predicted": "tivo",
    "upos": "NOUN",
    "count": 20
-  },
-  {
-   "form": "sua",
-   "gold": "seu",
-   "predicted": "sua",
-   "upos": "DET",
-   "count": 19
   },
   {
    "form": "c/",
@@ -204,13 +176,6 @@
    "gold": "ação",
    "predicted": "ção",
    "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "essa",
-   "gold": "esse",
-   "predicted": "essa",
-   "upos": "DET",
    "count": 11
   },
   {
@@ -352,36 +317,50 @@
    "predicted": "analistar",
    "upos": "NOUN",
    "count": 6
+  },
+  {
+   "form": "assista",
+   "gold": "assistir",
+   "predicted": "ss",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "brasil",
+   "gold": "brasil",
+   "predicted": "bras",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "capital",
+   "gold": "capital",
+   "predicted": "capit",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "desempenho",
+   "gold": "desempenho",
+   "predicted": "empenho",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "maiores",
+   "gold": "maior",
+   "predicted": "maiorer",
+   "upos": "ADJ",
+   "count": 6
   }
  ],
  "gold_pos": [
-  {
-   "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "DET",
-   "count": 339
-  },
   {
    "form": "ações",
    "gold": "ação",
    "predicted": "açõer",
    "upos": "NOUN",
    "count": 70
-  },
-  {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "DET",
-   "count": 60
-  },
-  {
-   "form": "as",
-   "gold": "o",
-   "predicted": "as",
-   "upos": "DET",
-   "count": 47
   },
   {
    "form": "gráfico",
@@ -433,13 +412,6 @@
    "count": 26
   },
   {
-   "form": "uma",
-   "gold": "um",
-   "predicted": "uma",
-   "upos": "DET",
-   "count": 24
-  },
-  {
    "form": "confira",
    "gold": "conferir",
    "predicted": "fira",
@@ -459,13 +431,6 @@
    "predicted": "tivo",
    "upos": "NOUN",
    "count": 20
-  },
-  {
-   "form": "sua",
-   "gold": "seu",
-   "predicted": "sua",
-   "upos": "DET",
-   "count": 19
   },
   {
    "form": "c/",
@@ -556,13 +521,6 @@
    "gold": "ação",
    "predicted": "ção",
    "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "essa",
-   "gold": "esse",
-   "predicted": "essa",
-   "upos": "DET",
    "count": 11
   },
   {
@@ -702,6 +660,48 @@
    "form": "analistas",
    "gold": "analista",
    "predicted": "analistar",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "assista",
+   "gold": "assistir",
+   "predicted": "ss",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "brasil",
+   "gold": "brasil",
+   "predicted": "bras",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "capital",
+   "gold": "capital",
+   "predicted": "capit",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "desempenho",
+   "gold": "desempenho",
+   "predicted": "empenho",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "maiores",
+   "gold": "maior",
+   "predicted": "maiorer",
+   "upos": "ADJ",
+   "count": 6
+  },
+  {
+   "form": "mercado",
+   "gold": "mercado",
+   "predicted": "merc",
    "upos": "NOUN",
    "count": 6
   }

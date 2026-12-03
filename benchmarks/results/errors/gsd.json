@@ -5,31 +5,10 @@
  "no_pos": [
   {
    "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "DET",
-   "count": 1508
-  },
-  {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "DET",
-   "count": 414
-  },
-  {
-   "form": "as",
-   "gold": "o",
-   "predicted": "as",
-   "upos": "DET",
-   "count": 283
-  },
-  {
-   "form": "uma",
-   "gold": "um",
-   "predicted": "uma",
-   "upos": "DET",
-   "count": 162
+   "gold": "a",
+   "predicted": "o",
+   "upos": "ADP",
+   "count": 272
   },
   {
    "form": "ano",
@@ -44,6 +23,13 @@
    "predicted": "os",
    "upos": "NOUN",
    "count": 45
+  },
+  {
+   "form": "a",
+   "gold": "a",
+   "predicted": "o",
+   "upos": "SCONJ",
+   "count": 34
   },
   {
    "form": "pessoas",
@@ -352,37 +338,23 @@
    "predicted": "port",
    "upos": "ADJ",
    "count": 9
+  },
+  {
+   "form": "meses",
+   "gold": "mês",
+   "predicted": "meser",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "nacional",
+   "gold": "nacional",
+   "predicted": "nacion",
+   "upos": "ADJ",
+   "count": 9
   }
  ],
  "gold_pos": [
-  {
-   "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "DET",
-   "count": 1508
-  },
-  {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "DET",
-   "count": 414
-  },
-  {
-   "form": "as",
-   "gold": "o",
-   "predicted": "as",
-   "upos": "DET",
-   "count": 283
-  },
-  {
-   "form": "uma",
-   "gold": "um",
-   "predicted": "uma",
-   "upos": "DET",
-   "count": 162
-  },
   {
    "form": "ano",
    "gold": "ano",
@@ -396,6 +368,13 @@
    "predicted": "os",
    "upos": "NOUN",
    "count": 45
+  },
+  {
+   "form": "a",
+   "gold": "a",
+   "predicted": "o",
+   "upos": "SCONJ",
+   "count": 34
   },
   {
    "form": "pessoas",
@@ -703,6 +682,27 @@
    "gold": "importante",
    "predicted": "port",
    "upos": "ADJ",
+   "count": 9
+  },
+  {
+   "form": "meses",
+   "gold": "mês",
+   "predicted": "meser",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "nacional",
+   "gold": "nacional",
+   "predicted": "nacion",
+   "upos": "ADJ",
+   "count": 9
+  },
+  {
+   "form": "obras",
+   "gold": "obra",
+   "predicted": "obrar",
+   "upos": "NOUN",
    "count": 9
   }
  ]

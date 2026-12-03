@@ -183,6 +183,8 @@ PAGE_TEMPLATE = """# Benchmarks
 
 `lemmatize` returns the infinitive of a verb and the derivational root of a suffixed word. A UD lemma is the dictionary form, so a derivational root such as `rapid` for `rapidamente` counts as wrong. The baseline column copies the lowercased form and sets the floor for every number.
 
+A closed-class word (preposition, conjunction, pronoun, determiner, frequent adverb) takes its lemma from `tugamorph/data/function_words.json`, which follows the UD Portuguese rules: a determiner or pronoun takes the masculine singular, and a contraction takes the lemma of its first word. CINTIL does not follow them. Its lemma for a determiner or pronoun is the inflected form (`uma` stays `uma`), so the all-token score of CINTIL is far below its floor, and the scores of the other treebanks are above it.
+
 Content words are {first_content}. Each table covers one score:
 
 {content}

@@ -110,9 +110,9 @@
   },
   "no_pos": {
    "tokens": 29623,
-   "all": 62.85,
+   "all": 71.52,
    "content_tokens": 14049,
-   "content": 43.12,
+   "content": 43.1,
    "by_upos": {
     "NOUN": {
      "tokens": 7237,
@@ -136,7 +136,7 @@
     },
     "PROPN": {
      "tokens": 675,
-     "accuracy": 79.11
+     "accuracy": 78.67
     }
    },
    "by_gold_upos": {
@@ -146,7 +146,7 @@
     },
     "ADP": {
      "tokens": 5127,
-     "wrong": 3
+     "wrong": 356
     },
     "ADV": {
      "tokens": 832,
@@ -158,11 +158,11 @@
     },
     "CCONJ": {
      "tokens": 749,
-     "wrong": 10
+     "wrong": 12
     },
     "DET": {
      "tokens": 4457,
-     "wrong": 2870
+     "wrong": 36
     },
     "NOUN": {
      "tokens": 7237,
@@ -170,15 +170,15 @@
     },
     "NUM": {
      "tokens": 725,
-     "wrong": 20
+     "wrong": 3
     },
     "PRON": {
      "tokens": 740,
-     "wrong": 106
+     "wrong": 22
     },
     "PROPN": {
      "tokens": 675,
-     "wrong": 141
+     "wrong": 144
     },
     "PUNCT": {
      "tokens": 3354,
@@ -186,7 +186,7 @@
     },
     "SCONJ": {
      "tokens": 341,
-     "wrong": 0
+     "wrong": 10
     },
     "SYM": {
      "tokens": 55,
@@ -204,7 +204,7 @@
   },
   "gold_pos": {
    "tokens": 29623,
-   "all": 62.66,
+   "all": 72.53,
    "content_tokens": 14049,
    "content": 42.72,
    "by_upos": {
@@ -252,11 +252,11 @@
     },
     "CCONJ": {
      "tokens": 749,
-     "wrong": 10
+     "wrong": 12
     },
     "DET": {
      "tokens": 4457,
-     "wrong": 2870
+     "wrong": 36
     },
     "NOUN": {
      "tokens": 7237,
@@ -264,11 +264,11 @@
     },
     "NUM": {
      "tokens": 725,
-     "wrong": 20
+     "wrong": 3
     },
     "PRON": {
      "tokens": 740,
-     "wrong": 106
+     "wrong": 22
     },
     "PROPN": {
      "tokens": 675,
@@ -280,7 +280,7 @@
     },
     "SCONJ": {
      "tokens": 341,
-     "wrong": 0
+     "wrong": 10
     },
     "SYM": {
      "tokens": 55,
@@ -365,7 +365,7 @@
  "coverage": {
   "content_tokens": 14049,
   "lemma_equals_form": {
-   "no_pos": 34.42,
+   "no_pos": 34.4,
    "gold_pos": 34.0
   },
   "no_analysis": 27.43,
@@ -381,7 +381,7 @@
     },
     "ADJ": {
      "tokens": 1793,
-     "share": 36.81
+     "share": 36.75
     },
     "ADV": {
      "tokens": 832,

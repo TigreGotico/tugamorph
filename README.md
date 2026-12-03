@@ -2,7 +2,7 @@
 
 A rule-based morphological analyzer for Portuguese. It segments words into prefixes, roots, suffixes, verbal inflections, and clitics. It produces structured analyses for NLP pipelines, linguistic research, and language documentation.
 
-The analyzer needs [silabificador](https://github.com/TigreGotico/silabificador) for syllables and stress, which a plain install pulls in, and otherwise only the Python standard library (3.8+). A caller can pass a POS tag per word with `pos_tag`.
+The analyzer needs [silabificador](https://github.com/TigreGotico/silabificador) for syllables and stress, which a plain install pulls in, and otherwise only the Python standard library (3.11+). A caller can pass a POS tag per word with `pos_tag`.
 
 ## Installation
 
@@ -223,7 +223,7 @@ This is a rule-based heuristic analyzer, not a statistical model.
 - **Ambiguity is not modeled.** The analyzer returns a single best parse. Words like "canto" (noun "corner" vs. verb "I sing") match whichever pattern fires first without sentence context.
 - **The prefix blocklist is manually curated.** Uncommon words may get false prefix splits. Extend `_prefix_block_stems` as needed.
 - **Syllable count is estimated** from orthography. Some hiatus vs. diphthong distinctions need phonological knowledge beyond spelling; silabificador reduces this but does not remove it.
-- **Lemmatization is a best-effort guess, not a full lemmatizer.** `lemmatize()` returns the infinitive for recognized verbs and the derivational root for suffixed words, falling back to the input word when it cannot guess.
+- **Lemmatization is a best-effort guess, not a full lemmatizer.** `lemmatize()` returns the infinitive for recognized verbs and the derivational root for suffixed words, falling back to the input word when it cannot guess. A closed-class word (`mais`, `como`, `do`) and a determiner or pronoun (`as` → `o`, `minhas` → `meu`) take the UD lemma from `tugamorph/data/function_words.json`.
 - **European Portuguese focus.** The suffix, prefix, and verbal tables reflect EP norms. The endings table covers Brazilian Portuguese verbal forms, but it does not annotate BP-specific morphological patterns separately.
 
 ## Testing
