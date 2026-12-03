@@ -164,6 +164,23 @@ All columns use content words and no POS, except the last three. "Lemma = form" 
 | pprincipe | 7301 | 37.91 | 32.74 | 22.94 | 15.15 | 26.53 | 13.39 | 210 | 37.62 | 56.67 |
 | alienista | 4514 | 38.44 | 33.85 | 23.85 | 9.79 | 27.07 | 18.33 | 133 | 36.84 | 63.16 |
 
+## Error classes
+
+The ten most frequent wrong lemmas with no POS, summed over the 50-entry lists of all datasets. A pair outside a list is not counted, so each total is a lower bound.
+
+| Form | Gold lemma | Predicted lemma | Tokens |
+| :--- | :--- | :--- | ---: |
+| `a` | `o` | `a` | 9386 |
+| `os` | `o` | `os` | 2872 |
+| `as` | `o` | `as` | 1867 |
+| `uma` | `um` | `uma` | 1230 |
+| `mais` | `mais` | `mir` | 906 |
+| `como` | `como` | `mo` | 802 |
+| `foi` | `ser` | `ser/ir` | 640 |
+| `ainda` | `ainda` | `da` | 330 |
+| `anos` | `ano` | `os` | 323 |
+| `quando` | `quando` | `quar` | 287 |
+
 ## Errors
 
 `benchmarks/results/errors/<dataset>.json` lists the 50 most frequent wrong lemmas of each dataset, once with no POS and once with gold POS. Each entry holds the form, the gold lemma, the predicted lemma, the UPOS and a count. The files hold no sentences.

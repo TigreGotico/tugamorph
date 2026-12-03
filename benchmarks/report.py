@@ -114,6 +114,18 @@ def coverage_table(results):
         rows, "l" + "r" * 10)
 
 
+def error_table(results):
+    """Top 10 wrong (form, gold, predicted) triples, summed over the per-dataset error lists."""
+    total = Counter()
+    for r in results:
+        errors = json.loads((RESULTS / "errors" / f"{r['dataset']}.json").read_text(encoding="utf-8"))
+        for e in errors["no_pos"]:
+            total[(e["form"], e["gold"], e["predicted"])] += e["count"]
+    top = sorted(total.items(), key=lambda kv: (-kv[1], kv[0]))[:10]
+    return md_table(["Form", "Gold lemma", "Predicted lemma", "Tokens"],
+                    [(f"`{f}`", f"`{g}`", f"`{p}`", n) for (f, g, p), n in top], "lllr")
+
+
 def render(results):
     content, every, by_upos = lemma_tables(results)
     scores, mapping, never = feature_tables(results)
@@ -125,7 +137,7 @@ def render(results):
     versions = results[0]["versions"]
     return PAGE_TEMPLATE.format(
         content=content, every=every, by_upos=by_upos, scores=scores, mapping=mapping, never=never,
-        coverage=coverage_table(results), sources=sources, alt=alt, words=results[0]["words"],
+        coverage=coverage_table(results), error_table=error_table(results), sources=sources, alt=alt, words=results[0]["words"],
         tugamorph=versions["tugamorph"], silabificador=versions["silabificador"],
         first_content=", ".join(CONTENT))
 
@@ -178,6 +190,12 @@ Every `tense_mood` value of `tugamorph` has a UD equivalent. `none` means no ver
 All columns use content words and no POS, except the last three. "Lemma = form" is the share of tokens whose lemma equals the lowercased form. "No analysis" is the share with no verbal reading, suffix, prefix, clitic, compound part or lemma. "N read as verb" is the share of gold tokens of that UPOS that get a verbal reading. "Clitic hosts" counts the hyphenated multiword tokens whose first word is a verb, such as "vê-lo". "Host: no lemma" is the share where `lemma_guess` is empty, and "Host: lemma correct" is the share where it equals the gold verb lemma.
 
 {coverage}
+
+## Error classes
+
+The ten most frequent wrong lemmas with no POS, summed over the 50-entry lists of all datasets. A pair outside a list is not counted, so each total is a lower bound.
+
+{error_table}
 
 ## Errors
 
