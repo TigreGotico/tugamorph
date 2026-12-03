@@ -1215,6 +1215,15 @@ class PortugueseMorphAnalyzer:
         if self.config.extract_prefixes:
             working = self._extract_prefixes(working, result)
 
+        # 1990 Agreement: r and s double after a vowel-final prefix, so the base
+        # word is the remainder without one letter. The segments keep both letters.
+        # One- and two-letter prefixes (a-, re-) are excluded: arroz, assar and
+        # ressaca are not a+roz, a+sar or re+saca.
+        base_word = None
+        if result.prefixes and len(result.prefixes[-1][0]) > 2 and result.prefixes[-1][0][-1] in 'aeiou' \
+                and working[:2] in ('rr', 'ss'):
+            base_word = working[1:]
+
         # A known infinitive is its own lemma, whatever the stem tables say.
         infinitive = whole_word if whole_word in ATTESTED_INFINITIVES or whole_word in _OTHER_INFINITIVES else None
 
@@ -1361,6 +1370,8 @@ class PortugueseMorphAnalyzer:
                 result.verbal.lemma_guess = infinitive
         elif result.verbal and result.verbal.lemma_guess:
             result.lemma_guess = result.verbal.lemma_guess
+        elif base_word:
+            result.lemma_guess = base_word  # replaces the stem lemma, which kept both letters
 
         # 8. Phonological features
         if self.config.extract_phonology:
@@ -1551,11 +1562,6 @@ class PortugueseMorphAnalyzer:
                     result.prefixes.append((prefix, cat))
                     result.morphemes.append(Morpheme(prefix, MorphemeType.PREFIX, label=str(cat)))
                     remaining = rest
-                    # 1990 Agreement: r and s double after a vowel-final prefix.
-                    # One- and two-letter prefixes (a-, re-) are excluded: arroz,
-                    # assar and ressaca are not a+roz, a+sar or re+saca.
-                    if len(prefix) > 2 and prefix[-1] in 'aeiou' and rest[:2] in ('rr', 'ss'):
-                        remaining = rest[1:]
                     matched = True
                     break
             if not matched:
