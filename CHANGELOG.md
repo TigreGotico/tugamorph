@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.5a1](https://github.com/TigreGotico/tugamorph/tree/0.0.5a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.0.4a4...0.0.5a1)
+
+**Merged pull requests:**
+
+- fix: prefix stripper keeps realmente, prever, supor and vir whole [\#24](https://github.com/TigreGotico/tugamorph/pull/24) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.4a4](https://github.com/TigreGotico/tugamorph/tree/0.0.4a4) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.0.4a3...0.0.4a4)
