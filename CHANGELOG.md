@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.7a1](https://github.com/TigreGotico/tugamorph/tree/0.0.7a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.0.6a2...0.0.7a1)
+
+**Merged pull requests:**
+
+- fix: take syllables and stress from silabificador, drop the tagger and fallback paths [\#30](https://github.com/TigreGotico/tugamorph/pull/30) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.6a2](https://github.com/TigreGotico/tugamorph/tree/0.0.6a2) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.0.6a1...0.0.6a2)
