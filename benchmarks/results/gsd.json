@@ -1,0 +1,228 @@
+{
+ "dataset": "gsd",
+ "treebank": "UD_Portuguese-GSD",
+ "release": "r2.19",
+ "split": "test",
+ "license": "CC BY-SA 4.0",
+ "variety": "pt-BR",
+ "variety_evidence": "README: 'The Brazilian Portuguese UD is converted from the Google Universal Dependency Treebanks'",
+ "words": "syntactic words (multiword tokens split)",
+ "versions": {
+  "tugamorph": "0.0.7a1",
+  "silabificador": "2.2.6a1"
+ },
+ "sentences": 1200,
+ "tokens": 31477,
+ "lemma": {
+  "baseline": {
+   "tokens": 25604,
+   "all": 72.32,
+   "content_tokens": 11348,
+   "content": 59.0,
+   "by_upos": {
+    "NOUN": {
+     "tokens": 5291,
+     "accuracy": 73.33
+    },
+    "VERB": {
+     "tokens": 2684,
+     "accuracy": 19.34
+    },
+    "ADJ": {
+     "tokens": 1424,
+     "accuracy": 53.51
+    },
+    "ADV": {
+     "tokens": 935,
+     "accuracy": 99.89
+    },
+    "AUX": {
+     "tokens": 473,
+     "accuracy": 13.32
+    },
+    "PROPN": {
+     "tokens": 541,
+     "accuracy": 99.26
+    }
+   }
+  },
+  "no_pos": {
+   "tokens": 25604,
+   "all": 65.47,
+   "content_tokens": 11348,
+   "content": 44.69,
+   "by_upos": {
+    "NOUN": {
+     "tokens": 5291,
+     "accuracy": 29.88
+    },
+    "VERB": {
+     "tokens": 2684,
+     "accuracy": 77.72
+    },
+    "ADJ": {
+     "tokens": 1424,
+     "accuracy": 14.82
+    },
+    "ADV": {
+     "tokens": 935,
+     "accuracy": 47.27
+    },
+    "AUX": {
+     "tokens": 473,
+     "accuracy": 86.05
+    },
+    "PROPN": {
+     "tokens": 541,
+     "accuracy": 63.59
+    }
+   }
+  },
+  "gold_pos": {
+   "tokens": 25604,
+   "all": 65.38,
+   "content_tokens": 11348,
+   "content": 44.47,
+   "by_upos": {
+    "NOUN": {
+     "tokens": 5291,
+     "accuracy": 29.58
+    },
+    "VERB": {
+     "tokens": 2684,
+     "accuracy": 78.13
+    },
+    "ADJ": {
+     "tokens": 1424,
+     "accuracy": 13.55
+    },
+    "ADV": {
+     "tokens": 935,
+     "accuracy": 46.42
+    },
+    "AUX": {
+     "tokens": 473,
+     "accuracy": 87.95
+    },
+    "PROPN": {
+     "tokens": 541,
+     "accuracy": 63.22
+    }
+   }
+  }
+ },
+ "verb_features": {
+  "tokens": 554,
+  "excluded_without_gold_features": 2912,
+  "no_verbal_reading": 114,
+  "exact_match": 67.69,
+  "features": {
+   "Mood": {
+    "tokens": 308,
+    "accuracy": 76.3
+   },
+   "Tense": {
+    "tokens": 297,
+    "accuracy": 70.03
+   },
+   "VerbForm": {
+    "tokens": 554,
+    "accuracy": 77.98
+   },
+   "Person": {
+    "tokens": 311,
+    "accuracy": 69.13
+   },
+   "Number": {
+    "tokens": 405,
+    "accuracy": 77.28
+   }
+  },
+  "gold_values": {
+   "Mood=Cnd": 11,
+   "Mood=Ind": 277,
+   "Mood=Sub": 12,
+   "Number=Plur": 94,
+   "Number=Sing": 303,
+   "Person=1": 13,
+   "Person=3": 295,
+   "Tense=Fut": 16,
+   "Tense=Imp": 25,
+   "Tense=Past": 101,
+   "Tense=Pres": 131,
+   "VerbForm=Fin": 300,
+   "VerbForm=Ger": 31,
+   "VerbForm=Inf": 121,
+   "VerbForm=Part": 102
+  },
+  "emitted_values": {
+   "Mood=Cnd": 11,
+   "Mood=Ind": 230,
+   "Mood=Sub": 7,
+   "Number=Plur": 86,
+   "Number=Sing": 238,
+   "Person=1": 37,
+   "Person=2": 3,
+   "Person=3": 202,
+   "Tense=Fut": 16,
+   "Tense=Imp": 18,
+   "Tense=Past": 117,
+   "Tense=Pres": 86,
+   "VerbForm=Fin": 248,
+   "VerbForm=Ger": 22,
+   "VerbForm=Inf": 88,
+   "VerbForm=Part": 82
+  }
+ },
+ "coverage": {
+  "content_tokens": 14705,
+  "lemma_equals_form": {
+   "no_pos": 38.07,
+   "gold_pos": 37.55
+  },
+  "no_analysis": 33.89,
+  "verbal_reading_of_non_verbs": {
+   "no_pos": {
+    "NOUN": {
+     "tokens": 5584,
+     "share": 24.7
+    },
+    "PROPN": {
+     "tokens": 3228,
+     "share": 18.87
+    },
+    "ADJ": {
+     "tokens": 1477,
+     "share": 29.72
+    },
+    "ADV": {
+     "tokens": 950,
+     "share": 19.89
+    }
+   },
+   "gold_pos": {
+    "NOUN": {
+     "tokens": 5584,
+     "share": 21.87
+    },
+    "PROPN": {
+     "tokens": 3228,
+     "share": 15.74
+    },
+    "ADJ": {
+     "tokens": 1477,
+     "share": 23.43
+    },
+    "ADV": {
+     "tokens": 950,
+     "share": 18.84
+    }
+   }
+  },
+  "clitic_hosts": {
+   "tokens": 31,
+   "no_lemma": 38.71,
+   "lemma_correct": 48.39
+  }
+ }
+}

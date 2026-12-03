@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.7a2](https://github.com/TigreGotico/tugamorph/tree/0.0.7a2) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.0.7a1...0.0.7a2)
+
+**Merged pull requests:**
+
+- chore: add the UD Portuguese benchmark for lemmas, verb features and coverage [\#34](https://github.com/TigreGotico/tugamorph/pull/34) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.7a1](https://github.com/TigreGotico/tugamorph/tree/0.0.7a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.0.6a2...0.0.7a1)

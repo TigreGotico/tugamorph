@@ -1,0 +1,231 @@
+{
+ "dataset": "cintil",
+ "treebank": "UD_Portuguese-CINTIL",
+ "release": "r2.19",
+ "split": "test",
+ "license": "CC BY-NC-ND 4.0",
+ "variety": "pt-PT (inferred)",
+ "variety_evidence": "README names no variety. It credits PORTULAN CLARIN and Portuguese FCT projects and describes 'mostly newspaper text'",
+ "words": "syntactic words (multiword tokens split)",
+ "versions": {
+  "tugamorph": "0.0.7a1",
+  "silabificador": "2.2.6a1"
+ },
+ "sentences": 3840,
+ "tokens": 82298,
+ "lemma": {
+  "baseline": {
+   "tokens": 82298,
+   "all": 82.24,
+   "content_tokens": 38675,
+   "content": 62.21,
+   "by_upos": {
+    "NOUN": {
+     "tokens": 14722,
+     "accuracy": 69.79
+    },
+    "VERB": {
+     "tokens": 7848,
+     "accuracy": 20.27
+    },
+    "ADJ": {
+     "tokens": 4316,
+     "accuracy": 49.7
+    },
+    "ADV": {
+     "tokens": 3513,
+     "accuracy": 100.0
+    },
+    "AUX": {
+     "tokens": 1993,
+     "accuracy": 12.74
+    },
+    "PROPN": {
+     "tokens": 6283,
+     "accuracy": 100.0
+    }
+   }
+  },
+  "no_pos": {
+   "tokens": 82298,
+   "all": 70.59,
+   "content_tokens": 38675,
+   "content": 41.32,
+   "by_upos": {
+    "NOUN": {
+     "tokens": 14722,
+     "accuracy": 26.16
+    },
+    "VERB": {
+     "tokens": 7848,
+     "accuracy": 59.86
+    },
+    "ADJ": {
+     "tokens": 4316,
+     "accuracy": 15.15
+    },
+    "ADV": {
+     "tokens": 3513,
+     "accuracy": 49.62
+    },
+    "AUX": {
+     "tokens": 1993,
+     "accuracy": 76.37
+    },
+    "PROPN": {
+     "tokens": 6283,
+     "accuracy": 55.88
+    }
+   }
+  },
+  "gold_pos": {
+   "tokens": 82298,
+   "all": 70.44,
+   "content_tokens": 38675,
+   "content": 41.01,
+   "by_upos": {
+    "NOUN": {
+     "tokens": 14722,
+     "accuracy": 25.72
+    },
+    "VERB": {
+     "tokens": 7848,
+     "accuracy": 60.82
+    },
+    "ADJ": {
+     "tokens": 4316,
+     "accuracy": 13.72
+    },
+    "ADV": {
+     "tokens": 3513,
+     "accuracy": 48.76
+    },
+    "AUX": {
+     "tokens": 1993,
+     "accuracy": 76.62
+    },
+    "PROPN": {
+     "tokens": 6283,
+     "accuracy": 55.2
+    }
+   }
+  }
+ },
+ "verb_features": {
+  "tokens": 9713,
+  "excluded_without_gold_features": 128,
+  "no_verbal_reading": 1932,
+  "exact_match": 66.39,
+  "features": {
+   "Mood": {
+    "tokens": 6168,
+    "accuracy": 74.71
+   },
+   "Tense": {
+    "tokens": 6020,
+    "accuracy": 72.67
+   },
+   "VerbForm": {
+    "tokens": 9713,
+    "accuracy": 78.27
+   },
+   "Person": {
+    "tokens": 6311,
+    "accuracy": 65.68
+   },
+   "Number": {
+    "tokens": 7814,
+    "accuracy": 75.01
+   }
+  },
+  "gold_values": {
+   "Mood=Cnd": 152,
+   "Mood=Imp": 5,
+   "Mood=Ind": 5548,
+   "Mood=Sub": 295,
+   "Number=Plur": 2121,
+   "Number=Sing": 5587,
+   "Person=1": 330,
+   "Person=2": 14,
+   "Person=3": 5935,
+   "Tense=Fut": 303,
+   "Tense=Imp": 483,
+   "Tense=Past": 1914,
+   "Tense=Pqp": 20,
+   "Tense=Pres": 3123,
+   "VerbForm=Fin": 6005,
+   "VerbForm=Ger": 155,
+   "VerbForm=Inf": 1936,
+   "VerbForm=Part": 1617
+  },
+  "emitted_values": {
+   "Mood=Cnd": 133,
+   "Mood=Ind": 4531,
+   "Mood=Sub": 281,
+   "Number=Plur": 1917,
+   "Number=Sing": 4082,
+   "Person=1": 785,
+   "Person=2": 34,
+   "Person=3": 3907,
+   "Tense=Fut": 326,
+   "Tense=Imp": 452,
+   "Tense=Past": 1982,
+   "Tense=Pres": 2052,
+   "VerbForm=Fin": 4945,
+   "VerbForm=Ger": 140,
+   "VerbForm=Inf": 1423,
+   "VerbForm=Part": 1273
+  }
+ },
+ "coverage": {
+  "content_tokens": 38675,
+  "lemma_equals_form": {
+   "no_pos": 35.61,
+   "gold_pos": 35.1
+  },
+  "no_analysis": 30.79,
+  "verbal_reading_of_non_verbs": {
+   "no_pos": {
+    "NOUN": {
+     "tokens": 14722,
+     "share": 27.08
+    },
+    "PROPN": {
+     "tokens": 6283,
+     "share": 19.05
+    },
+    "ADJ": {
+     "tokens": 4316,
+     "share": 30.24
+    },
+    "ADV": {
+     "tokens": 3513,
+     "share": 22.43
+    }
+   },
+   "gold_pos": {
+    "NOUN": {
+     "tokens": 14722,
+     "share": 24.74
+    },
+    "PROPN": {
+     "tokens": 6283,
+     "share": 16.57
+    },
+    "ADJ": {
+     "tokens": 4316,
+     "share": 25.93
+    },
+    "ADV": {
+     "tokens": 3513,
+     "share": 21.38
+    }
+   }
+  },
+  "clitic_hosts": {
+   "tokens": 333,
+   "no_lemma": 38.44,
+   "lemma_correct": 56.46
+  }
+ }
+}

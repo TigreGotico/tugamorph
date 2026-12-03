@@ -1,0 +1,709 @@
+{
+ "dataset": "alienista",
+ "release": "r2.19",
+ "note": "Forms and lemmas only, most frequent first.",
+ "no_pos": [
+  {
+   "form": "a",
+   "gold": "o",
+   "predicted": "a",
+   "upos": "DET",
+   "count": 469
+  },
+  {
+   "form": "os",
+   "gold": "o",
+   "predicted": "os",
+   "upos": "DET",
+   "count": 131
+  },
+  {
+   "form": "as",
+   "gold": "o",
+   "predicted": "as",
+   "upos": "DET",
+   "count": 88
+  },
+  {
+   "form": "uma",
+   "gold": "um",
+   "predicted": "uma",
+   "upos": "DET",
+   "count": 59
+  },
+  {
+   "form": "alienista",
+   "gold": "alienista",
+   "predicted": "lien",
+   "upos": "NOUN",
+   "count": 49
+  },
+  {
+   "form": "mais",
+   "gold": "mais",
+   "predicted": "mir",
+   "upos": "ADV",
+   "count": 48
+  },
+  {
+   "form": "evarista",
+   "gold": "evarista",
+   "predicted": "evar",
+   "upos": "PROPN",
+   "count": 26
+  },
+  {
+   "form": "barbeiro",
+   "gold": "barbeiro",
+   "predicted": "barb",
+   "upos": "NOUN",
+   "count": 25
+  },
+  {
+   "form": "simão",
+   "gold": "simão",
+   "predicted": "sim",
+   "upos": "PROPN",
+   "count": 24
+  },
+  {
+   "form": "os",
+   "gold": "o",
+   "predicted": "os",
+   "upos": "PRON",
+   "count": 22
+  },
+  {
+   "form": "a",
+   "gold": "o",
+   "predicted": "a",
+   "upos": "PRON",
+   "count": 21
+  },
+  {
+   "form": "boticário",
+   "gold": "boticário",
+   "predicted": "botic",
+   "upos": "NOUN",
+   "count": 19
+  },
+  {
+   "form": "homem",
+   "gold": "homem",
+   "predicted": "homer",
+   "upos": "NOUN",
+   "count": 19
+  },
+  {
+   "form": "foi",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 18
+  },
+  {
+   "form": "podia",
+   "gold": "poder",
+   "predicted": "pod",
+   "upos": "VERB",
+   "count": 17
+  },
+  {
+   "form": "ciência",
+   "gold": "ciência",
+   "predicted": "ci",
+   "upos": "NOUN",
+   "count": 16
+  },
+  {
+   "form": "ainda",
+   "gold": "ainda",
+   "predicted": "da",
+   "upos": "ADV",
+   "count": 15
+  },
+  {
+   "form": "como",
+   "gold": "como",
+   "predicted": "mo",
+   "upos": "SCONJ",
+   "count": 15
+  },
+  {
+   "form": "cousa",
+   "gold": "cousa",
+   "predicted": "usa",
+   "upos": "NOUN",
+   "count": 15
+  },
+  {
+   "form": "tinha",
+   "gold": "ter",
+   "predicted": "tinha",
+   "upos": "VERB",
+   "count": 14
+  },
+  {
+   "form": "todos",
+   "gold": "todo",
+   "predicted": "todos",
+   "upos": "DET",
+   "count": 14
+  },
+  {
+   "form": "depois",
+   "gold": "depois",
+   "predicted": "depoir",
+   "upos": "ADV",
+   "count": 13
+  },
+  {
+   "form": "dizia",
+   "gold": "dizer",
+   "predicted": "diz",
+   "upos": "VERB",
+   "count": 12
+  },
+  {
+   "form": "ela",
+   "gold": "ele",
+   "predicted": "ela",
+   "upos": "PRON",
+   "count": 12
+  },
+  {
+   "form": "outra",
+   "gold": "outro",
+   "predicted": "outra",
+   "upos": "DET",
+   "count": 12
+  },
+  {
+   "form": "quem",
+   "gold": "quem",
+   "predicted": "quer",
+   "upos": "PRON",
+   "count": 12
+  },
+  {
+   "form": "soares",
+   "gold": "soares",
+   "predicted": "soar",
+   "upos": "PROPN",
+   "count": 12
+  },
+  {
+   "form": "todas",
+   "gold": "todo",
+   "predicted": "todar",
+   "upos": "DET",
+   "count": 12
+  },
+  {
+   "form": "ideia",
+   "gold": "ideia",
+   "predicted": "id",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "olhos",
+   "gold": "olho",
+   "predicted": "olhos",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "razão",
+   "gold": "razão",
+   "predicted": "raz",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "antes",
+   "gold": "antes",
+   "predicted": "anter",
+   "upos": "ADV",
+   "count": 10
+  },
+  {
+   "form": "assim",
+   "gold": "assim",
+   "predicted": "ssim",
+   "upos": "ADV",
+   "count": 10
+  },
+  {
+   "form": "costa",
+   "gold": "costa",
+   "predicted": "sta",
+   "upos": "PROPN",
+   "count": 10
+  },
+  {
+   "form": "desde",
+   "gold": "desde",
+   "predicted": "de",
+   "upos": "ADP",
+   "count": 10
+  },
+  {
+   "form": "então",
+   "gold": "então",
+   "predicted": "ent",
+   "upos": "ADV",
+   "count": 10
+  },
+  {
+   "form": "esta",
+   "gold": "este",
+   "predicted": "esta",
+   "upos": "DET",
+   "count": 10
+  },
+  {
+   "form": "amigos",
+   "gold": "amigo",
+   "predicted": "migos",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "duas",
+   "gold": "dois",
+   "predicted": "duar",
+   "upos": "NUM",
+   "count": 9
+  },
+  {
+   "form": "meses",
+   "gold": "mês",
+   "predicted": "meser",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "muito",
+   "gold": "muito",
+   "predicted": "mu",
+   "upos": "ADV",
+   "count": 9
+  },
+  {
+   "form": "nova",
+   "gold": "novo",
+   "predicted": "nova",
+   "upos": "ADJ",
+   "count": 9
+  },
+  {
+   "form": "quando",
+   "gold": "quando",
+   "predicted": "quar",
+   "upos": "SCONJ",
+   "count": 9
+  },
+  {
+   "form": "toda",
+   "gold": "todo",
+   "predicted": "toda",
+   "upos": "DET",
+   "count": 9
+  },
+  {
+   "form": "três",
+   "gold": "três",
+   "predicted": "tr",
+   "upos": "NUM",
+   "count": 9
+  },
+  {
+   "form": "até",
+   "gold": "até",
+   "predicted": "té",
+   "upos": "ADP",
+   "count": 8
+  },
+  {
+   "form": "como",
+   "gold": "como",
+   "predicted": "mo",
+   "upos": "ADP",
+   "count": 8
+  },
+  {
+   "form": "essa",
+   "gold": "esse",
+   "predicted": "essa",
+   "upos": "DET",
+   "count": 8
+  },
+  {
+   "form": "fora",
+   "gold": "fora",
+   "predicted": "ser/ir",
+   "upos": "ADV",
+   "count": 8
+  },
+  {
+   "form": "melhor",
+   "gold": "melhor",
+   "predicted": "melher",
+   "upos": "ADJ",
+   "count": 8
+  }
+ ],
+ "gold_pos": [
+  {
+   "form": "a",
+   "gold": "o",
+   "predicted": "a",
+   "upos": "DET",
+   "count": 469
+  },
+  {
+   "form": "os",
+   "gold": "o",
+   "predicted": "os",
+   "upos": "DET",
+   "count": 131
+  },
+  {
+   "form": "as",
+   "gold": "o",
+   "predicted": "as",
+   "upos": "DET",
+   "count": 88
+  },
+  {
+   "form": "uma",
+   "gold": "um",
+   "predicted": "uma",
+   "upos": "DET",
+   "count": 59
+  },
+  {
+   "form": "alienista",
+   "gold": "alienista",
+   "predicted": "lien",
+   "upos": "NOUN",
+   "count": 49
+  },
+  {
+   "form": "mais",
+   "gold": "mais",
+   "predicted": "mir",
+   "upos": "ADV",
+   "count": 48
+  },
+  {
+   "form": "evarista",
+   "gold": "evarista",
+   "predicted": "evar",
+   "upos": "PROPN",
+   "count": 26
+  },
+  {
+   "form": "barbeiro",
+   "gold": "barbeiro",
+   "predicted": "barb",
+   "upos": "NOUN",
+   "count": 25
+  },
+  {
+   "form": "simão",
+   "gold": "simão",
+   "predicted": "sim",
+   "upos": "PROPN",
+   "count": 24
+  },
+  {
+   "form": "os",
+   "gold": "o",
+   "predicted": "os",
+   "upos": "PRON",
+   "count": 22
+  },
+  {
+   "form": "a",
+   "gold": "o",
+   "predicted": "a",
+   "upos": "PRON",
+   "count": 21
+  },
+  {
+   "form": "boticário",
+   "gold": "boticário",
+   "predicted": "botic",
+   "upos": "NOUN",
+   "count": 19
+  },
+  {
+   "form": "homem",
+   "gold": "homem",
+   "predicted": "homer",
+   "upos": "NOUN",
+   "count": 19
+  },
+  {
+   "form": "foi",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 18
+  },
+  {
+   "form": "ciência",
+   "gold": "ciência",
+   "predicted": "ci",
+   "upos": "NOUN",
+   "count": 16
+  },
+  {
+   "form": "ainda",
+   "gold": "ainda",
+   "predicted": "da",
+   "upos": "ADV",
+   "count": 15
+  },
+  {
+   "form": "como",
+   "gold": "como",
+   "predicted": "mo",
+   "upos": "SCONJ",
+   "count": 15
+  },
+  {
+   "form": "cousa",
+   "gold": "cousa",
+   "predicted": "usa",
+   "upos": "NOUN",
+   "count": 15
+  },
+  {
+   "form": "tinha",
+   "gold": "ter",
+   "predicted": "tinha",
+   "upos": "VERB",
+   "count": 14
+  },
+  {
+   "form": "todos",
+   "gold": "todo",
+   "predicted": "todos",
+   "upos": "DET",
+   "count": 14
+  },
+  {
+   "form": "depois",
+   "gold": "depois",
+   "predicted": "depoir",
+   "upos": "ADV",
+   "count": 13
+  },
+  {
+   "form": "ela",
+   "gold": "ele",
+   "predicted": "ela",
+   "upos": "PRON",
+   "count": 12
+  },
+  {
+   "form": "outra",
+   "gold": "outro",
+   "predicted": "outra",
+   "upos": "DET",
+   "count": 12
+  },
+  {
+   "form": "quem",
+   "gold": "quem",
+   "predicted": "quer",
+   "upos": "PRON",
+   "count": 12
+  },
+  {
+   "form": "soares",
+   "gold": "soares",
+   "predicted": "soar",
+   "upos": "PROPN",
+   "count": 12
+  },
+  {
+   "form": "todas",
+   "gold": "todo",
+   "predicted": "todar",
+   "upos": "DET",
+   "count": 12
+  },
+  {
+   "form": "ideia",
+   "gold": "ideia",
+   "predicted": "id",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "olhos",
+   "gold": "olho",
+   "predicted": "olhos",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "razão",
+   "gold": "razão",
+   "predicted": "raz",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "antes",
+   "gold": "antes",
+   "predicted": "anter",
+   "upos": "ADV",
+   "count": 10
+  },
+  {
+   "form": "assim",
+   "gold": "assim",
+   "predicted": "ssim",
+   "upos": "ADV",
+   "count": 10
+  },
+  {
+   "form": "costa",
+   "gold": "costa",
+   "predicted": "sta",
+   "upos": "PROPN",
+   "count": 10
+  },
+  {
+   "form": "desde",
+   "gold": "desde",
+   "predicted": "de",
+   "upos": "ADP",
+   "count": 10
+  },
+  {
+   "form": "então",
+   "gold": "então",
+   "predicted": "ent",
+   "upos": "ADV",
+   "count": 10
+  },
+  {
+   "form": "esta",
+   "gold": "este",
+   "predicted": "esta",
+   "upos": "DET",
+   "count": 10
+  },
+  {
+   "form": "amigos",
+   "gold": "amigo",
+   "predicted": "migos",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "duas",
+   "gold": "dois",
+   "predicted": "duar",
+   "upos": "NUM",
+   "count": 9
+  },
+  {
+   "form": "meses",
+   "gold": "mês",
+   "predicted": "meser",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "muito",
+   "gold": "muito",
+   "predicted": "mu",
+   "upos": "ADV",
+   "count": 9
+  },
+  {
+   "form": "nova",
+   "gold": "novo",
+   "predicted": "nova",
+   "upos": "ADJ",
+   "count": 9
+  },
+  {
+   "form": "quando",
+   "gold": "quando",
+   "predicted": "quar",
+   "upos": "SCONJ",
+   "count": 9
+  },
+  {
+   "form": "toda",
+   "gold": "todo",
+   "predicted": "toda",
+   "upos": "DET",
+   "count": 9
+  },
+  {
+   "form": "três",
+   "gold": "três",
+   "predicted": "tr",
+   "upos": "NUM",
+   "count": 9
+  },
+  {
+   "form": "até",
+   "gold": "até",
+   "predicted": "té",
+   "upos": "ADP",
+   "count": 8
+  },
+  {
+   "form": "como",
+   "gold": "como",
+   "predicted": "mo",
+   "upos": "ADP",
+   "count": 8
+  },
+  {
+   "form": "essa",
+   "gold": "esse",
+   "predicted": "essa",
+   "upos": "DET",
+   "count": 8
+  },
+  {
+   "form": "fora",
+   "gold": "fora",
+   "predicted": "ser/ir",
+   "upos": "ADV",
+   "count": 8
+  },
+  {
+   "form": "melhor",
+   "gold": "melhor",
+   "predicted": "melher",
+   "upos": "ADJ",
+   "count": 8
+  },
+  {
+   "form": "muita",
+   "gold": "muito",
+   "predicted": "mu",
+   "upos": "ADJ",
+   "count": 8
+  },
+  {
+   "form": "multidão",
+   "gold": "multidão",
+   "predicted": "dão",
+   "upos": "NOUN",
+   "count": 8
+  }
+ ]
+}

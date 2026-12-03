@@ -1,0 +1,230 @@
+{
+ "dataset": "dantestocks",
+ "treebank": "UD_Portuguese-DANTEStocks",
+ "release": "r2.19",
+ "split": "test",
+ "license": "CC BY 4.0",
+ "variety": "pt-BR",
+ "variety_evidence": "README: 'a collection of Brazilian Portuguese tweets on the stock market domain'",
+ "words": "syntactic words (multiword tokens split)",
+ "versions": {
+  "tugamorph": "0.0.7a1",
+  "silabificador": "2.2.6a1"
+ },
+ "sentences": 501,
+ "tokens": 10061,
+ "lemma": {
+  "baseline": {
+   "tokens": 10057,
+   "all": 79.05,
+   "content_tokens": 4671,
+   "content": 68.44,
+   "by_upos": {
+    "NOUN": {
+     "tokens": 1462,
+     "accuracy": 69.29
+    },
+    "VERB": {
+     "tokens": 816,
+     "accuracy": 20.59
+    },
+    "ADJ": {
+     "tokens": 400,
+     "accuracy": 58.0
+    },
+    "ADV": {
+     "tokens": 321,
+     "accuracy": 89.1
+    },
+    "AUX": {
+     "tokens": 184,
+     "accuracy": 5.98
+    },
+    "PROPN": {
+     "tokens": 1488,
+     "accuracy": 99.93
+    }
+   }
+  },
+  "no_pos": {
+   "tokens": 10057,
+   "all": 71.43,
+   "content_tokens": 4671,
+   "content": 53.93,
+   "by_upos": {
+    "NOUN": {
+     "tokens": 1462,
+     "accuracy": 29.14
+    },
+    "VERB": {
+     "tokens": 816,
+     "accuracy": 59.8
+    },
+    "ADJ": {
+     "tokens": 400,
+     "accuracy": 17.0
+    },
+    "ADV": {
+     "tokens": 321,
+     "accuracy": 43.93
+    },
+    "AUX": {
+     "tokens": 184,
+     "accuracy": 74.46
+    },
+    "PROPN": {
+     "tokens": 1488,
+     "accuracy": 84.61
+    }
+   }
+  },
+  "gold_pos": {
+   "tokens": 10057,
+   "all": 71.42,
+   "content_tokens": 4671,
+   "content": 53.91,
+   "by_upos": {
+    "NOUN": {
+     "tokens": 1462,
+     "accuracy": 28.93
+    },
+    "VERB": {
+     "tokens": 816,
+     "accuracy": 60.42
+    },
+    "ADJ": {
+     "tokens": 400,
+     "accuracy": 16.5
+    },
+    "ADV": {
+     "tokens": 321,
+     "accuracy": 43.93
+    },
+    "AUX": {
+     "tokens": 184,
+     "accuracy": 75.0
+    },
+    "PROPN": {
+     "tokens": 1488,
+     "accuracy": 84.48
+    }
+   }
+  }
+ },
+ "verb_features": {
+  "tokens": 1000,
+  "excluded_without_gold_features": 0,
+  "no_verbal_reading": 334,
+  "exact_match": 54.2,
+  "features": {
+   "Mood": {
+    "tokens": 726,
+    "accuracy": 49.04
+   },
+   "Tense": {
+    "tokens": 627,
+    "accuracy": 53.75
+   },
+   "VerbForm": {
+    "tokens": 1000,
+    "accuracy": 61.6
+   },
+   "Person": {
+    "tokens": 722,
+    "accuracy": 47.92
+   },
+   "Number": {
+    "tokens": 792,
+    "accuracy": 53.16
+   }
+  },
+  "gold_values": {
+   "Mood=Cnd": 7,
+   "Mood=Imp": 116,
+   "Mood=Ind": 540,
+   "Mood=Sub": 52,
+   "Number=Plur": 91,
+   "Number=Sing": 700,
+   "Person=1": 85,
+   "Person=2": 13,
+   "Person=3": 622,
+   "Tense=Fut": 69,
+   "Tense=Imp": 16,
+   "Tense=Past": 146,
+   "Tense=Pres": 362,
+   "VerbForm=Fin": 715,
+   "VerbForm=Ger": 66,
+   "VerbForm=Inf": 148,
+   "VerbForm=Part": 71
+  },
+  "emitted_values": {
+   "Mood=Cnd": 7,
+   "Mood=Ind": 372,
+   "Mood=Sub": 29,
+   "Number=Plur": 84,
+   "Number=Sing": 339,
+   "Person=1": 71,
+   "Person=2": 1,
+   "Person=3": 300,
+   "Tense=Fut": 29,
+   "Tense=Imp": 21,
+   "Tense=Past": 140,
+   "Tense=Pres": 211,
+   "VerbForm=Fin": 408,
+   "VerbForm=Ger": 57,
+   "VerbForm=Inf": 150,
+   "VerbForm=Part": 51
+  }
+ },
+ "coverage": {
+  "content_tokens": 4671,
+  "lemma_equals_form": {
+   "no_pos": 52.75,
+   "gold_pos": 52.6
+  },
+  "no_analysis": 48.66,
+  "verbal_reading_of_non_verbs": {
+   "no_pos": {
+    "NOUN": {
+     "tokens": 1462,
+     "share": 22.57
+    },
+    "PROPN": {
+     "tokens": 1488,
+     "share": 9.74
+    },
+    "ADJ": {
+     "tokens": 400,
+     "share": 23.0
+    },
+    "ADV": {
+     "tokens": 321,
+     "share": 19.31
+    }
+   },
+   "gold_pos": {
+    "NOUN": {
+     "tokens": 1462,
+     "share": 19.84
+    },
+    "PROPN": {
+     "tokens": 1488,
+     "share": 9.41
+    },
+    "ADJ": {
+     "tokens": 400,
+     "share": 16.0
+    },
+    "ADV": {
+     "tokens": 321,
+     "share": 19.31
+    }
+   }
+  },
+  "clitic_hosts": {
+   "tokens": 0,
+   "no_lemma": null,
+   "lemma_correct": null
+  }
+ }
+}
