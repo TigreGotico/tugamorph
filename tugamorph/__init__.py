@@ -897,6 +897,11 @@ ORAL_DIPHTHONGS = re.compile(r'(ai|au|ei|eu|iu|oi|ou|ui|ãi|ãu|õi|õe)')
 # Main Analyzer
 # ─────────────────────────────────────────────
 
+_DOUBLING_PREFIXES = frozenset((
+    'anti', 'arqui', 'auto', 'contra', 'extra', 'infra', 'intra', 'macro', 'mega', 'micro', 'mini',
+    'multi', 'neo', 'proto', 'pseudo', 'retro', 'semi', 'sobre', 'supra', 'tele', 'ultra'))
+
+
 class PortugueseMorphAnalyzer:
     """
     Full-featured Portuguese morphological analyzer.
@@ -1215,6 +1220,13 @@ class PortugueseMorphAnalyzer:
         if self.config.extract_prefixes:
             working = self._extract_prefixes(working, result)
 
+        # Base XVI 2.º a: «Nas formações em que o prefixo ou falso prefixo termina em vogal e o segundo
+        # elemento começa por r ou s, devendo estas consoantes duplicar-se … antirreligioso, antissemita,
+        # contrarregra, contrassenha». pre-, com-, ex-, im-, endo-, re- and a- are not in the set.
+        base_word = None
+        if result.prefixes and result.prefixes[-1][0] in _DOUBLING_PREFIXES and working[:2] in ('rr', 'ss'):
+            base_word = working[1:]
+
         # A known infinitive is its own lemma, whatever the stem tables say.
         infinitive = whole_word if whole_word in ATTESTED_INFINITIVES or whole_word in _OTHER_INFINITIVES else None
 
@@ -1361,6 +1373,8 @@ class PortugueseMorphAnalyzer:
                 result.verbal.lemma_guess = infinitive
         elif result.verbal and result.verbal.lemma_guess:
             result.lemma_guess = result.verbal.lemma_guess
+        elif base_word:
+            result.lemma_guess = base_word  # replaces the stem lemma, which kept both letters
 
         # 8. Phonological features
         if self.config.extract_phonology:
@@ -1550,7 +1564,7 @@ class PortugueseMorphAnalyzer:
                         continue
                     result.prefixes.append((prefix, cat))
                     result.morphemes.append(Morpheme(prefix, MorphemeType.PREFIX, label=str(cat)))
-                    remaining = remaining[len(prefix):]
+                    remaining = rest
                     matched = True
                     break
             if not matched:
