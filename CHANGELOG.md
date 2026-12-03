@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.4a3](https://github.com/TigreGotico/tugamorph/tree/0.0.4a3) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.0.4a2...0.0.4a3)
+
+**Merged pull requests:**
+
+- test: strict-xfail gates for lemma and segmentation defects [\#18](https://github.com/TigreGotico/tugamorph/pull/18) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.4a2](https://github.com/TigreGotico/tugamorph/tree/0.0.4a2) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.0.2a1...0.0.4a2)
