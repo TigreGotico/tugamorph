@@ -14,7 +14,7 @@ classifiers = [
     "License :: OSI Approved :: Apache Software License",
 ]
 requires-python = ">=3.8"
-dependencies = ["silabificador"]
+dependencies = ["silabificador>=2.2.5a1"]
 
 [project.optional-dependencies]
 test = ["pytest"]
