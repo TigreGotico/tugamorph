@@ -481,8 +481,6 @@ SUFFIX_TABLE: List[Tuple[str, SuffixCategory]] = [
     ('inha', SuffixCategory.DIMINUTIVE),
     ('zito', SuffixCategory.DIMINUTIVE),
     ('zita', SuffixCategory.DIMINUTIVE),
-    ('ito', SuffixCategory.DIMINUTIVE),
-    ('ita', SuffixCategory.DIMINUTIVE),
 
     # Augmentative
     ('alhão', SuffixCategory.AUGMENTATIVE),
@@ -882,6 +880,24 @@ _LEMMA_CATS = frozenset({
     SuffixCategory.SCIENTIFIC, SuffixCategory.GENTILICO,
 })
 
+# -ito/-ita and -ico/-ica end many non-diminutives (bonito, apito, histórico), so they
+# count as diminutives only after a base word from DIMINUTIVE_BASES; the other
+# diminutive suffixes keep their SUFFIX_TABLE entry.
+_BASED_DIMINUTIVES = ('zinho', 'zinha', 'zito', 'zita', 'inho', 'inha', 'ito', 'ita', 'ico', 'ica')
+
+# Base words from the examples in Ribeiro 1885, Grammatica portugueza, par. 237-238
+# (gato, moça, irmã, colher, nariz, pagem, marfim, som, jejum, pae, boi, ladrão, abano);
+# Said Ali 1966, Gramática elementar, "Diminutivos" (livro, mesa, flor, rei, café, jardim,
+# homem, irmão, vintém, lugar, ração, cão); Said Ali 1931, Grammatica historica,
+# "Nomes diminutivos" (mesa pequena, jardim pequeno). No source names -ino as a suffix.
+DIMINUTIVE_BASES = frozenset({
+    'gato', 'moça', 'irmã', 'colher', 'nariz', 'pagem', 'marfim', 'som', 'jejum', 'pai',
+    'boi', 'ladrão', 'abano', 'livro', 'mesa', 'flor', 'rei', 'café', 'jardim', 'homem',
+    'irmão', 'vintém', 'lugar', 'ração', 'cão', 'pequeno',
+})
+_FOLD = str.maketrans('áàâãéêíóôõúüç', 'aaaaeeiooouuc')
+_BASE_BY_KEY = {b.translate(_FOLD): b for b in DIMINUTIVE_BASES}
+
 _FUNCTION_WORDS = {
     "o": "DET", "a": "DET", "os": "DET", "as": "DET", "um": "DET", "uma": "DET",
     "de": "ADP", "do": "ADP", "da": "ADP", "em": "ADP", "no": "ADP", "na": "ADP",
@@ -1187,7 +1203,8 @@ class PortugueseMorphAnalyzer:
         whole_word = working
 
         # 3. Prefixes (stacking up to max)
-        if self.config.extract_prefixes:
+        # A listed diminutive base is a whole word: irmã is not ir- + mã.
+        if self.config.extract_prefixes and not self._find_diminutive(working):
             working = self._extract_prefixes(working, result)
 
         # Acordo Ortográfico Base XVI 2.º a: after a vowel-final prefix, r and s double
@@ -1205,9 +1222,14 @@ class PortugueseMorphAnalyzer:
         # 5+6. Longest match wins between suffix and verbal ending. A trusted tag
         # (VERB/AUX → verbal, NOUN/PROPN/ADJ/ADV → suffix) overrides length.
         suffix_found = False
+        diminutive = None
         verb_found = False
         if not irr_found:
-            sfx_match = self._find_suffix(working) if self.config.extract_suffixes else None
+            diminutive = self._find_diminutive(working) if self.config.extract_suffixes else None
+            if diminutive:
+                sfx_match = (diminutive[0], SuffixCategory.DIMINUTIVE)
+            else:
+                sfx_match = self._find_suffix(working) if self.config.extract_suffixes else None
             vrb_match = self._find_verbal(working) if self.config.extract_verbal else None
 
             sfx_len = len(sfx_match[0]) if sfx_match else 0
@@ -1290,7 +1312,9 @@ class PortugueseMorphAnalyzer:
             root = working[:-len(sfx_form)] if working.endswith(sfx_form) else working
             result.morphemes.append(Morpheme(root, MorphemeType.ROOT, label='derivational_root'))
             result.morphemes.append(Morpheme(sfx_form, MorphemeType.SUFFIX, label=str(result.suffix[1])))
-            if result.suffix[1] in _LEMMA_CATS and root:
+            if diminutive:
+                result.lemma_guess = diminutive[1]
+            elif result.suffix[1] in _LEMMA_CATS and root:
                 result.lemma_guess = root
         else:
             result.morphemes.append(Morpheme(working, MorphemeType.ROOT, label='root'))
@@ -1443,6 +1467,23 @@ class PortugueseMorphAnalyzer:
             ending = entry[0]
             if word.endswith(ending) and len(word) - len(ending) >= self.config.min_root_length:
                 return entry
+        return None
+
+    @staticmethod
+    def _find_diminutive(word: str) -> Optional[Tuple[str, str]]:
+        """Return (suffix, base) when `word` is a listed base plus a diminutive suffix.
+
+        The base may drop its final vowel (gato, gatinho) and may lose an accent or a
+        cedilla (café, cafezinho; moça, mocita).
+        """
+        for sfx in _BASED_DIMINUTIVES:
+            if not word.endswith(sfx):
+                continue
+            stem = word[:-len(sfx)].translate(_FOLD)
+            for vowel in ('', 'o', 'a'):
+                base = _BASE_BY_KEY.get(stem + vowel)
+                if base:
+                    return sfx, base
         return None
 
     def _find_suffix(self, word: str) -> Optional[Tuple[str, SuffixCategory]]:
