@@ -109,13 +109,6 @@
    "count": 29
   },
   {
-   "form": "muito",
-   "gold": "muito",
-   "predicted": "mu",
-   "upos": "ADV",
-   "count": 29
-  },
-  {
    "form": "até",
    "gold": "até",
    "predicted": "té",
@@ -351,6 +344,13 @@
    "gold": "primeiro",
    "predicted": "prim",
    "upos": "ADJ",
+   "count": 13
+  },
+  {
+   "form": "situações",
+   "gold": "situação",
+   "predicted": "situaçõer",
+   "upos": "NOUN",
    "count": 13
   }
  ],
@@ -461,13 +461,6 @@
    "count": 29
   },
   {
-   "form": "muito",
-   "gold": "muito",
-   "predicted": "mu",
-   "upos": "ADV",
-   "count": 29
-  },
-  {
    "form": "até",
    "gold": "até",
    "predicted": "té",
@@ -703,6 +696,13 @@
    "gold": "primeiro",
    "predicted": "prim",
    "upos": "ADJ",
+   "count": 13
+  },
+  {
+   "form": "situações",
+   "gold": "situação",
+   "predicted": "situaçõer",
+   "upos": "NOUN",
    "count": 13
   }
  ]

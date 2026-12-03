@@ -102,13 +102,6 @@
    "count": 20
   },
   {
-   "form": "muito",
-   "gold": "muito",
-   "predicted": "mu",
-   "upos": "ADV",
-   "count": 20
-  },
-  {
    "form": "acordo",
    "gold": "acordo",
    "predicted": "do",
@@ -237,7 +230,7 @@
   {
    "form": "exército",
    "gold": "exército",
-   "predicted": "érc",
+   "predicted": "ército",
    "upos": "NOUN",
    "count": 11
   },
@@ -352,6 +345,13 @@
    "predicted": "açõer",
    "upos": "NOUN",
    "count": 8
+  },
+  {
+   "form": "conflito",
+   "gold": "conflito",
+   "predicted": "flito",
+   "upos": "NOUN",
+   "count": 8
   }
  ],
  "gold_pos": [
@@ -451,13 +451,6 @@
    "gold": "estado",
    "predicted": "est",
    "upos": "NOUN",
-   "count": 20
-  },
-  {
-   "form": "muito",
-   "gold": "muito",
-   "predicted": "mu",
-   "upos": "ADV",
    "count": 20
   },
   {
@@ -596,7 +589,7 @@
   {
    "form": "exército",
    "gold": "exército",
-   "predicted": "érc",
+   "predicted": "ército",
    "upos": "NOUN",
    "count": 11
   },
@@ -703,6 +696,13 @@
    "gold": "até",
    "predicted": "té",
    "upos": "ADV",
+   "count": 8
+  },
+  {
+   "form": "ações",
+   "gold": "ação",
+   "predicted": "açõer",
+   "upos": "NOUN",
    "count": 8
   }
  ]

@@ -102,13 +102,6 @@
    "count": 76
   },
   {
-   "form": "muito",
-   "gold": "muito",
-   "predicted": "mu",
-   "upos": "ADV",
-   "count": 75
-  },
-  {
    "form": "mercado",
    "gold": "mercado",
    "predicted": "mercar",
@@ -352,6 +345,13 @@
    "predicted": "anter",
    "upos": "ADV",
    "count": 36
+  },
+  {
+   "form": "questão",
+   "gold": "questão",
+   "predicted": "quest",
+   "upos": "NOUN",
+   "count": 36
   }
  ],
  "gold_pos": [
@@ -452,13 +452,6 @@
    "predicted": "mo",
    "upos": "SCONJ",
    "count": 76
-  },
-  {
-   "form": "muito",
-   "gold": "muito",
-   "predicted": "mu",
-   "upos": "ADV",
-   "count": 75
   },
   {
    "form": "mercado",
@@ -703,6 +696,13 @@
    "gold": "antes",
    "predicted": "anter",
    "upos": "ADV",
+   "count": 36
+  },
+  {
+   "form": "questão",
+   "gold": "questão",
+   "predicted": "quest",
+   "upos": "NOUN",
    "count": 36
   }
  ]

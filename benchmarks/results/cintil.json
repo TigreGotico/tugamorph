@@ -8,8 +8,8 @@
  "variety_evidence": "README names no variety. It credits PORTULAN CLARIN and Portuguese FCT projects and describes 'mostly newspaper text'",
  "words": "syntactic words (multiword tokens split)",
  "versions": {
-  "tugamorph": "0.0.7a1",
-  "silabificador": "2.2.6a1"
+  "tugamorph": "0.0.8a1",
+  "silabificador": "2.2.8a1"
  },
  "sentences": 3840,
  "tokens": 82298,
@@ -44,17 +44,79 @@
      "tokens": 6283,
      "accuracy": 100.0
     }
+   },
+   "by_gold_upos": {
+    "ADJ": {
+     "tokens": 4316,
+     "wrong": 2171
+    },
+    "ADP": {
+     "tokens": 12994,
+     "wrong": 0
+    },
+    "ADV": {
+     "tokens": 3513,
+     "wrong": 0
+    },
+    "AUX": {
+     "tokens": 1993,
+     "wrong": 1739
+    },
+    "CCONJ": {
+     "tokens": 1669,
+     "wrong": 0
+    },
+    "DET": {
+     "tokens": 13085,
+     "wrong": 0
+    },
+    "INTJ": {
+     "tokens": 79,
+     "wrong": 0
+    },
+    "NOUN": {
+     "tokens": 14722,
+     "wrong": 4447
+    },
+    "NUM": {
+     "tokens": 1405,
+     "wrong": 0
+    },
+    "PRON": {
+     "tokens": 2798,
+     "wrong": 0
+    },
+    "PROPN": {
+     "tokens": 6283,
+     "wrong": 0
+    },
+    "PUNCT": {
+     "tokens": 10363,
+     "wrong": 0
+    },
+    "SCONJ": {
+     "tokens": 1208,
+     "wrong": 0
+    },
+    "SYM": {
+     "tokens": 22,
+     "wrong": 0
+    },
+    "VERB": {
+     "tokens": 7848,
+     "wrong": 6257
+    }
    }
   },
   "no_pos": {
    "tokens": 82298,
-   "all": 70.59,
+   "all": 70.83,
    "content_tokens": 38675,
-   "content": 41.32,
+   "content": 41.76,
    "by_upos": {
     "NOUN": {
      "tokens": 14722,
-     "accuracy": 26.16
+     "accuracy": 26.65
     },
     "VERB": {
      "tokens": 7848,
@@ -62,11 +124,11 @@
     },
     "ADJ": {
      "tokens": 4316,
-     "accuracy": 15.15
+     "accuracy": 15.45
     },
     "ADV": {
      "tokens": 3513,
-     "accuracy": 49.62
+     "accuracy": 51.75
     },
     "AUX": {
      "tokens": 1993,
@@ -74,19 +136,81 @@
     },
     "PROPN": {
      "tokens": 6283,
-     "accuracy": 55.88
+     "accuracy": 56.07
+    }
+   },
+   "by_gold_upos": {
+    "ADJ": {
+     "tokens": 4316,
+     "wrong": 3649
+    },
+    "ADP": {
+     "tokens": 12994,
+     "wrong": 474
+    },
+    "ADV": {
+     "tokens": 3513,
+     "wrong": 1695
+    },
+    "AUX": {
+     "tokens": 1993,
+     "wrong": 471
+    },
+    "CCONJ": {
+     "tokens": 1669,
+     "wrong": 0
+    },
+    "DET": {
+     "tokens": 13085,
+     "wrong": 282
+    },
+    "INTJ": {
+     "tokens": 79,
+     "wrong": 1
+    },
+    "NOUN": {
+     "tokens": 14722,
+     "wrong": 10798
+    },
+    "NUM": {
+     "tokens": 1405,
+     "wrong": 277
+    },
+    "PRON": {
+     "tokens": 2798,
+     "wrong": 259
+    },
+    "PROPN": {
+     "tokens": 6283,
+     "wrong": 2760
+    },
+    "PUNCT": {
+     "tokens": 10363,
+     "wrong": 0
+    },
+    "SCONJ": {
+     "tokens": 1208,
+     "wrong": 187
+    },
+    "SYM": {
+     "tokens": 22,
+     "wrong": 0
+    },
+    "VERB": {
+     "tokens": 7848,
+     "wrong": 3150
     }
    }
   },
   "gold_pos": {
    "tokens": 82298,
-   "all": 70.44,
+   "all": 70.69,
    "content_tokens": 38675,
-   "content": 41.01,
+   "content": 41.45,
    "by_upos": {
     "NOUN": {
      "tokens": 14722,
-     "accuracy": 25.72
+     "accuracy": 26.21
     },
     "VERB": {
      "tokens": 7848,
@@ -94,11 +218,11 @@
     },
     "ADJ": {
      "tokens": 4316,
-     "accuracy": 13.72
+     "accuracy": 14.02
     },
     "ADV": {
      "tokens": 3513,
-     "accuracy": 48.76
+     "accuracy": 50.9
     },
     "AUX": {
      "tokens": 1993,
@@ -106,7 +230,69 @@
     },
     "PROPN": {
      "tokens": 6283,
-     "accuracy": 55.2
+     "accuracy": 55.39
+    }
+   },
+   "by_gold_upos": {
+    "ADJ": {
+     "tokens": 4316,
+     "wrong": 3711
+    },
+    "ADP": {
+     "tokens": 12994,
+     "wrong": 474
+    },
+    "ADV": {
+     "tokens": 3513,
+     "wrong": 1725
+    },
+    "AUX": {
+     "tokens": 1993,
+     "wrong": 466
+    },
+    "CCONJ": {
+     "tokens": 1669,
+     "wrong": 0
+    },
+    "DET": {
+     "tokens": 13085,
+     "wrong": 282
+    },
+    "INTJ": {
+     "tokens": 79,
+     "wrong": 1
+    },
+    "NOUN": {
+     "tokens": 14722,
+     "wrong": 10863
+    },
+    "NUM": {
+     "tokens": 1405,
+     "wrong": 277
+    },
+    "PRON": {
+     "tokens": 2798,
+     "wrong": 259
+    },
+    "PROPN": {
+     "tokens": 6283,
+     "wrong": 2803
+    },
+    "PUNCT": {
+     "tokens": 10363,
+     "wrong": 0
+    },
+    "SCONJ": {
+     "tokens": 1208,
+     "wrong": 187
+    },
+    "SYM": {
+     "tokens": 22,
+     "wrong": 0
+    },
+    "VERB": {
+     "tokens": 7848,
+     "wrong": 3075
     }
    }
   }
@@ -180,10 +366,10 @@
  "coverage": {
   "content_tokens": 38675,
   "lemma_equals_form": {
-   "no_pos": 35.61,
-   "gold_pos": 35.1
+   "no_pos": 36.15,
+   "gold_pos": 35.63
   },
-  "no_analysis": 30.79,
+  "no_analysis": 31.33,
   "verbal_reading_of_non_verbs": {
    "no_pos": {
     "NOUN": {

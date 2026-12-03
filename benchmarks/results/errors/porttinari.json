@@ -172,13 +172,6 @@
    "count": 29
   },
   {
-   "form": "muito",
-   "gold": "muito",
-   "predicted": "mu",
-   "upos": "ADV",
-   "count": 29
-  },
-  {
    "form": "quando",
    "gold": "quando",
    "predicted": "quar",
@@ -352,6 +345,13 @@
    "predicted": "prim",
    "upos": "ADJ",
    "count": 18
+  },
+  {
+   "form": "as",
+   "gold": "o",
+   "predicted": "as",
+   "upos": "PRON",
+   "count": 17
   }
  ],
  "gold_pos": [
@@ -524,13 +524,6 @@
    "count": 29
   },
   {
-   "form": "muito",
-   "gold": "muito",
-   "predicted": "mu",
-   "upos": "ADV",
-   "count": 29
-  },
-  {
    "form": "quando",
    "gold": "quando",
    "predicted": "quar",
@@ -704,6 +697,13 @@
    "predicted": "prim",
    "upos": "ADJ",
    "count": 18
+  },
+  {
+   "form": "as",
+   "gold": "o",
+   "predicted": "as",
+   "upos": "PRON",
+   "count": 17
   }
  ]
 }

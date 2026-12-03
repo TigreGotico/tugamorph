@@ -116,13 +116,6 @@
    "count": 20
   },
   {
-   "form": "muito",
-   "gold": "muito",
-   "predicted": "mu",
-   "upos": "ADV",
-   "count": 20
-  },
-  {
    "form": "empresa",
    "gold": "empresa",
    "predicted": "empr",
@@ -352,6 +345,13 @@
    "predicted": "direter",
    "upos": "NOUN",
    "count": 10
+  },
+  {
+   "form": "empresas",
+   "gold": "empresa",
+   "predicted": "empresar",
+   "upos": "NOUN",
+   "count": 10
   }
  ],
  "gold_pos": [
@@ -464,13 +464,6 @@
    "form": "além",
    "gold": "além",
    "predicted": "lém",
-   "upos": "ADV",
-   "count": 20
-  },
-  {
-   "form": "muito",
-   "gold": "muito",
-   "predicted": "mu",
    "upos": "ADV",
    "count": 20
   },
@@ -702,6 +695,13 @@
    "form": "diretor",
    "gold": "diretor",
    "predicted": "direter",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "empresas",
+   "gold": "empresa",
+   "predicted": "empresar",
    "upos": "NOUN",
    "count": 10
   }

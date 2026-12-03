@@ -305,13 +305,6 @@
    "count": 34
   },
   {
-   "form": "bentonita",
-   "gold": "bentonita",
-   "predicted": "benton",
-   "upos": "NOUN",
-   "count": 33
-  },
-  {
    "form": "durante",
    "gold": "durante",
    "predicted": "dur",
@@ -351,6 +344,13 @@
    "gold": "composto",
    "predicted": "os",
    "upos": "NOUN",
+   "count": 30
+  },
+  {
+   "form": "percebe",
+   "gold": "perceber",
+   "predicted": "cebe",
+   "upos": "VERB",
    "count": 30
   }
  ],
@@ -657,13 +657,6 @@
    "count": 34
   },
   {
-   "form": "bentonita",
-   "gold": "bentonita",
-   "predicted": "benton",
-   "upos": "NOUN",
-   "count": 33
-  },
-  {
    "form": "durante",
    "gold": "durante",
    "predicted": "dur",
@@ -703,6 +696,13 @@
    "gold": "composto",
    "predicted": "os",
    "upos": "NOUN",
+   "count": 30
+  },
+  {
+   "form": "percebe",
+   "gold": "perceber",
+   "predicted": "cebe",
+   "upos": "VERB",
    "count": 30
   }
  ]

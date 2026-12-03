@@ -284,13 +284,6 @@
    "count": 9
   },
   {
-   "form": "muito",
-   "gold": "muito",
-   "predicted": "mu",
-   "upos": "ADV",
-   "count": 9
-  },
-  {
    "form": "nova",
    "gold": "novo",
    "predicted": "nova",
@@ -350,6 +343,13 @@
    "form": "melhor",
    "gold": "melhor",
    "predicted": "melher",
+   "upos": "ADJ",
+   "count": 8
+  },
+  {
+   "form": "muita",
+   "gold": "muito",
+   "predicted": "muita",
    "upos": "ADJ",
    "count": 8
   }
@@ -622,13 +622,6 @@
    "count": 9
   },
   {
-   "form": "muito",
-   "gold": "muito",
-   "predicted": "mu",
-   "upos": "ADV",
-   "count": 9
-  },
-  {
    "form": "nova",
    "gold": "novo",
    "predicted": "nova",
@@ -694,7 +687,7 @@
   {
    "form": "muita",
    "gold": "muito",
-   "predicted": "mu",
+   "predicted": "muita",
    "upos": "ADJ",
    "count": 8
   },
@@ -703,6 +696,13 @@
    "gold": "multidão",
    "predicted": "dão",
    "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "seus",
+   "gold": "seu",
+   "predicted": "seus",
+   "upos": "DET",
    "count": 8
   }
  ]

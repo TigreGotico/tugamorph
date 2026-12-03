@@ -67,13 +67,6 @@
    "count": 29
   },
   {
-   "form": "direito",
-   "gold": "direito",
-   "predicted": "dire",
-   "upos": "NOUN",
-   "count": 28
-  },
-  {
    "form": "seus",
    "gold": "seu",
    "predicted": "seus",
@@ -352,6 +345,13 @@
    "predicted": "qu",
    "upos": "PRON",
    "count": 14
+  },
+  {
+   "form": "recurso",
+   "gold": "recurso",
+   "predicted": "curso",
+   "upos": "NOUN",
+   "count": 14
   }
  ],
  "gold_pos": [
@@ -424,13 +424,6 @@
    "predicted": "cri",
    "upos": "NOUN",
    "count": 29
-  },
-  {
-   "form": "direito",
-   "gold": "direito",
-   "predicted": "dire",
-   "upos": "NOUN",
-   "count": 28
   },
   {
    "form": "seus",
@@ -703,6 +696,13 @@
    "gold": "proteção",
    "predicted": "prote",
    "upos": "NOUN",
+   "count": 14
+  },
+  {
+   "form": "qual",
+   "gold": "qual",
+   "predicted": "qu",
+   "upos": "PRON",
    "count": 14
   }
  ]

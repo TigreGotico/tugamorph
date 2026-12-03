@@ -20,7 +20,7 @@
   {
    "form": "principezinho",
    "gold": "principezinho",
-   "predicted": "principe",
+   "predicted": "príncipe",
    "upos": "NOUN",
    "count": 150
   },
@@ -37,13 +37,6 @@
    "predicted": "uma",
    "upos": "DET",
    "count": 139
-  },
-  {
-   "form": "muito",
-   "gold": "muito",
-   "predicted": "mu",
-   "upos": "ADV",
-   "count": 61
   },
   {
    "form": "mais",
@@ -305,13 +298,6 @@
    "count": 14
   },
   {
-   "form": "muito",
-   "gold": "muito",
-   "predicted": "mu",
-   "upos": "ADJ",
-   "count": 14
-  },
-  {
    "form": "tinha",
    "gold": "ter",
    "predicted": "tinha",
@@ -352,6 +338,20 @@
    "predicted": "serp",
    "upos": "NOUN",
    "count": 13
+  },
+  {
+   "form": "todas",
+   "gold": "todo",
+   "predicted": "todar",
+   "upos": "DET",
+   "count": 13
+  },
+  {
+   "form": "deserto",
+   "gold": "deserto",
+   "predicted": "erto",
+   "upos": "NOUN",
+   "count": 12
   }
  ],
  "gold_pos": [
@@ -372,7 +372,7 @@
   {
    "form": "principezinho",
    "gold": "principezinho",
-   "predicted": "principe",
+   "predicted": "príncipe",
    "upos": "NOUN",
    "count": 150
   },
@@ -389,13 +389,6 @@
    "predicted": "uma",
    "upos": "DET",
    "count": 139
-  },
-  {
-   "form": "muito",
-   "gold": "muito",
-   "predicted": "mu",
-   "upos": "ADV",
-   "count": 61
   },
   {
    "form": "mais",
@@ -657,13 +650,6 @@
    "count": 14
   },
   {
-   "form": "muito",
-   "gold": "muito",
-   "predicted": "mu",
-   "upos": "ADJ",
-   "count": 14
-  },
-  {
    "form": "tinha",
    "gold": "ter",
    "predicted": "tinha",
@@ -704,6 +690,20 @@
    "predicted": "serp",
    "upos": "NOUN",
    "count": 13
+  },
+  {
+   "form": "todas",
+   "gold": "todo",
+   "predicted": "todar",
+   "upos": "DET",
+   "count": 13
+  },
+  {
+   "form": "deserto",
+   "gold": "deserto",
+   "predicted": "erto",
+   "upos": "NOUN",
+   "count": 12
   }
  ]
 }
