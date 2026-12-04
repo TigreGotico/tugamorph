@@ -96,7 +96,8 @@
   {
    "plural": "meses",
    "singular": "mês",
-   "source": "NOT FOUND"
+   "source": "Ciberdúvidas, 'A pronúncia dos plurais de mês e vez' (secondary; quotes the form only)",
+   "quote": "mês / meses , vez / vezes"
   },
   {
    "plural": "países",
@@ -331,7 +332,8 @@
    "unless": [
     "t"
    ],
-   "source": "NOT FOUND"
+   "source": "Cunha & Cintra, Nova Gramática do Português Contemporâneo, quoted in Ciberdúvidas, 'Os vírus' (secondary; the quote has no page)",
+   "quote": "quando oxítonos, formam o plural acrescentando também -es ao singular"
   },
   {
    "plural": "s",
