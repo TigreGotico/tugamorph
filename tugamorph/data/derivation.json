@@ -161,7 +161,19 @@
     "c"
    ]
   ],
-  "source": "NOT FOUND"
+  "source": "NOT FOUND",
+  "partial_source": [
+   {
+    "cite": "Ciberduvidas 27649 (ciberduvidas-27649-a-formacao-das-palavras-adocar-e-adocante.txt)",
+    "quote": "O radical é doç- ou doc-, que é também a base de derivação de adoçar",
+    "page": "answer 27649"
+   },
+   {
+    "cite": "Ciberduvidas 35140 (ciberduvidas-35140-a-origem-das-palavras-frances-vendaval-e-garagem.txt)",
+    "quote": "A palavra francês deriva do radical de França, ou seja, franc-, que ocorre, por exemplo, em franco",
+    "page": "answer 35140"
+   }
+  ]
  },
  "stress": {
   "suffix": {
@@ -524,10 +536,11 @@
    "productivity": "",
    "attested_only": false,
    "source": {
-    "cite": "Priberam DLPO, suf-ista (priberam-dlpo-suf-ista.txt)",
-    "quote": "Sufixo formador de adjectivos e nomes que exprimem a noção de adepto ou partidário",
-    "page": "entry -ista"
+    "cite": "Arean-Garcia 2011, ALFAL (areangarcia2011_nomes_profissionais_ista_alfal.txt)",
+    "quote": "tornou-se majoritariamente denominal na formação de nomes de agentes profissionais",
+    "page": "p. 2477"
    },
+   "note": "Base types: '3. Que pratica X (nome substantivo): candomblezista (candomblé) e ocultista (ocultismo)' (p. 2479). Trimming pairs: 'Que toca X (instrumento): flautista (flauta) e pianista (piano)' (p. 2480).",
    "category": "noun_agent",
    "reject_double_vowel": true
   },
@@ -578,10 +591,11 @@
    "productivity": "",
    "attested_only": false,
    "source": {
-    "cite": "Arean-Garcia 2011, ALFAL (areangarcia2011_nomes_profissionais_ista_alfal.txt)",
-    "quote": "ocorrem com os sufixos -eiro(a) e ista",
-    "page": "n/a (3)"
+    "cite": "Basilio 1987, quoted in Melo & Gomes 2000 (melo_gomes2000_adjetivos_patrios_brasileiros_ao_pe_da_letra2.txt)",
+    "quote": "O sufixo -eiro se adiciona a substantivos, geralmente concretos, para formar substantivos que indicam indivíduos que exercem alguma atividade sistemática em relação ao objeto concreto que serve de base para a formação da palavra.",
+    "page": "p. 37"
    },
+   "note": "Trimming, examples only: 'a partir de sapato , cesta , camisa , livro , etc, temos, respectivamente, sapateiro, cesteiro, camiseiro, livreiro' (Melo & Gomes 2000, p. 37).",
    "category": "noun_agent",
    "reject_double_vowel": true
   },
@@ -752,8 +766,13 @@
    "attested_only": false,
    "source": {
     "cite": "PUC-Rio, verbos denominais em -ar (puc-maxwell12122_cap4_verbos_denominais_ar_pb.txt)",
-    "quote": "supressão da vogal temática nominal e o conseqüente",
-    "page": "n/a (3)"
+    "quote": "a sufixação é decorrente da supressão da vogal temática nominal e o conseqüente acréscimo da vogal temática verbal –a, acrescida da desinência –r de infinitivo",
+    "page": "p. 46"
+   },
+   "competing_analysis": {
+    "cite": "Pereira 2009, Verba 36 (pereira2009_unidade_diversidade_semantica_verbos_derivados_verba36.txt)",
+    "quote": "exista uma mudança semântica sem um correspondente acrescento afixal",
+    "page": "p. 16"
    },
    "reject_double_vowel": true
   },
@@ -776,9 +795,10 @@
    "attested_only": false,
    "source": {
     "cite": "PUC-Rio, verbos denominais em -ar (puc-maxwell12122_cap4_verbos_denominais_ar_pb.txt)",
-    "quote": "mais freqüentes que –oar",
-    "page": "n/a (6)"
+    "quote": "Nestas bases, não há supressão da vogal temática, mas a elas se acrescenta, de modo imediato, o sufixo verbal –ar.",
+    "page": "p. 49"
    },
+   "note": "No source states a trimming rule.",
    "reject_double_vowel": true
   },
   {
@@ -921,10 +941,11 @@
    "productivity": "",
    "attested_only": false,
    "source": {
-    "cite": "Antunes, Pardo and Almeida 2017, STIL (antunes_pardo_almeida2017_formacao_gentilicos_toponimos_stil.txt)",
-    "quote": "para o sufixo -ano (que se apresentou em 4,83% das ocorrências)",
-    "page": "p. 76"
+    "cite": "Antunes 2017, dissertacao UFSCar (antunes2017_dissertacao_ufscar_formacao_gentilicos_toponimos.txt)",
+    "quote": "o sufixo mais produtivo é o –ano, possuindo 209 ocorrências em 113 extremidades de topônimos",
+    "page": "p. 53"
    },
+   "note": "Trimming: 'pompeano, que suprimiu a extremidade – u para ser concatenado com o sufixo –ano' (Antunes 2017, p. 66).",
    "category": "gentilico",
    "reject_double_vowel": false
   },
@@ -946,10 +967,11 @@
    "productivity": "",
    "attested_only": false,
    "source": {
-    "cite": "Antunes, Pardo and Almeida 2017, STIL (antunes_pardo_almeida2017_formacao_gentilicos_toponimos_stil.txt)",
-    "quote": "a maior parte dos gentílicos terminados em -ino provém dos estados de Goiás e Tocantins",
-    "page": "p. 80"
+    "cite": "Melo & Gomes 2000, Adjetivos patrios brasileiros (melo_gomes2000_adjetivos_patrios_brasileiros_ao_pe_da_letra2.txt)",
+    "quote": "Os sufixos -ino, -ista, -ico, -eiro, mesmo apresentando mudança de classe gramatical, de substantivos para adjetivos",
+    "page": "p. 37"
    },
+   "note": "Trimming: 'supressão do último (-1), penúltimo (-2) ou antepenúltimo (-3) elemento' (Antunes 2017, p. 91).",
    "category": "gentilico",
    "reject_double_vowel": false
   },
@@ -1045,10 +1067,11 @@
    "productivity": "",
    "attested_only": false,
    "source": {
-    "cite": "Portal da Lingua Portuguesa, toponimos A (portal-toponimos-a.html)",
-    "quote": "alemão",
-    "page": "list"
+    "cite": "Antunes 2017, dissertacao UFSCar (antunes2017_dissertacao_ufscar_formacao_gentilicos_toponimos.txt)",
+    "quote": "gentílicos como alemão, que é formado por –ão",
+    "page": "p. 68"
    },
+   "note": "example only, no rule",
    "category": "gentilico",
    "reject_double_vowel": false,
    "first_match_only": true
@@ -1067,12 +1090,8 @@
    ],
    "alternation": false,
    "productivity": "",
-   "attested_only": false,
-   "source": {
-    "cite": "Portal da Lingua Portuguesa, toponimos C (portal-toponimos-c.html)",
-    "quote": "cairota",
-    "page": "list"
-   },
+   "attested_only": true,
+   "source": "NOT FOUND",
    "category": "gentilico",
    "reject_double_vowel": false
   },
@@ -1189,6 +1208,12 @@
    "productivity": "só a alternância ortográfica ónia/ônia tem fonte: Acordo 1990, Base XI, 3",
    "attested_only": true,
    "source": "NOT FOUND",
+   "partial_source": {
+    "cite": "Carvalhinhos 2025 (carvalhinhos2025_sufixo_toponimico_polis_landia_dominios_de_linguagem19.txt)",
+    "quote": "com função adjetival, o sufixo -ia assume a função de sufixo toponímico em construções como Rondônia (Rondon-ia)",
+    "page": "p. 10"
+   },
+   "note": "Analyses Rondônia as Rondon + -ia.",
    "reject_double_vowel": false,
    "spelling": {
     "pt-PT": "ónia",

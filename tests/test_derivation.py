@@ -374,9 +374,9 @@ class TestData:
     def test_sourced_and_attested_only_counts(self):
         suffixes = {(r["kind"], r["suffix"]) for r in DATA["rows"] if not r["attested_only"]}
         attested = {r["suffix"] for r in DATA["rows"] if r["attested_only"]}
-        assert len(suffixes) == 33
-        assert sum(1 for r in DATA["rows"] if not r["attested_only"]) == 35
-        assert attested == {"ítico", "ático", "ónia", "burgo"}
+        assert len(suffixes) == 32
+        assert sum(1 for r in DATA["rows"] if not r["attested_only"]) == 34
+        assert attested == {"ítico", "ático", "ónia", "burgo", "ota"}
 
     def test_onia_has_the_cited_spelling_pair(self):
         row = next(r for r in DATA["rows"] if r["suffix"] == "ónia")
