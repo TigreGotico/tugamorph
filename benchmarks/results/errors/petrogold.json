@@ -510,13 +510,6 @@
    "count": 35
   },
   {
-   "form": "relativa",
-   "gold": "relativo",
-   "predicted": "lat",
-   "upos": "ADJ",
-   "count": 35
-  },
-  {
    "form": "razão",
    "gold": "razão",
    "predicted": "raz",
@@ -703,6 +696,13 @@
    "gold": "adsorção",
    "predicted": "sor",
    "upos": "NOUN",
+   "count": 17
+  },
+  {
+   "form": "invasor",
+   "gold": "invasor",
+   "predicted": "vasor",
+   "upos": "ADJ",
    "count": 17
   }
  ]

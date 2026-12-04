@@ -447,20 +447,6 @@
    "count": 9
   },
   {
-   "form": "nova",
-   "gold": "novo",
-   "predicted": "nova",
-   "upos": "ADJ",
-   "count": 9
-  },
-  {
-   "form": "muita",
-   "gold": "muito",
-   "predicted": "muita",
-   "upos": "ADJ",
-   "count": 8
-  },
-  {
    "form": "multidão",
    "gold": "multidão",
    "predicted": "dão",
@@ -508,13 +494,6 @@
    "predicted": "senhora",
    "upos": "NOUN",
    "count": 7
-  },
-  {
-   "form": "científica",
-   "gold": "científico",
-   "predicted": "científ",
-   "upos": "ADJ",
-   "count": 6
   },
   {
    "form": "doudos",
@@ -678,13 +657,6 @@
    "count": 4
   },
   {
-   "form": "humana",
-   "gold": "humano",
-   "predicted": "hum",
-   "upos": "ADJ",
-   "count": 4
-  },
-  {
    "form": "instante",
    "gold": "instante",
    "predicted": "st",
@@ -703,6 +675,34 @@
    "gold": "moral",
    "predicted": "mor",
    "upos": "ADJ",
+   "count": 4
+  },
+  {
+   "form": "nos",
+   "gold": "nos",
+   "predicted": "em",
+   "upos": "PRON",
+   "count": 4
+  },
+  {
+   "form": "paciência",
+   "gold": "paciência",
+   "predicted": "paci",
+   "upos": "NOUN",
+   "count": 4
+  },
+  {
+   "form": "postura",
+   "gold": "postura",
+   "predicted": "ura",
+   "upos": "NOUN",
+   "count": 4
+  },
+  {
+   "form": "própria",
+   "gold": "próprio",
+   "predicted": "próp",
+   "upos": "DET",
    "count": 4
   }
  ]

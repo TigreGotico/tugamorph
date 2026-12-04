@@ -454,13 +454,6 @@
    "count": 13
   },
   {
-   "form": "boa",
-   "gold": "bom",
-   "predicted": "boa",
-   "upos": "ADJ",
-   "count": 12
-  },
-  {
    "form": "deve",
    "gold": "dever",
    "predicted": "deve",
@@ -479,13 +472,6 @@
    "gold": "ele",
    "predicted": "o",
    "upos": "PRON",
-   "count": 12
-  },
-  {
-   "form": "primeira",
-   "gold": "primeiro",
-   "predicted": "prim",
-   "upos": "ADJ",
    "count": 12
   },
   {
@@ -531,13 +517,6 @@
    "count": 11
   },
   {
-   "form": "nova",
-   "gold": "novo",
-   "predicted": "nova",
-   "upos": "ADJ",
-   "count": 11
-  },
-  {
    "form": "corpo",
    "gold": "corpo",
    "predicted": "po",
@@ -573,13 +552,6 @@
    "count": 10
   },
   {
-   "form": "portuguesa",
-   "gold": "português",
-   "predicted": "portugu",
-   "upos": "ADJ",
-   "count": 10
-  },
-  {
    "form": "público",
    "gold": "público",
    "predicted": "públ",
@@ -612,13 +584,6 @@
    "gold": "iniciativa",
    "predicted": "iciat",
    "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "próxima",
-   "gold": "próximo",
-   "predicted": "próxima",
-   "upos": "ADJ",
    "count": 9
   },
   {
@@ -702,6 +667,41 @@
    "form": "região",
    "gold": "região",
    "predicted": "gi",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "relatório",
+   "gold": "relatório",
+   "predicted": "lat",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "respeito",
+   "gold": "respeito",
+   "predicted": "speito",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "responsável",
+   "gold": "responsável",
+   "predicted": "spons",
+   "upos": "ADJ",
+   "count": 8
+  },
+  {
+   "form": "sessão",
+   "gold": "sessão",
+   "predicted": "ses",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "televisão",
+   "gold": "televisão",
+   "predicted": "televi",
    "upos": "NOUN",
    "count": 8
   }

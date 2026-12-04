@@ -377,13 +377,6 @@
    "count": 29
   },
   {
-   "form": "idosa",
-   "gold": "idoso",
-   "predicted": "id",
-   "upos": "ADJ",
-   "count": 26
-  },
-  {
    "form": "internet",
    "gold": "internet",
    "predicted": "net",
@@ -494,13 +487,6 @@
    "predicted": "viol",
    "upos": "NOUN",
    "count": 18
-  },
-  {
-   "form": "doméstica",
-   "gold": "doméstico",
-   "predicted": "domést",
-   "upos": "ADJ",
-   "count": 17
   },
   {
    "form": "público",
@@ -629,13 +615,6 @@
    "count": 12
   },
   {
-   "form": "pública",
-   "gold": "público",
-   "predicted": "públ",
-   "upos": "ADJ",
-   "count": 12
-  },
-  {
    "form": "sido",
    "gold": "ser",
    "predicted": "sido",
@@ -704,6 +683,27 @@
    "predicted": "ço",
    "upos": "NOUN",
    "count": 11
+  },
+  {
+   "form": "procedimento",
+   "gold": "procedimento",
+   "predicted": "proced",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "registro",
+   "gold": "registro",
+   "predicted": "gistro",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "aplicação",
+   "gold": "aplicação",
+   "predicted": "plica",
+   "upos": "NOUN",
+   "count": 10
   }
  ]
 }

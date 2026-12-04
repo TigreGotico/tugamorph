@@ -14,6 +14,8 @@ def _rules() -> Dict:
         'endings': tuple(e for row in data['invariable'] for e in row.get('endings', ())),
         'irregular': {row['plural']: row['singular'] for row in data['irregular']},
         'rows': data['rules'],
+        'feminine': {row['feminine']: row['masculine'] for row in data['gender_irregular']},
+        'gender': [(row['feminine'], row['masculine']) for row in data['gender']],
     }
 
 
@@ -49,3 +51,19 @@ def singular(word: str, listed: Optional[frozenset] = None) -> str:
         if listed_candidate or word in listed:
             return listed_candidate or word
     return next(iter(candidates), word)
+
+
+def masculine(word: str, listed: Optional[frozenset]) -> str:
+    """The masculine of a feminine adjective (``primeira`` -> ``primeiro``), else `word`. Only a
+    listed masculine counts, so with no word list a feminine stays (a wrong cut is worse)."""
+    rules = _rules()
+    if word in rules['feminine']:
+        return rules['feminine'][word]
+    if listed is not None:
+        for feminine, masculines in rules['gender']:
+            if word.endswith(feminine):
+                stem = word[:-len(feminine)]
+                found = next((stem + m for m in masculines if stem + m in listed), None)
+                if found:
+                    return found
+    return word

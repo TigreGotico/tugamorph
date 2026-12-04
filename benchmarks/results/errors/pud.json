@@ -391,25 +391,11 @@
    "count": 19
   },
   {
-   "form": "primeira",
-   "gold": "primeiro",
-   "predicted": "prim",
-   "upos": "ADJ",
-   "count": 19
-  },
-  {
    "form": "região",
    "gold": "região",
    "predicted": "gi",
    "upos": "NOUN",
    "count": 18
-  },
-  {
-   "form": "nova",
-   "gold": "novo",
-   "predicted": "nova",
-   "upos": "ADJ",
-   "count": 16
   },
   {
    "form": "lugar",
@@ -615,13 +601,6 @@
    "count": 7
   },
   {
-   "form": "segunda",
-   "gold": "segundo",
-   "predicted": "segunda",
-   "upos": "ADJ",
-   "count": 7
-  },
-  {
    "form": "tecnologia",
    "gold": "tecnologia",
    "predicted": "tecno",
@@ -643,13 +622,6 @@
    "count": 7
   },
   {
-   "form": "última",
-   "gold": "último",
-   "predicted": "última",
-   "upos": "ADJ",
-   "count": 7
-  },
-  {
    "form": "acesso",
    "gold": "acesso",
    "predicted": "cesso",
@@ -661,20 +633,6 @@
    "gold": "agência",
    "predicted": "gência",
    "upos": "NOUN",
-   "count": 6
-  },
-  {
-   "form": "americana",
-   "gold": "americano",
-   "predicted": "meric",
-   "upos": "ADJ",
-   "count": 6
-  },
-  {
-   "form": "britânica",
-   "gold": "britânico",
-   "predicted": "britân",
-   "upos": "ADJ",
    "count": 6
   },
   {
@@ -703,6 +661,48 @@
    "gold": "empresa",
    "predicted": "empr",
    "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "incluem",
+   "gold": "incluir",
+   "predicted": "incluer",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "internet",
+   "gold": "internet",
+   "predicted": "net",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "possibilidade",
+   "gold": "possibilidade",
+   "predicted": "sibil",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "provavelmente",
+   "gold": "provavelmente",
+   "predicted": "provavel",
+   "upos": "ADV",
+   "count": 6
+  },
+  {
+   "form": "público",
+   "gold": "público",
+   "predicted": "públ",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "rapidamente",
+   "gold": "rapidamente",
+   "predicted": "rapida",
+   "upos": "ADV",
    "count": 6
   }
  ]

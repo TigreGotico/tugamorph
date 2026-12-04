@@ -1,5 +1,5 @@
 {
- "description": "Plural to singular rules for Portuguese nouns and adjectives. Order matters: the candidate singulars of every matching row are tried in file order. Fields: plural (suffix), singular (replacement suffixes, most likely first), after and not_after (letters allowed or barred just before the suffix), min_stem (shortest stem), unless (stem endings that block the row), source and quote (a string found in the saved source text; NOT FOUND where no saved grammar states the row).",
+ "description": "Plural to singular and feminine to masculine rules for Portuguese nouns and adjectives. Order matters: the candidate singulars of every matching row are tried in file order. Fields of gender rows: feminine and masculine (suffixes; the masculine must be a listed word) or, in gender_irregular, whole words that apply without a word list. Fields: plural (suffix), singular (replacement suffixes, most likely first), after and not_after (letters allowed or barred just before the suffix), min_stem (shortest stem), unless (stem endings that block the row), source and quote (a string found in the saved source text; NOT FOUND where no saved grammar states the row).",
  "invariable": [
   {"words": ["lápis", "pires", "ourives", "simples"],
    "source": "Said Ali 1966, Gramática elementar, 'Formação do plural' and 'Plural dos adjetivos'",
@@ -78,5 +78,42 @@
   {"plural": "s", "singular": [""], "after": "aeiouáàâãéêíóôõúü",
    "source": "Said Ali 1966, Gramática elementar, 'Formação do plural'",
    "quote": "Aos nomes terminados em vogal acrescenta-se s"}
+ ],
+ "gender_irregular": [
+  {"feminine": "boa", "masculine": "bom",
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "bom. boa; chim, china"},
+  {"feminine": "má", "masculine": "mau",
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "Mau faz má."},
+  {"feminine": "espanhola", "masculine": "espanhol",
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "espanhol, espanhola; andaluz, andaluza"},
+  {"feminine": "andaluza", "masculine": "andaluz",
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "espanhol, espanhola; andaluz, andaluza"}
+ ],
+ "gender": [
+  {"feminine": "ona", "masculine": ["ão"],
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "sabichão sabichona"},
+  {"feminine": "esa", "masculine": ["ês"],
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "Vinho português. Fruta portuguêsa."},
+  {"feminine": "eia", "masculine": ["eu"],
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "europeu européia"},
+  {"feminine": "ora", "masculine": ["or"],
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "animador animadora"},
+  {"feminine": "ã", "masculine": ["ão"],
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "são sã alemão alemã"},
+  {"feminine": "ia", "masculine": ["eu"],
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "judeu judia"},
+  {"feminine": "a", "masculine": ["o"],
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "belo, bela; pequeno, pequena"}
  ]
 }

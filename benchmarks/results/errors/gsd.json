@@ -391,13 +391,6 @@
    "count": 26
   },
   {
-   "form": "primeira",
-   "gold": "primeiro",
-   "predicted": "prim",
-   "upos": "ADJ",
-   "count": 21
-  },
-  {
    "form": "empresa",
    "gold": "empresa",
    "predicted": "empr",
@@ -594,13 +587,6 @@
    "count": 9
   },
   {
-   "form": "próxima",
-   "gold": "próximo",
-   "predicted": "próxima",
-   "upos": "ADJ",
-   "count": 9
-  },
-  {
    "form": "público",
    "gold": "público",
    "predicted": "públ",
@@ -704,6 +690,20 @@
    "predicted": "iç",
    "upos": "NOUN",
    "count": 8
+  },
+  {
+   "form": "possível",
+   "gold": "possível",
+   "predicted": "sí",
+   "upos": "ADJ",
+   "count": 8
+  },
+  {
+   "form": "afirma",
+   "gold": "afirmar",
+   "predicted": "firma",
+   "upos": "VERB",
+   "count": 7
   }
  ]
 }

@@ -204,9 +204,9 @@
   },
   "gold_pos": {
    "tokens": 82298,
-   "all": 71.5,
+   "all": 72.78,
    "content_tokens": 38675,
-   "content": 61.24,
+   "content": 63.98,
    "by_upos": {
     "NOUN": {
      "tokens": 14722,
@@ -218,7 +218,7 @@
     },
     "ADJ": {
      "tokens": 4316,
-     "accuracy": 35.87
+     "accuracy": 60.43
     },
     "ADV": {
      "tokens": 3513,
@@ -236,7 +236,7 @@
    "by_gold_upos": {
     "ADJ": {
      "tokens": 4316,
-     "wrong": 2768
+     "wrong": 1708
     },
     "ADP": {
      "tokens": 12994,
@@ -367,7 +367,7 @@
   "content_tokens": 38675,
   "lemma_equals_form": {
    "no_pos": 36.01,
-   "gold_pos": 39.2
+   "gold_pos": 38.42
   },
   "no_analysis": 23.93,
   "verbal_reading_of_non_verbs": {

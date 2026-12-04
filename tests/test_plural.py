@@ -153,3 +153,33 @@ def test_untagged_listed_verb_keeps_verb_reading(analyzer, word, lemma):
 def test_untagged_without_lexicon_is_unchanged(monkeypatch):
     monkeypatch.setattr('tugamorph._lexicon_words', lambda: None)
     assert PortugueseMorphAnalyzer().lemmatize('anos') == 'os'
+
+
+# Feminine adjective to masculine (Said Ali 1966, 'Gênero dos adjetivos'); the masculine must be listed.
+FEMININE = pairs("""
+primeira primeiro, segunda segundo, nova novo, velha velho, bonita bonito, pequena pequeno,
+branca branco, preta preto, alta alto, baixa baixo, longa longo, curta curto, rica rico,
+pobre pobre, forte forte, feliz feliz,
+mesma mesmo, outra outro, toda todo,
+pouca pouco, muita muito, certa certo, própria próprio, última último,
+sã são, alemã alemão, cristã cristão, portuguesa português, francesa francês,
+inglesa inglês, japonesa japonês, chinesa chinês, europeia europeu, trabalhadora trabalhador,
+animadora animador, cortadora cortador, sabichona sabichão, espanhola espanhol,
+andaluza andaluz, boa bom, má mau
+""")
+MASCULINE_ONLY_IF_LISTED = pairs("""
+primeiras primeiro, novas novo, boas bom, más mau, portuguesas português, alemãs alemão,
+trabalhadoras trabalhador, espanholas espanhol, grandes grande, melhores melhor
+""")
+
+
+@pytest.mark.parametrize('feminine,masculine', FEMININE + MASCULINE_ONLY_IF_LISTED)
+def test_adjective_masculine_with_lexicon(analyzer, feminine, masculine):
+    assert analyzer.lemmatize(feminine, pos_tag='ADJ') == masculine
+
+
+@pytest.mark.parametrize('feminine,masculine', [('boa', 'bom'), ('má', 'mau'),
+                                                ('espanhola', 'espanhol'), ('andaluza', 'andaluz')])
+def test_irregular_feminine_needs_no_lexicon(monkeypatch, feminine, masculine):
+    monkeypatch.setattr('tugamorph._lexicon_words', lambda: None)
+    assert PortugueseMorphAnalyzer().lemmatize(feminine, pos_tag='ADJ') == masculine

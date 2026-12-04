@@ -482,13 +482,6 @@
    "count": 11
   },
   {
-   "form": "boa",
-   "gold": "bom",
-   "predicted": "boa",
-   "upos": "ADJ",
-   "count": 10
-  },
-  {
    "form": "explorador",
    "gold": "explorador",
    "predicted": "plora",
@@ -702,6 +695,13 @@
    "form": "desenha",
    "gold": "desenhar",
    "predicted": "enha",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "devia",
+   "gold": "dever",
+   "predicted": "dev",
    "upos": "VERB",
    "count": 6
   }

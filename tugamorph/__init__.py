@@ -22,7 +22,7 @@ from typing import Dict, List, Optional, Tuple, Any
 from silabificador import stressed_index, syllabify
 
 from tugamorph._ido_infinitives import ATTESTED_INFINITIVES
-from tugamorph._nominal import singular, singular_candidates
+from tugamorph._nominal import masculine, singular, singular_candidates
 
 
 # ─────────────────────────────────────────────
@@ -1419,9 +1419,9 @@ class PortugueseMorphAnalyzer:
         elif base_word:
             result.lemma_guess = base_word  # replaces the stem lemma, which kept both letters
 
-        plural_lemma = self._plural_lemma(normalized, pos_tag, pos_trusted, result)
-        if plural_lemma:
-            result.lemma_guess = plural_lemma
+        nominal_lemma = self._nominal_lemma(normalized, pos_tag, pos_trusted, result)
+        if nominal_lemma:
+            result.lemma_guess = nominal_lemma
 
         if self.config.extract_phonology:
             result.phonology = self._extract_phonology(normalized)
@@ -1429,9 +1429,9 @@ class PortugueseMorphAnalyzer:
         return result
 
     @staticmethod
-    def _plural_lemma(word: str, pos_tag: Optional[str], trusted: bool,
+    def _nominal_lemma(word: str, pos_tag: Optional[str], trusted: bool,
                       result: MorphologicalAnalysis) -> Optional[str]:
-        """The singular, when `word` is a plural noun or adjective, else None.
+        """The singular of a plural noun or adjective, and the masculine of an ADJ, else None.
 
         A caller tag NOUN or ADJ decides. An untagged word counts as plural only when its singular
         is a listed word, the word is no listed word, and no listed infinitive reads it as a verb.
@@ -1441,6 +1441,8 @@ class PortugueseMorphAnalyzer:
         listed = _lexicon_words()
         if trusted:
             found = singular(word, listed) if pos_tag in _NUMBER_POS else word
+            if pos_tag == 'ADJ':
+                found = masculine(found, listed)
         elif listed is None or word in listed:
             return None
         else:

@@ -447,13 +447,6 @@
    "count": 17
   },
   {
-   "form": "primeira",
-   "gold": "primeiro",
-   "predicted": "prim",
-   "upos": "ADJ",
-   "count": 17
-  },
-  {
    "form": "região",
    "gold": "região",
    "predicted": "gi",
@@ -529,13 +522,6 @@
    "predicted": "socie",
    "upos": "NOUN",
    "count": 12
-  },
-  {
-   "form": "brasileira",
-   "gold": "brasileiro",
-   "predicted": "brasil",
-   "upos": "ADJ",
-   "count": 11
   },
   {
    "form": "coisa",
@@ -685,13 +671,6 @@
    "count": 9
   },
   {
-   "form": "nova",
-   "gold": "novo",
-   "predicted": "nova",
-   "upos": "ADJ",
-   "count": 9
-  },
-  {
    "form": "preço",
    "gold": "preço",
    "predicted": "ço",
@@ -704,6 +683,27 @@
    "predicted": "públ",
    "upos": "ADJ",
    "count": 9
+  },
+  {
+   "form": "tecnologia",
+   "gold": "tecnologia",
+   "predicted": "tecno",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "único",
+   "gold": "único",
+   "predicted": "ún",
+   "upos": "ADJ",
+   "count": 9
+  },
+  {
+   "form": "aeroporto",
+   "gold": "aeroporto",
+   "predicted": "eroporto",
+   "upos": "NOUN",
+   "count": 8
   }
  ]
 }

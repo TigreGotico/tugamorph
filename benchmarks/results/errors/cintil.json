@@ -512,7 +512,7 @@
   {
    "form": "primeira",
    "gold": "primeira",
-   "predicted": "prim",
+   "predicted": "primeiro",
    "upos": "ADJ",
    "count": 46
   },
@@ -549,13 +549,6 @@
    "gold": "ministro",
    "predicted": "stro",
    "upos": "NOUN",
-   "count": 40
-  },
-  {
-   "form": "nova",
-   "gold": "novo",
-   "predicted": "nova",
-   "upos": "ADJ",
    "count": 40
   },
   {
@@ -699,11 +692,18 @@
    "count": 26
   },
   {
-   "form": "política",
-   "gold": "político",
-   "predicted": "polít",
-   "upos": "ADJ",
-   "count": 26
+   "form": "actividade",
+   "gold": "actividade",
+   "predicted": "activ",
+   "upos": "NOUN",
+   "count": 25
+  },
+  {
+   "form": "estudo",
+   "gold": "estudo",
+   "predicted": "est",
+   "upos": "NOUN",
+   "count": 25
   }
  ]
 }
