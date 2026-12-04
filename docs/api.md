@@ -57,6 +57,7 @@ The result dataclass. Fields:
 | `clitic` | `Optional[CliticInfo]` | Attached pronoun, if any |
 | `verbal` | `Optional[VerbalAnalysis]` | Verbal decomposition, if a verb |
 | `base` | `Optional[str]` | The word a diminutive derives from (`cafezinho` gives `café`), else `None` |
+| `derivation` | `Optional[Derivation]` | The base and suffix of a derived word (see [derivation.md](derivation.md)), else `None` |
 | `phonology` | `PhonologicalFeatures` | Syllables / stress / diphthongs |
 | `pos_tag` | `Optional[str]` | UPOS tag used or guessed |
 | `word_length`, `vowel_count`, `consonant_count` | `int` | Character counts |
@@ -140,6 +141,10 @@ Each enum has a readable `__str__` (e.g. `str(StressPattern.PAROXYTONE)` is
 ## `AnalysisConfig`
 
 See [advanced.md](advanced.md) for the full toggle list and what each one changes.
+
+## Derivation
+
+`derive`, `gentilic` and `toponym` return lists of `Derivation`. See [derivation.md](derivation.md).
 
 ## Lexical tables
 

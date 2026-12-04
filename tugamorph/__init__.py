@@ -21,6 +21,7 @@ from typing import Dict, List, Optional, Tuple, Any
 
 from silabificador import stressed_index, syllabify
 
+from tugamorph._derivation import Derivation, derive, find_base, gentilic, known_derivations, toponym
 from tugamorph._ido_infinitives import ATTESTED_INFINITIVES
 from tugamorph._nominal import masculine, singular, singular_candidates
 
@@ -185,6 +186,8 @@ class MorphologicalAnalysis:
     diminutive_depth: int = 0
     # The word a diminutive derives from (cafezinho -> "café"), None for any other word
     base: Optional[str] = None
+    # The base and suffix of a derived word (jureboso: base Jurebes, suffix oso); None for any other word
+    derivation: Optional[Derivation] = None
 
     def segmentation_str(self) -> str:
         """Return a human-readable morpheme segmentation like: [des]-[faz]-[er]"""
@@ -299,6 +302,8 @@ class AnalysisConfig:
     min_root_length: int = 2  # Don't strip root below this length
 
     pos_disambiguate: bool = True  # Use POS to break verbal vs suffix ties
+    # Bases whose derived words the analyzer recognises (jureboso from "Jurebes"); see docs/derivation.md
+    known_bases: Tuple[str, ...] = ()
 
 
 # ─────────────────────────────────────────────
@@ -1030,6 +1035,7 @@ class PortugueseMorphAnalyzer:
         self._prefixes = sorted(PREFIX_TABLE, key=lambda x: -len(x[0]))
         self._suffixes = sorted(SUFFIX_TABLE, key=lambda x: -len(x[0]))
         self._verbal = sorted(VERBAL_ENDINGS, key=lambda x: -len(x[0]))
+        self._derived = known_derivations(self.config.known_bases)
 
         clitic_forms = sorted(CLITIC_TABLE.keys(), key=lambda x: -len(x))
         clitic_alt = '|'.join(re.escape(c) for c in clitic_forms)
@@ -1262,6 +1268,11 @@ class PortugueseMorphAnalyzer:
                 result.phonology = self._extract_phonology(normalized)
             return result
 
+        # A word derived from a caller-supplied base is its own lemma.
+        derived = self._derived.get(working)
+        if derived:
+            return self._derived_result(result, derived, pos_trusted)
+
         # 1. Clitics (mesoclitic first, then enclitic)
         if self.config.extract_clitics:
             working = self._extract_clitics(working, result)
@@ -1425,9 +1436,33 @@ class PortugueseMorphAnalyzer:
         if nominal_lemma:
             result.lemma_guess = nominal_lemma
 
+        if result.base is None and _lexicon_words() is not None:
+            result.derivation = find_base(normalized, _bases_by_key())
+            result.base = result.derivation.base if result.derivation else None
+
         if self.config.extract_phonology:
             result.phonology = self._extract_phonology(normalized)
 
+        return result
+
+    def _derived_result(self, result: MorphologicalAnalysis, derived: Derivation,
+                        pos_trusted: bool) -> MorphologicalAnalysis:
+        word = result.normalized
+        stem = word[:-len(derived.suffix)] if word.endswith(derived.suffix) else word
+        result.derivation = derived
+        result.base = derived.base
+        result.root = stem
+        result.lemma_guess = word
+        if not pos_trusted:
+            result.pos_tag = derived.pos
+        result.morphemes.append(Morpheme(stem, MorphemeType.ROOT, label='derivational_root'))
+        category = derived.category
+        label = category or 'verb'
+        result.morphemes.append(Morpheme(derived.suffix, MorphemeType.SUFFIX, label=label))
+        if category:
+            result.suffix = (derived.suffix, SuffixCategory[category.upper()])
+        if self.config.extract_phonology:
+            result.phonology = self._extract_phonology(word)
         return result
 
     @staticmethod

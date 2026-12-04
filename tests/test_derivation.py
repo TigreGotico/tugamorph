@@ -1,0 +1,335 @@
+"""Derivation from data/derivation.json.
+
+Each table row is (base, suffix, derived form). The gold forms come from the examples in the
+saved sources named per table (Pezatti 1989 and 1990, Rio-Torto 1998, Priberam DLPO, Antunes
+2017, Ciberduvidas, Acordo Ortografico 1990 Base XI, Pereira 2009). A row marked `dict` is a
+word of the Portuguese dictionary that the saved sources do not quote.
+"""
+import json
+from pathlib import Path
+
+import pytest
+
+from tugamorph import AnalysisConfig, PortugueseMorphAnalyzer, SuffixCategory, derive, gentilic, toponym
+from tugamorph._derivation import VARIANTS
+
+DATA = json.loads((Path(__file__).parents[1] / "tugamorph" / "data" / "derivation.json").read_text(encoding="utf8"))
+
+DERIVATIONS = [
+    # -oso: Pezatti 1989, p. 104-106
+    ("ambição", "oso", "ambicioso"), ("infecção", "oso", "infeccioso"), ("superstição", "oso", "supersticioso"),
+    ("conceito", "oso", "conceituoso"), ("espírito", "oso", "espirituoso"), ("monstro", "oso", "monstruoso"),
+    ("alga", "oso", "algoso"),
+    # -ento: Pezatti 1989, p. 108
+    ("gordura", "ento", "gordurento"), ("grude", "ento", "grudento"), ("luar", "ento", "luarento"),
+    ("penugem", "ento", "penugento"), ("rabugem", "ento", "rabugento"), ("ferrugem", "ento", "ferrugento"),  # dict
+    # -udo: Pezatti 1989, p. 109-110
+    ("barba", "udo", "barbudo"), ("bigode", "udo", "bigodudo"), ("beiço", "udo", "beiçudo"),
+    ("colhão", "udo", "colhudo"), ("bojo", "udo", "bojudo"), ("bico", "udo", "bicudo"),
+    ("corpo", "udo", "corpudo"), ("braço", "udo", "braçudo"), ("sorte", "udo", "sortudo"),
+    # -ável, -ível: Abralin; Rio-Torto 1998, p. 28
+    ("alugar", "ável", "alugável"), ("dizer", "ável", "dizível"), ("adorar", "ável", "adorável"),
+    ("evitar", "ável", "evitável"), ("amar", "ável", "amável"), ("beber", "ável", "bebível"),  # last 2: dict
+    # -eiro, adjective: Rio-Torto 1998, p. 27
+    ("hotel", "eiro", "hoteleiro"), ("cerveja", "eiro", "cervejeiro"), ("ordem", "eiro", "ordeiro"),
+    ("festa", "eiro", "festeiro"), ("praia", "eiro", "praieiro"),  # dict
+    # -eiro, agent: Arean-Garcia 2011 (all dict)
+    ("sapato", "eiro", "sapateiro"), ("pastel", "eiro", "pasteleiro"), ("livro", "eiro", "livreiro"),
+    ("cozinha", "eiro", "cozinheiro"), ("vaca", "eiro", "vaqueiro"), ("carta", "eiro", "carteiro"),
+    # -esco: Rio-Torto 1998, p. 27
+    ("gigante", "esco", "gigantesco"), ("Dante", "esco", "dantesco"), ("frade", "esco", "fradesco"),
+    ("símio", "esco", "simiesco"), ("burla", "esco", "burlesco"), ("carnaval", "esco", "carnavalesco"),  # last 2: dict
+    # -ino: Rio-Torto 1998, p. 27; Priberam vieirino
+    ("cristal", "ino", "cristalino"), ("Vieira", "ino", "vieirino"), ("Alpes", "ino", "alpino"),  # dict
+    # -ico: Priberam, Acordo Base XI 3
+    ("átomo", "ico", "atómico"), ("símbolo", "ico", "simbólico"), ("granito", "ico", "granítico"),
+    ("método", "ico", "metódico"), ("medusa", "ico", "medúsico"), ("cena", "ico", "cénico"),
+    ("academia", "ico", "académico"), ("anatomia", "ico", "anatómico"), ("economia", "ico", "económico"),
+    # -al: Rio-Torto 1998, p. 27
+    ("comércio", "al", "comercial"), ("indústria", "al", "industrial"), ("cultura", "al", "cultural"),
+    ("sócio", "al", "social"), ("pessoa", "al", "pessoal"), ("centro", "al", "central"),  # dict
+    # -iano, -ano, -eano: Ciberduvidas 10950, 1028, 18625; Priberam
+    ("Kant", "iano", "kantiano"), ("Kepler", "iano", "kepleriano"), ("Queirós", "iano", "queirosiano"),
+    ("Shakespeare", "iano", "shakespeareano"), ("Machado", "iano", "machadiano"),
+    ("Hamilton", "iano", "hamiltoniano"), ("Pessoa", "iano", "pessoano"), ("Marx", "iano", "marxiano"),
+    # -ista, -ismo: Priberam, Areán-García 2011
+    ("Marx", "ista", "marxista"), ("Sebastião", "ista", "sebastianista"), ("jornal", "ista", "jornalista"),
+    ("liberal", "ista", "liberalista"), ("sul", "ista", "sulista"), ("Buda", "ista", "budista"),
+    ("carta", "ista", "cartista"), ("Porto", "ista", "portista"),
+    ("Marx", "ismo", "marxismo"), ("Sebastião", "ismo", "sebastianismo"), ("Salazar", "ismo", "salazarismo"),
+    ("Pombal", "ismo", "pombalismo"), ("liberal", "ismo", "liberalismo"), ("álcool", "ismo", "alcoolismo"),
+    ("humano", "ismo", "humanismo"),
+    # -dor: Rio-Torto 1998, p. 26; Abralin armador
+    ("armar", "dor", "armador"), ("jogar", "dor", "jogador"), ("vender", "dor", "vendedor"),
+    ("correr", "dor", "corredor"), ("servir", "dor", "servidor"), ("lavar", "dor", "lavador"),
+    # -ice: Pezatti 1990, p. 167
+    ("doido", "ice", "doidice"), ("burro", "ice", "burrice"), ("criança", "ice", "criancice"),
+    ("tolo", "ice", "tolice"), ("velho", "ice", "velhice"), ("maluco", "ice", "maluquice"),
+    ("meigo", "ice", "meiguice"),
+    # -agem, nominal base: Pezatti 1990, p. 163-164
+    ("folha", "agem", "folhagem"), ("vilão", "agem", "vilanagem"), ("frio", "agem", "friagem"),
+    ("vadio", "agem", "vadiagem"), ("malandro", "agem", "malandragem"), ("ferro", "agem", "ferragem"),
+    ("camarada", "agem", "camaradagem"), ("vagabundo", "agem", "vagabundagem"),
+    # -agem, verbal base
+    ("lavar", "agem", "lavagem"), ("molhar", "agem", "molhagem"), ("abordar", "agem", "abordagem"),
+    ("montar", "agem", "montagem"), ("adubar", "agem", "adubagem"), ("cilindrar", "agem", "cilindragem"),
+    ("tatuar", "agem", "tatuagem"),
+    # -ada, -aria: Rio-Torto 1998, p. 28; Caetano
+    ("pássaro", "ada", "passarada"), ("abril", "ada", "abrilada"), ("faca", "ada", "facada"),
+    ("pedra", "ada", "pedrada"), ("colher", "ada", "colherada"), ("cabeça", "ada", "cabeçada"),
+    ("livro", "aria", "livraria"), ("pastel", "aria", "pastelaria"), ("sapato", "aria", "sapataria"),
+    ("peixe", "aria", "peixaria"), ("papel", "aria", "papelaria"),
+    # verbs: Puc-Rio; Pereira 2009; Lemle 2002; Rio-Torto 1998
+    ("adubo", "ar", "adubar"), ("alegre", "ar", "alegrar"), ("árbitro", "ar", "arbitrar"),
+    ("gelo", "ar", "gelar"), ("culpa", "ar", "culpar"), ("limite", "ar", "limitar"),
+    ("grade", "ear", "gradear"), ("lote", "ear", "lotear"), ("branco", "ear", "branquear"),
+    ("claro", "ear", "clarear"), ("falso", "ear", "falsear"), ("golo", "ear", "golear"),
+    ("mártir", "izar", "martirizar"), ("ameno", "izar", "amenizar"), ("frágil", "izar", "fragilizar"),
+    ("atual", "izar", "atualizar"), ("banal", "izar", "banalizar"), ("monitor", "izar", "monitorizar"),
+    ("claro", "ificar", "clarificar"), ("dano", "ificar", "danificar"), ("digno", "ificar", "dignificar"),
+    ("justo", "ificar", "justificar"), ("puro", "ificar", "purificar"), ("santo", "ificar", "santificar"),
+]
+
+
+@pytest.mark.parametrize("base,suffix,expected", DERIVATIONS)
+def test_derive_gives_the_attested_form_first(base, suffix, expected):
+    assert derive(base, suffix)[0].form == expected
+
+
+GENTILICS = [
+    ("Penedo", None, "penedense"), ("Jundiaí", None, "jundiaiense"), ("Ibaté", None, "ibateense"),
+    ("Uberlândia", None, "uberlandense"), ("Dublin", None, "dublinense"), ("Jurebónia", None, "jurebonense"),
+    ("Piracicaba", "ano", "piracicabano"), ("Mombaça", "ano", "mombaçano"), ("Atibaia", "ano", "atibaiano"),
+    ("Poconé", "ano", "poconeano"), ("Morungaba", "ano", "morungabano"), ("Peru", "ano", "peruano"),
+    ("Anápolis", "ino", "anapolino"),
+    ("Dijon", "ês", "dijonês"), ("Marselha", "ês", "marselhês"), ("Pontevedra", "ês", "pontevedrês"),
+    ("Milão", "ês", "milanês"), ("Paquistão", "ês", "paquistanês"), ("Barcelona", "ês", "barcelonês"),
+    ("Israel", "ita", "israelita"), ("Vietname", "ita", "vietnamita"), ("Iémen", "ita", "iemenita"),
+    ("Moab", "ita", "moabita"), ("Sodoma", "ita", "sodomita"), ("Carmelo", "ita", "carmelita"),
+    ("Brasil", "eiro", "brasileiro"), ("Campinas", "eiro", "campineiro"), ("Minas", "eiro", "mineiro"),
+    ("Alemanha", "ão", "alemão"), ("Bretanha", "ão", "bretão"), ("Beira", "ão", "beirão"),
+    ("Cairo", "ota", "cairota"),
+]
+
+
+@pytest.mark.parametrize("place,suffix,expected", GENTILICS)
+def test_gentilic(place, suffix, expected):
+    assert gentilic(place, suffix)[0].form == expected
+
+
+TOPONYMS = [
+    ("Fin", "lândia", "Finlândia"), ("Tai", "lândia", "Tailândia"), ("Zé", "lândia", "Zelândia"),
+    ("Suazi", "lândia", "Suazilândia"), ("Uber", "lândia", "Uberlândia"), ("Ir", "lândia", "Irlândia"),
+    ("Lusitano", "ia", "Lusitânia"), ("Hispano", "ia", "Hispânia"), ("Russo", "ia", "Rússia"),
+    ("Greco", "ia", "Grécia"), ("Sueco", "ia", "Suécia"),
+    ("Paqui", "stão", "Paquistão"), ("Afegani", "stão", "Afeganistão"), ("Cazaqui", "stão", "Cazaquistão"),
+    ("Uzbequi", "stão", "Uzbequistão"), ("Quirgui", "stão", "Quirguistão"), ("Tajiqui", "stão", "Tajiquistão"),
+    ("Petro", "ópolis", "Petrópolis"), ("Floriano", "ópolis", "Florianópolis"), ("Teresa", "ópolis", "Teresópolis"),
+    ("Indiana", "ópolis", "Indianópolis"), ("Helio", "ópolis", "Heliópolis"),
+]
+
+
+@pytest.mark.parametrize("base,former,expected", TOPONYMS)
+def test_toponym(base, former, expected):
+    assert toponym(base, former)[0].form == expected
+
+
+# Acordo Ortografico 1990, Base XI 3: pt-PT acute, pt-BR circumflex before m and n.
+SPELLING_PAIRS = [
+    ("Amaz", "ónia", "Amazónia", "Amazônia"), ("Maced", "ónia", "Macedónia", "Macedônia"),
+    ("Babil", "ónia", "Babilónia", "Babilônia"), ("Caled", "ónia", "Caledónia", "Caledônia"),
+    ("Jurebes", "ónia", "Jurebónia", "Jurebônia"),
+]
+
+
+@pytest.mark.parametrize("base,former,european,brazilian", SPELLING_PAIRS)
+def test_spelling_alternation_onia(base, former, european, brazilian):
+    assert toponym(base, former, "pt-PT")[0].form == european
+    assert toponym(base, former, "pt-BR")[0].form == brazilian
+
+
+@pytest.mark.parametrize("base,european,brazilian", [
+    ("cena", "cénico", "cênico"), ("academia", "académico", "acadêmico"), ("anatomia", "anatómico", "anatômico"),
+    ("átomo", "atómico", "atômico"), ("símbolo", "simbólico", "simbólico"),
+])
+def test_ico_follows_the_variety(base, european, brazilian):
+    assert derive(base, "ico", variant="pt-PT")[0].form == european
+    assert derive(base, "ico", variant="pt-BR")[0].form == brazilian
+
+
+class TestOwnerExamples:
+    """Forms of the invented name Jurebes; the rule `drop_final_unstressed_vowel_and_s` rests on an owner ruling."""
+
+    def test_eiro_cut_first_then_kept(self):
+        assert [d.form for d in derive("Jurebes", "eiro") if d.pos == "ADJ"] == ["jurebeiro", "jurebeseiro"]
+
+    def test_oso(self):
+        assert derive("Jurebes", "oso")[0].form == "jureboso"
+
+    def test_ico_takes_the_accent(self):
+        assert derive("Jurebes", "ico")[0].form == "jurébico"
+
+    def test_itico_is_attested_only_and_works_when_named(self):
+        assert derive("Jurebes", "ítico")[0].form == "jurebítico"
+        assert derive("Jurebes", "ítico")[0].attested_only
+        assert "jurebítico" not in [d.form for d in derive("Jurebes")]
+
+    def test_dor_needs_a_verb(self):
+        assert derive("Jurebes", "dor") == []
+        assert derive("jurebar", "dor")[0].form == "jurebador"
+
+    def test_ar_converts_the_name(self):
+        assert derive("Jurebes", "ar")[0].form == "jurebar"
+
+    def test_iano_keeps_the_final_s(self):
+        assert [d.form for d in derive("Jurebes", "iano")] == ["jurebesiano"]
+
+    def test_gentilic(self):
+        assert gentilic("Jurebónia")[0].form == "jurebonense"
+        assert gentilic("Jurebônia", variant="pt-BR")[0].form == "jurebonense"
+
+    def test_toponym_follows_the_variety(self):
+        assert toponym("Jurebes", "ónia")[0].form == "Jurebónia"
+        assert toponym("Jurebes", "ónia", variant="pt-BR")[0].form == "Jurebônia"
+
+    def test_default_list_is_every_productive_suffix_of_a_name(self):
+        suffixes = {d.suffix for d in derive("Jurebes")}
+        assert {"oso", "eiro", "ico", "iano", "ista", "ismo", "ar", "izar"} <= suffixes
+        assert not {"ítico", "ático", "ónia"} & suffixes
+
+
+class TestResultFields:
+    def test_every_field_is_filled(self):
+        d = derive("Jurebes", "oso")[0]
+        assert (d.base, d.suffix, d.pos, d.rule, d.kind) == (
+            "Jurebes", "oso", "ADJ", "drop_final_unstressed_vowel_and_s", "derivation")
+        assert d.gloss and "Pezatti" in d.source
+
+    def test_the_second_form_comes_from_the_competing_rule(self):
+        assert [(d.form, d.rule) for d in derive("Jurebes", "oso")] == [
+            ("jureboso", "drop_final_unstressed_vowel_and_s"), ("jurebesoso", "keep_final_consonant")]
+
+    def test_unknown_variety_is_an_error(self):
+        with pytest.raises(ValueError):
+            derive("Jurebes", "oso", variant="pt-AO")
+
+
+class TestExceptions:
+    """Attested forms that the rules do not give. They are data, and the rules must not produce them."""
+
+    @pytest.mark.parametrize("base,suffix,form", [
+        ("Camões", "iano", "camoniano"), ("sono", "ento", "sonolento"), ("pau", "ada", "paulada"),
+        ("Baudelaire", "iano", "baudelairiano"),
+    ])
+    def test_derive_does_not_generate(self, base, suffix, form):
+        assert form not in [d.form for d in derive(base, suffix)]
+
+    @pytest.mark.parametrize("base,form", [
+        ("Camões", "camoniano"), ("sono", "sonolento"), ("pau", "paulada"), ("Baudelaire", "baudelairiano"),
+        ("Afeganistão", "afegão"), ("Catalunha", "catalão"), ("Turco", "turquia"),
+    ])
+    def test_analysis_reads_them_with_the_base(self, base, form):
+        analyzer = PortugueseMorphAnalyzer(AnalysisConfig(known_bases=(base,)))
+        assert analyzer.analyze(form).base == base
+
+    def test_gentilic_and_toponym_exceptions_are_not_generated(self):
+        assert "afegão" not in [d.form for d in gentilic("Afeganistão", "ão")]
+        assert "catalão" not in [d.form for d in gentilic("Catalunha", "ão")]
+        assert "Turquia" not in [d.form for d in toponym("Turco", "ia")]
+
+
+class TestAnalysis:
+    def analyzer(self, *bases):
+        return PortugueseMorphAnalyzer(AnalysisConfig(known_bases=bases))
+
+    def test_jureboso_reads_as_base_plus_oso(self):
+        r = self.analyzer("Jurebes").analyze("jureboso")
+        assert r.base == "Jurebes"
+        assert r.derivation.suffix == "oso" and r.derivation.pos == "ADJ"
+        assert r.suffix == ("oso", SuffixCategory.ADJECTIVE)
+        assert r.root == "jureb"
+        assert r.pos_tag == "ADJ"
+
+    def test_lemma_is_the_derived_word(self):
+        assert self.analyzer("Jurebes").analyze("jureboso").lemma_guess == "jureboso"
+
+    def test_a_trusted_tag_is_kept(self):
+        assert self.analyzer("Jurebes").analyze("jureboso", pos_tag="NOUN").pos_tag == "NOUN"
+
+    def test_the_verb_form_of_a_name(self):
+        r = self.analyzer("Jurebes").analyze("jurebar")
+        assert (r.base, r.derivation.suffix, r.derivation.pos) == ("Jurebes", "ar", "VERB")
+
+    def test_a_derived_noun_of_a_known_verb(self):
+        assert self.analyzer("jurebar").analyze("jurebador").base == "jurebar"
+
+    def test_both_varieties_are_read(self):
+        analyzer = self.analyzer("Jurebes")
+        assert analyzer.analyze("jurébico").base == "Jurebes"
+        assert analyzer.analyze("Jurebónia").derivation.suffix == "ónia"
+        assert analyzer.analyze("Jurebônia").derivation.suffix == "ónia"
+
+    def test_attested_only_suffix_is_flagged(self):
+        d = self.analyzer("Jurebes").analyze("jurebítico").derivation
+        assert d.suffix == "ítico" and d.attested_only
+
+    def test_a_word_of_no_known_base_has_no_derivation(self):
+        r = self.analyzer("Jurebes").analyze("jureboso")
+        assert self.analyzer().analyze("jureboso").derivation is None
+        assert r.derivation is not None
+
+    def test_lexicon_base_without_caller_help(self):
+        r = PortugueseMorphAnalyzer().analyze("famoso")
+        assert (r.base, r.derivation.suffix) == ("fama", "oso")
+
+    def test_lexicon_base_of_a_verb_suffix(self):
+        r = PortugueseMorphAnalyzer().analyze("lavagem")
+        assert r.base == "lavar" and r.derivation.suffix == "agem"
+
+    def test_lexicon_reading_leaves_the_lemma_alone(self):
+        assert PortugueseMorphAnalyzer().analyze("famoso").lemma_guess == PortugueseMorphAnalyzer().lemmatize("famoso")
+
+
+BASES = ["Jurebes", "jurebar", "Jurebónia", "Kant", "Pessoa", "Queirós", "Penedo", "Jundiaí", "Marx", "folha",
+         "branco", "mártir", "átomo", "ambição", "lavar", "Uberlândia", "Sebastião"]
+
+
+@pytest.mark.parametrize("base", BASES)
+def test_round_trip_every_generated_form_reads_back_to_its_base(base):
+    forms = {d.form.lower(): d for variant in VARIANTS for d in derive(base, variant=variant)}
+    if base[0].isupper():
+        forms.update({d.form.lower(): d for variant in VARIANTS for d in gentilic(base, variant=variant)})
+    analyzer = PortugueseMorphAnalyzer(AnalysisConfig(known_bases=(base,)))
+    assert forms
+    for form, d in forms.items():
+        r = analyzer.analyze(form)
+        assert r.base == base, form
+        assert r.derivation.form.lower() == form
+
+
+class TestData:
+    def test_every_suffix_row_cites_a_quote_or_is_attested_only(self):
+        for row in DATA["rows"]:
+            if row["attested_only"]:
+                assert row["source"] == "NOT FOUND"
+            else:
+                assert row["source"]["quote"] and row["source"]["cite"] and row["source"]["page"], row["suffix"]
+
+    def test_every_rule_has_a_source(self):
+        for rule_id, rule in DATA["rules"].items():
+            assert rule["source"], rule_id
+
+    def test_rows_only_name_listed_rules(self):
+        for row in DATA["rows"]:
+            assert set(row["trim"]) <= set(DATA["rules"]), row["suffix"]
+
+    def test_sourced_and_attested_only_counts(self):
+        suffixes = {(r["kind"], r["suffix"]) for r in DATA["rows"] if not r["attested_only"]}
+        attested = {r["suffix"] for r in DATA["rows"] if r["attested_only"]}
+        assert len(suffixes) == 33
+        assert sum(1 for r in DATA["rows"] if not r["attested_only"]) == 35
+        assert attested == {"ítico", "ático", "ónia", "burgo"}
+
+    def test_onia_has_the_cited_spelling_pair(self):
+        row = next(r for r in DATA["rows"] if r["suffix"] == "ónia")
+        assert row["spelling"] == {"pt-PT": "ónia", "pt-BR": "ônia"}
