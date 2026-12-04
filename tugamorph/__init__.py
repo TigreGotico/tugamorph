@@ -876,6 +876,12 @@ _CLASS_VOWEL = {1: 'a', 2: 'e', 3: 'i'}
 _VOWEL_CLASS = {'a': 1, 'e': 2, 'i': 3}
 _INFINITIVE_SUFFIX = {'a': 'ar', 'e': 'er', 'i': 'ir'}
 
+# A clitic host ending in one of these lost its final r, s or z before the clitic.
+_CLITIC_HOST_ENDINGS = frozenset('áêôíi')
+_UNSTRESS = str.maketrans('áêôí', 'aeoi')
+_RESTORED_CONSONANTS = ('r', 's', 'z')
+_INFINITIVE_LEMMA_ENDINGS = ('ar', 'er', 'ir')
+
 # Suffix categories whose root is a stable noun or adjective lemma.
 _LEMMA_CATS = frozenset({
     SuffixCategory.NOUN_ABSTRACT, SuffixCategory.NOUN_AGENT,
@@ -1546,24 +1552,54 @@ class PortugueseMorphAnalyzer:
             pre, clitic_form, post = meso.groups()
             result.clitic = self._clitic_info(clitic_form, CliticPosition.MESOCLITIC)
             result.morphemes.append(Morpheme(clitic_form, MorphemeType.CLITIC, label='mesoclitic'))
-            reconstructed = pre + post
-            known = self._irregular_whole_words.get(reconstructed)
-            if known:
-                lemma, tm, per, num = known
-                result.verbal = VerbalAnalysis(
-                    tense_mood=tm, person=per, number=num,
-                    is_irregular=True, lemma_guess=lemma, allomorph=reconstructed,
-                )
-            return reconstructed
+            reconstructed = self._restore_host(pre, post)
+            return self._host_with_known_lemma(reconstructed, result)
 
         enc = self._enclitic_re.search(word)
         if enc:
             clitic_form = enc.group(1)
             result.clitic = self._clitic_info(clitic_form, CliticPosition.ENCLITIC)
             result.morphemes.append(Morpheme(clitic_form, MorphemeType.CLITIC, label='enclitic'))
-            return word[:enc.start()]
+            host = word[:enc.start()]
+            if clitic_form == 'nos' and host.endswith('mo') and host[-3:-2] in _INFINITIVE_SUFFIX:
+                # "encontramo-nos": the 1pl -mos lost its -s; the thematic vowel gives the class.
+                host = host[:-3] + _INFINITIVE_SUFFIX[host[-3]]
+            else:
+                host = self._restore_host(host, '')
+            return self._host_with_known_lemma(host, result)
 
         return word
+
+    def _host_with_known_lemma(self, host: str, result: MorphologicalAnalysis) -> str:
+        known = self._irregular_whole_words.get(host)
+        if known:
+            lemma, tm, per, num = known
+            result.verbal = VerbalAnalysis(
+                tense_mood=tm, person=per, number=num,
+                is_irregular=True, lemma_guess=lemma, allomorph=host,
+            )
+        return host
+
+    def _restore_host(self, host: str, ending: str) -> str:
+        """Rebuild a clitic host: "dá" + "lo" → "dar", "dá" + "lo" + "ei" → "darei".
+
+        Each dropped consonant is tried in turn. The -r candidate needs only a verbal
+        reading with an infinitive lemma. The -s and -z candidates must also lemmatize to
+        an attested infinitive, because the analyzer gives a lemma to nearly any stem.
+        With no accepted candidate the accent stays, so the analyzer gives no lemma.
+        """
+        if host[-1:] not in _CLITIC_HOST_ENDINGS:
+            return host + ending
+        stripped = host.translate(_UNSTRESS)
+        for consonant in _RESTORED_CONSONANTS:
+            candidate = stripped + consonant + ending
+            found = self.analyze(candidate)
+            lemma = found.lemma_guess
+            if not (found.verbal and lemma and lemma.endswith(_INFINITIVE_LEMMA_ENDINGS)):
+                continue
+            if consonant == 'r' or lemma in ATTESTED_INFINITIVES or lemma in _OTHER_INFINITIVES:
+                return candidate
+        return host + 'r' + ending
 
     def _extract_prefixes(self, word: str, result: MorphologicalAnalysis) -> str:
         """Strip up to max_prefix_stack prefixes, longest first, honouring the block stems."""

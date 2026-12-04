@@ -18,10 +18,28 @@ def _cases(cases):
     return pytest.mark.parametrize("word,lemma", cases)
 
 
-@_gate(13, [("dá-lo-ei", "dar"), ("fá-lo-ia", "fazer"), ("vê-lo", "ver"),
-            ("dá-mo", "dar"), ("encontramo-nos", "encontrar")])
+@_cases([("fá-lo-ia", "fazer"), ("comprá-lo", "comprar"), ("vendê-la", "vender"),
+         ("parti-los", "partir"), ("fê-lo", "fazer"), ("fi-lo", "fazer"), ("di-lo", "dizer"),
+         ("encontramo-nos", "encontrar"), ("lavamo-nos", "lavar"), ("sentamo-nos", "sentar"),
+         ("dir-lhe-ei", "dizer"), ("far-se-á", "fazer"), ("comprá-lo-ia", "comprar"),
+         ("vendê-lo-emos", "vender"), ("dir-se-ia", "dizer"), ("disse-lhe", "dizer")])
 def test_clitic_host_lemma(word, lemma):
     assert A.analyze(word).lemma_guess == lemma
+
+
+@_gate(13, [("dá-lo-ei", "dar"), ("vê-lo", "ver"), ("dá-mo", "dar"), ("pô-lo", "pôr"),
+            ("tra-lo", "trazer"), ("dar-te-ei", "dar"), ("ver-nos-emos", "ver"),
+            ("dá-ma", "dar"), ("deu-mo", "dar"), ("disse-lho", "dizer")])
+def test_clitic_host_lemma_pending(word, lemma):
+    assert A.analyze(word).lemma_guess == lemma
+
+
+@pytest.mark.parametrize("word,lemma,is_verbal", [
+    ("guarda-chuva", None, False), ("segunda-feira", None, False), ("bem-vindo", None, False),
+    ("pré-escolar", "escolar", True), ("arco-íris", "írir", True), ("ex-marido", None, True)])
+def test_hyphenated_non_verb_reading_unchanged(word, lemma, is_verbal):
+    r = A.analyze(word)
+    assert (r.lemma_guess, r.verbal is not None) == (lemma, is_verbal)
 
 
 @_cases([("terei", "ter"),
