@@ -116,13 +116,6 @@
    "count": 11
   },
   {
-   "form": "olhos",
-   "gold": "olho",
-   "predicted": "olhos",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
    "form": "razão",
    "gold": "razão",
    "predicted": "raz",
@@ -137,24 +130,10 @@
    "count": 10
   },
   {
-   "form": "amigos",
-   "gold": "amigo",
-   "predicted": "migos",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
    "form": "lo",
    "gold": "lo",
    "predicted": "ele",
    "upos": "PRON",
-   "count": 9
-  },
-  {
-   "form": "meses",
-   "gold": "mês",
-   "predicted": "meser",
-   "upos": "NOUN",
    "count": 9
   },
   {
@@ -184,13 +163,6 @@
    "predicted": "dão",
    "upos": "NOUN",
    "count": 8
-  },
-  {
-   "form": "dias",
-   "gold": "dia",
-   "predicted": "as",
-   "upos": "NOUN",
-   "count": 7
   },
   {
    "form": "estudo",
@@ -235,13 +207,6 @@
    "count": 7
   },
   {
-   "form": "pessoas",
-   "gold": "pessoa",
-   "predicted": "pessoar",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
    "form": "senhora",
    "gold": "senhor",
    "predicted": "senhora",
@@ -267,13 +232,6 @@
    "gold": "ser",
    "predicted": "ser/ir",
    "upos": "AUX",
-   "count": 6
-  },
-  {
-   "form": "grandes",
-   "gold": "grande",
-   "predicted": "grander",
-   "upos": "ADJ",
    "count": 6
   },
   {
@@ -340,18 +298,60 @@
    "count": 6
   },
   {
-   "form": "vereadores",
-   "gold": "vereador",
-   "predicted": "vereadorer",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
    "form": "vigário",
    "gold": "vigário",
    "predicted": "vig",
    "upos": "NOUN",
    "count": 6
+  },
+  {
+   "form": "albardeiro",
+   "gold": "albardeiro",
+   "predicted": "albard",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "canjicas",
+   "gold": "canjicas",
+   "predicted": "canjicar",
+   "upos": "PROPN",
+   "count": 5
+  },
+  {
+   "form": "cousas",
+   "gold": "cousa",
+   "predicted": "cousar",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "indignação",
+   "gold": "indignação",
+   "predicted": "gna",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "janelas",
+   "gold": "janela",
+   "predicted": "janelar",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "modéstia",
+   "gold": "modéstia",
+   "predicted": "modést",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "notícia",
+   "gold": "notícia",
+   "predicted": "notíc",
+   "upos": "NOUN",
+   "count": 5
   }
  ],
  "gold_pos": [
@@ -363,25 +363,11 @@
    "count": 74
   },
   {
-   "form": "alienista",
-   "gold": "alienista",
-   "predicted": "lien",
-   "upos": "NOUN",
-   "count": 49
-  },
-  {
    "form": "evarista",
    "gold": "evarista",
    "predicted": "evar",
    "upos": "PROPN",
    "count": 26
-  },
-  {
-   "form": "barbeiro",
-   "gold": "barbeiro",
-   "predicted": "barb",
-   "upos": "NOUN",
-   "count": 25
   },
   {
    "form": "simão",
@@ -391,32 +377,11 @@
    "count": 24
   },
   {
-   "form": "boticário",
-   "gold": "boticário",
-   "predicted": "botic",
-   "upos": "NOUN",
-   "count": 19
-  },
-  {
    "form": "foi",
    "gold": "ser",
    "predicted": "ser/ir",
    "upos": "AUX",
    "count": 18
-  },
-  {
-   "form": "ciência",
-   "gold": "ciência",
-   "predicted": "ci",
-   "upos": "NOUN",
-   "count": 16
-  },
-  {
-   "form": "cousa",
-   "gold": "cousa",
-   "predicted": "usa",
-   "upos": "NOUN",
-   "count": 15
   },
   {
    "form": "tinha",
@@ -426,20 +391,6 @@
    "count": 14
   },
   {
-   "form": "olhos",
-   "gold": "olho",
-   "predicted": "olhos",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "razão",
-   "gold": "razão",
-   "predicted": "raz",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
    "form": "costa",
    "gold": "costa",
    "predicted": "sta",
@@ -447,60 +398,11 @@
    "count": 10
   },
   {
-   "form": "amigos",
-   "gold": "amigo",
-   "predicted": "migos",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
    "form": "lo",
    "gold": "lo",
    "predicted": "ele",
    "upos": "PRON",
    "count": 9
-  },
-  {
-   "form": "meses",
-   "gold": "mês",
-   "predicted": "meses",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "nova",
-   "gold": "novo",
-   "predicted": "nova",
-   "upos": "ADJ",
-   "count": 9
-  },
-  {
-   "form": "muita",
-   "gold": "muito",
-   "predicted": "muita",
-   "upos": "ADJ",
-   "count": 8
-  },
-  {
-   "form": "multidão",
-   "gold": "multidão",
-   "predicted": "dão",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "dias",
-   "gold": "dia",
-   "predicted": "as",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
-   "form": "estudo",
-   "gold": "estudo",
-   "predicted": "est",
-   "upos": "NOUN",
-   "count": 7
   },
   {
    "form": "janeiro",
@@ -524,20 +426,6 @@
    "count": 7
   },
   {
-   "form": "médico",
-   "gold": "médico",
-   "predicted": "méd",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
-   "form": "pessoas",
-   "gold": "pessoa",
-   "predicted": "pessoas",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
    "form": "senhora",
    "gold": "senhor",
    "predicted": "senhora",
@@ -545,16 +433,16 @@
    "count": 7
   },
   {
-   "form": "científica",
-   "gold": "científico",
-   "predicted": "científ",
-   "upos": "ADJ",
+   "form": "doudos",
+   "gold": "doudos",
+   "predicted": "doudo",
+   "upos": "NOUN",
    "count": 6
   },
   {
    "form": "esposa",
    "gold": "esposo",
-   "predicted": "esp",
+   "predicted": "esposa",
    "upos": "NOUN",
    "count": 6
   },
@@ -563,13 +451,6 @@
    "gold": "ser",
    "predicted": "ser/ir",
    "upos": "AUX",
-   "count": 6
-  },
-  {
-   "form": "grandes",
-   "gold": "grande",
-   "predicted": "grandes",
-   "upos": "ADJ",
    "count": 6
   },
   {
@@ -587,123 +468,242 @@
    "count": 6
   },
   {
-   "form": "loucura",
-   "gold": "loucura",
-   "predicted": "louc",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
-   "form": "lugar",
-   "gold": "lugar",
-   "predicted": "lug",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
-   "form": "perfeito",
-   "gold": "perfeito",
-   "predicted": "feito",
-   "upos": "ADJ",
-   "count": 6
-  },
-  {
-   "form": "presidente",
-   "gold": "presidente",
-   "predicted": "sid",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
-   "form": "verdade",
-   "gold": "verdade",
-   "predicted": "ver",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
-   "form": "vereadores",
-   "gold": "vereador",
-   "predicted": "vereadores",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
-   "form": "vigário",
-   "gold": "vigário",
-   "predicted": "vig",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
-   "form": "albardeiro",
-   "gold": "albardeiro",
-   "predicted": "albard",
-   "upos": "NOUN",
-   "count": 5
-  },
-  {
-   "form": "cousas",
-   "gold": "cousa",
-   "predicted": "usas",
-   "upos": "NOUN",
-   "count": 5
-  },
-  {
-   "form": "indignação",
-   "gold": "indignação",
-   "predicted": "gna",
-   "upos": "NOUN",
-   "count": 5
-  },
-  {
-   "form": "janelas",
-   "gold": "janela",
-   "predicted": "janelas",
-   "upos": "NOUN",
-   "count": 5
-  },
-  {
-   "form": "perfeitamente",
-   "gold": "perfeitamente",
-   "predicted": "feita",
-   "upos": "ADV",
-   "count": 5
-  },
-  {
-   "form": "preciso",
-   "gold": "preciso",
-   "predicted": "ciso",
-   "upos": "ADJ",
-   "count": 5
-  },
-  {
-   "form": "primeiro",
-   "gold": "primeiro",
-   "predicted": "prim",
-   "upos": "ADJ",
-   "count": 5
-  },
-  {
-   "form": "rebelião",
-   "gold": "rebelião",
-   "predicted": "beli",
-   "upos": "NOUN",
-   "count": 5
-  },
-  {
-   "form": "vereador",
-   "gold": "vereador",
-   "predicted": "verea",
-   "upos": "NOUN",
-   "count": 5
-  },
-  {
-   "form": "atos",
-   "gold": "ato",
-   "predicted": "tos",
-   "upos": "NOUN",
+   "form": "certa",
+   "gold": "certo",
+   "predicted": "certa",
+   "upos": "DET",
    "count": 4
+  },
+  {
+   "form": "nos",
+   "gold": "nos",
+   "predicted": "em",
+   "upos": "PRON",
+   "count": 4
+  },
+  {
+   "form": "própria",
+   "gold": "próprio",
+   "predicted": "próp",
+   "upos": "DET",
+   "count": 4
+  },
+  {
+   "form": "teve",
+   "gold": "ter",
+   "predicted": "teve",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "tinha",
+   "gold": "ter",
+   "predicted": "tinha",
+   "upos": "AUX",
+   "count": 4
+  },
+  {
+   "form": "trata",
+   "gold": "tratar",
+   "predicted": "trata",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "vira",
+   "gold": "virar",
+   "predicted": "ver",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "abriu",
+   "gold": "abrir",
+   "predicted": "riu",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "contava",
+   "gold": "contar",
+   "predicted": "tava",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "dá",
+   "gold": "dar",
+   "predicted": "dá",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "feito",
+   "gold": "fazer",
+   "predicted": "feito",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "ia",
+   "gold": "ir",
+   "predicted": "ia",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "joão",
+   "gold": "joão",
+   "predicted": "jo",
+   "upos": "PROPN",
+   "count": 3
+  },
+  {
+   "form": "admira",
+   "gold": "admirar",
+   "predicted": "mira",
+   "upos": "VERB",
+   "count": 2
+  },
+  {
+   "form": "amiga",
+   "gold": "amigo",
+   "predicted": "amiga",
+   "upos": "NOUN",
+   "count": 2
+  },
+  {
+   "form": "brasil",
+   "gold": "brasil",
+   "predicted": "bras",
+   "upos": "PROPN",
+   "count": 2
+  },
+  {
+   "form": "coelho",
+   "gold": "coelho",
+   "predicted": "elho",
+   "upos": "PROPN",
+   "count": 2
+  },
+  {
+   "form": "contar",
+   "gold": "contar",
+   "predicted": "tar",
+   "upos": "VERB",
+   "count": 2
+  },
+  {
+   "form": "contou",
+   "gold": "contar",
+   "predicted": "tou",
+   "upos": "VERB",
+   "count": 2
+  },
+  {
+   "form": "dava",
+   "gold": "dar",
+   "predicted": "dava",
+   "upos": "VERB",
+   "count": 2
+  },
+  {
+   "form": "deve",
+   "gold": "dever",
+   "predicted": "deve",
+   "upos": "VERB",
+   "count": 2
+  },
+  {
+   "form": "devia",
+   "gold": "dever",
+   "predicted": "dev",
+   "upos": "VERB",
+   "count": 2
+  },
+  {
+   "form": "dou",
+   "gold": "dar",
+   "predicted": "dou",
+   "upos": "VERB",
+   "count": 2
+  },
+  {
+   "form": "foi",
+   "gold": "ir",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 2
+  },
+  {
+   "form": "foi",
+   "gold": "ir",
+   "predicted": "ser/ir",
+   "upos": "VERB",
+   "count": 2
+  },
+  {
+   "form": "fora",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 2
+  },
+  {
+   "form": "fossem",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 2
+  },
+  {
+   "form": "imagine",
+   "gold": "imaginar",
+   "predicted": "gine",
+   "upos": "VERB",
+   "count": 2
+  },
+  {
+   "form": "parece",
+   "gold": "parecer",
+   "predicted": "parece",
+   "upos": "VERB",
+   "count": 2
+  },
+  {
+   "form": "possuía",
+   "gold": "possuir",
+   "predicted": "suía",
+   "upos": "VERB",
+   "count": 2
+  },
+  {
+   "form": "prima",
+   "gold": "primo",
+   "predicted": "prima",
+   "upos": "NOUN",
+   "count": 2
+  },
+  {
+   "form": "pôde",
+   "gold": "poder",
+   "predicted": "pôde",
+   "upos": "VERB",
+   "count": 2
+  },
+  {
+   "form": "queria",
+   "gold": "querer",
+   "predicted": "quer",
+   "upos": "VERB",
+   "count": 2
+  },
+  {
+   "form": "sabe",
+   "gold": "saber",
+   "predicted": "sabe",
+   "upos": "VERB",
+   "count": 2
   }
  ]
 }

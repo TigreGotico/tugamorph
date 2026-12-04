@@ -22,6 +22,7 @@ from typing import Dict, List, Optional, Tuple, Any
 from silabificador import stressed_index, syllabify
 
 from tugamorph._ido_infinitives import ATTESTED_INFINITIVES
+from tugamorph._nominal import masculine, singular, singular_candidates
 
 
 # ─────────────────────────────────────────────
@@ -863,6 +864,9 @@ _NOMINAL_POS = frozenset({'NOUN', 'PROPN', 'ADJ', 'ADV'})
 # A caller tag from this set keeps a closed-class form out of the function-word table.
 _OPEN_POS = frozenset({'NOUN', 'PROPN', 'ADJ', 'VERB', 'AUX'})
 
+# A caller tag from this set makes the plural rules decide the lemma.
+_NUMBER_POS = frozenset({'NOUN', 'ADJ'})
+
 _CLASS_VOWEL = {1: 'a', 2: 'e', 3: 'i'}
 _VOWEL_CLASS = {'a': 1, 'e': 2, 'i': 3}
 _INFINITIVE_SUFFIX = {'a': 'ar', 'e': 'er', 'i': 'ir'}
@@ -1227,7 +1231,8 @@ class PortugueseMorphAnalyzer:
 
         # 0. Irregular whole words short-circuit everything
         whole = self._irregular_whole_words.get(working)
-        if whole:
+        # A NOUN or ADJ tag skips the verb table: vinhas is a plural there, not a form of vir.
+        if whole and not (pos_trusted and pos_tag in _NUMBER_POS):
             lemma, tm, per, num = whole
             result.verbal = VerbalAnalysis(
                 tense_mood=tm,
@@ -1400,7 +1405,8 @@ class PortugueseMorphAnalyzer:
                 result.lemma_guess = result.base = diminutive[1]
                 result.diminutive_depth = 1 + len(diminutive[2])
             elif result.suffix[1] in _LEMMA_CATS and root:
-                result.lemma_guess = root
+                # UD: an adverb in -mente is its own lemma, and `root` keeps the adjective stem.
+                result.lemma_guess = whole_word if sfx_form == 'mente' else root
         else:
             result.morphemes.append(Morpheme(working, MorphemeType.ROOT, label='root'))
 
@@ -1415,10 +1421,40 @@ class PortugueseMorphAnalyzer:
         elif base_word:
             result.lemma_guess = base_word  # replaces the stem lemma, which kept both letters
 
+        nominal_lemma = self._nominal_lemma(normalized, pos_tag, pos_trusted, result)
+        if nominal_lemma:
+            result.lemma_guess = nominal_lemma
+
         if self.config.extract_phonology:
             result.phonology = self._extract_phonology(normalized)
 
         return result
+
+    @staticmethod
+    def _nominal_lemma(word: str, pos_tag: Optional[str], trusted: bool,
+                       result: MorphologicalAnalysis) -> Optional[str]:
+        """The lemma of a noun or adjective, or None to keep the analysis lemma.
+
+        A caller tag NOUN or ADJ decides: the lemma is the singular, and for an ADJ the masculine,
+        never a cut root. An untagged word is a plural only when its singular is a listed word, the
+        word is no listed word, and no listed infinitive reads it as a verb.
+        """
+        listed = _lexicon_words()
+        if trusted:
+            if pos_tag not in _NUMBER_POS:
+                return None
+            # A compound takes the singular of each part (nacionais-comunistas).
+            lemma = '-'.join(singular(part, listed) for part in word.split('-') if part)
+            return masculine(lemma, listed) if pos_tag == 'ADJ' else lemma
+        if '-' in word:
+            return None
+        if listed is None or word in listed:
+            return None
+        verbal = result.verbal
+        if verbal and verbal.lemma_guess and (verbal.lemma_guess in listed
+                                              or verbal.lemma_guess in ATTESTED_INFINITIVES):
+            return None
+        return next((c for c in singular_candidates(word, listed) if c in listed), None)
 
     def analyze_batch(self, words: List[str]) -> List[MorphologicalAnalysis]:
         """Analyze a list of words."""
@@ -1429,8 +1465,9 @@ class PortugueseMorphAnalyzer:
         return self.analyze(word).segmentation_str()
 
     def lemmatize(self, word: str, pos_tag: Optional[str] = None) -> str:
-        """Return the infinitive for a verb (``cantavam`` → ``cantar``), the derivational root
-        for a suffixed word (``rapidamente`` → ``rapid``), else the root or *word*."""
+        """Return the infinitive for a verb (``cantavam`` → ``cantar``), the singular for a NOUN
+        and the masculine singular for an ADJ (``primeiras`` → ``primeiro``), the form of a
+        ``-mente`` adverb, the derivational root for another suffixed word, else the root or *word*."""
         result = self.analyze(word, pos_tag=pos_tag)
         return result.lemma_guess or result.root or word
 

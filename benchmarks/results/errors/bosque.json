@@ -25,13 +25,6 @@
    "count": 55
   },
   {
-   "form": "anos",
-   "gold": "ano",
-   "predicted": "os",
-   "upos": "NOUN",
-   "count": 34
-  },
-  {
    "form": "ano",
    "gold": "ano",
    "predicted": "no",
@@ -46,13 +39,6 @@
    "count": 29
   },
   {
-   "form": "contos",
-   "gold": "conto",
-   "predicted": "tos",
-   "upos": "NOUN",
-   "count": 21
-  },
-  {
    "form": "presidente",
    "gold": "presidente",
    "predicted": "sid",
@@ -60,24 +46,10 @@
    "count": 21
   },
   {
-   "form": "pessoas",
-   "gold": "pessoa",
-   "predicted": "pessoar",
-   "upos": "NOUN",
-   "count": 20
-  },
-  {
    "form": "brasil",
    "gold": "brasil",
    "predicted": "bras",
    "upos": "PROPN",
-   "count": 18
-  },
-  {
-   "form": "milhões",
-   "gold": "milhão",
-   "predicted": "milhõer",
-   "upos": "NUM",
    "count": 18
   },
   {
@@ -102,23 +74,9 @@
    "count": 17
   },
   {
-   "form": "dias",
-   "gold": "dia",
-   "predicted": "as",
-   "upos": "NOUN",
-   "count": 16
-  },
-  {
    "form": "semana",
    "gold": "semana",
    "predicted": "sem",
-   "upos": "NOUN",
-   "count": 15
-  },
-  {
-   "form": "vezes",
-   "gold": "vez",
-   "predicted": "vezer",
    "upos": "NOUN",
    "count": 15
   },
@@ -144,13 +102,6 @@
    "count": 13
   },
   {
-   "form": "preços",
-   "gold": "preço",
-   "predicted": "ços",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
    "form": "primeiro",
    "gold": "primeiro",
    "predicted": "prim",
@@ -158,16 +109,9 @@
    "count": 13
   },
   {
-   "form": "situações",
-   "gold": "situação",
-   "predicted": "situaçõer",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
    "form": "unidos",
    "gold": "unidos",
-   "predicted": "dos",
+   "predicted": "unido",
    "upos": "PROPN",
    "count": 13
   },
@@ -190,13 +134,6 @@
    "gold": "estados",
    "predicted": "estar",
    "upos": "PROPN",
-   "count": 12
-  },
-  {
-   "form": "jogos",
-   "gold": "jogo",
-   "predicted": "jogos",
-   "upos": "NOUN",
    "count": 12
   },
   {
@@ -263,13 +200,6 @@
    "count": 11
   },
   {
-   "form": "grandes",
-   "gold": "grande",
-   "predicted": "grander",
-   "upos": "ADJ",
-   "count": 11
-  },
-  {
    "form": "melhor",
    "gold": "melhor",
    "predicted": "melher",
@@ -284,356 +214,11 @@
    "count": 11
   },
   {
-   "form": "meses",
-   "gold": "mês",
-   "predicted": "meser",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
    "form": "nova",
    "gold": "novo",
    "predicted": "nova",
    "upos": "ADJ",
    "count": 11
-  },
-  {
-   "form": "problemas",
-   "gold": "problema",
-   "predicted": "problemar",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "casos",
-   "gold": "caso",
-   "predicted": "casos",
-   "upos": "NOUN",
-   "count": 10
-  },
-  {
-   "form": "corpo",
-   "gold": "corpo",
-   "predicted": "po",
-   "upos": "NOUN",
-   "count": 10
-  },
-  {
-   "form": "espaço",
-   "gold": "espaço",
-   "predicted": "esp",
-   "upos": "NOUN",
-   "count": 10
-  },
-  {
-   "form": "intervenção",
-   "gold": "intervenção",
-   "predicted": "ven",
-   "upos": "NOUN",
-   "count": 10
-  },
-  {
-   "form": "joão",
-   "gold": "joão",
-   "predicted": "jo",
-   "upos": "PROPN",
-   "count": 10
-  },
-  {
-   "form": "nacional",
-   "gold": "nacional",
-   "predicted": "nacion",
-   "upos": "PROPN",
-   "count": 10
-  },
-  {
-   "form": "portuguesa",
-   "gold": "português",
-   "predicted": "portugu",
-   "upos": "ADJ",
-   "count": 10
-  }
- ],
- "gold_pos": [
-  {
-   "form": "a",
-   "gold": "a",
-   "predicted": "o",
-   "upos": "SCONJ",
-   "count": 109
-  },
-  {
-   "form": "foi",
-   "gold": "ser",
-   "predicted": "ser/ir",
-   "upos": "AUX",
-   "count": 55
-  },
-  {
-   "form": "anos",
-   "gold": "ano",
-   "predicted": "os",
-   "upos": "NOUN",
-   "count": 34
-  },
-  {
-   "form": "ano",
-   "gold": "ano",
-   "predicted": "no",
-   "upos": "NOUN",
-   "count": 32
-  },
-  {
-   "form": "foram",
-   "gold": "ser",
-   "predicted": "ser/ir",
-   "upos": "AUX",
-   "count": 29
-  },
-  {
-   "form": "contos",
-   "gold": "conto",
-   "predicted": "tos",
-   "upos": "NOUN",
-   "count": 21
-  },
-  {
-   "form": "presidente",
-   "gold": "presidente",
-   "predicted": "sid",
-   "upos": "NOUN",
-   "count": 21
-  },
-  {
-   "form": "pessoas",
-   "gold": "pessoa",
-   "predicted": "pessoas",
-   "upos": "NOUN",
-   "count": 20
-  },
-  {
-   "form": "brasil",
-   "gold": "brasil",
-   "predicted": "bras",
-   "upos": "PROPN",
-   "count": 18
-  },
-  {
-   "form": "milhões",
-   "gold": "milhão",
-   "predicted": "milhõer",
-   "upos": "NUM",
-   "count": 18
-  },
-  {
-   "form": "sido",
-   "gold": "ser",
-   "predicted": "sido",
-   "upos": "AUX",
-   "count": 18
-  },
-  {
-   "form": "são",
-   "gold": "são",
-   "predicted": "ser",
-   "upos": "PROPN",
-   "count": 18
-  },
-  {
-   "form": "portugal",
-   "gold": "portugal",
-   "predicted": "portug",
-   "upos": "PROPN",
-   "count": 17
-  },
-  {
-   "form": "dias",
-   "gold": "dia",
-   "predicted": "as",
-   "upos": "NOUN",
-   "count": 16
-  },
-  {
-   "form": "semana",
-   "gold": "semana",
-   "predicted": "sem",
-   "upos": "NOUN",
-   "count": 15
-  },
-  {
-   "form": "vezes",
-   "gold": "vez",
-   "predicted": "vezes",
-   "upos": "NOUN",
-   "count": 15
-  },
-  {
-   "form": "coisas",
-   "gold": "coisa",
-   "predicted": "isas",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
-   "form": "exemplo",
-   "gold": "exemplo",
-   "predicted": "emplo",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
-   "form": "preços",
-   "gold": "preço",
-   "predicted": "ços",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
-   "form": "primeiro",
-   "gold": "primeiro",
-   "predicted": "prim",
-   "upos": "ADJ",
-   "count": 13
-  },
-  {
-   "form": "situações",
-   "gold": "situação",
-   "predicted": "situações",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
-   "form": "unidos",
-   "gold": "unidos",
-   "predicted": "dos",
-   "upos": "PROPN",
-   "count": 13
-  },
-  {
-   "form": "boa",
-   "gold": "bom",
-   "predicted": "boa",
-   "upos": "ADJ",
-   "count": 12
-  },
-  {
-   "form": "deve",
-   "gold": "dever",
-   "predicted": "deve",
-   "upos": "VERB",
-   "count": 12
-  },
-  {
-   "form": "jogos",
-   "gold": "jogo",
-   "predicted": "jogos",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
-   "form": "nos",
-   "gold": "nós",
-   "predicted": "em",
-   "upos": "PRON",
-   "count": 12
-  },
-  {
-   "form": "o",
-   "gold": "ele",
-   "predicted": "o",
-   "upos": "PRON",
-   "count": 12
-  },
-  {
-   "form": "primeira",
-   "gold": "primeiro",
-   "predicted": "prim",
-   "upos": "ADJ",
-   "count": 12
-  },
-  {
-   "form": "segurança",
-   "gold": "segurança",
-   "predicted": "segur",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
-   "form": "acordo",
-   "gold": "acordo",
-   "predicted": "do",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "afirma",
-   "gold": "afirmar",
-   "predicted": "firma",
-   "upos": "VERB",
-   "count": 11
-  },
-  {
-   "form": "eles",
-   "gold": "eles",
-   "predicted": "ele",
-   "upos": "PRON",
-   "count": 11
-  },
-  {
-   "form": "empresas",
-   "gold": "empresa",
-   "predicted": "empresas",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "estado",
-   "gold": "estado",
-   "predicted": "est",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "grandes",
-   "gold": "grande",
-   "predicted": "grandes",
-   "upos": "ADJ",
-   "count": 11
-  },
-  {
-   "form": "mercado",
-   "gold": "mercado",
-   "predicted": "merc",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "meses",
-   "gold": "mês",
-   "predicted": "meses",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "nova",
-   "gold": "novo",
-   "predicted": "nova",
-   "upos": "ADJ",
-   "count": 11
-  },
-  {
-   "form": "problemas",
-   "gold": "problema",
-   "predicted": "problemas",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "casos",
-   "gold": "caso",
-   "predicted": "casos",
-   "upos": "NOUN",
-   "count": 10
   },
   {
    "form": "corpo",
@@ -704,6 +289,421 @@
    "predicted": "fin",
    "upos": "NOUN",
    "count": 9
+  },
+  {
+   "form": "iniciativa",
+   "gold": "iniciativa",
+   "predicted": "iciat",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "próxima",
+   "gold": "próximo",
+   "predicted": "próxima",
+   "upos": "ADJ",
+   "count": 9
+  },
+  {
+   "form": "questão",
+   "gold": "questão",
+   "predicted": "quest",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "situação",
+   "gold": "situação",
+   "predicted": "situa",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "cidade",
+   "gold": "cidade",
+   "predicted": "ci",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "continua",
+   "gold": "continuar",
+   "predicted": "tinua",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "controle",
+   "gold": "controle",
+   "predicted": "trole",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "cultura",
+   "gold": "cultura",
+   "predicted": "cul",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "linguagem",
+   "gold": "linguagem",
+   "predicted": "lingu",
+   "upos": "NOUN",
+   "count": 8
+  }
+ ],
+ "gold_pos": [
+  {
+   "form": "a",
+   "gold": "a",
+   "predicted": "o",
+   "upos": "SCONJ",
+   "count": 109
+  },
+  {
+   "form": "foi",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 55
+  },
+  {
+   "form": "foram",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 29
+  },
+  {
+   "form": "brasil",
+   "gold": "brasil",
+   "predicted": "bras",
+   "upos": "PROPN",
+   "count": 18
+  },
+  {
+   "form": "milhões",
+   "gold": "milhão",
+   "predicted": "milhõer",
+   "upos": "NUM",
+   "count": 18
+  },
+  {
+   "form": "sido",
+   "gold": "ser",
+   "predicted": "sido",
+   "upos": "AUX",
+   "count": 18
+  },
+  {
+   "form": "são",
+   "gold": "são",
+   "predicted": "ser",
+   "upos": "PROPN",
+   "count": 18
+  },
+  {
+   "form": "portugal",
+   "gold": "portugal",
+   "predicted": "portug",
+   "upos": "PROPN",
+   "count": 17
+  },
+  {
+   "form": "unidos",
+   "gold": "unidos",
+   "predicted": "dos",
+   "upos": "PROPN",
+   "count": 13
+  },
+  {
+   "form": "deve",
+   "gold": "dever",
+   "predicted": "deve",
+   "upos": "VERB",
+   "count": 12
+  },
+  {
+   "form": "nos",
+   "gold": "nós",
+   "predicted": "em",
+   "upos": "PRON",
+   "count": 12
+  },
+  {
+   "form": "o",
+   "gold": "ele",
+   "predicted": "o",
+   "upos": "PRON",
+   "count": 12
+  },
+  {
+   "form": "afirma",
+   "gold": "afirmar",
+   "predicted": "firma",
+   "upos": "VERB",
+   "count": 11
+  },
+  {
+   "form": "eles",
+   "gold": "eles",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 11
+  },
+  {
+   "form": "joão",
+   "gold": "joão",
+   "predicted": "jo",
+   "upos": "PROPN",
+   "count": 10
+  },
+  {
+   "form": "nacional",
+   "gold": "nacional",
+   "predicted": "nacion",
+   "upos": "PROPN",
+   "count": 10
+  },
+  {
+   "form": "público",
+   "gold": "público",
+   "predicted": "públ",
+   "upos": "PROPN",
+   "count": 10
+  },
+  {
+   "form": "continua",
+   "gold": "continuar",
+   "predicted": "tinua",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "ministério",
+   "gold": "ministério",
+   "predicted": "stério",
+   "upos": "PROPN",
+   "count": 8
+  },
+  {
+   "form": "estado",
+   "gold": "estado",
+   "predicted": "est",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "existe",
+   "gold": "existir",
+   "predicted": "iste",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "itamar",
+   "gold": "itamar",
+   "predicted": "itam",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "os",
+   "gold": "eles",
+   "predicted": "o",
+   "upos": "PRON",
+   "count": 7
+  },
+  {
+   "form": "parece",
+   "gold": "parecer",
+   "predicted": "parece",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "passa",
+   "gold": "passar",
+   "predicted": "passa",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "sendo",
+   "gold": "ser",
+   "predicted": "sendo",
+   "upos": "AUX",
+   "count": 7
+  },
+  {
+   "form": "teve",
+   "gold": "ter",
+   "predicted": "teve",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "tinha",
+   "gold": "ter",
+   "predicted": "tinha",
+   "upos": "AUX",
+   "count": 7
+  },
+  {
+   "form": "assembleia",
+   "gold": "assembleia",
+   "predicted": "ssembleia",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "certa",
+   "gold": "certo",
+   "predicted": "certa",
+   "upos": "DET",
+   "count": 6
+  },
+  {
+   "form": "conta",
+   "gold": "contar",
+   "predicted": "ta",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "feito",
+   "gold": "fazer",
+   "predicted": "feito",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "internet",
+   "gold": "internet",
+   "predicted": "net",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "me",
+   "gold": "eu",
+   "predicted": "me",
+   "upos": "PRON",
+   "count": 6
+  },
+  {
+   "form": "pára-quedas",
+   "gold": "pára-quedas",
+   "predicted": "pára-queda",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "tinham",
+   "gold": "ter",
+   "predicted": "tinhar",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "alemanha",
+   "gold": "alemanha",
+   "predicted": "lemanha",
+   "upos": "PROPN",
+   "count": 5
+  },
+  {
+   "form": "apresenta",
+   "gold": "apresentar",
+   "predicted": "senta",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "associação",
+   "gold": "associação",
+   "predicted": "ssocia",
+   "upos": "PROPN",
+   "count": 5
+  },
+  {
+   "form": "conselho",
+   "gold": "conselho",
+   "predicted": "selho",
+   "upos": "PROPN",
+   "count": 5
+  },
+  {
+   "form": "costa",
+   "gold": "costa",
+   "predicted": "sta",
+   "upos": "PROPN",
+   "count": 5
+  },
+  {
+   "form": "dias",
+   "gold": "dias",
+   "predicted": "as",
+   "upos": "PROPN",
+   "count": 5
+  },
+  {
+   "form": "dá",
+   "gold": "dar",
+   "predicted": "dá",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "explica",
+   "gold": "explicar",
+   "predicted": "pl",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "foi",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "mim",
+   "gold": "eu",
+   "predicted": "mim",
+   "upos": "PRON",
+   "count": 5
+  },
+  {
+   "form": "moreira",
+   "gold": "moreira",
+   "predicted": "mor",
+   "upos": "PROPN",
+   "count": 5
+  },
+  {
+   "form": "muitos",
+   "gold": "muito",
+   "predicted": "muitos",
+   "upos": "DET",
+   "count": 5
+  },
+  {
+   "form": "poucos",
+   "gold": "pouco",
+   "predicted": "poucos",
+   "upos": "DET",
+   "count": 5
+  },
+  {
+   "form": "refere",
+   "gold": "referir",
+   "predicted": "fere",
+   "upos": "VERB",
+   "count": 5
   }
  ]
 }

@@ -1,6 +1,7 @@
 """Score groups and the tugamorph-to-UD feature map. Imports nothing, so the report needs no tugamorph."""
 CONTENT = ("NOUN", "VERB", "ADJ", "ADV", "AUX", "PROPN")
 NON_VERBS = ("NOUN", "PROPN", "ADJ", "ADV")
+NOMINAL = ("NOUN", "ADJ")
 SYSTEMS = ("baseline", "no_pos", "gold_pos")
 FEATURES = ("Mood", "Tense", "VerbForm", "Person", "Number")
 

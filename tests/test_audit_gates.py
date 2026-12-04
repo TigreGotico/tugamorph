@@ -46,7 +46,9 @@ def test_imperfect_lemma_needs_verb_tag(word, lemma):
     "garantia", "garantias", "media", "mania", "elegia", "vigia", "polia",
     "comedia"])
 def test_ia_nouns_get_no_verb_lemma(word, tag):
-    assert A.analyze(word, pos_tag=tag).lemma_guess is None
+    singular = "garantia" if word == "garantias" else word  # a noun lemma, never a verb
+    expected = singular if tag == "NOUN" or word == "garantias" else None
+    assert A.analyze(word, pos_tag=tag).lemma_guess == expected
 
 
 @pytest.mark.parametrize("word", [
@@ -76,15 +78,15 @@ def test_own_infinitive_lemma(word, lemma):
     ("refazer", "refazer", "[re]-[faz]-[er]"),
     ("desfazer", "desfazer", "[des]-[faz]-[er]"),
     ("prefixo", None, "[pre]-[fixo]"),
-    ("felizmente", "feliz", "[feliz]-[mente]"),
-    ("rapidamente", "rapida", "[rapida]-[mente]"),
+    ("felizmente", "felizmente", "[feliz]-[mente]"),
+    ("rapidamente", "rapidamente", "[rapida]-[mente]"),
     ("ver", None, "[ver]"),
     ("vimos", "vir", "[vimos]"),
     ("viu", "ver", "[viu]"),
     ("pôr", None, "[pôr]"),
     ("tinha", None, "[tinha]"),
     ("garantia", None, "[garant]-[ia]"),
-    ("realmente", "real", "[real]-[mente]"),
+    ("realmente", "realmente", "[real]-[mente]"),
 ])
 def test_prefix_stripper_controls(word, lemma, seg):
     r = A.analyze(word)

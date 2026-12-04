@@ -78,6 +78,27 @@ the caller passes `pos_tag="VERB"` or `"AUX"`. Many nouns end in `-ia`
 (`garantia`, `mania`), so `analyzer.analyze("vendia")` gives no lemma and
 `analyzer.analyze("vendia", pos_tag="VERB").lemma_guess` gives `vender`.
 
+## Nominal lemmas
+
+A caller `pos_tag` of `NOUN` or `ADJ` gives the UD lemma: the singular, and for an
+`ADJ` the masculine singular. The stem stays in `root`.
+
+```python
+analyzer.lemmatize("anos", pos_tag="NOUN")         # 'ano'
+analyzer.lemmatize("flores", pos_tag="NOUN")       # 'flor'
+analyzer.lemmatize("primeiras", pos_tag="ADJ")     # 'primeiro'
+analyzer.lemmatize("padaria", pos_tag="NOUN")      # 'padaria', root 'pad'
+analyzer.lemmatize("rapidamente")                  # 'rapidamente'
+```
+
+`tugamorph/data/plural_rules.json` holds the plural and gender rules. Each row has a
+`source` and a `quote` from the cited grammar. A row with `"source": "NOT FOUND"` has no
+saved source. With the optional `tugalex` word list, the first candidate that is a
+listed word wins, an adjective takes its masculine only when that masculine is listed,
+and an untagged word takes its singular when no listed infinitive reads it as a verb.
+Without the list the first rule candidate decides, a feminine adjective stays, and an
+untagged word is unchanged. A noun keeps its gender.
+
 With `pos_disambiguate=True`, a `pos_tag` that the caller passes breaks the
 tie. `analyze_sentence` tags each word with a heuristic guess:
 

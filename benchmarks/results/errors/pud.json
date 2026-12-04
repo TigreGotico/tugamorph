@@ -11,20 +11,6 @@
    "count": 154
   },
   {
-   "form": "anos",
-   "gold": "ano",
-   "predicted": "os",
-   "upos": "NOUN",
-   "count": 48
-  },
-  {
-   "form": "pessoas",
-   "gold": "pessoa",
-   "predicted": "pessoar",
-   "upos": "NOUN",
-   "count": 30
-  },
-  {
    "form": "sido",
    "gold": "ser",
    "predicted": "sido",
@@ -95,13 +81,6 @@
    "count": 14
   },
   {
-   "form": "vezes",
-   "gold": "vez",
-   "predicted": "vezer",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
    "form": "novos",
    "gold": "novo",
    "predicted": "novos",
@@ -130,13 +109,6 @@
    "count": 11
   },
   {
-   "form": "grandes",
-   "gold": "grande",
-   "predicted": "grander",
-   "upos": "ADJ",
-   "count": 11
-  },
-  {
    "form": "crescimento",
    "gold": "crescimento",
    "predicted": "cresc",
@@ -154,13 +126,6 @@
    "form": "primeiro",
    "gold": "primeiro",
    "predicted": "prim",
-   "upos": "ADJ",
-   "count": 10
-  },
-  {
-   "form": "últimos",
-   "gold": "último",
-   "predicted": "últir",
    "upos": "ADJ",
    "count": 10
   },
@@ -200,13 +165,6 @@
    "count": 9
   },
   {
-   "form": "meses",
-   "gold": "mês",
-   "predicted": "meser",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
    "form": "nacional",
    "gold": "nacional",
    "predicted": "nacion",
@@ -228,23 +186,9 @@
    "count": 8
   },
   {
-   "form": "ações",
-   "gold": "ação",
-   "predicted": "açõer",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
    "form": "conflito",
    "gold": "conflito",
    "predicted": "flito",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "dados",
-   "gold": "dado",
-   "predicted": "dados",
    "upos": "NOUN",
    "count": 8
   },
@@ -273,13 +217,6 @@
    "form": "relação",
    "gold": "relação",
    "predicted": "la",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "terras",
-   "gold": "terra",
-   "predicted": "terrar",
    "upos": "NOUN",
    "count": 8
   },
@@ -305,13 +242,6 @@
    "count": 7
   },
   {
-   "form": "dias",
-   "gold": "dia",
-   "predicted": "as",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
    "form": "eles",
    "gold": "eles",
    "predicted": "ele",
@@ -326,20 +256,6 @@
    "count": 7
   },
   {
-   "form": "euros",
-   "gold": "euro",
-   "predicted": "euros",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
-   "form": "filmes",
-   "gold": "filme",
-   "predicted": "filmer",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
    "form": "frança",
    "gold": "frança",
    "predicted": "fr",
@@ -352,343 +268,12 @@
    "predicted": "fr",
    "upos": "NOUN",
    "count": 7
-  }
- ],
- "gold_pos": [
-  {
-   "form": "anos",
-   "gold": "ano",
-   "predicted": "os",
-   "upos": "NOUN",
-   "count": 48
   },
   {
-   "form": "pessoas",
-   "gold": "pessoa",
-   "predicted": "pessoas",
-   "upos": "NOUN",
-   "count": 30
-  },
-  {
-   "form": "sido",
-   "gold": "ser",
-   "predicted": "sido",
-   "upos": "AUX",
-   "count": 30
-  },
-  {
-   "form": "ano",
-   "gold": "ano",
-   "predicted": "no",
-   "upos": "NOUN",
-   "count": 25
-  },
-  {
-   "form": "cidade",
-   "gold": "cidade",
-   "predicted": "ci",
-   "upos": "NOUN",
-   "count": 20
-  },
-  {
-   "form": "estado",
-   "gold": "estado",
-   "predicted": "est",
-   "upos": "NOUN",
-   "count": 20
-  },
-  {
-   "form": "acordo",
-   "gold": "acordo",
-   "predicted": "do",
-   "upos": "NOUN",
-   "count": 19
-  },
-  {
-   "form": "primeira",
-   "gold": "primeiro",
-   "predicted": "prim",
-   "upos": "ADJ",
-   "count": 19
-  },
-  {
-   "form": "região",
-   "gold": "região",
-   "predicted": "gi",
-   "upos": "NOUN",
-   "count": 18
-  },
-  {
-   "form": "nova",
-   "gold": "novo",
-   "predicted": "nova",
-   "upos": "ADJ",
-   "count": 16
-  },
-  {
-   "form": "lugar",
-   "gold": "lugar",
-   "predicted": "lug",
-   "upos": "NOUN",
-   "count": 15
-  },
-  {
-   "form": "presidente",
-   "gold": "presidente",
-   "predicted": "sid",
-   "upos": "NOUN",
-   "count": 14
-  },
-  {
-   "form": "vezes",
-   "gold": "vez",
-   "predicted": "vezes",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
-   "form": "novos",
-   "gold": "novo",
-   "predicted": "novos",
-   "upos": "ADJ",
-   "count": 12
-  },
-  {
-   "form": "período",
-   "gold": "período",
-   "predicted": "íodo",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
-   "form": "exército",
-   "gold": "exército",
-   "predicted": "ército",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "grandes",
-   "gold": "grande",
-   "predicted": "grandes",
-   "upos": "ADJ",
-   "count": 11
-  },
-  {
-   "form": "crescimento",
-   "gold": "crescimento",
-   "predicted": "cresc",
-   "upos": "NOUN",
-   "count": 10
-  },
-  {
-   "form": "isso",
-   "gold": "este",
-   "predicted": "isso",
-   "upos": "DET",
-   "count": 10
-  },
-  {
-   "form": "primeiro",
-   "gold": "primeiro",
-   "predicted": "prim",
-   "upos": "ADJ",
-   "count": 10
-  },
-  {
-   "form": "últimos",
-   "gold": "último",
-   "predicted": "últimos",
-   "upos": "ADJ",
-   "count": 10
-  },
-  {
-   "form": "aumento",
-   "gold": "aumento",
-   "predicted": "umento",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "década",
-   "gold": "década",
-   "predicted": "déc",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "estados",
-   "gold": "estado",
-   "predicted": "estados",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "estudo",
-   "gold": "estudo",
-   "predicted": "est",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "início",
-   "gold": "início",
-   "predicted": "ício",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "meses",
-   "gold": "mês",
-   "predicted": "meses",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "nacional",
-   "gold": "nacional",
-   "predicted": "nacion",
-   "upos": "ADJ",
-   "count": 9
-  },
-  {
-   "form": "abril",
-   "gold": "abril",
-   "predicted": "ril",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "américa",
-   "gold": "américa",
-   "predicted": "mér",
+   "form": "grécia",
+   "gold": "grécia",
+   "predicted": "gréc",
    "upos": "PROPN",
-   "count": 8
-  },
-  {
-   "form": "ações",
-   "gold": "ação",
-   "predicted": "ções",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "conflito",
-   "gold": "conflito",
-   "predicted": "flito",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "dados",
-   "gold": "dado",
-   "predicted": "dados",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "desenvolvimento",
-   "gold": "desenvolvimento",
-   "predicted": "envolv",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "imperador",
-   "gold": "imperador",
-   "predicted": "or",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "império",
-   "gold": "império",
-   "predicted": "pério",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "relação",
-   "gold": "relação",
-   "predicted": "la",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "terras",
-   "gold": "terra",
-   "predicted": "terras",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "verão",
-   "gold": "verão",
-   "predicted": "ver",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "austrália",
-   "gold": "austrália",
-   "predicted": "ustrália",
-   "upos": "PROPN",
-   "count": 7
-  },
-  {
-   "form": "conselho",
-   "gold": "conselho",
-   "predicted": "selho",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
-   "form": "dias",
-   "gold": "dia",
-   "predicted": "as",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
-   "form": "eles",
-   "gold": "eles",
-   "predicted": "ele",
-   "upos": "PRON",
-   "count": 7
-  },
-  {
-   "form": "empresas",
-   "gold": "empresa",
-   "predicted": "empresas",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
-   "form": "euros",
-   "gold": "euro",
-   "predicted": "euros",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
-   "form": "filmes",
-   "gold": "filme",
-   "predicted": "filmes",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
-   "form": "frança",
-   "gold": "frança",
-   "predicted": "fr",
-   "upos": "PROPN",
-   "count": 7
-  },
-  {
-   "form": "frente",
-   "gold": "frente",
-   "predicted": "fr",
-   "upos": "NOUN",
    "count": 7
   },
   {
@@ -699,11 +284,426 @@
    "count": 7
   },
   {
-   "form": "investidores",
-   "gold": "investidor",
-   "predicted": "vestidores",
+   "form": "itália",
+   "gold": "itália",
+   "predicted": "itál",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "janeiro",
+   "gold": "janeiro",
+   "predicted": "jan",
    "upos": "NOUN",
    "count": 7
+  },
+  {
+   "form": "lei",
+   "gold": "lei",
+   "predicted": "ler",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "melhor",
+   "gold": "melhor",
+   "predicted": "melher",
+   "upos": "ADJ",
+   "count": 7
+  },
+  {
+   "form": "mercado",
+   "gold": "mercado",
+   "predicted": "mercar",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "partido",
+   "gold": "partido",
+   "predicted": "partir",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "reino",
+   "gold": "reino",
+   "predicted": "ino",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "segunda",
+   "gold": "segundo",
+   "predicted": "segunda",
+   "upos": "ADJ",
+   "count": 7
+  },
+  {
+   "form": "tecnologia",
+   "gold": "tecnologia",
+   "predicted": "tecno",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "tratado",
+   "gold": "tratado",
+   "predicted": "tratar",
+   "upos": "NOUN",
+   "count": 7
+  }
+ ],
+ "gold_pos": [
+  {
+   "form": "sido",
+   "gold": "ser",
+   "predicted": "sido",
+   "upos": "AUX",
+   "count": 30
+  },
+  {
+   "form": "isso",
+   "gold": "este",
+   "predicted": "isso",
+   "upos": "DET",
+   "count": 10
+  },
+  {
+   "form": "américa",
+   "gold": "américa",
+   "predicted": "mér",
+   "upos": "PROPN",
+   "count": 8
+  },
+  {
+   "form": "austrália",
+   "gold": "austrália",
+   "predicted": "ustrália",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "eles",
+   "gold": "eles",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 7
+  },
+  {
+   "form": "frança",
+   "gold": "frança",
+   "predicted": "fr",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "incluem",
+   "gold": "incluir",
+   "predicted": "incluer",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "áfrica",
+   "gold": "áfrica",
+   "predicted": "áfr",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "deve",
+   "gold": "dever",
+   "predicted": "deve",
+   "upos": "AUX",
+   "count": 5
+  },
+  {
+   "form": "disney",
+   "gold": "disney",
+   "predicted": "ney",
+   "upos": "PROPN",
+   "count": 5
+  },
+  {
+   "form": "parece",
+   "gold": "parecer",
+   "predicted": "parece",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "teve",
+   "gold": "ter",
+   "predicted": "teve",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "tinha",
+   "gold": "ter",
+   "predicted": "tinha",
+   "upos": "AUX",
+   "count": 5
+  },
+  {
+   "form": "ajuda",
+   "gold": "ajudar",
+   "predicted": "juda",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "alemanha",
+   "gold": "alemanha",
+   "predicted": "lemanha",
+   "upos": "PROPN",
+   "count": 4
+  },
+  {
+   "form": "começa",
+   "gold": "começar",
+   "predicted": "começa",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "filha",
+   "gold": "filho",
+   "predicted": "filha",
+   "upos": "NOUN",
+   "count": 4
+  },
+  {
+   "form": "representa",
+   "gold": "representar",
+   "predicted": "senta",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "tinham",
+   "gold": "ter",
+   "predicted": "tinhar",
+   "upos": "AUX",
+   "count": 4
+  },
+  {
+   "form": "abriu",
+   "gold": "abrir",
+   "predicted": "riu",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "acredita",
+   "gold": "acreditar",
+   "predicted": "credita",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "avó",
+   "gold": "avô",
+   "predicted": "avó",
+   "upos": "NOUN",
+   "count": 3
+  },
+  {
+   "form": "colombo",
+   "gold": "colombo",
+   "predicted": "lombo",
+   "upos": "PROPN",
+   "count": 3
+  },
+  {
+   "form": "contou",
+   "gold": "contar",
+   "predicted": "tou",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "cristóvão",
+   "gold": "cristóvão",
+   "predicted": "cristóv",
+   "upos": "PROPN",
+   "count": 3
+  },
+  {
+   "form": "envolve",
+   "gold": "envolver",
+   "predicted": "envolve",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "esposa",
+   "gold": "esposo",
+   "predicted": "esposa",
+   "upos": "NOUN",
+   "count": 3
+  },
+  {
+   "form": "grã-bretanha",
+   "gold": "grã-bretanha",
+   "predicted": "bretanha",
+   "upos": "PROPN",
+   "count": 3
+  },
+  {
+   "form": "inglaterra",
+   "gold": "inglaterra",
+   "predicted": "glaterra",
+   "upos": "PROPN",
+   "count": 3
+  },
+  {
+   "form": "méxico",
+   "gold": "méxico",
+   "predicted": "méx",
+   "upos": "PROPN",
+   "count": 3
+  },
+  {
+   "form": "podemos",
+   "gold": "poder",
+   "predicted": "podar",
+   "upos": "AUX",
+   "count": 3
+  },
+  {
+   "form": "primeiro",
+   "gold": "primeiro",
+   "predicted": "prim",
+   "upos": "ADV",
+   "count": 3
+  },
+  {
+   "form": "sugere",
+   "gold": "sugerir",
+   "predicted": "sugere",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "torna",
+   "gold": "tornar",
+   "predicted": "torna",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "índia",
+   "gold": "índio",
+   "predicted": "índia",
+   "upos": "NOUN",
+   "count": 3
+  },
+  {
+   "form": "a",
+   "gold": "a",
+   "predicted": "o",
+   "upos": "SCONJ",
+   "count": 2
+  },
+  {
+   "form": "abbotsford",
+   "gold": "abbotsford",
+   "predicted": "botsford",
+   "upos": "PROPN",
+   "count": 2
+  },
+  {
+   "form": "acrescenta",
+   "gold": "acrescentar",
+   "predicted": "crescenta",
+   "upos": "VERB",
+   "count": 2
+  },
+  {
+   "form": "alasca",
+   "gold": "alasca",
+   "predicted": "lasca",
+   "upos": "PROPN",
+   "count": 2
+  },
+  {
+   "form": "alvarez",
+   "gold": "alvarez",
+   "predicted": "alvar",
+   "upos": "PROPN",
+   "count": 2
+  },
+  {
+   "form": "american",
+   "gold": "american",
+   "predicted": "merican",
+   "upos": "PROPN",
+   "count": 2
+  },
+  {
+   "form": "amigas",
+   "gold": "amigo",
+   "predicted": "amiga",
+   "upos": "NOUN",
+   "count": 2
+  },
+  {
+   "form": "anaya",
+   "gold": "anaya",
+   "predicted": "ya",
+   "upos": "PROPN",
+   "count": 2
+  },
+  {
+   "form": "anselmi",
+   "gold": "anselmi",
+   "predicted": "selmi",
+   "upos": "PROPN",
+   "count": 2
+  },
+  {
+   "form": "antonio",
+   "gold": "antonio",
+   "predicted": "tonio",
+   "upos": "PROPN",
+   "count": 2
+  },
+  {
+   "form": "aparece",
+   "gold": "aparecer",
+   "predicted": "parece",
+   "upos": "VERB",
+   "count": 2
+  },
+  {
+   "form": "apúlia",
+   "gold": "apúlia",
+   "predicted": "púlia",
+   "upos": "PROPN",
+   "count": 2
+  },
+  {
+   "form": "association",
+   "gold": "association",
+   "predicted": "ssociation",
+   "upos": "PROPN",
+   "count": 2
+  },
+  {
+   "form": "atenas",
+   "gold": "atenas",
+   "predicted": "tenas",
+   "upos": "PROPN",
+   "count": 2
+  },
+  {
+   "form": "augusto",
+   "gold": "augusto",
+   "predicted": "ugusto",
+   "upos": "PROPN",
+   "count": 2
   }
  ]
 }

@@ -11,13 +11,6 @@
    "count": 76
   },
   {
-   "form": "ações",
-   "gold": "ação",
-   "predicted": "açõer",
-   "upos": "NOUN",
-   "count": 70
-  },
-  {
    "form": "gráfico",
    "gold": "gráfico",
    "predicted": "gráf",
@@ -137,20 +130,6 @@
    "count": 14
   },
   {
-   "form": "resistências",
-   "gold": "resistência",
-   "predicted": "sistênc",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
-   "form": "suportes",
-   "gold": "suporte",
-   "predicted": "suporter",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
    "form": "petrobrás",
    "gold": "petrobrás",
    "predicted": "petrob",
@@ -195,7 +174,7 @@
   {
    "form": "financeiras",
    "gold": "financeiro",
-   "predicted": "financeirar",
+   "predicted": "financeira",
    "upos": "ADJ",
    "count": 9
   },
@@ -277,13 +256,6 @@
    "count": 7
   },
   {
-   "form": "milhões",
-   "gold": "milhão",
-   "predicted": "milhõer",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
    "form": "resultados",
    "gold": "resultado",
    "predicted": "resultar",
@@ -312,13 +284,6 @@
    "count": 6
   },
   {
-   "form": "analistas",
-   "gold": "analista",
-   "predicted": "analistar",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
    "form": "assista",
    "gold": "assistir",
    "predicted": "ss",
@@ -344,343 +309,12 @@
    "gold": "desempenho",
    "predicted": "empenho",
    "upos": "NOUN",
-   "count": 6
-  },
-  {
-   "form": "maiores",
-   "gold": "maior",
-   "predicted": "maiorer",
-   "upos": "ADJ",
-   "count": 6
-  }
- ],
- "gold_pos": [
-  {
-   "form": "ações",
-   "gold": "ação",
-   "predicted": "ções",
-   "upos": "NOUN",
-   "count": 70
-  },
-  {
-   "form": "gráfico",
-   "gold": "gráfico",
-   "predicted": "gráf",
-   "upos": "NOUN",
-   "count": 46
-  },
-  {
-   "form": "indicação",
-   "gold": "indicação",
-   "predicted": "ca",
-   "upos": "NOUN",
-   "count": 42
-  },
-  {
-   "form": "analise",
-   "gold": "analisar",
-   "predicted": "lise",
-   "upos": "VERB",
-   "count": 32
-  },
-  {
-   "form": "diário",
-   "gold": "diário",
-   "predicted": "ário",
-   "upos": "ADJ",
-   "count": 32
-  },
-  {
-   "form": "rastreamento",
-   "gold": "rastreamento",
-   "predicted": "rastre",
-   "upos": "NOUN",
-   "count": 31
-  },
-  {
-   "form": "nova",
-   "gold": "novo",
-   "predicted": "nova",
-   "upos": "ADJ",
-   "count": 26
-  },
-  {
-   "form": "confira",
-   "gold": "conferir",
-   "predicted": "fira",
-   "upos": "VERB",
-   "count": 23
-  },
-  {
-   "form": "última",
-   "gold": "último",
-   "predicted": "última",
-   "upos": "ADJ",
-   "count": 22
-  },
-  {
-   "form": "ativo",
-   "gold": "ativo",
-   "predicted": "tivo",
-   "upos": "NOUN",
-   "count": 20
-  },
-  {
-   "form": "c/",
-   "gold": "com",
-   "predicted": "c/",
-   "upos": "ADP",
-   "count": 17
-  },
-  {
-   "form": "semana",
-   "gold": "semana",
-   "predicted": "sem",
-   "upos": "NOUN",
-   "count": 16
-  },
-  {
-   "form": "compra",
-   "gold": "compra",
-   "predicted": "pra",
-   "upos": "NOUN",
-   "count": 15
-  },
-  {
-   "form": "financeiro",
-   "gold": "financeiro",
-   "predicted": "financ",
-   "upos": "ADJ",
-   "count": 15
-  },
-  {
-   "form": "superior",
-   "gold": "superior",
-   "predicted": "ior",
-   "upos": "ADJ",
-   "count": 15
-  },
-  {
-   "form": "vol",
-   "gold": "volume",
-   "predicted": "vol",
-   "upos": "NOUN",
-   "count": 15
-  },
-  {
-   "form": "semanal",
-   "gold": "semanal",
-   "predicted": "seman",
-   "upos": "ADJ",
-   "count": 14
-  },
-  {
-   "form": "resistências",
-   "gold": "resistência",
-   "predicted": "sistências",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
-   "form": "suportes",
-   "gold": "suporte",
-   "predicted": "suportes",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
-   "form": "tá",
-   "gold": "estar",
-   "predicted": "tá",
-   "upos": "AUX",
-   "count": 12
-  },
-  {
-   "form": "análise",
-   "gold": "análise",
-   "predicted": "álise",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "ação",
-   "gold": "ação",
-   "predicted": "ção",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "intraday",
-   "gold": "intraday",
-   "predicted": "day",
-   "upos": "NOUN",
-   "count": 10
-  },
-  {
-   "form": "q",
-   "gold": "que",
-   "predicted": "q",
-   "upos": "SCONJ",
-   "count": 10
-  },
-  {
-   "form": "financeiras",
-   "gold": "financeiro",
-   "predicted": "financeiras",
-   "upos": "ADJ",
-   "count": 9
-  },
-  {
-   "form": "foi",
-   "gold": "ser",
-   "predicted": "ser/ir",
-   "upos": "AUX",
-   "count": 9
-  },
-  {
-   "form": "hj",
-   "gold": "hoje",
-   "predicted": "hj",
-   "upos": "ADV",
-   "count": 9
-  },
-  {
-   "form": "passada",
-   "gold": "passado",
-   "predicted": "pass",
-   "upos": "ADJ",
-   "count": 9
-  },
-  {
-   "form": "pregão",
-   "gold": "pregão",
-   "predicted": "gão",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "abev3",
-   "gold": "abev3",
-   "predicted": "ev3",
-   "upos": "PROPN",
-   "count": 8
-  },
-  {
-   "form": "demonstracoes",
-   "gold": "demonstração",
-   "predicted": "demonstracoes",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "preço",
-   "gold": "preço",
-   "predicted": "ço",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "bradesco",
-   "gold": "bradesco",
-   "predicted": "brad",
-   "upos": "PROPN",
-   "count": 7
-  },
-  {
-   "form": "coisa",
-   "gold": "coisa",
-   "predicted": "isa",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
-   "form": "milhões",
-   "gold": "milhão",
-   "predicted": "milhões",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
-   "form": "resultados",
-   "gold": "resultado",
-   "predicted": "sultados",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
-   "form": "unibanco",
-   "gold": "unibanco",
-   "predicted": "banco",
-   "upos": "PROPN",
-   "count": 7
-  },
-  {
-   "form": "vc",
-   "gold": "você",
-   "predicted": "vc",
-   "upos": "PRON",
-   "count": 7
-  },
-  {
-   "form": "altas",
-   "gold": "alta",
-   "predicted": "altas",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
-   "form": "analistas",
-   "gold": "analista",
-   "predicted": "listas",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
-   "form": "assista",
-   "gold": "assistir",
-   "predicted": "ss",
-   "upos": "VERB",
-   "count": 6
-  },
-  {
-   "form": "brasil",
-   "gold": "brasil",
-   "predicted": "bras",
-   "upos": "PROPN",
-   "count": 6
-  },
-  {
-   "form": "capital",
-   "gold": "capital",
-   "predicted": "capit",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
-   "form": "desempenho",
-   "gold": "desempenho",
-   "predicted": "empenho",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
-   "form": "maiores",
-   "gold": "maior",
-   "predicted": "maiores",
-   "upos": "ADJ",
    "count": 6
   },
   {
    "form": "mercado",
    "gold": "mercado",
-   "predicted": "merc",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
-   "form": "operações",
-   "gold": "operação",
-   "predicted": "operações",
+   "predicted": "mercar",
    "upos": "NOUN",
    "count": 6
   },
@@ -701,9 +335,375 @@
   {
    "form": "resultado",
    "gold": "resultado",
-   "predicted": "sult",
+   "predicted": "resultar",
    "upos": "NOUN",
    "count": 6
+  },
+  {
+   "form": "aedu3",
+   "gold": "aedu3",
+   "predicted": "edu3",
+   "upos": "PROPN",
+   "count": 5
+  },
+  {
+   "form": "aumento",
+   "gold": "aumento",
+   "predicted": "umento",
+   "upos": "NOUN",
+   "count": 5
+  }
+ ],
+ "gold_pos": [
+  {
+   "form": "analise",
+   "gold": "analisar",
+   "predicted": "lise",
+   "upos": "VERB",
+   "count": 32
+  },
+  {
+   "form": "confira",
+   "gold": "conferir",
+   "predicted": "fira",
+   "upos": "VERB",
+   "count": 23
+  },
+  {
+   "form": "c/",
+   "gold": "com",
+   "predicted": "c/",
+   "upos": "ADP",
+   "count": 17
+  },
+  {
+   "form": "vol",
+   "gold": "volume",
+   "predicted": "vol",
+   "upos": "NOUN",
+   "count": 15
+  },
+  {
+   "form": "tá",
+   "gold": "estar",
+   "predicted": "tá",
+   "upos": "AUX",
+   "count": 12
+  },
+  {
+   "form": "q",
+   "gold": "que",
+   "predicted": "q",
+   "upos": "SCONJ",
+   "count": 10
+  },
+  {
+   "form": "foi",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 9
+  },
+  {
+   "form": "hj",
+   "gold": "hoje",
+   "predicted": "hj",
+   "upos": "ADV",
+   "count": 9
+  },
+  {
+   "form": "abev3",
+   "gold": "abev3",
+   "predicted": "ev3",
+   "upos": "PROPN",
+   "count": 8
+  },
+  {
+   "form": "demonstracoes",
+   "gold": "demonstração",
+   "predicted": "demonstracoe",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "bradesco",
+   "gold": "bradesco",
+   "predicted": "brad",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "unibanco",
+   "gold": "unibanco",
+   "predicted": "banco",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "vc",
+   "gold": "você",
+   "predicted": "vc",
+   "upos": "PRON",
+   "count": 7
+  },
+  {
+   "form": "assista",
+   "gold": "assistir",
+   "predicted": "ss",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "brasil",
+   "gold": "brasil",
+   "predicted": "bras",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "p/",
+   "gold": "para",
+   "predicted": "p/",
+   "upos": "ADP",
+   "count": 6
+  },
+  {
+   "form": "q",
+   "gold": "que",
+   "predicted": "q",
+   "upos": "PRON",
+   "count": 6
+  },
+  {
+   "form": "aedu3",
+   "gold": "aedu3",
+   "predicted": "edu3",
+   "upos": "PROPN",
+   "count": 5
+  },
+  {
+   "form": "deve",
+   "gold": "dever",
+   "predicted": "deve",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "foram",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 5
+  },
+  {
+   "form": "ingles",
+   "gold": "inglês",
+   "predicted": "ingle",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "nao",
+   "gold": "não",
+   "predicted": "nao",
+   "upos": "ADV",
+   "count": 5
+  },
+  {
+   "form": "sobe",
+   "gold": "subir",
+   "predicted": "sobe",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "+",
+   "gold": "mais",
+   "predicted": "+",
+   "upos": "ADV",
+   "count": 4
+  },
+  {
+   "form": "acho",
+   "gold": "achar",
+   "predicted": "cho",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "bi",
+   "gold": "bilhão",
+   "predicted": "bi",
+   "upos": "NOUN",
+   "count": 4
+  },
+  {
+   "form": "cai",
+   "gold": "cair",
+   "predicted": "caer",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "d",
+   "gold": "de",
+   "predicted": "d",
+   "upos": "ADP",
+   "count": 4
+  },
+  {
+   "form": "elet-n1",
+   "gold": "elet-n1",
+   "predicted": "n1",
+   "upos": "PROPN",
+   "count": 4
+  },
+  {
+   "form": "fica",
+   "gold": "ficar",
+   "predicted": "fica",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "indicado",
+   "gold": "indicar",
+   "predicted": "cado",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "ta",
+   "gold": "estar",
+   "predicted": "ta",
+   "upos": "AUX",
+   "count": 4
+  },
+  {
+   "form": "#analisetecnica",
+   "gold": "#analisetecnica",
+   "predicted": "#analisetecn",
+   "upos": "X",
+   "count": 3
+  },
+  {
+   "form": "@clubedopairico",
+   "gold": "@clubedopairico",
+   "predicted": "@clubedopair",
+   "upos": "PROPN",
+   "count": 3
+  },
+  {
+   "form": "@wallfigueiredo",
+   "gold": "@wallfigueiredo",
+   "predicted": "@wallfigueir",
+   "upos": "PROPN",
+   "count": 3
+  },
+  {
+   "form": "acoes",
+   "gold": "ação",
+   "predicted": "acoe",
+   "upos": "NOUN",
+   "count": 3
+  },
+  {
+   "form": "acompanhe",
+   "gold": "acompanhar",
+   "predicted": "panhe",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "aedu-nm",
+   "gold": "aedu-nm",
+   "predicted": "nm",
+   "upos": "PROPN",
+   "count": 3
+  },
+  {
+   "form": "anhanguera",
+   "gold": "anhanguera",
+   "predicted": "hanguera",
+   "upos": "PROPN",
+   "count": 3
+  },
+  {
+   "form": "aprov",
+   "gold": "aprov",
+   "predicted": "prov",
+   "upos": "X",
+   "count": 3
+  },
+  {
+   "form": "bisa3",
+   "gold": "bisa3",
+   "predicted": "sa3",
+   "upos": "PROPN",
+   "count": 3
+  },
+  {
+   "form": "cia",
+   "gold": "companhia",
+   "predicted": "cia",
+   "upos": "NOUN",
+   "count": 3
+  },
+  {
+   "form": "conheça",
+   "gold": "conhecer",
+   "predicted": "heça",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "despenca",
+   "gold": "despencar",
+   "predicted": "penca",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "disparam",
+   "gold": "disparar",
+   "predicted": "dispar",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "entre",
+   "gold": "entrar",
+   "predicted": "entre",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "lucra",
+   "gold": "lucrar",
+   "predicted": "lucra",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "mm",
+   "gold": "milhão",
+   "predicted": "mm",
+   "upos": "NOUN",
+   "count": 3
+  },
+  {
+   "form": "olha",
+   "gold": "olhar",
+   "predicted": "olha",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "perdeu",
+   "gold": "perder",
+   "predicted": "dar",
+   "upos": "VERB",
+   "count": 3
   }
  ]
 }
