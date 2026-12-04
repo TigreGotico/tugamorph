@@ -163,6 +163,16 @@ class TestOwnerExamples:
     def test_eiro_cut_first_then_kept(self):
         assert [d.form for d in derive("Jurebes", "eiro") if d.pos == "ADJ"] == ["jurebeiro", "jurebeseiro"]
 
+    def test_each_form_and_pos_comes_once_and_readings_stay_together(self):
+        found = [(d.form, d.pos) for d in derive("Jurebes", "eiro")]
+        assert found == [("jurebeiro", "ADJ"), ("jurebeiro", "NOUN"),
+                         ("jurebeseiro", "ADJ"), ("jurebeseiro", "NOUN")]
+        assert len(found) == len(set(found))
+
+    def test_result_pos_keeps_one_pos(self):
+        assert [d.form for d in derive("Jurebes", "eiro", result_pos="NOUN")] == ["jurebeiro", "jurebeseiro"]
+        assert {d.pos for d in derive("Jurebes", result_pos="VERB")} == {"VERB"}
+
     def test_oso(self):
         assert derive("Jurebes", "oso")[0].form == "jureboso"
 
@@ -318,6 +328,12 @@ class TestData:
     def test_every_rule_has_a_source(self):
         for rule_id, rule in DATA["rules"].items():
             assert rule["source"], rule_id
+
+    def test_only_one_rule_rests_on_the_owner_ruling(self):
+        owner = [i for i, r in DATA["rules"].items() if r["source"] == "owner ruling, native speaker"]
+        assert owner == ["drop_final_unstressed_vowel_and_s"]
+        assert DATA["orthography"]["source"] == "NOT FOUND"
+        assert "Base XIII" in DATA["stress"]["suffix"]["source"]["page"]
 
     def test_rows_only_name_listed_rules(self):
         for row in DATA["rows"]:

@@ -11,7 +11,9 @@ A dog has the name Jurebes. These calls give the words for it:
 ```python
 from tugamorph import derive, gentilic, toponym
 
-[d.form for d in derive("Jurebes", "eiro")]   # ['jurebeiro', 'jurebeseiro', 'jurebeiro', 'jurebeseiro']
+[(d.form, d.pos) for d in derive("Jurebes", "eiro")]
+# [('jurebeiro', 'ADJ'), ('jurebeiro', 'NOUN'), ('jurebeseiro', 'ADJ'), ('jurebeseiro', 'NOUN')]
+[d.form for d in derive("Jurebes", "eiro", result_pos="NOUN")]   # ['jurebeiro', 'jurebeseiro']
 derive("Jurebes", "oso")[0].form              # 'jureboso'
 derive("Jurebes", "ico")[0].form              # 'jurébico'
 derive("Jurebes", "ar")[0].form               # 'jurebar'
@@ -21,7 +23,7 @@ toponym("Jurebes", "ónia", variant="pt-BR")[0].form  # 'Jurebônia'
 gentilic("Jurebónia")[0].form                 # 'jurebonense'
 ```
 
-The first form is the best one. The first two forms of `-eiro` are the adjective and the second two are the noun.
+The first form is the best one. A form that has two readings (`-eiro` makes an adjective and a noun) comes once for each POS, one after the other. `result_pos` keeps one POS.
 
 Each result is a `Derivation` with the fields `form`, `base`, `suffix`, `pos`, `gloss`, `rule`, `source`, `kind`, `attested_only` and `category`. `rule` names the trimming rule that built the form.
 
@@ -59,7 +61,9 @@ The lemma is the derived word, as in Universal Dependencies. With the `lexicon` 
 3. A suffix that bears the stress takes the base without its written accent. A suffix that has no stress (`-ico`, `-ia`) puts the stress on the last syllable of the stem. The result is proparoxytone, so that syllable takes a written accent. `silabificador` finds the syllable.
 4. Before a suffix that starts with `e` or `i`, a final `c` becomes `qu`, `g` becomes `gu` and `ç` becomes `c`, for the rows that allow it. `branco` gives `branquear`.
 
-The rule `drop_final_unstressed_vowel_and_s` and the stress and spelling rules in step 3 and 4 rest on an owner ruling. The saved sources do not state them. The accent in step 3 follows Acordo Ortográfico 1990, Base XI.
+Only the rule `drop_final_unstressed_vowel_and_s` rests on an owner ruling. The accent of an unstressed suffix in step 3 follows Acordo Ortográfico 1990, Base XI. The removal of the base accent follows Base XIII for `-mente` and for suffixes that start with `z`, and the table applies it to every stressed suffix. The saved sources do not state the `c`, `g` and `ç` alternation in step 4, so its source is `NOT FOUND`.
+
+A suffix that is `attested_only` is recognised in analysis but never generated, unless the caller names it.
 
 ## Attested forms that the rules do not give
 

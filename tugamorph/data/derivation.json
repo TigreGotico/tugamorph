@@ -146,7 +146,7 @@
   }
  },
  "orthography": {
-  "description": "Before a suffix that starts with e or i, a stem-final c becomes qu, g becomes gu and c-cedilla becomes c.",
+  "description": "Before a suffix that starts with e or i, a stem-final c becomes qu, g becomes gu and c-cedilla becomes c. The saved Acordo 1990 and Said Ali 1966 do not state this alternation; the diminutive bases in diminutives.json show it (pouco, pouquinho).",
   "pairs": [
    [
     "c",
@@ -161,12 +161,16 @@
     "c"
    ]
   ],
-  "source": "owner ruling, as the diminutive bases in diminutives.json (pouco, pouquinho; amigo, amiguinho)"
+  "source": "NOT FOUND"
  },
  "stress": {
   "suffix": {
-   "description": "The suffix bears the stress. The base loses its written accent (acute, grave, circumflex).",
-   "source": "owner ruling"
+   "description": "The suffix bears the stress. The base loses its written accent (acute, grave, circumflex). The source states this for -mente and for suffixes that start with z; the rule is applied to every stressed suffix.",
+   "source": {
+    "cite": "Acordo Ortografico 1990 (acordo-ortografico-1990-portal.md)",
+    "quote": "Nas palavras derivadas que contêm sufixos iniciados por",
+    "page": "Base XIII, 2"
+   }
   },
   "base_last": {
    "description": "The suffix is unstressed. The stress falls on the last syllable of the trimmed base, and the result is proparoxytone, so that syllable takes a written accent: acute for an open vowel; circumflex for a closed vowel, which is a before m or n; e or o before m or n take the acute in pt-PT and the circumflex in pt-BR.",

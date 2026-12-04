@@ -133,15 +133,22 @@ def _derive(kind: str, base: str, suffix: Optional[str], pos: Optional[str], var
     else:
         rows = [r for r in rows if not r['attested_only'] and pos in r['base_pos']
                 and (kind != 'gentilic' or r.get('default'))]
-    return [d for r in rows for d in _forms(r, base, variant)]
+    found = [d for r in rows for d in _forms(r, base, variant)]
+    # Best form first; the readings of one form (adjective, then noun) stay together.
+    rank = {}
+    for d in found:
+        rank.setdefault(d.form, len(rank))
+    return sorted(found, key=lambda d: rank[d.form])
 
 
 def derive(base: str, suffix: Optional[str] = None, pos: Optional[str] = None,
-           variant: str = 'pt-PT') -> List[Derivation]:
+           variant: str = 'pt-PT', result_pos: Optional[str] = None) -> List[Derivation]:
     """Forms that `suffix` makes from `base`, best first. Without `suffix`, the forms of every
     productive suffix that attaches to the POS of `base` (`pos`, else read from the spelling).
-    A named suffix with no source for generation (attested_only) works when the caller names it."""
-    return _derive('derivation', base, suffix, pos, variant)
+    `result_pos` keeps only the forms of that POS. A named suffix with no source for generation
+    (attested_only) works when the caller names it."""
+    found = _derive('derivation', base, suffix, pos, variant)
+    return [d for d in found if result_pos in (None, d.pos)]
 
 
 def gentilic(place: str, suffix: Optional[str] = None, variant: str = 'pt-PT') -> List[Derivation]:
