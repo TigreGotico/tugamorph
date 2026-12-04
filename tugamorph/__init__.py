@@ -876,11 +876,12 @@ _CLASS_VOWEL = {1: 'a', 2: 'e', 3: 'i'}
 _VOWEL_CLASS = {'a': 1, 'e': 2, 'i': 3}
 _INFINITIVE_SUFFIX = {'a': 'ar', 'e': 'er', 'i': 'ir'}
 
-# A clitic host ending in one of these lost its final r, s or z before the clitic.
-_CLITIC_HOST_ENDINGS = frozenset('áêôíi')
-_UNSTRESS = str.maketrans('áêôí', 'aeoi')
+# Only these clitics take a host that lost its final r, s or z (dá-lo, fê-la).
+_RESTORING_CLITICS = frozenset({'lo', 'la', 'los', 'las'})
+_ELIDED_ACCENTS = frozenset('áêô')
+_UNSTRESS = str.maketrans('áêô', 'aeo')
 _RESTORED_CONSONANTS = ('r', 's', 'z')
-_INFINITIVE_LEMMA_ENDINGS = ('ar', 'er', 'ir')
+_VOWELS = frozenset('aeiouáéíóúâêôãõ')
 
 # Suffix categories whose root is a stable noun or adjective lemma.
 _LEMMA_CATS = frozenset({
@@ -1552,7 +1553,7 @@ class PortugueseMorphAnalyzer:
             pre, clitic_form, post = meso.groups()
             result.clitic = self._clitic_info(clitic_form, CliticPosition.MESOCLITIC)
             result.morphemes.append(Morpheme(clitic_form, MorphemeType.CLITIC, label='mesoclitic'))
-            reconstructed = self._restore_host(pre, post)
+            reconstructed = self._restore_host(pre, post, clitic_form)
             return self._host_with_known_lemma(reconstructed, result)
 
         enc = self._enclitic_re.search(word)
@@ -1563,10 +1564,9 @@ class PortugueseMorphAnalyzer:
             host = word[:enc.start()]
             if clitic_form == 'nos' and host.endswith('mo') and host[-3:-2] in _INFINITIVE_SUFFIX:
                 # "encontramo-nos": the 1pl -mos lost its -s; the thematic vowel gives the class.
-                host = host[:-3] + _INFINITIVE_SUFFIX[host[-3]]
-            else:
-                host = self._restore_host(host, '')
-            return self._host_with_known_lemma(host, result)
+                return host[:-3] + _INFINITIVE_SUFFIX[host[-3]]
+            restored = self._restore_host(host, '', clitic_form)
+            return self._host_with_known_lemma(restored, result) if restored != host else host
 
         return word
 
@@ -1580,26 +1580,25 @@ class PortugueseMorphAnalyzer:
             )
         return host
 
-    def _restore_host(self, host: str, ending: str) -> str:
-        """Rebuild a clitic host: "dá" + "lo" → "dar", "dá" + "lo" + "ei" → "darei".
+    def _restore_host(self, host: str, ending: str, clitic: str) -> str:
+        """Restore the r, s or z that -lo, -la, -los or -las dropped: "dá" + "lo" → "dar".
 
-        Each dropped consonant is tried in turn. The -r candidate needs only a verbal
-        reading with an infinitive lemma. The -s and -z candidates must also lemmatize to
-        an attested infinitive, because the analyzer gives a lemma to nearly any stem.
-        With no accepted candidate the accent stays, so the analyzer gives no lemma.
+        The first candidate whose lemma is an attested infinitive, or one in the optional
+        tugalex word list, wins. With no candidate the host is returned unchanged.
         """
-        if host[-1:] not in _CLITIC_HOST_ENDINGS:
+        elided = host[-1:] in _ELIDED_ACCENTS or (
+            host.endswith('i') and len(host) > 1 and host[-2] not in _VOWELS)
+        if clitic not in _RESTORING_CLITICS or not elided:
             return host + ending
         stripped = host.translate(_UNSTRESS)
+        listed = _lexicon_words() or frozenset()
         for consonant in _RESTORED_CONSONANTS:
             candidate = stripped + consonant + ending
             found = self.analyze(candidate)
             lemma = found.lemma_guess
-            if not (found.verbal and lemma and lemma.endswith(_INFINITIVE_LEMMA_ENDINGS)):
-                continue
-            if consonant == 'r' or lemma in ATTESTED_INFINITIVES or lemma in _OTHER_INFINITIVES:
+            if found.verbal and lemma in ATTESTED_INFINITIVES | _OTHER_INFINITIVES | listed:
                 return candidate
-        return host + 'r' + ending
+        return host + ending
 
     def _extract_prefixes(self, word: str, result: MorphologicalAnalysis) -> str:
         """Strip up to max_prefix_stack prefixes, longest first, honouring the block stems."""
