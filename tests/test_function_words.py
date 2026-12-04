@@ -89,3 +89,13 @@ def test_generator_reads_counts_and_contractions():
     assert words["as"] == [["DET", "o"]]
     assert words["do"] == [["ADP", "de"]]
     assert "casas" not in words
+
+
+def test_open_class_majority_form_is_not_a_closed_class_word():
+    data = json.loads((ROOT / "tugamorph" / "data" / "function_words.json").read_text(encoding="utf8"))
+    assert "consigo" not in data["words"]
+
+
+def test_benchmark_page_names_the_function_word_source():
+    text = (ROOT / "docs" / "benchmarks.md").read_text(encoding="utf8")
+    assert "train splits of the Bosque, GSD and Porttinari treebanks" in text
