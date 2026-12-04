@@ -59,9 +59,9 @@ The lemma is the derived word, as in Universal Dependencies. The analyzer sets `
 1. The first trimming rule that fits the base gives a stem. Each rule of the row gives one form, in the order of the row. When two rules fit, the form of the first is first. `Jurebes` gives `jureboso` and then `jurebesoso`.
 2. The suffix variant that fits the rule and the end of the base gives the suffix spelling. `-iano` is `-iano` after a consonant or `-o`, `-ano` after `-a` and `-eano` after `-e`.
 3. A suffix that bears the stress takes the base without its written accent. A suffix that has no stress (`-ico`, `-ia`) puts the stress on the last syllable of the stem. The result is proparoxytone, so that syllable takes a written accent. `silabificador` finds the syllable.
-4. Before a suffix that starts with `e` or `i`, a final `c` becomes `qu`, `g` becomes `gu` and `ç` becomes `c`, for the rows that allow it. `branco` gives `branquear`.
+4. Before a suffix that starts with `e` or `i`, a final `c` becomes `qu` and `g` becomes `gu` when the base ends in `-ca`, `-co`, `-ga` or `-go`. A final `ç` becomes `c`. This applies to the rows that allow it. `branco` gives `branquear`, and `foco` gives `foquista`.
 
-Only the rule `drop_final_unstressed_vowel_and_s` rests on an owner ruling. The accent of an unstressed suffix in step 3 follows Acordo Ortográfico 1990, Base XI. The removal of the base accent follows Base XIII for `-mente` and for suffixes that start with `z`, and the table applies it to every stressed suffix. The saved sources do not state the `c`, `g` and `ç` alternation in step 4, so its source is `NOT FOUND`.
+Only the rule `drop_final_unstressed_vowel_and_s` rests on an owner ruling. The accent of an unstressed suffix in step 3 follows Acordo Ortográfico 1990, Base XI. The removal of the base accent follows Base XIII for `-mente` and for suffixes that start with `z`, and the table applies it to every stressed suffix. The saved sources do not state the `c` and `g` alternation in step 4, so its source is `NOT FOUND`. Two Ciberdúvidas answers state the `ç` to `c` step only in part.
 
 A suffix that is `attested_only` is recognised in analysis but never generated, unless the caller names it.
 
@@ -93,9 +93,9 @@ A join that gives no word gives no form. A stem that ends in the vowel that the 
 | -ico | Derivation | ADJ | NOUN/PROPN | relativo a | drop_final_unstressed_vowel_and_s, drop_final_ia, drop_final_unstressed_vowel, keep_final_consonant | Priberam DLPO, sufixo-ico |
 | -al | Derivation | ADJ | NOUN | relativo a | drop_final_unstressed_vowel, keep_final_consonant, keep_final_stressed_vowel | Rio-Torto 1998, Alfa 42 |
 | -iano | Derivation | ADJ | NOUN/PROPN | relativo a (nome próprio) | keep_final_consonant, drop_final_unstressed_vowel | Ciberduvidas 10950 |
-| -ista | Derivation | NOUN | NOUN/PROPN | adepto de; profissional de; especialista em | ao_to_an, drop_final_unstressed_vowel, keep_final_consonant, keep_final_stressed_vowel | Priberam DLPO, suf-ista |
+| -ista | Derivation | NOUN | NOUN/PROPN | adepto de; profissional de; especialista em | ao_to_an, drop_final_unstressed_vowel, keep_final_consonant, keep_final_stressed_vowel | Arean-Garcia 2011, ALFAL |
 | -ismo | Derivation | NOUN | NOUN/PROPN | doutrina de; atitude de | ao_to_an, drop_final_unstressed_vowel, keep_final_consonant, keep_final_stressed_vowel | Priberam DLPO, suf-ismo |
-| -eiro | Derivation | NOUN | NOUN/PROPN | agente; profissional de | drop_final_unstressed_vowel_and_s, drop_final_unstressed_vowel, drop_final_em, keep_final_consonant | Arean-Garcia 2011, ALFAL |
+| -eiro | Derivation | NOUN | NOUN/PROPN | agente; profissional de | drop_final_unstressed_vowel_and_s, drop_final_unstressed_vowel, drop_final_em, keep_final_consonant | Basilio 1987, quoted in Melo & Gomes 2000 |
 | -dor | Derivation | NOUN | VERB | agente: que V | drop_infinitive_r | Rio-Torto 1998, Alfa 42 |
 | -ice | Derivation | NOUN | NOUN/ADJ | qualidade pejorativa de | drop_final_unstressed_vowel, keep_final_consonant | Pezatti 1990, Alfa 34 |
 | -agem | Derivation | NOUN | VERB | ação ou resultado de V | drop_infinitive_ending | Pezatti 1990, Alfa 34 |
@@ -107,13 +107,12 @@ A join that gives no word gives no form. A stem that ends in the vowel that the 
 | -izar | Derivation | VERB | NOUN/ADJ/PROPN | tornar a base | drop_final_unstressed_vowel_and_s, drop_final_unstressed_vowel, keep_final_consonant, keep_final_stressed_vowel | Pereira 2009, Verba 36 |
 | -ificar | Derivation | VERB | NOUN/ADJ | tornar a base (causativo) | drop_final_unstressed_vowel, keep_final_consonant | Pereira 2009, Verba 36 |
 | -ense | Gentilic | ADJ | PROPN | natural de; relativo a (padrão) | drop_final_ia, ao_to_an, drop_final_unstressed_vowel, keep_final_stressed_vowel, keep_final_consonant | Antunes, Pardo and Almeida 2017, STIL |
-| -ano | Gentilic | ADJ | PROPN | natural de | drop_final_unstressed_vowel, keep_final_stressed_vowel, keep_final_consonant | Antunes, Pardo and Almeida 2017, STIL |
-| -ino | Gentilic | ADJ | PROPN | natural de | drop_final_is_after_l, drop_final_unstressed_vowel, keep_final_consonant | Antunes, Pardo and Almeida 2017, STIL |
+| -ano | Gentilic | ADJ | PROPN | natural de | drop_final_unstressed_vowel, keep_final_stressed_vowel, keep_final_consonant | Antunes 2017, dissertacao UFSCar |
+| -ino | Gentilic | ADJ | PROPN | natural de | drop_final_is_after_l, drop_final_unstressed_vowel, keep_final_consonant | Melo & Gomes 2000, Adjetivos patrios brasileiros |
 | -ês | Gentilic | ADJ | PROPN | natural de | drop_final_unstressed_vowel, ao_to_an, keep_final_consonant, keep_final_stressed_vowel | Ciberduvidas 36997 |
 | -ita | Gentilic | ADJ | PROPN | natural de (helenismos, topónimos bíblicos) | drop_final_unstressed_vowel, keep_final_consonant | Ciberduvidas 37273 |
 | -eiro | Gentilic | ADJ | PROPN | natural de (poucos gentílicos) | drop_final_unstressed_vowel_and_s, drop_final_unstressed_vowel, keep_final_consonant | Ciberduvidas 32614 |
-| -ão | Gentilic | ADJ | PROPN | natural de | drop_final_anha, drop_final_unstressed_vowel | Portal da Lingua Portuguesa, toponimos A |
-| -ota | Gentilic | ADJ | PROPN | natural de | drop_final_unstressed_vowel | Portal da Lingua Portuguesa, toponimos C |
+| -ão | Gentilic | ADJ | PROPN | natural de | drop_final_anha, drop_final_unstressed_vowel | Antunes 2017, dissertacao UFSCar |
 | -lândia | Place name | PROPN | PROPN | terra, país (de -land + -ia) | keep_final_stressed_vowel, keep_final_consonant, drop_final_unstressed_vowel | Ciberduvidas 11671 |
 | -ia | Place name | PROPN | PROPN | locativo pátrio latino | drop_final_unstressed_vowel, keep_final_consonant | Ciberduvidas 11671 |
 | -stão | Place name | PROPN | PROPN | terra, país (persa -stan) | keep_final_stressed_vowel, keep_final_consonant | Ciberduvidas 11671 |
@@ -127,6 +126,7 @@ The analysis reads these. `derive` makes them only when the caller names the suf
 | :--- | :--- | :--- | :--- | :--- |
 | -ítico | Derivation | ADJ | NOUN/PROPN | relativo a |
 | -ático | Derivation | ADJ | NOUN/PROPN | relativo a |
+| -ota | Gentilic | ADJ | PROPN | natural de |
 | -ónia | Place name | PROPN | PROPN | região; país |
 | -burgo | Place name | PROPN | PROPN | cidade (alemão -burg) |
 

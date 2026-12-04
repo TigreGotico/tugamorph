@@ -134,6 +134,22 @@ def test_toponym(base, former, expected):
     assert toponym(base, former)[0].form == expected
 
 
+# c and g before e or i take qu and gu (issue 43). Braguista is a shape check only: it is not a word.
+FRONT_VOWEL_ALTERNATION = [
+    ("foco", "ista", "foquista"), ("Braga", "ista", "braguista"), ("Franco", "ista", "franquista"),
+    ("amigo", "ismo", "amiguismo"), ("banco", "eiro", "banqueiro"), ("barco", "eiro", "barqueiro"),
+]
+
+
+@pytest.mark.parametrize("base,suffix,expected", FRONT_VOWEL_ALTERNATION)
+def test_c_and_g_before_a_front_vowel_take_qu_and_gu(base, suffix, expected):
+    assert derive(base, suffix)[0].form == expected
+
+
+def test_toponym_of_a_base_that_already_ends_in_the_former_gives_nothing():
+    assert toponym("Turquia", "ia") == []
+
+
 # Acordo Ortografico 1990, Base XI 3: pt-PT acute, pt-BR circumflex before m and n.
 SPELLING_PAIRS = [
     ("Amaz", "ónia", "Amazónia", "Amazônia"), ("Maced", "ónia", "Macedónia", "Macedônia"),
@@ -374,9 +390,9 @@ class TestData:
     def test_sourced_and_attested_only_counts(self):
         suffixes = {(r["kind"], r["suffix"]) for r in DATA["rows"] if not r["attested_only"]}
         attested = {r["suffix"] for r in DATA["rows"] if r["attested_only"]}
-        assert len(suffixes) == 33
-        assert sum(1 for r in DATA["rows"] if not r["attested_only"]) == 35
-        assert attested == {"ítico", "ático", "ónia", "burgo"}
+        assert len(suffixes) == 32
+        assert sum(1 for r in DATA["rows"] if not r["attested_only"]) == 34
+        assert attested == {"ítico", "ático", "ónia", "burgo", "ota"}
 
     def test_onia_has_the_cited_spelling_pair(self):
         row = next(r for r in DATA["rows"] if r["suffix"] == "ónia")
