@@ -363,55 +363,6 @@
    "count": 141
   },
   {
-   "form": "perfuração",
-   "gold": "perfuração",
-   "predicted": "fura",
-   "upos": "NOUN",
-   "count": 125
-  },
-  {
-   "form": "concentração",
-   "gold": "concentração",
-   "predicted": "centra",
-   "upos": "NOUN",
-   "count": 92
-  },
-  {
-   "form": "figura",
-   "gold": "figura",
-   "predicted": "fig",
-   "upos": "NOUN",
-   "count": 88
-  },
-  {
-   "form": "formação",
-   "gold": "formação",
-   "predicted": "forma",
-   "upos": "NOUN",
-   "count": 88
-  },
-  {
-   "form": "invasão",
-   "gold": "invasão",
-   "predicted": "va",
-   "upos": "NOUN",
-   "count": 81
-  },
-  {
-   "form": "amostra",
-   "gold": "amostra",
-   "predicted": "mostra",
-   "upos": "NOUN",
-   "count": 72
-  },
-  {
-   "form": "vazão",
-   "gold": "vazão",
-   "predicted": "vaz",
-   "upos": "NOUN",
-   "count": 69
-  },
-  {
    "form": "foram",
    "gold": "ser",
    "predicted": "ser/ir",
@@ -419,102 +370,11 @@
    "count": 68
   },
   {
-   "form": "tensoativo",
-   "gold": "tensoativo",
-   "predicted": "tensoat",
-   "upos": "NOUN",
-   "count": 62
-  },
-  {
-   "form": "extração",
-   "gold": "extração",
-   "predicted": "ção",
-   "upos": "NOUN",
-   "count": 58
-  },
-  {
-   "form": "viscosidade",
-   "gold": "viscosidade",
-   "predicted": "viscos",
-   "upos": "NOUN",
-   "count": 57
-  },
-  {
-   "form": "produção",
-   "gold": "produção",
-   "predicted": "produ",
-   "upos": "NOUN",
-   "count": 51
-  },
-  {
-   "form": "retorno",
-   "gold": "retorno",
-   "predicted": "torno",
-   "upos": "NOUN",
-   "count": 50
-  },
-  {
-   "form": "produtividade",
-   "gold": "produtividade",
-   "predicted": "produtiv",
-   "upos": "NOUN",
-   "count": 49
-  },
-  {
-   "form": "filtração",
-   "gold": "filtração",
-   "predicted": "filtra",
-   "upos": "NOUN",
-   "count": 47
-  },
-  {
-   "form": "poroso",
-   "gold": "poroso",
-   "predicted": "por",
-   "upos": "ADJ",
-   "count": 47
-  },
-  {
-   "form": "filtrado",
-   "gold": "filtrado",
-   "predicted": "filtr",
-   "upos": "NOUN",
-   "count": 44
-  },
-  {
    "form": "sendo",
    "gold": "ser",
    "predicted": "sendo",
    "upos": "AUX",
    "count": 44
-  },
-  {
-   "form": "cisalhamento",
-   "gold": "cisalhamento",
-   "predicted": "cisalh",
-   "upos": "NOUN",
-   "count": 40
-  },
-  {
-   "form": "escoamento",
-   "gold": "escoamento",
-   "predicted": "esco",
-   "upos": "NOUN",
-   "count": 37
-  },
-  {
-   "form": "permeabilidade",
-   "gold": "permeabilidade",
-   "predicted": "meabil",
-   "upos": "NOUN",
-   "count": 35
-  },
-  {
-   "form": "razão",
-   "gold": "razão",
-   "predicted": "raz",
-   "upos": "NOUN",
-   "count": 34
   },
   {
    "form": "observa",
@@ -531,67 +391,11 @@
    "count": 30
   },
   {
-   "form": "pressão",
-   "gold": "pressão",
-   "predicted": "ss",
-   "upos": "NOUN",
-   "count": 30
-  },
-  {
-   "form": "comportamento",
-   "gold": "comportamento",
-   "predicted": "port",
-   "upos": "NOUN",
-   "count": 28
-  },
-  {
    "form": "deve",
    "gold": "dever",
    "predicted": "deve",
    "upos": "VERB",
    "count": 28
-  },
-  {
-   "form": "equação",
-   "gold": "equação",
-   "predicted": "equa",
-   "upos": "NOUN",
-   "count": 28
-  },
-  {
-   "form": "remoção",
-   "gold": "remoção",
-   "predicted": "mo",
-   "upos": "NOUN",
-   "count": 28
-  },
-  {
-   "form": "reverso",
-   "gold": "reverso",
-   "predicted": "verso",
-   "upos": "ADJ",
-   "count": 28
-  },
-  {
-   "form": "relação",
-   "gold": "relação",
-   "predicted": "la",
-   "upos": "NOUN",
-   "count": 25
-  },
-  {
-   "form": "reservatório",
-   "gold": "reservatório",
-   "predicted": "servat",
-   "upos": "NOUN",
-   "count": 23
-  },
-  {
-   "form": "superfície",
-   "gold": "superfície",
-   "predicted": "fície",
-   "upos": "NOUN",
-   "count": 22
   },
   {
    "form": "continha",
@@ -601,90 +405,6 @@
    "count": 21
   },
   {
-   "form": "temperatura",
-   "gold": "temperatura",
-   "predicted": "tempera",
-   "upos": "NOUN",
-   "count": 21
-  },
-  {
-   "form": "tratamento",
-   "gold": "tratamento",
-   "predicted": "trat",
-   "upos": "NOUN",
-   "count": 21
-  },
-  {
-   "form": "velocidade",
-   "gold": "velocidade",
-   "predicted": "veloc",
-   "upos": "NOUN",
-   "count": 21
-  },
-  {
-   "form": "inicial",
-   "gold": "inicial",
-   "predicted": "ici",
-   "upos": "ADJ",
-   "count": 20
-  },
-  {
-   "form": "medida",
-   "gold": "medida",
-   "predicted": "med",
-   "upos": "NOUN",
-   "count": 20
-  },
-  {
-   "form": "presença",
-   "gold": "presença",
-   "predicted": "sença",
-   "upos": "NOUN",
-   "count": 20
-  },
-  {
-   "form": "solução",
-   "gold": "solução",
-   "predicted": "solu",
-   "upos": "NOUN",
-   "count": 20
-  },
-  {
-   "form": "gráfico",
-   "gold": "gráfico",
-   "predicted": "gráf",
-   "upos": "NOUN",
-   "count": 19
-  },
-  {
-   "form": "injeção",
-   "gold": "injeção",
-   "predicted": "je",
-   "upos": "NOUN",
-   "count": 19
-  },
-  {
-   "form": "necessário",
-   "gold": "necessário",
-   "predicted": "necess",
-   "upos": "ADJ",
-   "count": 19
-  },
-  {
-   "form": "saturação",
-   "gold": "saturação",
-   "predicted": "satura",
-   "upos": "NOUN",
-   "count": 19
-  },
-  {
-   "form": "redução",
-   "gold": "redução",
-   "predicted": "du",
-   "upos": "NOUN",
-   "count": 18
-  },
-  {
    "form": "íons",
    "gold": "íon",
    "predicted": "íom",
@@ -692,18 +412,298 @@
    "count": 18
   },
   {
-   "form": "adsorção",
-   "gold": "adsorção",
-   "predicted": "sor",
-   "upos": "NOUN",
-   "count": 17
+   "form": "devido",
+   "gold": "devido",
+   "predicted": "dev",
+   "upos": "VERB",
+   "count": 14
   },
   {
-   "form": "invasor",
-   "gold": "invasor",
-   "predicted": "vasor",
+   "form": "cátions",
+   "gold": "cátion",
+   "predicted": "cátiom",
+   "upos": "NOUN",
+   "count": 13
+  },
+  {
+   "form": "granulométrica",
+   "gold": "granulométrico",
+   "predicted": "granulométrica",
    "upos": "ADJ",
-   "count": 17
+   "count": 11
+  },
+  {
+   "form": "podemos",
+   "gold": "poder",
+   "predicted": "podar",
+   "upos": "VERB",
+   "count": 11
+  },
+  {
+   "form": "a",
+   "gold": "a",
+   "predicted": "o",
+   "upos": "SCONJ",
+   "count": 10
+  },
+  {
+   "form": "continham",
+   "gold": "conter",
+   "predicted": "continhar",
+   "upos": "VERB",
+   "count": 10
+  },
+  {
+   "form": "muitos",
+   "gold": "muito",
+   "predicted": "muitos",
+   "upos": "DET",
+   "count": 10
+  },
+  {
+   "form": "e/ou",
+   "gold": "e/ou",
+   "predicted": "e/ar",
+   "upos": "CCONJ",
+   "count": 9
+  },
+  {
+   "form": "mesma",
+   "gold": "mesmo",
+   "predicted": "mesma",
+   "upos": "PRON",
+   "count": 9
+  },
+  {
+   "form": "ocorre",
+   "gold": "ocorrer",
+   "predicted": "ocorre",
+   "upos": "VERB",
+   "count": 9
+  },
+  {
+   "form": "possui",
+   "gold": "possuir",
+   "predicted": "possuer",
+   "upos": "VERB",
+   "count": 9
+  },
+  {
+   "form": "reológicas",
+   "gold": "reológico",
+   "predicted": "reológica",
+   "upos": "ADJ",
+   "count": 9
+  },
+  {
+   "form": "sido",
+   "gold": "ser",
+   "predicted": "sido",
+   "upos": "AUX",
+   "count": 9
+  },
+  {
+   "form": "três-vias",
+   "gold": "três-via",
+   "predicted": "ver",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "vemos",
+   "gold": "ver",
+   "predicted": "vemos",
+   "upos": "VERB",
+   "count": 9
+  },
+  {
+   "form": "apresenta",
+   "gold": "apresentar",
+   "predicted": "senta",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "iônica",
+   "gold": "iônico",
+   "predicted": "iônica",
+   "upos": "ADJ",
+   "count": 8
+  },
+  {
+   "form": "oliveira",
+   "gold": "oliveira",
+   "predicted": "oliv",
+   "upos": "PROPN",
+   "count": 8
+  },
+  {
+   "form": "teve",
+   "gold": "ter",
+   "predicted": "teve",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "eles",
+   "gold": "eles",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 7
+  },
+  {
+   "form": "explica",
+   "gold": "explicar",
+   "predicted": "pl",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "obteve",
+   "gold": "obter",
+   "predicted": "obteve",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "primeiro",
+   "gold": "primeiro",
+   "predicted": "prim",
+   "upos": "ADV",
+   "count": 7
+  },
+  {
+   "form": "tende",
+   "gold": "tender",
+   "predicted": "tende",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "contendo",
+   "gold": "conter",
+   "predicted": "tendo",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "dada",
+   "gold": "dar",
+   "predicted": "dada",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "devido",
+   "gold": "dever",
+   "predicted": "dev",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "existe",
+   "gold": "existir",
+   "predicted": "iste",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "feita",
+   "gold": "fazer",
+   "predicted": "feita",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "feito",
+   "gold": "fazer",
+   "predicted": "feito",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "machado",
+   "gold": "machado",
+   "predicted": "mach",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "xantana",
+   "gold": "xantana",
+   "predicted": "xant",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "comporta",
+   "gold": "comportar",
+   "predicted": "porta",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "define",
+   "gold": "definir",
+   "predicted": "define",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "diversos",
+   "gold": "diverso",
+   "predicted": "diversos",
+   "upos": "DET",
+   "count": 5
+  },
+  {
+   "form": "existem",
+   "gold": "existir",
+   "predicted": "exister",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "feitos",
+   "gold": "fazer",
+   "predicted": "feitos",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "for",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 5
+  },
+  {
+   "form": "indica",
+   "gold": "indicar",
+   "predicted": "ca",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "invade",
+   "gold": "invadir",
+   "predicted": "vade",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "possa",
+   "gold": "poder",
+   "predicted": "sa",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "possuem",
+   "gold": "possuir",
+   "predicted": "possuer",
+   "upos": "VERB",
+   "count": 5
   }
  ]
 }

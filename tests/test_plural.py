@@ -202,3 +202,40 @@ def test_mente_adverb_is_its_own_lemma(analyzer, word, tag):
 def test_mente_adverb_keeps_the_suffix_analysis(analyzer):
     r = analyzer.analyze('rapidamente', pos_tag='ADV')
     assert r.suffix[0] == 'mente' and r.root == 'rapida'
+
+
+# No root cutting: derivational suffixes stay in the lemma of a tagged noun or adjective.
+UNCUT_NOUNS = """ano presidente semana polícia exemplo segurança acordo mercado estado padaria
+liberdade ação cidade governo diretor jogador pescado licenciado cantor professor
+trabalho companhia pessoa produto país empresa farmácia prefeitura felicidade
+educação população informação relação sociedade universidade qualidade""".split()
+UNCUT_ADJS = """primeiro rápido possível responsável grande melhor nacional popular
+importante diferente econômico político social público novo velho comum feliz
+brasileiro português internacional principal necessário""".split()
+
+
+@pytest.mark.parametrize('word', UNCUT_NOUNS)
+def test_noun_lemma_is_never_cut(analyzer, word):
+    assert analyzer.lemmatize(word, pos_tag='NOUN') == word
+
+
+@pytest.mark.parametrize('word', UNCUT_ADJS)
+def test_adjective_lemma_is_never_cut(analyzer, word):
+    assert analyzer.lemmatize(word, pos_tag='ADJ') == word
+
+
+def test_root_field_keeps_the_stem(analyzer):
+    assert analyzer.analyze('padaria', pos_tag='NOUN').root == 'pad'
+
+
+@pytest.mark.parametrize('feminine,expected', [('primeira', 'primeira'), ('nova', 'nova'),
+                                               ('portuguesa', 'portuguesa'),
+                                               ('trabalhadora', 'trabalhadora'), ('sã', 'sã')])
+def test_feminine_stays_without_lexicon(monkeypatch, feminine, expected):
+    monkeypatch.setattr('tugamorph._lexicon_words', lambda: None)
+    assert PortugueseMorphAnalyzer().lemmatize(feminine, pos_tag='ADJ') == expected
+
+
+@pytest.mark.parametrize('noun', ['menina', 'cadela', 'professora', 'amiga', 'portuguesa', 'alemã'])
+def test_noun_keeps_its_gender(analyzer, noun):
+    assert analyzer.lemmatize(noun, pos_tag='NOUN') == noun

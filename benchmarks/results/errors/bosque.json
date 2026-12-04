@@ -370,25 +370,11 @@
    "count": 55
   },
   {
-   "form": "ano",
-   "gold": "ano",
-   "predicted": "no",
-   "upos": "NOUN",
-   "count": 32
-  },
-  {
    "form": "foram",
    "gold": "ser",
    "predicted": "ser/ir",
    "upos": "AUX",
    "count": 29
-  },
-  {
-   "form": "presidente",
-   "gold": "presidente",
-   "predicted": "sid",
-   "upos": "NOUN",
-   "count": 21
   },
   {
    "form": "brasil",
@@ -426,27 +412,6 @@
    "count": 17
   },
   {
-   "form": "semana",
-   "gold": "semana",
-   "predicted": "sem",
-   "upos": "NOUN",
-   "count": 15
-  },
-  {
-   "form": "exemplo",
-   "gold": "exemplo",
-   "predicted": "emplo",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
-   "form": "primeiro",
-   "gold": "primeiro",
-   "predicted": "prim",
-   "upos": "ADJ",
-   "count": 13
-  },
-  {
    "form": "unidos",
    "gold": "unidos",
    "predicted": "dos",
@@ -475,20 +440,6 @@
    "count": 12
   },
   {
-   "form": "segurança",
-   "gold": "segurança",
-   "predicted": "segur",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
-   "form": "acordo",
-   "gold": "acordo",
-   "predicted": "do",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
    "form": "afirma",
    "gold": "afirmar",
    "predicted": "firma",
@@ -501,41 +452,6 @@
    "predicted": "ele",
    "upos": "PRON",
    "count": 11
-  },
-  {
-   "form": "estado",
-   "gold": "estado",
-   "predicted": "est",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "mercado",
-   "gold": "mercado",
-   "predicted": "merc",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "corpo",
-   "gold": "corpo",
-   "predicted": "po",
-   "upos": "NOUN",
-   "count": 10
-  },
-  {
-   "form": "espaço",
-   "gold": "espaço",
-   "predicted": "esp",
-   "upos": "NOUN",
-   "count": 10
-  },
-  {
-   "form": "intervenção",
-   "gold": "intervenção",
-   "predicted": "ven",
-   "upos": "NOUN",
-   "count": 10
   },
   {
    "form": "joão",
@@ -555,91 +471,14 @@
    "form": "público",
    "gold": "público",
    "predicted": "públ",
-   "upos": "NOUN",
-   "count": 10
-  },
-  {
-   "form": "público",
-   "gold": "público",
-   "predicted": "públ",
    "upos": "PROPN",
    "count": 10
-  },
-  {
-   "form": "relação",
-   "gold": "relação",
-   "predicted": "la",
-   "upos": "NOUN",
-   "count": 10
-  },
-  {
-   "form": "final",
-   "gold": "final",
-   "predicted": "fin",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "iniciativa",
-   "gold": "iniciativa",
-   "predicted": "iciat",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "questão",
-   "gold": "questão",
-   "predicted": "quest",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "situação",
-   "gold": "situação",
-   "predicted": "situa",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "cidade",
-   "gold": "cidade",
-   "predicted": "ci",
-   "upos": "NOUN",
-   "count": 8
   },
   {
    "form": "continua",
    "gold": "continuar",
    "predicted": "tinua",
    "upos": "VERB",
-   "count": 8
-  },
-  {
-   "form": "controle",
-   "gold": "controle",
-   "predicted": "trole",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "cultura",
-   "gold": "cultura",
-   "predicted": "cul",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "linguagem",
-   "gold": "linguagem",
-   "predicted": "lingu",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "ministro",
-   "gold": "ministro",
-   "predicted": "stro",
-   "upos": "NOUN",
    "count": 8
   },
   {
@@ -650,60 +489,221 @@
    "count": 8
   },
   {
-   "form": "passado",
-   "gold": "passado",
-   "predicted": "pass",
-   "upos": "ADJ",
-   "count": 8
+   "form": "estado",
+   "gold": "estado",
+   "predicted": "est",
+   "upos": "PROPN",
+   "count": 7
   },
   {
-   "form": "qualidade",
-   "gold": "qualidade",
-   "predicted": "qual",
+   "form": "existe",
+   "gold": "existir",
+   "predicted": "iste",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "itamar",
+   "gold": "itamar",
+   "predicted": "itam",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "os",
+   "gold": "eles",
+   "predicted": "o",
+   "upos": "PRON",
+   "count": 7
+  },
+  {
+   "form": "parece",
+   "gold": "parecer",
+   "predicted": "parece",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "passa",
+   "gold": "passar",
+   "predicted": "passa",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "sendo",
+   "gold": "ser",
+   "predicted": "sendo",
+   "upos": "AUX",
+   "count": 7
+  },
+  {
+   "form": "teve",
+   "gold": "ter",
+   "predicted": "teve",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "tinha",
+   "gold": "ter",
+   "predicted": "tinha",
+   "upos": "AUX",
+   "count": 7
+  },
+  {
+   "form": "assembleia",
+   "gold": "assembleia",
+   "predicted": "ssembleia",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "certa",
+   "gold": "certo",
+   "predicted": "certa",
+   "upos": "DET",
+   "count": 6
+  },
+  {
+   "form": "conta",
+   "gold": "contar",
+   "predicted": "ta",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "feito",
+   "gold": "fazer",
+   "predicted": "feito",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "internet",
+   "gold": "internet",
+   "predicted": "net",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "me",
+   "gold": "eu",
+   "predicted": "me",
+   "upos": "PRON",
+   "count": 6
+  },
+  {
+   "form": "pára-quedas",
+   "gold": "pára-quedas",
+   "predicted": "quedas",
    "upos": "NOUN",
-   "count": 8
+   "count": 6
   },
   {
-   "form": "região",
-   "gold": "região",
-   "predicted": "gi",
-   "upos": "NOUN",
-   "count": 8
+   "form": "tinham",
+   "gold": "ter",
+   "predicted": "tinhar",
+   "upos": "VERB",
+   "count": 6
   },
   {
-   "form": "relatório",
-   "gold": "relatório",
-   "predicted": "lat",
-   "upos": "NOUN",
-   "count": 8
+   "form": "alemanha",
+   "gold": "alemanha",
+   "predicted": "lemanha",
+   "upos": "PROPN",
+   "count": 5
   },
   {
-   "form": "respeito",
-   "gold": "respeito",
-   "predicted": "speito",
-   "upos": "NOUN",
-   "count": 8
+   "form": "apresenta",
+   "gold": "apresentar",
+   "predicted": "senta",
+   "upos": "VERB",
+   "count": 5
   },
   {
-   "form": "responsável",
-   "gold": "responsável",
-   "predicted": "spons",
-   "upos": "ADJ",
-   "count": 8
+   "form": "associação",
+   "gold": "associação",
+   "predicted": "ssocia",
+   "upos": "PROPN",
+   "count": 5
   },
   {
-   "form": "sessão",
-   "gold": "sessão",
-   "predicted": "ses",
-   "upos": "NOUN",
-   "count": 8
+   "form": "conselho",
+   "gold": "conselho",
+   "predicted": "selho",
+   "upos": "PROPN",
+   "count": 5
   },
   {
-   "form": "televisão",
-   "gold": "televisão",
-   "predicted": "televi",
-   "upos": "NOUN",
-   "count": 8
+   "form": "costa",
+   "gold": "costa",
+   "predicted": "sta",
+   "upos": "PROPN",
+   "count": 5
+  },
+  {
+   "form": "dias",
+   "gold": "dias",
+   "predicted": "as",
+   "upos": "PROPN",
+   "count": 5
+  },
+  {
+   "form": "dá",
+   "gold": "dar",
+   "predicted": "dá",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "explica",
+   "gold": "explicar",
+   "predicted": "pl",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "foi",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "mim",
+   "gold": "eu",
+   "predicted": "mim",
+   "upos": "PRON",
+   "count": 5
+  },
+  {
+   "form": "moreira",
+   "gold": "moreira",
+   "predicted": "mor",
+   "upos": "PROPN",
+   "count": 5
+  },
+  {
+   "form": "muitos",
+   "gold": "muito",
+   "predicted": "muitos",
+   "upos": "DET",
+   "count": 5
+  },
+  {
+   "form": "poucos",
+   "gold": "pouco",
+   "predicted": "poucos",
+   "upos": "DET",
+   "count": 5
+  },
+  {
+   "form": "refere",
+   "gold": "referir",
+   "predicted": "fere",
+   "upos": "VERB",
+   "count": 5
   }
  ]
 }

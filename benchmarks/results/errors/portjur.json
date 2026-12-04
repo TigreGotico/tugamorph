@@ -363,46 +363,11 @@
    "count": 50
   },
   {
-   "form": "familiar",
-   "gold": "familiar",
-   "predicted": "famili",
-   "upos": "ADJ",
-   "count": 31
-  },
-  {
-   "form": "criança",
-   "gold": "criança",
-   "predicted": "cri",
-   "upos": "NOUN",
-   "count": 29
-  },
-  {
-   "form": "internet",
-   "gold": "internet",
-   "predicted": "net",
-   "upos": "NOUN",
-   "count": 26
-  },
-  {
    "form": "público",
    "gold": "público",
    "predicted": "públ",
    "upos": "PROPN",
    "count": 26
-  },
-  {
-   "form": "adoção",
-   "gold": "adoção",
-   "predicted": "oç",
-   "upos": "NOUN",
-   "count": 24
-  },
-  {
-   "form": "autoridade",
-   "gold": "autoridade",
-   "predicted": "utor",
-   "upos": "NOUN",
-   "count": 24
   },
   {
    "form": "ministério",
@@ -412,39 +377,11 @@
    "count": 24
   },
   {
-   "form": "adolescente",
-   "gold": "adolescente",
-   "predicted": "olesc",
-   "upos": "NOUN",
-   "count": 23
-  },
-  {
    "form": "nº",
    "gold": "número",
    "predicted": "nº",
    "upos": "NOUN",
    "count": 23
-  },
-  {
-   "form": "execução",
-   "gold": "execução",
-   "predicted": "ecu",
-   "upos": "NOUN",
-   "count": 21
-  },
-  {
-   "form": "atendimento",
-   "gold": "atendimento",
-   "predicted": "tend",
-   "upos": "NOUN",
-   "count": 20
-  },
-  {
-   "form": "ação",
-   "gold": "ação",
-   "predicted": "ção",
-   "upos": "NOUN",
-   "count": 20
   },
   {
    "form": "iii",
@@ -454,20 +391,6 @@
    "count": 20
   },
   {
-   "form": "ano",
-   "gold": "ano",
-   "predicted": "no",
-   "upos": "NOUN",
-   "count": 19
-  },
-  {
-   "form": "competente",
-   "gold": "competente",
-   "predicted": "pet",
-   "upos": "ADJ",
-   "count": 19
-  },
-  {
    "form": "federal",
    "gold": "federal",
    "predicted": "feder",
@@ -475,81 +398,11 @@
    "count": 19
   },
   {
-   "form": "autor",
-   "gold": "autor",
-   "predicted": "utor",
-   "upos": "NOUN",
-   "count": 18
-  },
-  {
-   "form": "violência",
-   "gold": "violência",
-   "predicted": "viol",
-   "upos": "NOUN",
-   "count": 18
-  },
-  {
-   "form": "público",
-   "gold": "público",
-   "predicted": "públ",
-   "upos": "ADJ",
-   "count": 17
-  },
-  {
    "form": "foi",
    "gold": "ser",
    "predicted": "ser/ir",
    "upos": "AUX",
    "count": 16
-  },
-  {
-   "form": "imóvel",
-   "gold": "imóvel",
-   "predicted": "óvel",
-   "upos": "NOUN",
-   "count": 16
-  },
-  {
-   "form": "conteúdo",
-   "gold": "conteúdo",
-   "predicted": "teúdo",
-   "upos": "NOUN",
-   "count": 15
-  },
-  {
-   "form": "exercício",
-   "gold": "exercício",
-   "predicted": "ercício",
-   "upos": "NOUN",
-   "count": 15
-  },
-  {
-   "form": "medida",
-   "gold": "medida",
-   "predicted": "med",
-   "upos": "NOUN",
-   "count": 14
-  },
-  {
-   "form": "proteção",
-   "gold": "proteção",
-   "predicted": "prote",
-   "upos": "NOUN",
-   "count": 14
-  },
-  {
-   "form": "recurso",
-   "gold": "recurso",
-   "predicted": "curso",
-   "upos": "NOUN",
-   "count": 14
-  },
-  {
-   "form": "situação",
-   "gold": "situação",
-   "predicted": "situa",
-   "upos": "NOUN",
-   "count": 14
   },
   {
    "form": "autoridade",
@@ -563,13 +416,6 @@
    "gold": "central",
    "predicted": "centr",
    "upos": "PROPN",
-   "count": 13
-  },
-  {
-   "form": "social",
-   "gold": "social",
-   "predicted": "soci",
-   "upos": "ADJ",
    "count": 13
   },
   {
@@ -594,27 +440,6 @@
    "count": 12
   },
   {
-   "form": "inciso",
-   "gold": "inciso",
-   "predicted": "ciso",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
-   "form": "policial",
-   "gold": "policial",
-   "predicted": "ci",
-   "upos": "ADJ",
-   "count": 12
-  },
-  {
-   "form": "prática",
-   "gold": "prática",
-   "predicted": "prát",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
    "form": "sido",
    "gold": "ser",
    "predicted": "sido",
@@ -622,88 +447,263 @@
    "count": 12
   },
   {
-   "form": "acolhimento",
-   "gold": "acolhimento",
-   "predicted": "lh",
-   "upos": "NOUN",
-   "count": 11
+   "form": "brasil",
+   "gold": "brasil",
+   "predicted": "bras",
+   "upos": "PROPN",
+   "count": 10
   },
   {
-   "form": "acórdão",
-   "gold": "acórdão",
-   "predicted": "córd",
-   "upos": "NOUN",
-   "count": 11
+   "form": "vi",
+   "gold": "vi",
+   "predicted": "ver",
+   "upos": "X",
+   "count": 10
   },
   {
-   "form": "assistência",
-   "gold": "assistência",
-   "predicted": "ssist",
-   "upos": "NOUN",
-   "count": 11
+   "form": "deputado",
+   "gold": "deputado",
+   "predicted": "deput",
+   "upos": "PROPN",
+   "count": 9
+  },
+  {
+   "form": "deve",
+   "gold": "dever",
+   "predicted": "deve",
+   "upos": "VERB",
+   "count": 9
+  },
+  {
+   "form": "estado",
+   "gold": "estado",
+   "predicted": "est",
+   "upos": "PROPN",
+   "count": 9
+  },
+  {
+   "form": "penal",
+   "gold": "penal",
+   "predicted": "pen",
+   "upos": "PROPN",
+   "count": 9
+  },
+  {
+   "form": "previsto",
+   "gold": "prever",
+   "predicted": "ver",
+   "upos": "VERB",
+   "count": 9
+  },
+  {
+   "form": "sendo",
+   "gold": "ser",
+   "predicted": "sendo",
+   "upos": "AUX",
+   "count": 9
+  },
+  {
+   "form": "vii",
+   "gold": "vii",
+   "predicted": "vier",
+   "upos": "X",
+   "count": 9
+  },
+  {
+   "form": "complementar",
+   "gold": "complementar",
+   "predicted": "plement",
+   "upos": "PROPN",
+   "count": 8
+  },
+  {
+   "form": "conselho",
+   "gold": "conselho",
+   "predicted": "selho",
+   "upos": "PROPN",
+   "count": 8
+  },
+  {
+   "form": "constituição",
+   "gold": "constituição",
+   "predicted": "stitu",
+   "upos": "PROPN",
+   "count": 8
+  },
+  {
+   "form": "corpus",
+   "gold": "corpus",
+   "predicted": "pôr",
+   "upos": "X",
+   "count": 8
+  },
+  {
+   "form": "disposto",
+   "gold": "dispor",
+   "predicted": "to",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "habeas",
+   "gold": "habeas",
+   "predicted": "habear",
+   "upos": "X",
+   "count": 8
+  },
+  {
+   "form": "iii",
+   "gold": "iii",
+   "predicted": "iier",
+   "upos": "NUM",
+   "count": 8
+  },
+  {
+   "form": "previstos",
+   "gold": "prever",
+   "predicted": "ver",
+   "upos": "VERB",
+   "count": 8
   },
   {
    "form": "civil",
    "gold": "civil",
    "predicted": "civ",
-   "upos": "ADJ",
-   "count": 11
+   "upos": "PROPN",
+   "count": 7
   },
   {
-   "form": "indenização",
-   "gold": "indenização",
-   "predicted": "den",
+   "form": "especial",
+   "gold": "especial",
+   "predicted": "especi",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "for",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 7
+  },
+  {
+   "form": "foram",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 7
+  },
+  {
+   "form": "seção",
+   "gold": "seção",
+   "predicted": "se",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "superior",
+   "gold": "superior",
+   "predicted": "ior",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "trata",
+   "gold": "tratar",
+   "predicted": "trata",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "considera",
+   "gold": "considerar",
+   "predicted": "sidera",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "estadual",
+   "gold": "estadual",
+   "predicted": "estadu",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "infância",
+   "gold": "infância",
+   "predicted": "fância",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "mesma",
+   "gold": "mesmo",
+   "predicted": "mesma",
+   "upos": "DET",
+   "count": 6
+  },
+  {
+   "form": "n.",
+   "gold": "número",
+   "predicted": "n.",
    "upos": "NOUN",
-   "count": 11
+   "count": 6
   },
   {
-   "form": "judicial",
-   "gold": "judicial",
-   "predicted": "judici",
-   "upos": "ADJ",
-   "count": 11
+   "form": "nacional",
+   "gold": "nacional",
+   "predicted": "nacion",
+   "upos": "PROPN",
+   "count": 6
   },
   {
-   "form": "julgamento",
-   "gold": "julgamento",
-   "predicted": "julg",
+   "form": "ofendida",
+   "gold": "ofendido",
+   "predicted": "ofendida",
    "upos": "NOUN",
-   "count": 11
+   "count": 6
   },
   {
-   "form": "prejuízo",
-   "gold": "prejuízo",
-   "predicted": "juízo",
-   "upos": "NOUN",
-   "count": 11
+   "form": "previstas",
+   "gold": "prever",
+   "predicted": "ver",
+   "upos": "VERB",
+   "count": 6
   },
   {
-   "form": "preço",
-   "gold": "preço",
-   "predicted": "ço",
-   "upos": "NOUN",
-   "count": 11
+   "form": "primeira",
+   "gold": "primeira",
+   "predicted": "prim",
+   "upos": "PROPN",
+   "count": 6
   },
   {
-   "form": "procedimento",
-   "gold": "procedimento",
-   "predicted": "proced",
-   "upos": "NOUN",
-   "count": 11
+   "form": "viii",
+   "gold": "viii",
+   "predicted": "viier",
+   "upos": "X",
+   "count": 6
   },
   {
-   "form": "registro",
-   "gold": "registro",
-   "predicted": "gistro",
-   "upos": "NOUN",
-   "count": 11
+   "form": "constitui",
+   "gold": "constituir",
+   "predicted": "constituer",
+   "upos": "VERB",
+   "count": 5
   },
   {
-   "form": "aplicação",
-   "gold": "aplicação",
-   "predicted": "plica",
-   "upos": "NOUN",
-   "count": 10
+   "form": "la",
+   "gold": "lo",
+   "predicted": "la",
+   "upos": "PRON",
+   "count": 5
+  },
+  {
+   "form": "lhe",
+   "gold": "lhe",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 5
   }
  ]
 }

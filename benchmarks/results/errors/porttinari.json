@@ -370,27 +370,6 @@
    "count": 37
   },
   {
-   "form": "ano",
-   "gold": "ano",
-   "predicted": "no",
-   "upos": "NOUN",
-   "count": 36
-  },
-  {
-   "form": "presidente",
-   "gold": "presidente",
-   "predicted": "sid",
-   "upos": "NOUN",
-   "count": 30
-  },
-  {
-   "form": "empresa",
-   "gold": "empresa",
-   "predicted": "empr",
-   "upos": "NOUN",
-   "count": 29
-  },
-  {
    "form": "foram",
    "gold": "ser",
    "predicted": "ser/ir",
@@ -426,45 +405,10 @@
    "count": 20
   },
   {
-   "form": "acordo",
-   "gold": "acordo",
-   "predicted": "do",
-   "upos": "NOUN",
-   "count": 19
-  },
-  {
-   "form": "primeiro",
-   "gold": "primeiro",
-   "predicted": "prim",
-   "upos": "ADJ",
-   "count": 18
-  },
-  {
-   "form": "cidade",
-   "gold": "cidade",
-   "predicted": "ci",
-   "upos": "NOUN",
-   "count": 17
-  },
-  {
-   "form": "região",
-   "gold": "região",
-   "predicted": "gi",
-   "upos": "NOUN",
-   "count": 16
-  },
-  {
    "form": "estado",
    "gold": "estado",
    "predicted": "est",
    "upos": "PROPN",
-   "count": 15
-  },
-  {
-   "form": "mercado",
-   "gold": "mercado",
-   "predicted": "merc",
-   "upos": "NOUN",
    "count": 15
   },
   {
@@ -473,13 +417,6 @@
    "predicted": "em",
    "upos": "PRON",
    "count": 15
-  },
-  {
-   "form": "exemplo",
-   "gold": "exemplo",
-   "predicted": "emplo",
-   "upos": "NOUN",
-   "count": 14
   },
   {
    "form": "batista",
@@ -503,88 +440,11 @@
    "count": 12
   },
   {
-   "form": "público",
-   "gold": "público",
-   "predicted": "públ",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
-   "form": "relação",
-   "gold": "relação",
-   "predicted": "la",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
-   "form": "sociedade",
-   "gold": "sociedade",
-   "predicted": "socie",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
-   "form": "coisa",
-   "gold": "coisa",
-   "predicted": "isa",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "difícil",
-   "gold": "difícil",
-   "predicted": "fíc",
-   "upos": "ADJ",
-   "count": 11
-  },
-  {
-   "form": "passado",
-   "gold": "passado",
-   "predicted": "pass",
-   "upos": "ADJ",
-   "count": 11
-  },
-  {
-   "form": "política",
-   "gold": "política",
-   "predicted": "polít",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "possível",
-   "gold": "possível",
-   "predicted": "sí",
-   "upos": "ADJ",
-   "count": 11
-  },
-  {
    "form": "tinha",
    "gold": "ter",
    "predicted": "tinha",
    "upos": "VERB",
    "count": 11
-  },
-  {
-   "form": "conta",
-   "gold": "conta",
-   "predicted": "ta",
-   "upos": "NOUN",
-   "count": 10
-  },
-  {
-   "form": "dinheiro",
-   "gold": "dinheiro",
-   "predicted": "nh",
-   "upos": "NOUN",
-   "count": 10
-  },
-  {
-   "form": "início",
-   "gold": "início",
-   "predicted": "ício",
-   "upos": "NOUN",
-   "count": 10
   },
   {
    "form": "lo",
@@ -594,39 +454,11 @@
    "count": 10
   },
   {
-   "form": "seleção",
-   "gold": "seleção",
-   "predicted": "sele",
-   "upos": "NOUN",
-   "count": 10
-  },
-  {
    "form": "sendo",
    "gold": "ser",
    "predicted": "sendo",
    "upos": "AUX",
    "count": 10
-  },
-  {
-   "form": "agosto",
-   "gold": "agosto",
-   "predicted": "gosto",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "aplicativo",
-   "gold": "aplicativo",
-   "predicted": "plicat",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "comida",
-   "gold": "comida",
-   "predicted": "com",
-   "upos": "NOUN",
-   "count": 9
   },
   {
    "form": "consigo",
@@ -650,20 +482,6 @@
    "count": 9
   },
   {
-   "form": "gestão",
-   "gold": "gestão",
-   "predicted": "gest",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "lugar",
-   "gold": "lugar",
-   "predicted": "lug",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
    "form": "nacional",
    "gold": "nacional",
    "predicted": "nacion",
@@ -671,39 +489,221 @@
    "count": 9
   },
   {
-   "form": "preço",
-   "gold": "preço",
-   "predicted": "ço",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "público",
-   "gold": "público",
-   "predicted": "públ",
-   "upos": "ADJ",
-   "count": 9
-  },
-  {
-   "form": "tecnologia",
-   "gold": "tecnologia",
-   "predicted": "tecno",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "único",
-   "gold": "único",
-   "predicted": "ún",
-   "upos": "ADJ",
-   "count": 9
-  },
-  {
-   "form": "aeroporto",
-   "gold": "aeroporto",
-   "predicted": "eroporto",
-   "upos": "NOUN",
+   "form": "dá",
+   "gold": "dar",
+   "predicted": "dá",
+   "upos": "VERB",
    "count": 8
+  },
+  {
+   "form": "parece",
+   "gold": "parecer",
+   "predicted": "parece",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "sabe",
+   "gold": "saber",
+   "predicted": "sabe",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "américa",
+   "gold": "américa",
+   "predicted": "mér",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "fala",
+   "gold": "falar",
+   "predicted": "fala",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "mostra",
+   "gold": "mostrar",
+   "predicted": "mostra",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "méxico",
+   "gold": "méxico",
+   "predicted": "méx",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "neymar",
+   "gold": "neymar",
+   "predicted": "neym",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "perdeu",
+   "gold": "perder",
+   "predicted": "dar",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "república",
+   "gold": "república",
+   "predicted": "públ",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "segue",
+   "gold": "seguir",
+   "predicted": "segue",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "acho",
+   "gold": "achar",
+   "predicted": "cho",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "acontece",
+   "gold": "acontecer",
+   "predicted": "tece",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "central",
+   "gold": "central",
+   "predicted": "centr",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "civil",
+   "gold": "civil",
+   "predicted": "civ",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "congresso",
+   "gold": "congresso",
+   "predicted": "gresso",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "copa",
+   "gold": "copa",
+   "predicted": "pa",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "existe",
+   "gold": "existir",
+   "predicted": "iste",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "feita",
+   "gold": "fazer",
+   "predicted": "feita",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "foi",
+   "gold": "ir",
+   "predicted": "ser/ir",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "mesma",
+   "gold": "mesmo",
+   "predicted": "mesma",
+   "upos": "DET",
+   "count": 6
+  },
+  {
+   "form": "passa",
+   "gold": "passar",
+   "predicted": "passa",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "precisa",
+   "gold": "precisar",
+   "predicted": "cisa",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "senado",
+   "gold": "senado",
+   "predicted": "sen",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "sido",
+   "gold": "ser",
+   "predicted": "sido",
+   "upos": "AUX",
+   "count": 6
+  },
+  {
+   "form": "vice-presidente",
+   "gold": "vice-presidente",
+   "predicted": "sid",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "vê",
+   "gold": "ver",
+   "predicted": "vê",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "aponta",
+   "gold": "apontar",
+   "predicted": "ponta",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "cidade",
+   "gold": "cidade",
+   "predicted": "ci",
+   "upos": "PROPN",
+   "count": 5
+  },
+  {
+   "form": "falta",
+   "gold": "faltar",
+   "predicted": "falta",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "feitas",
+   "gold": "fazer",
+   "predicted": "feitar",
+   "upos": "VERB",
+   "count": 5
   }
  ]
 }

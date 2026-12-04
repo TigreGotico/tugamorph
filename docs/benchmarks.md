@@ -6,7 +6,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/benchmarks-dark.svg">
-  <img alt="Lemma accuracy on content words with gold POS: bosque 68.1%, bosque pt-BR 67.2%, bosque pt-PT 68.6%, gsd 69.3%, pud 72.2%, cintil 65.2%, petrogold 66.2%, porttinari 68.8%, dantestocks 69.3%, portjur 56.0%, pprincipe 75.9%, alienista 72.9%" src="img/benchmarks.svg">
+  <img alt="Lemma accuracy on content words with gold POS: bosque 86.9%, bosque pt-BR 86.2%, bosque pt-PT 87.3%, gsd 92.0%, pud 93.4%, cintil 83.5%, petrogold 91.5%, porttinari 87.3%, dantestocks 84.0%, portjur 88.5%, pprincipe 90.1%, alienista 90.8%" src="img/benchmarks.svg">
 </picture>
 
 `img/plot_benchmarks.py` makes this figure from `benchmarks/results/*.json`. Each bar group has three bars: the baseline that copies the form, `lemmatize(form)` with no POS, and `lemmatize(form, pos_tag=gold UPOS)`.
@@ -21,35 +21,35 @@ Content words are NOUN, VERB, ADJ, ADV, AUX, PROPN. Each table covers one score:
 
 | Dataset | Variety | Content tokens | form | no POS | gold POS |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| bosque | pt-PT+pt-BR | 12797 | 62.68 | 59.13 | 68.10 |
-| bosque pt-BR | pt-BR | 4809 | 63.73 | 57.97 | 67.21 |
-| bosque pt-PT | pt-PT | 7988 | 62.04 | 59.83 | 68.64 |
-| gsd | pt-BR | 11348 | 59.00 | 61.33 | 69.26 |
-| pud | unspecified | 9339 | 63.78 | 62.00 | 72.19 |
-| cintil | pt-PT (inferred) | 38675 | 62.21 | 56.80 | 65.19 |
-| petrogold | pt-BR | 14049 | 59.22 | 55.14 | 66.20 |
-| porttinari | pt-BR (inferred) | 15817 | 61.16 | 60.38 | 68.81 |
-| dantestocks | pt-BR | 4671 | 68.44 | 62.73 | 69.34 |
-| portjur | pt-BR (inferred) | 9010 | 64.24 | 47.58 | 56.03 |
-| pprincipe | pt-BR (inferred) | 7301 | 55.57 | 68.61 | 75.91 |
-| alienista | pt-BR (inferred) | 4514 | 60.12 | 62.65 | 72.91 |
+| bosque | pt-PT+pt-BR | 12797 | 62.68 | 59.13 | 86.88 |
+| bosque pt-BR | pt-BR | 4809 | 63.73 | 57.97 | 86.25 |
+| bosque pt-PT | pt-PT | 7988 | 62.04 | 59.83 | 87.26 |
+| gsd | pt-BR | 11348 | 59.00 | 61.33 | 92.05 |
+| pud | unspecified | 9339 | 63.78 | 62.00 | 93.41 |
+| cintil | pt-PT (inferred) | 38675 | 62.21 | 56.80 | 83.45 |
+| petrogold | pt-BR | 14049 | 59.22 | 55.14 | 91.53 |
+| porttinari | pt-BR (inferred) | 15817 | 61.16 | 60.38 | 87.32 |
+| dantestocks | pt-BR | 4671 | 68.44 | 62.73 | 84.03 |
+| portjur | pt-BR (inferred) | 9010 | 64.24 | 47.58 | 88.46 |
+| pprincipe | pt-BR (inferred) | 7301 | 55.57 | 68.61 | 90.11 |
+| alienista | pt-BR (inferred) | 4514 | 60.12 | 62.65 | 90.81 |
 
 All tokens that have a gold lemma, function words and punctuation included:
 
 | Dataset | Tokens | form | no POS | gold POS |
 | :--- | ---: | ---: | ---: | ---: |
-| bosque | 27598 | 73.01 | 78.78 | 84.12 |
-| bosque pt-BR | 10313 | 74.03 | 78.52 | 83.86 |
-| bosque pt-PT | 17285 | 72.39 | 78.93 | 84.28 |
-| gsd | 25604 | 72.32 | 81.59 | 86.15 |
-| pud | 18923 | 71.97 | 80.29 | 86.13 |
-| cintil | 82298 | 82.24 | 68.40 | 73.35 |
-| petrogold | 29623 | 70.55 | 77.29 | 83.66 |
-| porttinari | 33580 | 72.64 | 79.90 | 85.01 |
-| dantestocks | 10057 | 79.05 | 80.92 | 84.74 |
-| portjur | 20345 | 74.26 | 73.93 | 79.93 |
-| pprincipe | 16800 | 73.26 | 84.51 | 88.79 |
-| alienista | 10099 | 72.13 | 79.76 | 86.66 |
+| bosque | 27598 | 73.01 | 78.78 | 92.83 |
+| bosque pt-BR | 10313 | 74.03 | 78.52 | 92.74 |
+| bosque pt-PT | 17285 | 72.39 | 78.93 | 92.88 |
+| gsd | 25604 | 72.32 | 81.59 | 96.25 |
+| pud | 18923 | 71.97 | 80.29 | 96.60 |
+| cintil | 82298 | 82.24 | 68.40 | 81.94 |
+| petrogold | 29623 | 70.55 | 77.29 | 95.68 |
+| porttinari | 33580 | 72.64 | 79.90 | 93.73 |
+| dantestocks | 10057 | 79.05 | 80.92 | 91.56 |
+| portjur | 20345 | 74.26 | 73.93 | 94.29 |
+| pprincipe | 16800 | 73.26 | 84.51 | 94.96 |
+| alienista | 10099 | 72.13 | 79.76 | 94.66 |
 
 ### Lemma accuracy by UPOS: form
 
@@ -89,18 +89,18 @@ All tokens that have a gold lemma, function words and punctuation included:
 
 | Dataset | NOUN | VERB | ADJ | ADV | AUX | PROPN |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| bosque | 59.15 | 74.11 | 62.26 | 99.42 | 79.03 | 67.37 |
-| bosque pt-BR | 58.30 | 72.97 | 63.97 | 99.70 | 83.06 | 65.73 |
-| bosque pt-PT | 59.68 | 74.78 | 61.41 | 99.28 | 76.72 | 68.51 |
-| gsd | 59.63 | 78.13 | 61.10 | 99.57 | 87.95 | 72.27 |
-| pud | 62.77 | 76.15 | 66.14 | 99.64 | 86.70 | 84.35 |
-| cintil | 58.38 | 60.82 | 60.45 | 97.44 | 76.62 | 68.20 |
-| petrogold | 58.09 | 75.93 | 59.84 | 98.80 | 69.16 | 88.15 |
-| porttinari | 59.33 | 73.52 | 63.39 | 99.69 | 80.37 | 70.03 |
-| dantestocks | 50.00 | 60.42 | 56.25 | 88.79 | 75.00 | 91.87 |
-| portjur | 48.04 | 74.22 | 50.44 | 99.27 | 80.19 | 46.23 |
-| pprincipe | 65.80 | 75.71 | 65.14 | 99.37 | 89.67 | 75.76 |
-| alienista | 58.85 | 81.61 | 69.98 | 99.00 | 80.32 | 76.03 |
+| bosque | 97.45 | 74.11 | 95.59 | 99.42 | 79.03 | 67.37 |
+| bosque pt-BR | 97.60 | 72.97 | 95.31 | 99.70 | 83.06 | 65.73 |
+| bosque pt-PT | 97.35 | 74.78 | 95.74 | 99.28 | 76.72 | 68.51 |
+| gsd | 98.49 | 78.13 | 98.31 | 99.57 | 87.95 | 72.27 |
+| pud | 97.95 | 76.15 | 98.63 | 99.64 | 86.70 | 84.35 |
+| cintil | 96.63 | 60.82 | 93.63 | 97.44 | 76.62 | 68.20 |
+| petrogold | 98.88 | 75.93 | 93.70 | 98.80 | 69.16 | 88.15 |
+| porttinari | 96.45 | 73.52 | 98.05 | 99.69 | 80.37 | 70.03 |
+| dantestocks | 86.80 | 60.42 | 93.25 | 88.79 | 75.00 | 91.87 |
+| portjur | 96.70 | 74.22 | 97.38 | 99.27 | 80.19 | 46.23 |
+| pprincipe | 96.67 | 75.71 | 98.33 | 99.37 | 89.67 | 75.76 |
+| alienista | 96.92 | 81.61 | 97.97 | 99.00 | 80.32 | 76.03 |
 
 ## Verb features
 
@@ -189,22 +189,22 @@ Every token with a gold lemma, function words included, summed over all datasets
 
 | Gold UPOS | Tokens | Wrong, no POS | Share | Wrong, gold POS | Share |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| NOUN | 53237 | 26526 | 40.40 | 22220 | 43.40 |
-| ADJ | 15239 | 10545 | 16.06 | 5951 | 11.62 |
-| DET | 41867 | 7941 | 12.09 | 7934 | 15.49 |
-| VERB | 25657 | 7846 | 11.95 | 7522 | 14.69 |
-| PROPN | 15888 | 6324 | 9.63 | 4426 | 8.64 |
-| ADP | 42196 | 3352 | 5.11 | 67 | 0.13 |
-| AUX | 6744 | 1446 | 2.20 | 1401 | 2.74 |
-| PRON | 8788 | 966 | 1.47 | 980 | 1.91 |
-| ADV | 10756 | 199 | 0.30 | 168 | 0.33 |
-| SCONJ | 3730 | 180 | 0.27 | 180 | 0.35 |
-| NUM | 5286 | 160 | 0.24 | 182 | 0.36 |
-| X | 576 | 129 | 0.20 | 129 | 0.25 |
-| CCONJ | 6985 | 21 | 0.03 | 21 | 0.04 |
-| INTJ | 163 | 14 | 0.02 | 14 | 0.03 |
-| SYM | 847 | 7 | 0.01 | 7 | 0.01 |
-| PUNCT | 36968 | 2 | 0.00 | 2 | 0.00 |
+| NOUN | 53237 | 26526 | 40.40 | 1581 | 6.27 |
+| ADJ | 15239 | 10545 | 16.06 | 616 | 2.44 |
+| DET | 41867 | 7941 | 12.09 | 7934 | 31.45 |
+| VERB | 25657 | 7846 | 11.95 | 7522 | 29.81 |
+| PROPN | 15888 | 6324 | 9.63 | 4426 | 17.54 |
+| ADP | 42196 | 3352 | 5.11 | 67 | 0.27 |
+| AUX | 6744 | 1446 | 2.20 | 1401 | 5.55 |
+| PRON | 8788 | 966 | 1.47 | 980 | 3.88 |
+| ADV | 10756 | 199 | 0.30 | 168 | 0.67 |
+| SCONJ | 3730 | 180 | 0.27 | 180 | 0.71 |
+| NUM | 5286 | 160 | 0.24 | 182 | 0.72 |
+| X | 576 | 129 | 0.20 | 129 | 0.51 |
+| CCONJ | 6985 | 21 | 0.03 | 21 | 0.08 |
+| INTJ | 163 | 14 | 0.02 | 14 | 0.06 |
+| SYM | 847 | 7 | 0.01 | 7 | 0.03 |
+| PUNCT | 36968 | 2 | 0.00 | 2 | 0.01 |
 
 ### Most frequent wrong lemmas in Bosque
 

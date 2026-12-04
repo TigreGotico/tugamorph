@@ -405,20 +405,6 @@
    "count": 112
   },
   {
-   "form": "presidente",
-   "gold": "presidente",
-   "predicted": "sid",
-   "upos": "NOUN",
-   "count": 98
-  },
-  {
-   "form": "ano",
-   "gold": "ano",
-   "predicted": "no",
-   "upos": "NOUN",
-   "count": 94
-  },
-  {
    "form": "foram",
    "gold": "ser",
    "predicted": "ser/ir",
@@ -426,25 +412,11 @@
    "count": 91
   },
   {
-   "form": "mercado",
-   "gold": "mercado",
-   "predicted": "merc",
-   "upos": "NOUN",
-   "count": 72
-  },
-  {
    "form": "portugal",
    "gold": "portugal",
    "predicted": "portug",
    "upos": "PROPN",
    "count": 72
-  },
-  {
-   "form": "empresa",
-   "gold": "empresa",
-   "predicted": "empr",
-   "upos": "NOUN",
-   "count": 61
   },
   {
    "form": "seus",
@@ -531,27 +503,6 @@
    "count": 45
   },
   {
-   "form": "primeiro",
-   "gold": "primeiro",
-   "predicted": "prim",
-   "upos": "ADJ",
-   "count": 42
-  },
-  {
-   "form": "situação",
-   "gold": "situação",
-   "predicted": "situa",
-   "upos": "NOUN",
-   "count": 41
-  },
-  {
-   "form": "ministro",
-   "gold": "ministro",
-   "predicted": "stro",
-   "upos": "NOUN",
-   "count": 40
-  },
-  {
    "form": "suas",
    "gold": "suas",
    "predicted": "seu",
@@ -566,25 +517,11 @@
    "count": 38
   },
   {
-   "form": "final",
-   "gold": "final",
-   "predicted": "fin",
-   "upos": "NOUN",
-   "count": 38
-  },
-  {
    "form": "estes",
    "gold": "estes",
    "predicted": "este",
    "upos": "DET",
    "count": 37
-  },
-  {
-   "form": "questão",
-   "gold": "questão",
-   "predicted": "quest",
-   "upos": "NOUN",
-   "count": 36
   },
   {
    "form": "república",
@@ -615,13 +552,6 @@
    "count": 34
   },
   {
-   "form": "acordo",
-   "gold": "acordo",
-   "predicted": "do",
-   "upos": "NOUN",
-   "count": 33
-  },
-  {
    "form": "antónio",
    "gold": "antónio",
    "predicted": "tónio",
@@ -643,39 +573,11 @@
    "count": 31
   },
   {
-   "form": "semana",
-   "gold": "semana",
-   "predicted": "sem",
-   "upos": "NOUN",
-   "count": 31
-  },
-  {
    "form": "estas",
    "gold": "estas",
    "predicted": "este",
    "upos": "DET",
    "count": 30
-  },
-  {
-   "form": "altura",
-   "gold": "altura",
-   "predicted": "al",
-   "upos": "NOUN",
-   "count": 29
-  },
-  {
-   "form": "decisão",
-   "gold": "decisão",
-   "predicted": "deci",
-   "upos": "NOUN",
-   "count": 29
-  },
-  {
-   "form": "nacional",
-   "gold": "nacional",
-   "predicted": "nacion",
-   "upos": "ADJ",
-   "count": 29
   },
   {
    "form": "segunda-feira",
@@ -685,25 +587,123 @@
    "count": 27
   },
   {
-   "form": "acção",
-   "gold": "acção",
-   "predicted": "ac",
-   "upos": "NOUN",
-   "count": 26
-  },
-  {
-   "form": "actividade",
-   "gold": "actividade",
-   "predicted": "activ",
-   "upos": "NOUN",
+   "form": "monteiro",
+   "gold": "monteiro",
+   "predicted": "mont",
+   "upos": "PROPN",
    "count": 25
   },
   {
-   "form": "estudo",
-   "gold": "estudo",
-   "predicted": "est",
-   "upos": "NOUN",
-   "count": 25
+   "form": "alguma",
+   "gold": "alguma",
+   "predicted": "algum",
+   "upos": "DET",
+   "count": 24
+  },
+  {
+   "form": "lhe",
+   "gold": "lhe",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 24
+  },
+  {
+   "form": "tinha",
+   "gold": "ter",
+   "predicted": "tinha",
+   "upos": "VERB",
+   "count": 23
+  },
+  {
+   "form": "união",
+   "gold": "união",
+   "predicted": "ão",
+   "upos": "PROPN",
+   "count": 23
+  },
+  {
+   "form": "ferreira",
+   "gold": "ferreira",
+   "predicted": "ferr",
+   "upos": "PROPN",
+   "count": 22
+  },
+  {
+   "form": "maior",
+   "gold": "grande",
+   "predicted": "maior",
+   "upos": "ADJ",
+   "count": 22
+  },
+  {
+   "form": "tinha",
+   "gold": "ter",
+   "predicted": "tinha",
+   "upos": "AUX",
+   "count": 22
+  },
+  {
+   "form": "unidos",
+   "gold": "unidos",
+   "predicted": "dos",
+   "upos": "PROPN",
+   "count": 22
+  },
+  {
+   "form": "deve",
+   "gold": "dever",
+   "predicted": "deve",
+   "upos": "VERB",
+   "count": 21
+  },
+  {
+   "form": "muitas",
+   "gold": "muitas",
+   "predicted": "muitar",
+   "upos": "DET",
+   "count": 21
+  },
+  {
+   "form": "teve",
+   "gold": "ter",
+   "predicted": "teve",
+   "upos": "VERB",
+   "count": 21
+  },
+  {
+   "form": "toda",
+   "gold": "toda",
+   "predicted": "todo",
+   "upos": "DET",
+   "count": 21
+  },
+  {
+   "form": "caldeira",
+   "gold": "caldeira",
+   "predicted": "cald",
+   "upos": "PROPN",
+   "count": 20
+  },
+  {
+   "form": "elas",
+   "gold": "elas",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 20
+  },
+  {
+   "form": "outras",
+   "gold": "outras",
+   "predicted": "outro",
+   "upos": "PRON",
+   "count": 20
+  },
+  {
+   "form": "açores",
+   "gold": "açores",
+   "predicted": "çores",
+   "upos": "PROPN",
+   "count": 19
   }
  ]
 }

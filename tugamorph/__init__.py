@@ -1431,28 +1431,28 @@ class PortugueseMorphAnalyzer:
 
     @staticmethod
     def _nominal_lemma(word: str, pos_tag: Optional[str], trusted: bool,
-                      result: MorphologicalAnalysis) -> Optional[str]:
-        """The singular of a plural noun or adjective, and the masculine of an ADJ, else None.
+                       result: MorphologicalAnalysis) -> Optional[str]:
+        """The lemma of a noun or adjective, or None to keep the analysis lemma.
 
-        A caller tag NOUN or ADJ decides. An untagged word counts as plural only when its singular
-        is a listed word, the word is no listed word, and no listed infinitive reads it as a verb.
+        A caller tag NOUN or ADJ decides: the lemma is the singular, and for an ADJ the masculine,
+        never a cut root. An untagged word is a plural only when its singular is a listed word, the
+        word is no listed word, and no listed infinitive reads it as a verb.
         """
         if '-' in word:
             return None
         listed = _lexicon_words()
         if trusted:
-            found = singular(word, listed) if pos_tag in _NUMBER_POS else word
-            if pos_tag == 'ADJ':
-                found = masculine(found, listed)
-        elif listed is None or word in listed:
-            return None
-        else:
-            found = next((c for c in singular_candidates(word) if c in listed), word)
-            verbal = result.verbal
-            if verbal and verbal.lemma_guess and (verbal.lemma_guess in listed
-                                                  or verbal.lemma_guess in ATTESTED_INFINITIVES):
+            if pos_tag not in _NUMBER_POS:
                 return None
-        return found if found != word else None
+            lemma = singular(word, listed)
+            return masculine(lemma, listed) if pos_tag == 'ADJ' else lemma
+        if listed is None or word in listed:
+            return None
+        verbal = result.verbal
+        if verbal and verbal.lemma_guess and (verbal.lemma_guess in listed
+                                              or verbal.lemma_guess in ATTESTED_INFINITIVES):
+            return None
+        return next((c for c in singular_candidates(word) if c in listed), None)
 
     def analyze_batch(self, words: List[str]) -> List[MorphologicalAnalysis]:
         """Analyze a list of words."""
