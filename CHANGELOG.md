@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1a1](https://github.com/TigreGotico/tugamorph/tree/0.1.1a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.1.0a1...0.1.1a1)
+
+**Merged pull requests:**
+
+- fix: derivation sources and c/g before front vowels [\#46](https://github.com/TigreGotico/tugamorph/pull/46) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.0a1](https://github.com/TigreGotico/tugamorph/tree/0.1.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.0.10a1...0.1.0a1)
@@ -108,6 +116,10 @@
 **Merged pull requests:**
 
 - docs: add docs/ and examples/ [\#2](https://github.com/TigreGotico/tugamorph/pull/2) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.0.1](https://github.com/TigreGotico/tugamorph/tree/0.0.1) (2026-02-25)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/95118fb763d24a0b9575e9cc88c8e1de06d807d3...0.0.1)
 
 
 
