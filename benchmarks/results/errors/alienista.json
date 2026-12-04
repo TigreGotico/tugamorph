@@ -587,13 +587,6 @@
    "count": 5
   },
   {
-   "form": "perfeitamente",
-   "gold": "perfeitamente",
-   "predicted": "feita",
-   "upos": "ADV",
-   "count": 5
-  },
-  {
    "form": "preciso",
    "gold": "preciso",
    "predicted": "ciso",
@@ -703,6 +696,13 @@
    "gold": "próprio",
    "predicted": "próp",
    "upos": "DET",
+   "count": 4
+  },
+  {
+   "form": "remédio",
+   "gold": "remédio",
+   "predicted": "médio",
+   "upos": "NOUN",
    "count": 4
   }
  ]

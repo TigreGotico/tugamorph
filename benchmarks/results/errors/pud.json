@@ -643,13 +643,6 @@
    "count": 6
   },
   {
-   "form": "completamente",
-   "gold": "completamente",
-   "predicted": "pleta",
-   "upos": "ADV",
-   "count": 6
-  },
-  {
    "form": "comércio",
    "gold": "comércio",
    "predicted": "ércio",
@@ -685,13 +678,6 @@
    "count": 6
   },
   {
-   "form": "provavelmente",
-   "gold": "provavelmente",
-   "predicted": "provavel",
-   "upos": "ADV",
-   "count": 6
-  },
-  {
    "form": "público",
    "gold": "público",
    "predicted": "públ",
@@ -699,10 +685,24 @@
    "count": 6
   },
   {
-   "form": "rapidamente",
-   "gold": "rapidamente",
-   "predicted": "rapida",
-   "upos": "ADV",
+   "form": "resultado",
+   "gold": "resultado",
+   "predicted": "sult",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "revolução",
+   "gold": "revolução",
+   "predicted": "volu",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "semana",
+   "gold": "semana",
+   "predicted": "sem",
+   "upos": "NOUN",
    "count": 6
   }
  ]

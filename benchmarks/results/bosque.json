@@ -114,9 +114,9 @@
   },
   "no_pos": {
    "tokens": 27598,
-   "all": 78.35,
+   "all": 78.78,
    "content_tokens": 12797,
-   "content": 58.2,
+   "content": 59.13,
    "by_upos": {
     "NOUN": {
      "tokens": 5050,
@@ -132,7 +132,7 @@
     },
     "ADV": {
      "tokens": 1034,
-     "accuracy": 87.43
+     "accuracy": 98.94
     },
     "AUX": {
      "tokens": 663,
@@ -154,7 +154,7 @@
     },
     "ADV": {
      "tokens": 1034,
-     "wrong": 130
+     "wrong": 11
     },
     "AUX": {
      "tokens": 663,
@@ -212,9 +212,9 @@
   },
   "gold_pos": {
    "tokens": 27598,
-   "all": 83.69,
+   "all": 84.12,
    "content_tokens": 12797,
-   "content": 67.17,
+   "content": 68.1,
    "by_upos": {
     "NOUN": {
      "tokens": 5050,
@@ -230,7 +230,7 @@
     },
     "ADV": {
      "tokens": 1034,
-     "accuracy": 87.91
+     "accuracy": 99.42
     },
     "AUX": {
      "tokens": 663,
@@ -252,7 +252,7 @@
     },
     "ADV": {
      "tokens": 1034,
-     "wrong": 125
+     "wrong": 6
     },
     "AUX": {
      "tokens": 663,
@@ -376,8 +376,8 @@
  "coverage": {
   "content_tokens": 12797,
   "lemma_equals_form": {
-   "no_pos": 36.65,
-   "gold_pos": 39.37
+   "no_pos": 37.58,
+   "gold_pos": 40.3
   },
   "no_analysis": 24.83,
   "verbal_reading_of_non_verbs": {
@@ -529,9 +529,9 @@
     },
     "no_pos": {
      "tokens": 10313,
-     "all": 78.23,
+     "all": 78.52,
      "content_tokens": 4809,
-     "content": 57.35,
+     "content": 57.97,
      "by_upos": {
       "NOUN": {
        "tokens": 1957,
@@ -547,7 +547,7 @@
       },
       "ADV": {
        "tokens": 336,
-       "accuracy": 90.48
+       "accuracy": 99.4
       },
       "AUX": {
        "tokens": 242,
@@ -569,7 +569,7 @@
       },
       "ADV": {
        "tokens": 336,
-       "wrong": 32
+       "wrong": 2
       },
       "AUX": {
        "tokens": 242,
@@ -627,9 +627,9 @@
     },
     "gold_pos": {
      "tokens": 10313,
-     "all": 83.56,
+     "all": 83.86,
      "content_tokens": 4809,
-     "content": 66.58,
+     "content": 67.21,
      "by_upos": {
       "NOUN": {
        "tokens": 1957,
@@ -645,7 +645,7 @@
       },
       "ADV": {
        "tokens": 336,
-       "accuracy": 90.77
+       "accuracy": 99.7
       },
       "AUX": {
        "tokens": 242,
@@ -667,7 +667,7 @@
       },
       "ADV": {
        "tokens": 336,
-       "wrong": 31
+       "wrong": 1
       },
       "AUX": {
        "tokens": 242,
@@ -790,8 +790,8 @@
    "coverage": {
     "content_tokens": 4809,
     "lemma_equals_form": {
-     "no_pos": 36.56,
-     "gold_pos": 39.99
+     "no_pos": 37.18,
+     "gold_pos": 40.61
     },
     "no_analysis": 25.81,
     "verbal_reading_of_non_verbs": {
@@ -939,9 +939,9 @@
     },
     "no_pos": {
      "tokens": 17285,
-     "all": 78.41,
+     "all": 78.93,
      "content_tokens": 7988,
-     "content": 58.71,
+     "content": 59.83,
      "by_upos": {
       "NOUN": {
        "tokens": 3093,
@@ -957,7 +957,7 @@
       },
       "ADV": {
        "tokens": 698,
-       "accuracy": 85.96
+       "accuracy": 98.71
       },
       "AUX": {
        "tokens": 421,
@@ -979,7 +979,7 @@
       },
       "ADV": {
        "tokens": 698,
-       "wrong": 98
+       "wrong": 9
       },
       "AUX": {
        "tokens": 421,
@@ -1033,9 +1033,9 @@
     },
     "gold_pos": {
      "tokens": 17285,
-     "all": 83.76,
+     "all": 84.28,
      "content_tokens": 7988,
-     "content": 67.53,
+     "content": 68.64,
      "by_upos": {
       "NOUN": {
        "tokens": 3093,
@@ -1051,7 +1051,7 @@
       },
       "ADV": {
        "tokens": 698,
-       "accuracy": 86.53
+       "accuracy": 99.28
       },
       "AUX": {
        "tokens": 421,
@@ -1073,7 +1073,7 @@
       },
       "ADV": {
        "tokens": 698,
-       "wrong": 94
+       "wrong": 5
       },
       "AUX": {
        "tokens": 421,
@@ -1193,8 +1193,8 @@
    "coverage": {
     "content_tokens": 7988,
     "lemma_equals_form": {
-     "no_pos": 36.71,
-     "gold_pos": 39.0
+     "no_pos": 37.82,
+     "gold_pos": 40.11
     },
     "no_analysis": 24.24,
     "verbal_reading_of_non_verbs": {

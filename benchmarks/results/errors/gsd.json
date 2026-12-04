@@ -326,13 +326,6 @@
    "count": 9
   },
   {
-   "form": "somente",
-   "gold": "somente",
-   "predicted": "so",
-   "upos": "ADV",
-   "count": 9
-  },
-  {
    "form": "vagas",
    "gold": "vaga",
    "predicted": "vagar",
@@ -351,6 +344,13 @@
    "gold": "americano",
    "predicted": "meric",
    "upos": "ADJ",
+   "count": 8
+  },
+  {
+   "form": "atacante",
+   "gold": "atacante",
+   "predicted": "tac",
+   "upos": "NOUN",
    "count": 8
   }
  ],
@@ -608,13 +608,6 @@
    "count": 9
   },
   {
-   "form": "somente",
-   "gold": "somente",
-   "predicted": "so",
-   "upos": "ADV",
-   "count": 9
-  },
-  {
    "form": "abertura",
    "gold": "abertura",
    "predicted": "er",
@@ -703,6 +696,13 @@
    "gold": "afirmar",
    "predicted": "firma",
    "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "competição",
+   "gold": "competição",
+   "predicted": "pet",
+   "upos": "NOUN",
    "count": 7
   }
  ]

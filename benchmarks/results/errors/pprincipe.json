@@ -270,13 +270,6 @@
    "count": 8
   },
   {
-   "form": "inteiramente",
-   "gold": "inteiramente",
-   "predicted": "teira",
-   "upos": "ADV",
-   "count": 8
-  },
-  {
    "form": "la",
    "gold": "lo",
    "predicted": "la",
@@ -351,6 +344,13 @@
    "gold": "dúvida",
    "predicted": "dúv",
    "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "fazia",
+   "gold": "fazer",
+   "predicted": "faz",
+   "upos": "VERB",
    "count": 7
   }
  ],
@@ -559,13 +559,6 @@
    "count": 8
   },
   {
-   "form": "inteiramente",
-   "gold": "inteiramente",
-   "predicted": "teira",
-   "upos": "ADV",
-   "count": 8
-  },
-  {
    "form": "la",
    "gold": "lo",
    "predicted": "la",
@@ -626,13 +619,6 @@
    "gold": "importância",
    "predicted": "port",
    "upos": "NOUN",
-   "count": 7
-  },
-  {
-   "form": "lentamente",
-   "gold": "lentamente",
-   "predicted": "lenta",
-   "upos": "ADV",
    "count": 7
   },
   {
@@ -703,6 +689,20 @@
    "gold": "dever",
    "predicted": "dev",
    "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "engraçado",
+   "gold": "engraçado",
+   "predicted": "engraç",
+   "upos": "ADJ",
+   "count": 6
+  },
+  {
+   "form": "exemplo",
+   "gold": "exemplo",
+   "predicted": "emplo",
+   "upos": "NOUN",
    "count": 6
   }
  ]

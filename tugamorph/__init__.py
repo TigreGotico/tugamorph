@@ -1404,7 +1404,8 @@ class PortugueseMorphAnalyzer:
                 result.lemma_guess = result.base = diminutive[1]
                 result.diminutive_depth = 1 + len(diminutive[2])
             elif result.suffix[1] in _LEMMA_CATS and root:
-                result.lemma_guess = root
+                # UD: an adverb in -mente is its own lemma, and `root` keeps the adjective stem.
+                result.lemma_guess = whole_word if sfx_form == 'mente' else root
         else:
             result.morphemes.append(Morpheme(working, MorphemeType.ROOT, label='root'))
 

@@ -183,3 +183,22 @@ def test_adjective_masculine_with_lexicon(analyzer, feminine, masculine):
 def test_irregular_feminine_needs_no_lexicon(monkeypatch, feminine, masculine):
     monkeypatch.setattr('tugamorph._lexicon_words', lambda: None)
     assert PortugueseMorphAnalyzer().lemmatize(feminine, pos_tag='ADJ') == masculine
+
+
+MENTE = """rapidamente finalmente felizmente simplesmente normalmente certamente realmente
+completamente especialmente atualmente diretamente claramente totalmente seguramente
+facilmente lentamente fortemente longamente possivelmente provavelmente improvavelmente
+infelizmente absolutamente recentemente anteriormente geralmente principalmente
+basicamente exatamente rigorosamente cuidadosamente silenciosamente
+demente""".split()
+
+
+@pytest.mark.parametrize('tag', [None, 'ADV'])
+@pytest.mark.parametrize('word', MENTE)
+def test_mente_adverb_is_its_own_lemma(analyzer, word, tag):
+    assert analyzer.lemmatize(word, pos_tag=tag) == word
+
+
+def test_mente_adverb_keeps_the_suffix_analysis(analyzer):
+    r = analyzer.analyze('rapidamente', pos_tag='ADV')
+    assert r.suffix[0] == 'mente' and r.root == 'rapida'
