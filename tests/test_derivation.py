@@ -134,6 +134,22 @@ def test_toponym(base, former, expected):
     assert toponym(base, former)[0].form == expected
 
 
+# c and g before e or i take qu and gu (issue 43). Braguista is a shape check only: it is not a word.
+FRONT_VOWEL_ALTERNATION = [
+    ("foco", "ista", "foquista"), ("Braga", "ista", "braguista"), ("Franco", "ista", "franquista"),
+    ("amigo", "ismo", "amiguismo"), ("banco", "eiro", "banqueiro"), ("barco", "eiro", "barqueiro"),
+]
+
+
+@pytest.mark.parametrize("base,suffix,expected", FRONT_VOWEL_ALTERNATION)
+def test_c_and_g_before_a_front_vowel_take_qu_and_gu(base, suffix, expected):
+    assert derive(base, suffix)[0].form == expected
+
+
+def test_toponym_of_a_base_that_already_ends_in_the_former_gives_nothing():
+    assert toponym("Turquia", "ia") == []
+
+
 # Acordo Ortografico 1990, Base XI 3: pt-PT acute, pt-BR circumflex before m and n.
 SPELLING_PAIRS = [
     ("Amaz", "ónia", "Amazónia", "Amazônia"), ("Maced", "ónia", "Macedónia", "Macedônia"),

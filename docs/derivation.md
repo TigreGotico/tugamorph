@@ -59,9 +59,9 @@ The lemma is the derived word, as in Universal Dependencies. The analyzer sets `
 1. The first trimming rule that fits the base gives a stem. Each rule of the row gives one form, in the order of the row. When two rules fit, the form of the first is first. `Jurebes` gives `jureboso` and then `jurebesoso`.
 2. The suffix variant that fits the rule and the end of the base gives the suffix spelling. `-iano` is `-iano` after a consonant or `-o`, `-ano` after `-a` and `-eano` after `-e`.
 3. A suffix that bears the stress takes the base without its written accent. A suffix that has no stress (`-ico`, `-ia`) puts the stress on the last syllable of the stem. The result is proparoxytone, so that syllable takes a written accent. `silabificador` finds the syllable.
-4. Before a suffix that starts with `e` or `i`, a final `c` becomes `qu`, `g` becomes `gu` and `ç` becomes `c`, for the rows that allow it. `branco` gives `branquear`.
+4. Before a suffix that starts with `e` or `i`, a final `c` becomes `qu` and `g` becomes `gu` when the base ends in `-ca`, `-co`, `-ga` or `-go`. A final `ç` becomes `c`. This applies to the rows that allow it. `branco` gives `branquear`, and `foco` gives `foquista`.
 
-Only the rule `drop_final_unstressed_vowel_and_s` rests on an owner ruling. The accent of an unstressed suffix in step 3 follows Acordo Ortográfico 1990, Base XI. The removal of the base accent follows Base XIII for `-mente` and for suffixes that start with `z`, and the table applies it to every stressed suffix. The saved sources do not state the `c`, `g` and `ç` alternation in step 4, so its source is `NOT FOUND`.
+Only the rule `drop_final_unstressed_vowel_and_s` rests on an owner ruling. The accent of an unstressed suffix in step 3 follows Acordo Ortográfico 1990, Base XI. The removal of the base accent follows Base XIII for `-mente` and for suffixes that start with `z`, and the table applies it to every stressed suffix. The saved sources do not state the `c` and `g` alternation in step 4, so its source is `NOT FOUND`. Two Ciberdúvidas answers state the `ç` to `c` step only in part.
 
 A suffix that is `attested_only` is recognised in analysis but never generated, unless the caller names it.
 

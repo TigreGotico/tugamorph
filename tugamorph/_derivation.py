@@ -67,10 +67,11 @@ def _accent_last_syllable(stem: str, variant: str) -> str:
     return stem[:at] + accented + stem[at + 1:]
 
 
-def _join(stem: str, suffix: str, row: Dict, pairs: List[List[str]]) -> Optional[str]:
+def _join(stem: str, suffix: str, base: str, row: Dict, pairs: List) -> Optional[str]:
     """Join stem and suffix, or None when the join is no word: a stem that ends in the vowel that
     the suffix starts with (pó, -oso), or in the suffix itself without its last letter (mágic, -ico).
-    c, g and c-cedilla change before e or i, and a doubled s becomes one."""
+    Before e or i, c and g change when the base ends in -ca, -co, -ga or -go; c-cedilla becomes c.
+    A doubled s becomes one."""
     plain_suffix = suffix.translate(_STRIP_ACCENTS)
     core = plain_suffix[:-1]
     if len(core) >= 2 and stem.translate(_STRIP_ACCENTS).endswith(core):
@@ -78,8 +79,8 @@ def _join(stem: str, suffix: str, row: Dict, pairs: List[List[str]]) -> Optional
     if row['reject_double_vowel'] and stem[-1] == plain_suffix[0] and stem[-1] in 'aeiou':
         return None
     if row['alternation'] and suffix[0] in 'eiéêí':
-        for plain, spelled in pairs:
-            if stem.endswith(plain):
+        for plain, spelled, *hard_bases in pairs:
+            if stem.endswith(plain) and (not hard_bases or base.endswith(tuple(hard_bases[0]))):
                 return stem[:-len(plain)] + spelled + suffix
     if stem[-1] == 's' and suffix[0] == 's':
         return stem + suffix[1:]
@@ -112,7 +113,7 @@ def _forms(row: Dict, base: str, variant: str) -> List[Derivation]:
         stem = stem.translate(_STRIP_ACCENTS)
         if row['stress'] == 'base_last':
             stem = _accent_last_syllable(stem, variant)
-        form = _join(stem, suffix, row, data['orthography']['pairs'])
+        form = _join(stem, suffix, lower, row, data['orthography']['pairs'])
         if form is None:
             continue
         if row['kind'] == 'toponym':
@@ -183,7 +184,10 @@ def gentilic(place: str, suffix: Optional[str] = None, variant: str = 'pt-PT') -
 
 
 def toponym(base: str, former: str, variant: str = 'pt-PT') -> List[Derivation]:
-    """Place names that the place-name `former` (-lândia, -ia, -stão, -ópolis, -ónia) makes from `base`."""
+    """Place names that the place-name `former` (-lândia, -ia, -stão, -ópolis, -ónia) makes from `base`.
+    An empty list when `base` already ends in `former`."""
+    if base.lower().endswith(former):
+        return []
     return _derive('toponym', base, former, 'PROPN', variant)
 
 

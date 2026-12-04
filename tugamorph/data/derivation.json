@@ -146,15 +146,23 @@
   }
  },
  "orthography": {
-  "description": "Before a suffix that starts with e or i, a stem-final c becomes qu, g becomes gu and c-cedilla becomes c. The saved Acordo 1990 and Said Ali 1966 do not state this alternation; the diminutive bases in diminutives.json show it (pouco, pouquinho).",
+  "description": "Before a suffix that starts with e or i, a stem-final c becomes qu and g becomes gu when the base ends in -ca, -co, -ga or -go. A stem-final c-cedilla becomes c. The saved Acordo 1990 and Said Ali 1966 do not state this alternation; the diminutive bases in diminutives.json show it (pouco, pouquinho).",
   "pairs": [
    [
     "c",
-    "qu"
+    "qu",
+    [
+     "ca",
+     "co"
+    ]
    ],
    [
     "g",
-    "gu"
+    "gu",
+    [
+     "ga",
+     "go"
+    ]
    ],
    [
     "ç",
@@ -251,7 +259,7 @@
     "drop_final_em",
     "keep_final_consonant"
    ],
-   "alternation": false,
+   "alternation": true,
    "productivity": "produtividade relativa: 164 entradas (Pezatti 1989, p. 109)",
    "attested_only": false,
    "source": {
@@ -420,7 +428,7 @@
     "drop_final_unstressed_vowel",
     "keep_final_consonant"
    ],
-   "alternation": false,
+   "alternation": true,
    "productivity": "",
    "attested_only": false,
    "source": {
@@ -470,7 +478,7 @@
     "keep_final_consonant",
     "drop_final_unstressed_vowel"
    ],
-   "alternation": false,
+   "alternation": true,
    "productivity": "",
    "attested_only": false,
    "source": {
@@ -532,7 +540,7 @@
     "keep_final_consonant",
     "keep_final_stressed_vowel"
    ],
-   "alternation": false,
+   "alternation": true,
    "productivity": "",
    "attested_only": false,
    "source": {
@@ -560,7 +568,7 @@
     "keep_final_consonant",
     "keep_final_stressed_vowel"
    ],
-   "alternation": false,
+   "alternation": true,
    "productivity": "",
    "attested_only": false,
    "source": {
@@ -867,7 +875,7 @@
     "drop_final_unstressed_vowel",
     "keep_final_consonant"
    ],
-   "alternation": false,
+   "alternation": true,
    "productivity": "",
    "attested_only": true,
    "source": "NOT FOUND",
