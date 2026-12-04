@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.3a1](https://github.com/TigreGotico/tugamorph/tree/0.1.3a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.1.2a1...0.1.3a1)
+
+**Merged pull requests:**
+
+- fix: plural rule sources and issue 38 data items [\#50](https://github.com/TigreGotico/tugamorph/pull/50) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.2a1](https://github.com/TigreGotico/tugamorph/tree/0.1.2a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.1.1a1...0.1.2a1)
