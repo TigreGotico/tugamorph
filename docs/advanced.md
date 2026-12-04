@@ -20,6 +20,7 @@ config = AnalysisConfig(
     max_prefix_stack=3,     # cap nested prefixes, e.g. sub-des-envolvimento
     min_root_length=2,      # never strip a root shorter than this
     pos_disambiguate=True,  # let POS break verbal-vs-suffix ties
+    known_bases=("Jurebes",),  # read jureboso as a derived word; see derivation.md
 )
 
 analyzer = PortugueseMorphAnalyzer(config)
