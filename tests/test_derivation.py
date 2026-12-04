@@ -146,6 +146,49 @@ def test_c_and_g_before_a_front_vowel_take_qu_and_gu(base, suffix, expected):
     assert derive(base, suffix)[0].form == expected
 
 
+# A base in -que or -gue drops the u before a or o or u (issue 47): moçambicano, tocar.
+BACK_VOWEL_ALTERNATION = [
+    ("toque", "ar", "tocar"),
+]
+
+
+@pytest.mark.parametrize("base,suffix,expected", BACK_VOWEL_ALTERNATION)
+def test_qu_and_gu_before_a_back_vowel_take_c_and_g(base, suffix, expected):
+    assert derive(base, suffix)[0].form == expected
+
+
+def test_mocambique_gentilic_in_ano_takes_c():
+    assert gentilic("Moçambique", "ano")[0].form == "moçambicano"
+
+
+# A cut -cos, -cas, -gos or -gas base takes qu or gu before e or i (issue 47): marroquino.
+def test_c_of_a_cut_cos_base_takes_qu_before_i():
+    assert derive("Marrocos", "ino")[0].form == "marroquino"
+
+
+@pytest.mark.xfail(strict=True, reason="issue 47: -ista keeps the final -os, so no cut stem ends in c")
+def test_marcos_ista_takes_qu():
+    assert derive("Marcos", "ista")[0].form == "marquista"
+
+
+# Forms that must not change with the -que, -gue and -cos alternations (checked against origin/dev).
+ALTERNATION_GUARDS = [
+    ("foco", "oso", "focoso"), ("fogo", "oso", "fogoso"), ("doce", "eiro", "doceiro"),
+    ("Jurebes", "oso", "jureboso"), ("Jurebes", "eiro", "jurebeiro"), ("Jurebes", "ico", "jurébico"),
+    ("Jurebes", "iano", "jurebesiano"), ("jurebe", "ar", "jurebar"),
+]
+
+
+@pytest.mark.parametrize("base,suffix,expected", ALTERNATION_GUARDS)
+def test_alternation_guards_are_unchanged(base, suffix, expected):
+    assert derive(base, suffix)[0].form == expected
+
+
+def test_frances_and_grecia_are_unchanged():
+    assert gentilic("França", "ês")[0].form == "francês"
+    assert toponym("Greco", "ia")[0].form == "Grécia"
+
+
 def test_toponym_of_a_base_that_already_ends_in_the_former_gives_nothing():
     assert toponym("Turquia", "ia") == []
 
