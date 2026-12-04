@@ -106,3 +106,50 @@ def test_every_row_has_a_source_and_a_quote_unless_not_found():
         for row in data[section]:
             assert row['source']
             assert row['source'] == 'NOT FOUND' or row['quote']
+
+
+# With the tugalex word list, a candidate singular must be a listed word.
+LEXICON_TAGGED = pairs("""
+árvores árvore, padres padre, heróis herói, tigres tigre, dioceses diocese,
+abacaxis abacaxi, jabutis jabuti, livres livre, sobres sobre, chapéus chapéu,
+lençóis lençol, anzóis anzol, mulheres mulher, civis civil, gentis gentil,
+cidadãos cidadão, alemães alemão, fuzis fuzil, cães cão, cafés café, avós avó,
+portugueses português, países país, gases gás, meses mês, lápis lápis, vírus vírus
+""")
+
+
+@pytest.mark.parametrize('plural,expected', LEXICON_TAGGED)
+def test_tagged_plural_with_lexicon(analyzer, plural, expected):
+    assert analyzer.lemmatize(plural, pos_tag='NOUN') == expected
+
+
+# Rule alone, with no word list: the first candidate decides.
+@pytest.mark.parametrize('plural,expected', [('árvores', 'árvor'), ('padres', 'padr'),
+                                             ('heróis', 'herol'), ('civis', 'civil')])
+def test_tagged_plural_without_lexicon(monkeypatch, plural, expected):
+    monkeypatch.setattr('tugamorph._lexicon_words', lambda: None)
+    assert PortugueseMorphAnalyzer().lemmatize(plural, pos_tag='NOUN') == expected
+
+
+# Untagged: the plural wins when the singular is listed and no listed infinitive reads it.
+@pytest.mark.parametrize('plural,expected', pairs("""
+anos ano, contos conto, pessoas pessoa, dias dia, preços preço, jogos jogo, flores flor,
+situações situação, vezes vez, semanas semana,
+árvores árvore, mulheres mulher, cidadãos cidadão, jornais jornal,
+animais animal, papéis papel, fuzis fuzil, homens homem, cães cão, mãos mão, meses mês,
+países país, portugueses português, políticos político, governos governo, ministros ministro
+"""))
+def test_untagged_plural_with_lexicon(analyzer, plural, expected):
+    assert analyzer.lemmatize(plural) == expected
+
+
+@pytest.mark.parametrize('word,lemma', [('comes', 'comer'), ('sabes', 'saber'),
+                                        ('falas', 'falar'), ('casas', 'casar'),
+                                        ('cantas', 'cantar'), ('deves', 'dever')])
+def test_untagged_listed_verb_keeps_verb_reading(analyzer, word, lemma):
+    assert analyzer.lemmatize(word) == lemma
+
+
+def test_untagged_without_lexicon_is_unchanged(monkeypatch):
+    monkeypatch.setattr('tugamorph._lexicon_words', lambda: None)
+    assert PortugueseMorphAnalyzer().lemmatize('anos') == 'os'

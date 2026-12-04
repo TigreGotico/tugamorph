@@ -67,13 +67,6 @@
    "count": 28
   },
   {
-   "form": "grandes",
-   "gold": "grande",
-   "predicted": "grander",
-   "upos": "ADJ",
-   "count": 24
-  },
-  {
    "form": "coisa",
    "gold": "coisa",
    "predicted": "isa",
@@ -81,32 +74,11 @@
    "count": 22
   },
   {
-   "form": "milhões",
-   "gold": "milhão",
-   "predicted": "milhõer",
-   "upos": "NOUN",
-   "count": 20
-  },
-  {
-   "form": "pessoas",
-   "gold": "pessoa",
-   "predicted": "pessoar",
-   "upos": "NOUN",
-   "count": 20
-  },
-  {
    "form": "preciso",
    "gold": "preciso",
    "predicted": "ciso",
    "upos": "ADJ",
    "count": 20
-  },
-  {
-   "form": "homens",
-   "gold": "homem",
-   "predicted": "homens",
-   "upos": "NOUN",
-   "count": 19
   },
   {
    "form": "lo",
@@ -137,13 +109,6 @@
    "count": 15
   },
   {
-   "form": "anos",
-   "gold": "ano",
-   "predicted": "os",
-   "upos": "NOUN",
-   "count": 14
-  },
-  {
    "form": "tinha",
    "gold": "ter",
    "predicted": "tinha",
@@ -154,13 +119,6 @@
    "form": "acendedor",
    "gold": "acendedor",
    "predicted": "cende",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
-   "form": "baobás",
-   "gold": "baobá",
-   "predicted": "baobás",
    "upos": "NOUN",
    "count": 13
   },
@@ -186,39 +144,11 @@
    "count": 12
   },
   {
-   "form": "flores",
-   "gold": "flor",
-   "predicted": "florer",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
    "form": "verdade",
    "gold": "verdade",
    "predicted": "ver",
    "upos": "NOUN",
    "count": 12
-  },
-  {
-   "form": "vezes",
-   "gold": "vez",
-   "predicted": "vezer",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
-   "form": "vulcões",
-   "gold": "vulcão",
-   "predicted": "vulcõer",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
-   "form": "olhos",
-   "gold": "olho",
-   "predicted": "olhos",
-   "upos": "NOUN",
-   "count": 11
   },
   {
    "form": "triste",
@@ -266,20 +196,6 @@
    "form": "coração",
    "gold": "coração",
    "predicted": "ção",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "dias",
-   "gold": "dia",
-   "predicted": "as",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "espinhos",
-   "gold": "espinho",
-   "predicted": "espinhos",
    "upos": "NOUN",
    "count": 9
   },
@@ -352,6 +268,90 @@
    "predicted": "port",
    "upos": "ADJ",
    "count": 8
+  },
+  {
+   "form": "inteiramente",
+   "gold": "inteiramente",
+   "predicted": "teira",
+   "upos": "ADV",
+   "count": 8
+  },
+  {
+   "form": "la",
+   "gold": "lo",
+   "predicted": "la",
+   "upos": "PRON",
+   "count": 8
+  },
+  {
+   "form": "parecia",
+   "gold": "parecer",
+   "predicted": "parec",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "pergunta",
+   "gold": "pergunta",
+   "predicted": "gunta",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "pôr-do-sol",
+   "gold": "pôr-do-sol",
+   "predicted": "sol",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "queria",
+   "gold": "querer",
+   "predicted": "quer",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "rosas",
+   "gold": "rosa",
+   "predicted": "rosar",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "seguida",
+   "gold": "seguida",
+   "predicted": "seguir",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "viagem",
+   "gold": "viagem",
+   "predicted": "vi",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "asteróide",
+   "gold": "asteróide",
+   "predicted": "steróide",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "dizia",
+   "gold": "dizer",
+   "predicted": "diz",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "dúvida",
+   "gold": "dúvida",
+   "predicted": "dúv",
+   "upos": "NOUN",
+   "count": 7
   }
  ],
  "gold_pos": [

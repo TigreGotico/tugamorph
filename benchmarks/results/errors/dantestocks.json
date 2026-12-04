@@ -11,13 +11,6 @@
    "count": 76
   },
   {
-   "form": "ações",
-   "gold": "ação",
-   "predicted": "açõer",
-   "upos": "NOUN",
-   "count": 70
-  },
-  {
    "form": "gráfico",
    "gold": "gráfico",
    "predicted": "gráf",
@@ -137,20 +130,6 @@
    "count": 14
   },
   {
-   "form": "resistências",
-   "gold": "resistência",
-   "predicted": "sistênc",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
-   "form": "suportes",
-   "gold": "suporte",
-   "predicted": "suporter",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
    "form": "petrobrás",
    "gold": "petrobrás",
    "predicted": "petrob",
@@ -195,7 +174,7 @@
   {
    "form": "financeiras",
    "gold": "financeiro",
-   "predicted": "financeirar",
+   "predicted": "financeira",
    "upos": "ADJ",
    "count": 9
   },
@@ -277,13 +256,6 @@
    "count": 7
   },
   {
-   "form": "milhões",
-   "gold": "milhão",
-   "predicted": "milhõer",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
    "form": "resultados",
    "gold": "resultado",
    "predicted": "resultar",
@@ -308,13 +280,6 @@
    "form": "altas",
    "gold": "alta",
    "predicted": "altar",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
-   "form": "analistas",
-   "gold": "analista",
-   "predicted": "analistar",
    "upos": "NOUN",
    "count": 6
   },
@@ -347,11 +312,46 @@
    "count": 6
   },
   {
-   "form": "maiores",
-   "gold": "maior",
-   "predicted": "maiorer",
-   "upos": "ADJ",
+   "form": "mercado",
+   "gold": "mercado",
+   "predicted": "mercar",
+   "upos": "NOUN",
    "count": 6
+  },
+  {
+   "form": "p/",
+   "gold": "para",
+   "predicted": "p/",
+   "upos": "ADP",
+   "count": 6
+  },
+  {
+   "form": "q",
+   "gold": "que",
+   "predicted": "q",
+   "upos": "PRON",
+   "count": 6
+  },
+  {
+   "form": "resultado",
+   "gold": "resultado",
+   "predicted": "resultar",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "aedu3",
+   "gold": "aedu3",
+   "predicted": "edu3",
+   "upos": "PROPN",
+   "count": 5
+  },
+  {
+   "form": "aumento",
+   "gold": "aumento",
+   "predicted": "umento",
+   "upos": "NOUN",
+   "count": 5
   }
  ],
  "gold_pos": [

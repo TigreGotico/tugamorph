@@ -2,7 +2,7 @@
 import json
 from functools import lru_cache
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 
 @lru_cache(maxsize=None)
@@ -37,6 +37,15 @@ def singular_candidates(word: str) -> List[str]:
     return found
 
 
-def singular(word: str) -> str:
-    """The singular of a plural noun or adjective (``anos`` -> ``ano``), else `word`."""
-    return next(iter(singular_candidates(word)), word)
+def singular(word: str, listed: Optional[frozenset] = None) -> str:
+    """The singular of a plural noun or adjective (``anos`` -> ``ano``), else `word`.
+
+    With a word list, the first candidate on the list wins, and a word on the list that has no
+    listed candidate is a singular already (``lápis``). Without one, the first candidate decides.
+    """
+    candidates = singular_candidates(word)
+    if listed is not None:
+        listed_candidate = next((c for c in candidates if c in listed), None)
+        if listed_candidate or word in listed:
+            return listed_candidate or word
+    return next(iter(candidates), word)

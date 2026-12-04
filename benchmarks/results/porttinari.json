@@ -114,13 +114,13 @@
   },
   "no_pos": {
    "tokens": 33580,
-   "all": 74.72,
+   "all": 79.59,
    "content_tokens": 15817,
-   "content": 49.43,
+   "content": 59.73,
    "by_upos": {
     "NOUN": {
      "tokens": 6309,
-     "accuracy": 30.5
+     "accuracy": 52.16
     },
     "VERB": {
      "tokens": 3368,
@@ -128,7 +128,7 @@
     },
     "ADJ": {
      "tokens": 1691,
-     "accuracy": 12.83
+     "accuracy": 29.51
     },
     "ADV": {
      "tokens": 1272,
@@ -140,13 +140,13 @@
     },
     "PROPN": {
      "tokens": 2209,
-     "accuracy": 59.53
+     "accuracy": 58.67
     }
    },
    "by_gold_upos": {
     "ADJ": {
      "tokens": 1691,
-     "wrong": 1474
+     "wrong": 1192
     },
     "ADP": {
      "tokens": 5019,
@@ -166,7 +166,7 @@
     },
     "DET": {
      "tokens": 4904,
-     "wrong": 13
+     "wrong": 12
     },
     "INTJ": {
      "tokens": 5,
@@ -174,7 +174,7 @@
     },
     "NOUN": {
      "tokens": 6309,
-     "wrong": 4385
+     "wrong": 3018
     },
     "NUM": {
      "tokens": 622,
@@ -182,11 +182,11 @@
     },
     "PRON": {
      "tokens": 1286,
-     "wrong": 43
+     "wrong": 39
     },
     "PROPN": {
      "tokens": 2209,
-     "wrong": 894
+     "wrong": 913
     },
     "PUNCT": {
      "tokens": 4443,
@@ -212,13 +212,13 @@
   },
   "gold_pos": {
    "tokens": 33580,
-   "all": 83.25,
+   "all": 83.3,
    "content_tokens": 15817,
-   "content": 65.06,
+   "content": 65.17,
    "by_upos": {
     "NOUN": {
      "tokens": 6309,
-     "accuracy": 59.06
+     "accuracy": 59.33
     },
     "VERB": {
      "tokens": 3368,
@@ -226,7 +226,7 @@
     },
     "ADJ": {
      "tokens": 1691,
-     "accuracy": 35.36
+     "accuracy": 35.42
     },
     "ADV": {
      "tokens": 1272,
@@ -244,7 +244,7 @@
    "by_gold_upos": {
     "ADJ": {
      "tokens": 1691,
-     "wrong": 1093
+     "wrong": 1092
     },
     "ADP": {
      "tokens": 5019,
@@ -272,7 +272,7 @@
     },
     "NOUN": {
      "tokens": 6309,
-     "wrong": 2583
+     "wrong": 2566
     },
     "NUM": {
      "tokens": 622,
@@ -378,10 +378,10 @@
  "coverage": {
   "content_tokens": 15817,
   "lemma_equals_form": {
-   "no_pos": 41.82,
-   "gold_pos": 40.81
+   "no_pos": 37.95,
+   "gold_pos": 40.91
   },
-  "no_analysis": 29.01,
+  "no_analysis": 25.14,
   "verbal_reading_of_non_verbs": {
    "no_pos": {
     "NOUN": {

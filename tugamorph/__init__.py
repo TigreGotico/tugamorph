@@ -22,7 +22,7 @@ from typing import Dict, List, Optional, Tuple, Any
 from silabificador import stressed_index, syllabify
 
 from tugamorph._ido_infinitives import ATTESTED_INFINITIVES
-from tugamorph._nominal import singular
+from tugamorph._nominal import singular, singular_candidates
 
 
 # ─────────────────────────────────────────────
@@ -1419,15 +1419,37 @@ class PortugueseMorphAnalyzer:
         elif base_word:
             result.lemma_guess = base_word  # replaces the stem lemma, which kept both letters
 
-        if pos_trusted and pos_tag in _NUMBER_POS and '-' not in normalized:
-            plural_of = singular(normalized)
-            if plural_of != normalized:
-                result.lemma_guess = plural_of
+        plural_lemma = self._plural_lemma(normalized, pos_tag, pos_trusted, result)
+        if plural_lemma:
+            result.lemma_guess = plural_lemma
 
         if self.config.extract_phonology:
             result.phonology = self._extract_phonology(normalized)
 
         return result
+
+    @staticmethod
+    def _plural_lemma(word: str, pos_tag: Optional[str], trusted: bool,
+                      result: MorphologicalAnalysis) -> Optional[str]:
+        """The singular, when `word` is a plural noun or adjective, else None.
+
+        A caller tag NOUN or ADJ decides. An untagged word counts as plural only when its singular
+        is a listed word, the word is no listed word, and no listed infinitive reads it as a verb.
+        """
+        if '-' in word:
+            return None
+        listed = _lexicon_words()
+        if trusted:
+            found = singular(word, listed) if pos_tag in _NUMBER_POS else word
+        elif listed is None or word in listed:
+            return None
+        else:
+            found = next((c for c in singular_candidates(word) if c in listed), word)
+            verbal = result.verbal
+            if verbal and verbal.lemma_guess and (verbal.lemma_guess in listed
+                                                  or verbal.lemma_guess in ATTESTED_INFINITIVES):
+                return None
+        return found if found != word else None
 
     def analyze_batch(self, words: List[str]) -> List[MorphologicalAnalysis]:
         """Analyze a list of words."""

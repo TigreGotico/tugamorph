@@ -46,7 +46,7 @@ def test_imperfect_lemma_needs_verb_tag(word, lemma):
     "garantia", "garantias", "media", "mania", "elegia", "vigia", "polia",
     "comedia"])
 def test_ia_nouns_get_no_verb_lemma(word, tag):
-    expected = "garantia" if (word, tag) == ("garantias", "NOUN") else None  # the singular
+    expected = "garantia" if word == "garantias" else None  # the singular, no verb
     assert A.analyze(word, pos_tag=tag).lemma_guess == expected
 
 

@@ -25,13 +25,6 @@
    "count": 50
   },
   {
-   "form": "direitos",
-   "gold": "direito",
-   "predicted": "direitos",
-   "upos": "NOUN",
-   "count": 30
-  },
-  {
    "form": "criança",
    "gold": "criança",
    "predicted": "cri",
@@ -58,13 +51,6 @@
    "predicted": "públ",
    "upos": "PROPN",
    "count": 26
-  },
-  {
-   "form": "termos",
-   "gold": "termo",
-   "predicted": "termos",
-   "upos": "NOUN",
-   "count": 25
   },
   {
    "form": "adoção",
@@ -100,13 +86,6 @@
    "predicted": "nº",
    "upos": "NOUN",
    "count": 23
-  },
-  {
-   "form": "anos",
-   "gold": "ano",
-   "predicted": "os",
-   "upos": "NOUN",
-   "count": 21
   },
   {
    "form": "execução",
@@ -270,38 +249,10 @@
    "count": 13
   },
   {
-   "form": "autos",
-   "gold": "auto",
-   "predicted": "utos",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
-   "form": "ações",
-   "gold": "ação",
-   "predicted": "açõer",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
    "form": "central",
    "gold": "central",
    "predicted": "centr",
    "upos": "PROPN",
-   "count": 13
-  },
-  {
-   "form": "dias",
-   "gold": "dia",
-   "predicted": "as",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
-   "form": "pessoas",
-   "gold": "pessoa",
-   "predicted": "pessoar",
-   "upos": "NOUN",
    "count": 13
   },
   {
@@ -340,18 +291,67 @@
    "count": 12
   },
   {
-   "form": "informações",
-   "gold": "informação",
-   "predicted": "informaçõer",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
    "form": "medidas",
    "gold": "medida",
    "predicted": "medir",
    "upos": "NOUN",
    "count": 12
+  },
+  {
+   "form": "origem",
+   "gold": "origem",
+   "predicted": "origer",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "policial",
+   "gold": "policial",
+   "predicted": "ci",
+   "upos": "ADJ",
+   "count": 12
+  },
+  {
+   "form": "programas",
+   "gold": "programa",
+   "predicted": "programar",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "prática",
+   "gold": "prática",
+   "predicted": "prát",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "pública",
+   "gold": "público",
+   "predicted": "públ",
+   "upos": "ADJ",
+   "count": 12
+  },
+  {
+   "form": "sido",
+   "gold": "ser",
+   "predicted": "sido",
+   "upos": "AUX",
+   "count": 12
+  },
+  {
+   "form": "acolhimento",
+   "gold": "acolhimento",
+   "predicted": "lh",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "acórdão",
+   "gold": "acórdão",
+   "predicted": "córd",
+   "upos": "NOUN",
+   "count": 11
   }
  ],
  "gold_pos": [

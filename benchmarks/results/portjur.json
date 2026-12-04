@@ -110,13 +110,13 @@
   },
   "no_pos": {
    "tokens": 20345,
-   "all": 68.55,
+   "all": 73.41,
    "content_tokens": 9010,
-   "content": 35.45,
+   "content": 46.42,
    "by_upos": {
     "NOUN": {
      "tokens": 4569,
-     "accuracy": 25.15
+     "accuracy": 42.59
     },
     "VERB": {
      "tokens": 1466,
@@ -124,7 +124,7 @@
     },
     "ADJ": {
      "tokens": 1489,
-     "accuracy": 9.2
+     "accuracy": 23.51
     },
     "ADV": {
      "tokens": 413,
@@ -136,13 +136,13 @@
     },
     "PROPN": {
      "tokens": 755,
-     "accuracy": 35.36
+     "accuracy": 32.45
     }
    },
    "by_gold_upos": {
     "ADJ": {
      "tokens": 1489,
-     "wrong": 1352
+     "wrong": 1139
     },
     "ADP": {
      "tokens": 3802,
@@ -162,11 +162,11 @@
     },
     "DET": {
      "tokens": 3182,
-     "wrong": 14
+     "wrong": 12
     },
     "NOUN": {
      "tokens": 4569,
-     "wrong": 3420
+     "wrong": 2623
     },
     "NUM": {
      "tokens": 433,
@@ -178,7 +178,7 @@
     },
     "PROPN": {
      "tokens": 755,
-     "wrong": 488
+     "wrong": 510
     },
     "PUNCT": {
      "tokens": 2269,
@@ -204,13 +204,13 @@
   },
   "gold_pos": {
    "tokens": 20345,
-   "all": 77.42,
+   "all": 77.47,
    "content_tokens": 9010,
-   "content": 50.36,
+   "content": 50.48,
    "by_upos": {
     "NOUN": {
      "tokens": 4569,
-     "accuracy": 47.8
+     "accuracy": 48.04
     },
     "VERB": {
      "tokens": 1466,
@@ -260,7 +260,7 @@
     },
     "NOUN": {
      "tokens": 4569,
-     "wrong": 2385
+     "wrong": 2374
     },
     "NUM": {
      "tokens": 433,
@@ -365,10 +365,10 @@
  "coverage": {
   "content_tokens": 9010,
   "lemma_equals_form": {
-   "no_pos": 31.31,
-   "gold_pos": 28.69
+   "no_pos": 26.61,
+   "gold_pos": 28.73
   },
-  "no_analysis": 23.22,
+  "no_analysis": 18.52,
   "verbal_reading_of_non_verbs": {
    "no_pos": {
     "NOUN": {

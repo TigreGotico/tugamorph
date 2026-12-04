@@ -102,13 +102,13 @@
   },
   "no_pos": {
    "tokens": 18923,
-   "all": 72.49,
+   "all": 79.28,
    "content_tokens": 9339,
-   "content": 46.2,
+   "content": 59.96,
    "by_upos": {
     "NOUN": {
      "tokens": 4289,
-     "accuracy": 32.64
+     "accuracy": 56.49
     },
     "VERB": {
      "tokens": 981,
@@ -116,7 +116,7 @@
     },
     "ADJ": {
      "tokens": 1456,
-     "accuracy": 13.87
+     "accuracy": 31.94
     },
     "ADV": {
      "tokens": 829,
@@ -128,13 +128,13 @@
     },
     "PROPN": {
      "tokens": 1393,
-     "accuracy": 71.64
+     "accuracy": 71.57
     }
    },
    "by_gold_upos": {
     "ADJ": {
      "tokens": 1456,
-     "wrong": 1254
+     "wrong": 991
     },
     "ADP": {
      "tokens": 3142,
@@ -158,11 +158,11 @@
     },
     "NOUN": {
      "tokens": 4289,
-     "wrong": 2889
+     "wrong": 1866
     },
     "NUM": {
      "tokens": 2,
-     "wrong": 1
+     "wrong": 0
     },
     "PRON": {
      "tokens": 43,
@@ -170,7 +170,7 @@
     },
     "PROPN": {
      "tokens": 1393,
-     "wrong": 395
+     "wrong": 396
     },
     "PUNCT": {
      "tokens": 2565,
@@ -188,13 +188,13 @@
   },
   "gold_pos": {
    "tokens": 18923,
-   "all": 82.88,
+   "all": 82.96,
    "content_tokens": 9339,
-   "content": 65.62,
+   "content": 65.77,
    "by_upos": {
     "NOUN": {
      "tokens": 4289,
-     "accuracy": 62.49
+     "accuracy": 62.77
     },
     "VERB": {
      "tokens": 981,
@@ -202,7 +202,7 @@
     },
     "ADJ": {
      "tokens": 1456,
-     "accuracy": 37.84
+     "accuracy": 37.98
     },
     "ADV": {
      "tokens": 829,
@@ -220,7 +220,7 @@
    "by_gold_upos": {
     "ADJ": {
      "tokens": 1456,
-     "wrong": 905
+     "wrong": 903
     },
     "ADP": {
      "tokens": 3142,
@@ -244,7 +244,7 @@
     },
     "NOUN": {
      "tokens": 4289,
-     "wrong": 1609
+     "wrong": 1597
     },
     "NUM": {
      "tokens": 2,
@@ -323,10 +323,10 @@
  "coverage": {
   "content_tokens": 11225,
   "lemma_equals_form": {
-   "no_pos": 41.49,
-   "gold_pos": 39.83
+   "no_pos": 37.24,
+   "gold_pos": 40.18
   },
-  "no_analysis": 31.16,
+  "no_analysis": 26.91,
   "verbal_reading_of_non_verbs": {
    "no_pos": {
     "NOUN": {

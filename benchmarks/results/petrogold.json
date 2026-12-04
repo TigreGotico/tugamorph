@@ -110,13 +110,13 @@
   },
   "no_pos": {
    "tokens": 29623,
-   "all": 71.56,
+   "all": 76.58,
    "content_tokens": 14049,
-   "content": 43.18,
+   "content": 53.64,
    "by_upos": {
     "NOUN": {
      "tokens": 7237,
-     "accuracy": 30.01
+     "accuracy": 45.89
     },
     "VERB": {
      "tokens": 2617,
@@ -124,7 +124,7 @@
     },
     "ADJ": {
      "tokens": 1793,
-     "accuracy": 8.37
+     "accuracy": 26.44
     },
     "ADV": {
      "tokens": 832,
@@ -136,13 +136,13 @@
     },
     "PROPN": {
      "tokens": 675,
-     "accuracy": 78.67
+     "accuracy": 78.07
     }
    },
    "by_gold_upos": {
     "ADJ": {
      "tokens": 1793,
-     "wrong": 1643
+     "wrong": 1319
     },
     "ADP": {
      "tokens": 5127,
@@ -162,23 +162,23 @@
     },
     "DET": {
      "tokens": 4457,
-     "wrong": 36
+     "wrong": 22
     },
     "NOUN": {
      "tokens": 7237,
-     "wrong": 5065
+     "wrong": 3916
     },
     "NUM": {
      "tokens": 725,
-     "wrong": 3
+     "wrong": 2
     },
     "PRON": {
      "tokens": 740,
-     "wrong": 22
+     "wrong": 20
     },
     "PROPN": {
      "tokens": 675,
-     "wrong": 144
+     "wrong": 148
     },
     "PUNCT": {
      "tokens": 3354,
@@ -204,13 +204,13 @@
   },
   "gold_pos": {
    "tokens": 29623,
-   "all": 81.55,
+   "all": 81.57,
    "content_tokens": 14049,
-   "content": 61.75,
+   "content": 61.78,
    "by_upos": {
     "NOUN": {
      "tokens": 7237,
-     "accuracy": 58.05
+     "accuracy": 58.08
     },
     "VERB": {
      "tokens": 2617,
@@ -218,7 +218,7 @@
     },
     "ADJ": {
      "tokens": 1793,
-     "accuracy": 36.87
+     "accuracy": 37.03
     },
     "ADV": {
      "tokens": 832,
@@ -236,7 +236,7 @@
    "by_gold_upos": {
     "ADJ": {
      "tokens": 1793,
-     "wrong": 1132
+     "wrong": 1129
     },
     "ADP": {
      "tokens": 5127,
@@ -260,7 +260,7 @@
     },
     "NOUN": {
      "tokens": 7237,
-     "wrong": 3036
+     "wrong": 3034
     },
     "NUM": {
      "tokens": 725,
@@ -365,10 +365,10 @@
  "coverage": {
   "content_tokens": 14049,
   "lemma_equals_form": {
-   "no_pos": 35.06,
-   "gold_pos": 34.26
+   "no_pos": 31.07,
+   "gold_pos": 34.28
   },
-  "no_analysis": 28.09,
+  "no_analysis": 24.1,
   "verbal_reading_of_non_verbs": {
    "no_pos": {
     "NOUN": {

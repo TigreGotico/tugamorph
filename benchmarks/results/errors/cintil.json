@@ -53,13 +53,6 @@
    "count": 160
   },
   {
-   "form": "anos",
-   "gold": "ano",
-   "predicted": "os",
-   "upos": "NOUN",
-   "count": 116
-  },
-  {
    "form": "esta",
    "gold": "esta",
    "predicted": "este",
@@ -151,20 +144,6 @@
    "count": 52
   },
   {
-   "form": "contos",
-   "gold": "conto",
-   "predicted": "tos",
-   "upos": "NOUN",
-   "count": 51
-  },
-  {
-   "form": "pessoas",
-   "gold": "pessoa",
-   "predicted": "pessoar",
-   "upos": "NOUN",
-   "count": 51
-  },
-  {
    "form": "estado",
    "gold": "estado",
    "predicted": "estar",
@@ -181,7 +160,7 @@
   {
    "form": "milhões",
    "gold": "milhões",
-   "predicted": "milhõer",
+   "predicted": "milhão",
    "upos": "NUM",
    "count": 48
   },
@@ -277,13 +256,6 @@
    "count": 37
   },
   {
-   "form": "grandes",
-   "gold": "grande",
-   "predicted": "grander",
-   "upos": "ADJ",
-   "count": 37
-  },
-  {
    "form": "questão",
    "gold": "questão",
    "predicted": "quest",
@@ -347,11 +319,39 @@
    "count": 33
   },
   {
-   "form": "preços",
-   "gold": "preço",
-   "predicted": "ços",
+   "form": "ela",
+   "gold": "ela",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 31
+  },
+  {
+   "form": "semana",
+   "gold": "semana",
+   "predicted": "sem",
    "upos": "NOUN",
-   "count": 32
+   "count": 31
+  },
+  {
+   "form": "estas",
+   "gold": "estas",
+   "predicted": "este",
+   "upos": "DET",
+   "count": 30
+  },
+  {
+   "form": "finanças",
+   "gold": "finanças",
+   "predicted": "finança",
+   "upos": "PROPN",
+   "count": 30
+  },
+  {
+   "form": "altura",
+   "gold": "altura",
+   "predicted": "al",
+   "upos": "NOUN",
+   "count": 29
   }
  ],
  "gold_pos": [

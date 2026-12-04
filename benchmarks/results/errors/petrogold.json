@@ -151,13 +151,6 @@
    "count": 48
   },
   {
-   "form": "sólidos",
-   "gold": "sólido",
-   "predicted": "sól",
-   "upos": "NOUN",
-   "count": 48
-  },
-  {
    "form": "filtração",
    "gold": "filtração",
    "predicted": "filtra",
@@ -184,13 +177,6 @@
    "predicted": "sendo",
    "upos": "AUX",
    "count": 44
-  },
-  {
-   "form": "experimentos",
-   "gold": "experimento",
-   "predicted": "mentos",
-   "upos": "NOUN",
-   "count": 41
   },
   {
    "form": "cisalhamento",
@@ -249,27 +235,6 @@
    "count": 31
   },
   {
-   "form": "testes",
-   "gold": "teste",
-   "predicted": "tester",
-   "upos": "NOUN",
-   "count": 31
-  },
-  {
-   "form": "valores",
-   "gold": "valor",
-   "predicted": "valorer",
-   "upos": "NOUN",
-   "count": 31
-  },
-  {
-   "form": "compostos",
-   "gold": "composto",
-   "predicted": "os",
-   "upos": "NOUN",
-   "count": 30
-  },
-  {
    "form": "percebe",
    "gold": "perceber",
    "predicted": "cebe",
@@ -305,13 +270,6 @@
    "count": 28
   },
   {
-   "form": "polímeros",
-   "gold": "polímero",
-   "predicted": "polímeros",
-   "upos": "NOUN",
-   "count": 28
-  },
-  {
    "form": "remoção",
    "gold": "remoção",
    "predicted": "mo",
@@ -340,18 +298,60 @@
    "count": 25
   },
   {
-   "form": "propriedades",
-   "gold": "propriedade",
-   "predicted": "propriedader",
-   "upos": "NOUN",
-   "count": 24
-  },
-  {
-   "form": "características",
-   "gold": "característica",
-   "predicted": "característicar",
+   "form": "reservatório",
+   "gold": "reservatório",
+   "predicted": "servat",
    "upos": "NOUN",
    "count": 23
+  },
+  {
+   "form": "valor",
+   "gold": "valor",
+   "predicted": "valer",
+   "upos": "NOUN",
+   "count": 23
+  },
+  {
+   "form": "superfície",
+   "gold": "superfície",
+   "predicted": "fície",
+   "upos": "NOUN",
+   "count": 22
+  },
+  {
+   "form": "continha",
+   "gold": "conter",
+   "predicted": "conta",
+   "upos": "VERB",
+   "count": 21
+  },
+  {
+   "form": "temperatura",
+   "gold": "temperatura",
+   "predicted": "tempera",
+   "upos": "NOUN",
+   "count": 21
+  },
+  {
+   "form": "tratamento",
+   "gold": "tratamento",
+   "predicted": "trat",
+   "upos": "NOUN",
+   "count": 21
+  },
+  {
+   "form": "velocidade",
+   "gold": "velocidade",
+   "predicted": "veloc",
+   "upos": "NOUN",
+   "count": 21
+  },
+  {
+   "form": "inicial",
+   "gold": "inicial",
+   "predicted": "ici",
+   "upos": "ADJ",
+   "count": 20
   }
  ],
  "gold_pos": [

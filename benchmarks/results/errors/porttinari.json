@@ -18,13 +18,6 @@
    "count": 114
   },
   {
-   "form": "anos",
-   "gold": "ano",
-   "predicted": "os",
-   "upos": "NOUN",
-   "count": 45
-  },
-  {
    "form": "brasil",
    "gold": "brasil",
    "predicted": "bras",
@@ -37,13 +30,6 @@
    "predicted": "no",
    "upos": "NOUN",
    "count": 36
-  },
-  {
-   "form": "pessoas",
-   "gold": "pessoa",
-   "predicted": "pessoar",
-   "upos": "NOUN",
-   "count": 32
   },
   {
    "form": "presidente",
@@ -102,13 +88,6 @@
    "count": 22
   },
   {
-   "form": "dias",
-   "gold": "dia",
-   "predicted": "as",
-   "upos": "NOUN",
-   "count": 22
-  },
-  {
    "form": "teve",
    "gold": "ter",
    "predicted": "teve",
@@ -144,13 +123,6 @@
    "count": 17
   },
   {
-   "form": "últimos",
-   "gold": "último",
-   "predicted": "últir",
-   "upos": "ADJ",
-   "count": 17
-  },
-  {
    "form": "região",
    "gold": "região",
    "predicted": "gi",
@@ -168,13 +140,6 @@
    "form": "mercado",
    "gold": "mercado",
    "predicted": "mercar",
-   "upos": "NOUN",
-   "count": 15
-  },
-  {
-   "form": "meses",
-   "gold": "mês",
-   "predicted": "meser",
    "upos": "NOUN",
    "count": 15
   },
@@ -200,20 +165,6 @@
    "count": 14
   },
   {
-   "form": "milhões",
-   "gold": "milhão",
-   "predicted": "milhõer",
-   "upos": "NOUN",
-   "count": 14
-  },
-  {
-   "form": "problemas",
-   "gold": "problema",
-   "predicted": "problemar",
-   "upos": "NOUN",
-   "count": 14
-  },
-  {
    "form": "batista",
    "gold": "batista",
    "predicted": "bat",
@@ -228,13 +179,6 @@
    "count": 13
   },
   {
-   "form": "países",
-   "gold": "país",
-   "predicted": "paíser",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
    "form": "polícia",
    "gold": "polícia",
    "predicted": "políc",
@@ -246,13 +190,6 @@
    "gold": "fazer",
    "predicted": "feito",
    "upos": "VERB",
-   "count": 12
-  },
-  {
-   "form": "grandes",
-   "gold": "grande",
-   "predicted": "grander",
-   "upos": "ADJ",
    "count": 12
   },
   {
@@ -352,6 +289,69 @@
    "predicted": "ício",
    "upos": "NOUN",
    "count": 10
+  },
+  {
+   "form": "lei",
+   "gold": "lei",
+   "predicted": "ler",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "lo",
+   "gold": "lo",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 10
+  },
+  {
+   "form": "seleção",
+   "gold": "seleção",
+   "predicted": "sele",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "sendo",
+   "gold": "ser",
+   "predicted": "sendo",
+   "upos": "AUX",
+   "count": 10
+  },
+  {
+   "form": "agosto",
+   "gold": "agosto",
+   "predicted": "gosto",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "aplicativo",
+   "gold": "aplicativo",
+   "predicted": "plicat",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "comida",
+   "gold": "comida",
+   "predicted": "comer",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "consigo",
+   "gold": "conseguir",
+   "predicted": "com",
+   "upos": "VERB",
+   "count": 9
+  },
+  {
+   "form": "conta",
+   "gold": "contar",
+   "predicted": "ta",
+   "upos": "VERB",
+   "count": 9
   }
  ],
  "gold_pos": [

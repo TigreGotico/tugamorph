@@ -116,13 +116,6 @@
    "count": 11
   },
   {
-   "form": "olhos",
-   "gold": "olho",
-   "predicted": "olhos",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
    "form": "razão",
    "gold": "razão",
    "predicted": "raz",
@@ -137,24 +130,10 @@
    "count": 10
   },
   {
-   "form": "amigos",
-   "gold": "amigo",
-   "predicted": "migos",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
    "form": "lo",
    "gold": "lo",
    "predicted": "ele",
    "upos": "PRON",
-   "count": 9
-  },
-  {
-   "form": "meses",
-   "gold": "mês",
-   "predicted": "meser",
-   "upos": "NOUN",
    "count": 9
   },
   {
@@ -184,13 +163,6 @@
    "predicted": "dão",
    "upos": "NOUN",
    "count": 8
-  },
-  {
-   "form": "dias",
-   "gold": "dia",
-   "predicted": "as",
-   "upos": "NOUN",
-   "count": 7
   },
   {
    "form": "estudo",
@@ -235,13 +207,6 @@
    "count": 7
   },
   {
-   "form": "pessoas",
-   "gold": "pessoa",
-   "predicted": "pessoar",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
    "form": "senhora",
    "gold": "senhor",
    "predicted": "senhora",
@@ -267,13 +232,6 @@
    "gold": "ser",
    "predicted": "ser/ir",
    "upos": "AUX",
-   "count": 6
-  },
-  {
-   "form": "grandes",
-   "gold": "grande",
-   "predicted": "grander",
-   "upos": "ADJ",
    "count": 6
   },
   {
@@ -340,18 +298,60 @@
    "count": 6
   },
   {
-   "form": "vereadores",
-   "gold": "vereador",
-   "predicted": "vereadorer",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
    "form": "vigário",
    "gold": "vigário",
    "predicted": "vig",
    "upos": "NOUN",
    "count": 6
+  },
+  {
+   "form": "albardeiro",
+   "gold": "albardeiro",
+   "predicted": "albard",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "canjicas",
+   "gold": "canjicas",
+   "predicted": "canjicar",
+   "upos": "PROPN",
+   "count": 5
+  },
+  {
+   "form": "cousas",
+   "gold": "cousa",
+   "predicted": "cousar",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "indignação",
+   "gold": "indignação",
+   "predicted": "gna",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "janelas",
+   "gold": "janela",
+   "predicted": "janelar",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "modéstia",
+   "gold": "modéstia",
+   "predicted": "modést",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "notícia",
+   "gold": "notícia",
+   "predicted": "notíc",
+   "upos": "NOUN",
+   "count": 5
   }
  ],
  "gold_pos": [
