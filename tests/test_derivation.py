@@ -208,6 +208,29 @@ class TestOwnerExamples:
         assert not {"ítico", "ático", "ónia"} & suffixes
 
 
+class TestJoins:
+    def test_cedilla_becomes_c_before_e(self):
+        assert gentilic("França", "ês")[0].form == "francês"
+        assert gentilic("França")[0].form == "francense"
+
+    def test_no_doubled_s_at_a_suffix_that_starts_with_s(self):
+        assert toponym("Jurebes", "stão")[0].form == "Jurebestão"
+
+    def test_stem_vowel_equal_to_the_suffix_vowel_gives_nothing(self):
+        assert derive("pó", "oso") == []
+
+    def test_a_base_that_ends_in_the_suffix_gives_nothing(self):
+        assert derive("mágica", "ico") == []
+        assert derive("mágico", "ico") == []
+
+    def test_a_vowel_final_word_gets_no_untrimmed_second_form(self):
+        assert [d.form for d in gentilic("Alemanha", "ão")] == ["alemão"]
+        assert [d.form for d in derive("folha", "agem")] == ["folhagem"]
+
+    def test_the_double_vowel_of_an_attested_gentilic_stays(self):
+        assert gentilic("Ibaté")[0].form == "ibateense"
+
+
 class TestResultFields:
     def test_every_field_is_filled(self):
         d = derive("Jurebes", "oso")[0]
@@ -227,12 +250,19 @@ class TestResultFields:
 class TestExceptions:
     """Attested forms that the rules do not give. They are data, and the rules must not produce them."""
 
-    @pytest.mark.parametrize("base,suffix,form", [
-        ("Camões", "iano", "camoniano"), ("sono", "ento", "sonolento"), ("pau", "ada", "paulada"),
-        ("Baudelaire", "iano", "baudelairiano"),
+    @pytest.mark.parametrize("base,suffix,form,kind", [
+        ("Camões", "iano", "camoniano", "derivation"), ("sono", "ento", "sonolento", "derivation"),
+        ("pau", "ada", "paulada", "derivation"), ("Baudelaire", "iano", "baudelairiano", "derivation"),
+        ("Afeganistão", "ão", "afegão", "gentilic"), ("Catalunha", "ão", "catalão", "gentilic"),
+        ("Turco", "ia", "Turquia", "toponym"),
     ])
-    def test_derive_does_not_generate(self, base, suffix, form):
-        assert form not in [d.form for d in derive(base, suffix)]
+    def test_derive_returns_the_attested_form_alone_and_marks_it(self, base, suffix, kind, form):
+        function = {"derivation": derive, "gentilic": gentilic, "toponym": toponym}[kind]
+        found = function(base, suffix)
+        assert [(d.form, d.attested, d.rule) for d in found] == [(form, True, "exception")]
+
+    def test_a_regular_form_of_another_suffix_stays(self):
+        assert derive("Camões", "ista")[0].attested is False
 
     @pytest.mark.parametrize("base,form", [
         ("Camões", "camoniano"), ("sono", "sonolento"), ("pau", "paulada"), ("Baudelaire", "baudelairiano"),
@@ -241,11 +271,6 @@ class TestExceptions:
     def test_analysis_reads_them_with_the_base(self, base, form):
         analyzer = PortugueseMorphAnalyzer(AnalysisConfig(known_bases=(base,)))
         assert analyzer.analyze(form).base == base
-
-    def test_gentilic_and_toponym_exceptions_are_not_generated(self):
-        assert "afegão" not in [d.form for d in gentilic("Afeganistão", "ão")]
-        assert "catalão" not in [d.form for d in gentilic("Catalunha", "ão")]
-        assert "Turquia" not in [d.form for d in toponym("Turco", "ia")]
 
 
 class TestAnalysis:
@@ -288,16 +313,20 @@ class TestAnalysis:
         assert self.analyzer().analyze("jureboso").derivation is None
         assert r.derivation is not None
 
-    def test_lexicon_base_without_caller_help(self):
-        r = PortugueseMorphAnalyzer().analyze("famoso")
-        assert (r.base, r.derivation.suffix) == ("fama", "oso")
+    ORDINARY = ("raposo coragem formoso selvagem vantagem dinheiro primeiro cadeira madeira viagem imagem "
+                "mensagem doutor amor calor flor maior esposo repouso caso vaso portento sebento tropismo "
+                "planificar rebatizar arianismo famoso lavagem pintor cantor mulher dor cor mar lugar "
+                "aldeia gelado garagem passagem carro sol").split()
 
-    def test_lexicon_base_of_a_verb_suffix(self):
-        r = PortugueseMorphAnalyzer().analyze("lavagem")
-        assert r.base == "lavar" and r.derivation.suffix == "agem"
+    def test_ordinary_words_have_no_derivation_without_known_bases(self):
+        analyzer = PortugueseMorphAnalyzer()
+        assert len(self.ORDINARY) >= 40
+        assert [w for w in self.ORDINARY if analyzer.analyze(w).derivation is not None] == []
 
-    def test_lexicon_reading_leaves_the_lemma_alone(self):
-        assert PortugueseMorphAnalyzer().analyze("famoso").lemma_guess == PortugueseMorphAnalyzer().lemmatize("famoso")
+    def test_a_known_base_does_not_leak_to_other_words(self):
+        analyzer = self.analyzer("Jurebes")
+        assert analyzer.analyze("raposo").derivation is None
+        assert analyzer.analyze("jureboso").derivation is not None
 
 
 BASES = ["Jurebes", "jurebar", "Jurebónia", "Kant", "Pessoa", "Queirós", "Penedo", "Jundiaí", "Marx", "folha",
@@ -338,6 +367,9 @@ class TestData:
     def test_rows_only_name_listed_rules(self):
         for row in DATA["rows"]:
             assert set(row["trim"]) <= set(DATA["rules"]), row["suffix"]
+
+    def test_no_row_asks_for_lexicon_detection(self):
+        assert all("detect" not in row for row in DATA["rows"])
 
     def test_sourced_and_attested_only_counts(self):
         suffixes = {(r["kind"], r["suffix"]) for r in DATA["rows"] if not r["attested_only"]}

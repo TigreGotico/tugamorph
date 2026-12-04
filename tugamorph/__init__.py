@@ -21,7 +21,7 @@ from typing import Dict, List, Optional, Tuple, Any
 
 from silabificador import stressed_index, syllabify
 
-from tugamorph._derivation import Derivation, derive, find_base, gentilic, known_derivations, toponym
+from tugamorph._derivation import Derivation, derive, gentilic, known_derivations, toponym
 from tugamorph._ido_infinitives import ATTESTED_INFINITIVES
 from tugamorph._nominal import masculine, singular, singular_candidates
 
@@ -1435,10 +1435,6 @@ class PortugueseMorphAnalyzer:
         nominal_lemma = self._nominal_lemma(normalized, pos_tag, pos_trusted, result)
         if nominal_lemma:
             result.lemma_guess = nominal_lemma
-
-        if result.base is None and _lexicon_words() is not None:
-            result.derivation = find_base(normalized, _bases_by_key())
-            result.base = result.derivation.base if result.derivation else None
 
         if self.config.extract_phonology:
             result.phonology = self._extract_phonology(normalized)

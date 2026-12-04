@@ -201,7 +201,6 @@
    ],
    "alternation": false,
    "productivity": "muito produtivo: 598 de 669 entradas vêm de nomes (Pezatti 1989, p. 107)",
-   "detect": "lexicon",
    "attested_only": false,
    "source": {
     "cite": "Pezatti 1989, Alfa 33 (pezatti1989_derivacao_sufixal_oso_ento_udo_alfa33.txt)",
@@ -223,7 +222,8 @@
     {
      "form": "oso"
     }
-   ]
+   ],
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -241,14 +241,14 @@
    ],
    "alternation": false,
    "productivity": "produtividade relativa: 164 entradas (Pezatti 1989, p. 109)",
-   "detect": "lexicon",
    "attested_only": false,
    "source": {
     "cite": "Pezatti 1989, Alfa 33 (pezatti1989_derivacao_sufixal_oso_ento_udo_alfa33.txt)",
     "quote": "acarretando a supressão do índice temático",
     "page": "p. 108"
    },
-   "category": "adjective"
+   "category": "adjective",
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -266,14 +266,14 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "lexicon",
    "attested_only": false,
    "source": {
     "cite": "Pezatti 1989, Alfa 33 (pezatti1989_derivacao_sufixal_oso_ento_udo_alfa33.txt)",
     "quote": "geralmente indicativos de partes do corpo",
     "page": "p. 109"
    },
-   "category": "adjective"
+   "category": "adjective",
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -289,7 +289,6 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "lexicon",
    "attested_only": false,
    "source": {
     "cite": "Abralin, Sufixos de duas faces (abralin_sufixos_de_duas_faces.txt)",
@@ -311,7 +310,8 @@
       "ir"
      ]
     }
-   ]
+   ],
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -331,14 +331,14 @@
    ],
    "alternation": true,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Rio-Torto 1998, Alfa 42 (rio-torto1998_mecanismos_producao_lexical_pe_alfa42.txt)",
     "quote": "-eir- (hoteleiro)",
     "page": "p. 27"
    },
-   "category": "adjective"
+   "category": "adjective",
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -357,14 +357,14 @@
    ],
    "alternation": true,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Rio-Torto 1998, Alfa 42 (rio-torto1998_mecanismos_producao_lexical_pe_alfa42.txt)",
     "quote": "-esc- (gigantesco)",
     "page": "p. 27"
    },
-   "category": "adjective"
+   "category": "adjective",
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -383,14 +383,14 @@
    ],
    "alternation": true,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Rio-Torto 1998, Alfa 42 (rio-torto1998_mecanismos_producao_lexical_pe_alfa42.txt)",
     "quote": "-in-(crístalino)",
     "page": "p. 27"
    },
-   "category": "adjective"
+   "category": "adjective",
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -410,14 +410,14 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Priberam DLPO, sufixo-ico (priberam-dlpo-sufixo-ico.txt)",
     "quote": "Sufixo átono que indica relação, geralmente na formação de adjectivos",
     "page": "entry -ico 2"
    },
-   "category": "adjective"
+   "category": "adjective",
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -435,14 +435,14 @@
    ],
    "alternation": false,
    "productivity": "familiar e solar ficam sem -ar gerado: a dissimilação -al/-ar não consta das fontes guardadas",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Rio-Torto 1998, Alfa 42 (rio-torto1998_mecanismos_producao_lexical_pe_alfa42.txt)",
     "quote": "-al (comercial)",
     "page": "p. 27"
    },
-   "category": "adjective"
+   "category": "adjective",
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -460,7 +460,6 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Ciberduvidas 10950 (ciberduvidas-10950-a-adjectivacao-dos-onomasticos.txt)",
@@ -502,7 +501,8 @@
       "e"
      ]
     }
-   ]
+   ],
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -522,14 +522,14 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "lexicon",
    "attested_only": false,
    "source": {
     "cite": "Priberam DLPO, suf-ista (priberam-dlpo-suf-ista.txt)",
     "quote": "Sufixo formador de adjectivos e nomes que exprimem a noção de adepto ou partidário",
     "page": "entry -ista"
    },
-   "category": "noun_agent"
+   "category": "noun_agent",
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -549,14 +549,14 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "lexicon",
    "attested_only": false,
    "source": {
     "cite": "Priberam DLPO, suf-ismo (priberam-dlpo-suf-ismo.txt)",
     "quote": "Sufixo formador de nomes abstractos (ex.: alcoolismo; liberalismo).",
     "page": "entry -ismo"
    },
-   "category": "noun_abstract"
+   "category": "noun_abstract",
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -576,14 +576,14 @@
    ],
    "alternation": true,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Arean-Garcia 2011, ALFAL (areangarcia2011_nomes_profissionais_ista_alfal.txt)",
     "quote": "ocorrem com os sufixos -eiro(a) e ista",
     "page": "n/a (3)"
    },
-   "category": "noun_agent"
+   "category": "noun_agent",
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -599,14 +599,14 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "lexicon",
    "attested_only": false,
    "source": {
     "cite": "Rio-Torto 1998, Alfa 42 (rio-torto1998_mecanismos_producao_lexical_pe_alfa42.txt)",
     "quote": "RFP AG, que dá origem a agentivos deverbais",
     "page": "p. 26"
    },
-   "category": "noun_agent"
+   "category": "noun_agent",
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -624,14 +624,14 @@
    ],
    "alternation": true,
    "productivity": "produtividade baixa no uso oral padrão",
-   "detect": "lexicon",
    "attested_only": false,
    "source": {
     "cite": "Pezatti 1990, Alfa 34 (pezatti1990_derivacao_sufixal_abstratos_alfa34.txt)",
     "quote": "-Ice junta-se geralmente a nomes que exprimem",
     "page": "p. 167"
    },
-   "category": "noun_abstract"
+   "category": "noun_abstract",
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -647,14 +647,14 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "lexicon",
    "attested_only": false,
    "source": {
     "cite": "Pezatti 1990, Alfa 34 (pezatti1990_derivacao_sufixal_abstratos_alfa34.txt)",
     "quote": "resultado de ação (Cf. adubagem, cilindragem, moagem, abordagem)",
     "page": "p. 163"
    },
-   "category": "noun_action"
+   "category": "noun_action",
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -673,14 +673,14 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "lexicon",
    "attested_only": false,
    "source": {
     "cite": "Pezatti 1990, Alfa 34 (pezatti1990_derivacao_sufixal_abstratos_alfa34.txt)",
     "quote": "com a conseqüente supressão do Índice temático",
     "page": "p. 164"
    },
-   "category": "collective"
+   "category": "collective",
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -697,14 +697,14 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Rio-Torto 1998, Alfa 42 (rio-torto1998_mecanismos_producao_lexical_pe_alfa42.txt)",
     "quote": "RFP EVENT, que produz",
     "page": "p. 28"
    },
-   "category": "collective"
+   "category": "collective",
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -721,14 +721,14 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "lexicon",
    "attested_only": false,
    "source": {
     "cite": "Caetano, Rivalidade sufixal (caetano_rivalidade_sufixal_polissemia_clunl.txt)",
     "quote": "o sufixo -aria junta-se",
     "page": "n/a (6)"
    },
-   "category": "noun_place"
+   "category": "noun_place",
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -749,13 +749,13 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "PUC-Rio, verbos denominais em -ar (puc-maxwell12122_cap4_verbos_denominais_ar_pb.txt)",
     "quote": "supressão da vogal temática nominal e o conseqüente",
     "page": "n/a (3)"
-   }
+   },
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -773,13 +773,13 @@
    ],
    "alternation": true,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "PUC-Rio, verbos denominais em -ar (puc-maxwell12122_cap4_verbos_denominais_ar_pb.txt)",
     "quote": "mais freqüentes que –oar",
     "page": "n/a (6)"
-   }
+   },
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -800,13 +800,13 @@
    ],
    "alternation": true,
    "productivity": "",
-   "detect": "lexicon",
    "attested_only": false,
    "source": {
     "cite": "Pereira 2009, Verba 36 (pereira2009_unidade_diversidade_semantica_verbos_derivados_verba36.txt)",
     "quote": "‘tornar Nb’ (Nb = Nome de base) ou ‘converter em Nb’ (martirizar)",
     "page": "17 (3)"
-   }
+   },
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -824,13 +824,13 @@
    ],
    "alternation": true,
    "productivity": "",
-   "detect": "lexicon",
    "attested_only": false,
    "source": {
     "cite": "Pereira 2009, Verba 36 (pereira2009_unidade_diversidade_semantica_verbos_derivados_verba36.txt)",
     "quote": "O sufixo -ificar apenas ocorre em verbos resultativos",
     "page": "32 (18)"
-   }
+   },
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -849,10 +849,10 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "bases",
    "attested_only": true,
    "source": "NOT FOUND",
-   "category": "adjective"
+   "category": "adjective",
+   "reject_double_vowel": true
   },
   {
    "kind": "derivation",
@@ -870,10 +870,10 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "bases",
    "attested_only": true,
    "source": "NOT FOUND",
-   "category": "adjective"
+   "category": "adjective",
+   "reject_double_vowel": true
   },
   {
    "kind": "gentilic",
@@ -893,7 +893,6 @@
    ],
    "alternation": true,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Antunes, Pardo and Almeida 2017, STIL (antunes_pardo_almeida2017_formacao_gentilicos_toponimos_stil.txt)",
@@ -901,6 +900,7 @@
     "page": "p. 75"
    },
    "category": "gentilico",
+   "reject_double_vowel": false,
    "default": true
   },
   {
@@ -919,14 +919,14 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Antunes, Pardo and Almeida 2017, STIL (antunes_pardo_almeida2017_formacao_gentilicos_toponimos_stil.txt)",
     "quote": "para o sufixo -ano (que se apresentou em 4,83% das ocorrências)",
     "page": "p. 76"
    },
-   "category": "gentilico"
+   "category": "gentilico",
+   "reject_double_vowel": false
   },
   {
    "kind": "gentilic",
@@ -944,14 +944,14 @@
    ],
    "alternation": true,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Antunes, Pardo and Almeida 2017, STIL (antunes_pardo_almeida2017_formacao_gentilicos_toponimos_stil.txt)",
     "quote": "a maior parte dos gentílicos terminados em -ino provém dos estados de Goiás e Tocantins",
     "page": "p. 80"
    },
-   "category": "gentilico"
+   "category": "gentilico",
+   "reject_double_vowel": false
   },
   {
    "kind": "gentilic",
@@ -970,14 +970,14 @@
    ],
    "alternation": true,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Ciberduvidas 36997 (ciberduvidas-36997-o-gentilico-de-dijon-franca.txt)",
     "quote": "os contraexemplos de marselhês",
     "page": "answer"
    },
-   "category": "gentilico"
+   "category": "gentilico",
+   "reject_double_vowel": false
   },
   {
    "kind": "gentilic",
@@ -994,14 +994,14 @@
    ],
    "alternation": true,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Ciberduvidas 37273 (ciberduvidas-37273-os-sufixos-ita-e-ida.txt)",
     "quote": "ita , mais corrente do que o sufixo",
     "page": "answer"
    },
-   "category": "gentilico"
+   "category": "gentilico",
+   "reject_double_vowel": false
   },
   {
    "kind": "gentilic",
@@ -1019,14 +1019,14 @@
    ],
    "alternation": true,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Ciberduvidas 32614 (ciberduvidas-32614-o-sufixo-eiro-em-gentilicos.txt)",
     "quote": "O sufixo português ocorre em alguns gentílicos",
     "page": "answer"
    },
-   "category": "gentilico"
+   "category": "gentilico",
+   "reject_double_vowel": false
   },
   {
    "kind": "gentilic",
@@ -1043,14 +1043,15 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Portal da Lingua Portuguesa, toponimos A (portal-toponimos-a.html)",
     "quote": "alemão",
     "page": "list"
    },
-   "category": "gentilico"
+   "category": "gentilico",
+   "reject_double_vowel": false,
+   "first_match_only": true
   },
   {
    "kind": "gentilic",
@@ -1066,14 +1067,14 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Portal da Lingua Portuguesa, toponimos C (portal-toponimos-c.html)",
     "quote": "cairota",
     "page": "list"
    },
-   "category": "gentilico"
+   "category": "gentilico",
+   "reject_double_vowel": false
   },
   {
    "kind": "toponym",
@@ -1091,13 +1092,13 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Ciberduvidas 11671 (ciberduvidas-11671-os-sufixos-e-os-toponimos.txt)",
     "quote": "associado a - land -, que designa «terra, país, região»",
     "page": "answer"
-   }
+   },
+   "reject_double_vowel": false
   },
   {
    "kind": "toponym",
@@ -1114,13 +1115,13 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Ciberduvidas 11671 (ciberduvidas-11671-os-sufixos-e-os-toponimos.txt)",
     "quote": "sufixo - ia , de origem latina, era usado para formar locativos pátrios",
     "page": "answer"
-   }
+   },
+   "reject_double_vowel": false
   },
   {
    "kind": "toponym",
@@ -1137,13 +1138,13 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Ciberduvidas 11671 (ciberduvidas-11671-os-sufixos-e-os-toponimos.txt)",
     "quote": "sufixo de origem persa - stan , significando «país, terra»",
     "page": "answer"
-   }
+   },
+   "reject_double_vowel": false
   },
   {
    "kind": "toponym",
@@ -1161,13 +1162,13 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "bases",
    "attested_only": false,
    "source": {
     "cite": "Ciberduvidas 4847 (ciberduvidas-4847-petropolis.txt)",
     "quote": "Petrus + -polis",
     "page": "answer"
-   }
+   },
+   "reject_double_vowel": false
   },
   {
    "kind": "toponym",
@@ -1186,9 +1187,9 @@
    ],
    "alternation": false,
    "productivity": "só a alternância ortográfica ónia/ônia tem fonte: Acordo 1990, Base XI, 3",
-   "detect": "bases",
    "attested_only": true,
    "source": "NOT FOUND",
+   "reject_double_vowel": false,
    "spelling": {
     "pt-PT": "ónia",
     "pt-BR": "ônia"
@@ -1209,9 +1210,9 @@
    ],
    "alternation": false,
    "productivity": "",
-   "detect": "bases",
    "attested_only": true,
-   "source": "NOT FOUND"
+   "source": "NOT FOUND",
+   "reject_double_vowel": false
   }
  ],
  "exceptions": [

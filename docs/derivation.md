@@ -40,7 +40,7 @@ result.derivation.pos         # 'ADJ'
 result.lemma_guess            # 'jureboso'
 ```
 
-The lemma is the derived word, as in Universal Dependencies. With the `lexicon` extra, the analyzer also finds the base in the word list for the suffixes that the table marks `detect: lexicon`. `analyze("famoso").base` is `fama`. This reading only sets `base` and `derivation`. It does not change the lemma.
+The lemma is the derived word, as in Universal Dependencies. The analyzer sets `base` and `derivation` only for a base in `known_bases`. A word of no known base, such as `raposo` or `coragem`, has no derivation.
 
 ## Functions
 
@@ -67,7 +67,13 @@ A suffix that is `attested_only` is recognised in analysis but never generated, 
 
 ## Attested forms that the rules do not give
 
-Some words keep an irregular form: `camoniano` from `Camões`, `sonolento` from `sono`. They are rows in `exceptions`. `derive` does not make them. The analyzer reads them when the caller names the base.
+Some words keep an irregular form: `camoniano` from `Camões`, `sonolento` from `sono`. They are rows in `exceptions`. For these bases and suffixes, `derive`, `gentilic` and `toponym` return the attested form alone, with `attested` true, and not the regular form. `derive("Camões", "iano")` gives `camoniano`. The analyzer reads these forms when the caller names the base.
+
+A join that gives no word gives no form. A stem that ends in the vowel that the suffix starts with has no form (`pó` and `-oso`), except for a gentilic or a place name, where `Ibaté` gives `ibateense`. A stem that already ends in the start of the suffix has no form (`mágica` and `-ico`). A `-s` before a suffix that starts with `s` is written once (`Jurebestão`).
+
+## Gentilics
+
+`gentilic` gives the regular formation of a gentilic. It does not know the attested gentilics: it gives `portense` for `Porto`, where the attested form is `portuense`, and `francense` for `França`, where the attested form is `francês`. Attested gentilics come from the toponym dataset in `tugalex`: `TugaLexicon.toponym("Porto")[0]["demonyms"]` lists them, and `TugaLexicon.gentilic("portuense")` gives the place. `gentilic` does not call `tugalex`.
 
 ## Suffix tables
 

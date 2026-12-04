@@ -4,11 +4,12 @@ import re
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Tuple
+from typing import Dict, Iterable, List, Optional
 
 from silabificador import syllabify
 
 VARIANTS = ('pt-PT', 'pt-BR')
+KINDS = ('derivation', 'gentilic', 'toponym')
 _STRIP_ACCENTS = str.maketrans('áàâéèêíìóòôúù', 'aaaeeeiiooouu')
 _NUCLEUS = 'aeiou'
 
@@ -26,6 +27,7 @@ class Derivation:
     kind: str
     attested_only: bool = False
     category: Optional[str] = None
+    attested: bool = False  # an irregular form from the exception rows, not built by a rule
 
 
 @lru_cache(maxsize=None)
@@ -65,12 +67,22 @@ def _accent_last_syllable(stem: str, variant: str) -> str:
     return stem[:at] + accented + stem[at + 1:]
 
 
-def _join_spelling(stem: str, suffix: str, pairs: List[List[str]]) -> str:
-    """Join stem and suffix; c, g and c-cedilla change before e or i."""
-    if suffix[0] in 'eiéí':
+def _join(stem: str, suffix: str, row: Dict, pairs: List[List[str]]) -> Optional[str]:
+    """Join stem and suffix, or None when the join is no word: a stem that ends in the vowel that
+    the suffix starts with (pó, -oso), or in the suffix itself without its last letter (mágic, -ico).
+    c, g and c-cedilla change before e or i, and a doubled s becomes one."""
+    plain_suffix = suffix.translate(_STRIP_ACCENTS)
+    core = plain_suffix[:-1]
+    if len(core) >= 2 and stem.translate(_STRIP_ACCENTS).endswith(core):
+        return None
+    if row['reject_double_vowel'] and stem[-1] == plain_suffix[0] and stem[-1] in 'aeiou':
+        return None
+    if row['alternation'] and suffix[0] in 'eiéêí':
         for plain, spelled in pairs:
             if stem.endswith(plain):
                 return stem[:-len(plain)] + spelled + suffix
+    if stem[-1] == 's' and suffix[0] == 's':
+        return stem + suffix[1:]
     return stem + suffix
 
 
@@ -100,13 +112,17 @@ def _forms(row: Dict, base: str, variant: str) -> List[Derivation]:
         stem = stem.translate(_STRIP_ACCENTS)
         if row['stress'] == 'base_last':
             stem = _accent_last_syllable(stem, variant)
-        form = _join_spelling(stem, suffix, data['orthography']['pairs'] if row['alternation'] else [])
+        form = _join(stem, suffix, row, data['orthography']['pairs'])
+        if form is None:
+            continue
         if row['kind'] == 'toponym':
             form = form.capitalize()
         if all(d.form != form or d.pos != row['pos'] for d in found):
             found.append(Derivation(form, base, row['suffix'], row['pos'], row['gloss'], rule_id,
                                     _cite(row['source']), row['kind'], row['attested_only'],
                                     row.get('category')))
+            if row.get('first_match_only'):
+                break
     return found
 
 
@@ -115,6 +131,14 @@ def infer_pos(base: str) -> str:
     if base[:1].isupper():
         return 'PROPN'
     return 'VERB' if base.endswith(('ar', 'er', 'ir')) else 'NOUN'
+
+
+def _exceptions(kind: str, base: str, suffixes) -> List[Derivation]:
+    """The attested irregular forms of `base` for these suffixes. They replace the regular forms."""
+    return [Derivation(e['form'], base, e['suffix'], e['pos'], 'irregular', 'exception', _cite(e['source']),
+                       kind, attested=True)
+            for e in _data()['exceptions']
+            if e['kind'] == kind and e['base'].lower() == base.lower() and e['suffix'] in suffixes]
 
 
 def _check_variant(variant: str) -> None:
@@ -134,6 +158,8 @@ def _derive(kind: str, base: str, suffix: Optional[str], pos: Optional[str], var
         rows = [r for r in rows if not r['attested_only'] and pos in r['base_pos']
                 and (kind != 'gentilic' or r.get('default'))]
     found = [d for r in rows for d in _forms(r, base, variant)]
+    irregular = _exceptions(kind, base, {r['suffix'] for r in rows})
+    found = irregular + [d for d in found if d.suffix not in {i.suffix for i in irregular}]
     # Best form first; the readings of one form (adjective, then noun) stay together.
     rank = {}
     for d in found:
@@ -168,10 +194,8 @@ def known_derivations(bases: Iterable[str]) -> Dict[str, Derivation]:
     data = _data()
     for base in bases:
         pos = infer_pos(base)
-        for exception in data['exceptions']:
-            if exception['base'].lower() == base.lower():
-                d = Derivation(exception['form'], base, exception['suffix'], exception['pos'], 'irregular',
-                               'exception', _cite(exception['source']), exception['kind'])
+        for kind in KINDS:
+            for d in _exceptions(kind, base, {e['suffix'] for e in data['exceptions']}):
                 index.setdefault(d.form.lower(), d)
         for row in data['rows']:
             if pos in row['base_pos']:
@@ -179,37 +203,3 @@ def known_derivations(bases: Iterable[str]) -> Dict[str, Derivation]:
                     for d in _forms(row, base, variant):
                         index.setdefault(d.form.lower(), d)
     return index
-
-
-def _base_keys(stem: str, endings: Tuple[str, ...]) -> List[str]:
-    stems = [stem]
-    for spelled, plain in (('qu', 'c'), ('gu', 'g')):
-        if stem.endswith(spelled):
-            stems.append(stem[:-len(spelled)] + plain)
-    return [s + e for s in stems for e in endings]
-
-
-_ENDINGS = {'VERB': ('ar', 'er', 'ir'), 'NOUN': ('', 'a', 'o', 'e'), 'ADJ': ('', 'a', 'o', 'e')}
-_FOLD = str.maketrans('áàâãéêíóôõúüç', 'aaaaeeiooouuc')
-
-
-def find_base(word: str, bases_by_key: Dict[str, Tuple[str, ...]]) -> Optional[Derivation]:
-    """Read `word` as a listed base plus a lexicon-detectable suffix (famoso gives fama). The
-    forward rules must give back `word`, so only a spelling that they produce counts."""
-    for row in _data()['rows']:
-        if row['detect'] != 'lexicon':
-            continue
-        for option in row['variants']:
-            suffix = option['form']
-            if not word.endswith(suffix) or len(word) - len(suffix) < 3:
-                continue
-            for pos in row['base_pos']:
-                if pos not in _ENDINGS:
-                    continue
-                for key in _base_keys(word[:-len(suffix)].translate(_FOLD), _ENDINGS[pos]):
-                    for candidate in bases_by_key.get(key, ()):
-                        for variant in VARIANTS:
-                            for d in _forms(row, candidate, variant):
-                                if d.form == word:
-                                    return d
-    return None
