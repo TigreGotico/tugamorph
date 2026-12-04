@@ -356,20 +356,6 @@
  ],
  "gold_pos": [
   {
-   "form": "anos",
-   "gold": "ano",
-   "predicted": "os",
-   "upos": "NOUN",
-   "count": 48
-  },
-  {
-   "form": "pessoas",
-   "gold": "pessoa",
-   "predicted": "pessoas",
-   "upos": "NOUN",
-   "count": 30
-  },
-  {
    "form": "sido",
    "gold": "ser",
    "predicted": "sido",
@@ -440,20 +426,6 @@
    "count": 14
   },
   {
-   "form": "vezes",
-   "gold": "vez",
-   "predicted": "vezes",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
-   "form": "novos",
-   "gold": "novo",
-   "predicted": "novos",
-   "upos": "ADJ",
-   "count": 12
-  },
-  {
    "form": "período",
    "gold": "período",
    "predicted": "íodo",
@@ -465,13 +437,6 @@
    "gold": "exército",
    "predicted": "ército",
    "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "grandes",
-   "gold": "grande",
-   "predicted": "grandes",
-   "upos": "ADJ",
    "count": 11
   },
   {
@@ -496,13 +461,6 @@
    "count": 10
   },
   {
-   "form": "últimos",
-   "gold": "último",
-   "predicted": "últimos",
-   "upos": "ADJ",
-   "count": 10
-  },
-  {
    "form": "aumento",
    "gold": "aumento",
    "predicted": "umento",
@@ -517,13 +475,6 @@
    "count": 9
   },
   {
-   "form": "estados",
-   "gold": "estado",
-   "predicted": "estados",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
    "form": "estudo",
    "gold": "estudo",
    "predicted": "est",
@@ -534,13 +485,6 @@
    "form": "início",
    "gold": "início",
    "predicted": "ício",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "meses",
-   "gold": "mês",
-   "predicted": "meses",
    "upos": "NOUN",
    "count": 9
   },
@@ -566,23 +510,9 @@
    "count": 8
   },
   {
-   "form": "ações",
-   "gold": "ação",
-   "predicted": "ções",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
    "form": "conflito",
    "gold": "conflito",
    "predicted": "flito",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "dados",
-   "gold": "dado",
-   "predicted": "dados",
    "upos": "NOUN",
    "count": 8
   },
@@ -615,13 +545,6 @@
    "count": 8
   },
   {
-   "form": "terras",
-   "gold": "terra",
-   "predicted": "terras",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
    "form": "verão",
    "gold": "verão",
    "predicted": "ver",
@@ -643,38 +566,10 @@
    "count": 7
   },
   {
-   "form": "dias",
-   "gold": "dia",
-   "predicted": "as",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
    "form": "eles",
    "gold": "eles",
    "predicted": "ele",
    "upos": "PRON",
-   "count": 7
-  },
-  {
-   "form": "empresas",
-   "gold": "empresa",
-   "predicted": "empresas",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
-   "form": "euros",
-   "gold": "euro",
-   "predicted": "euros",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
-   "form": "filmes",
-   "gold": "filme",
-   "predicted": "filmes",
-   "upos": "NOUN",
    "count": 7
   },
   {
@@ -699,11 +594,116 @@
    "count": 7
   },
   {
-   "form": "investidores",
-   "gold": "investidor",
-   "predicted": "vestidores",
+   "form": "janeiro",
+   "gold": "janeiro",
+   "predicted": "jan",
    "upos": "NOUN",
    "count": 7
+  },
+  {
+   "form": "menos",
+   "gold": "menos",
+   "predicted": "meno",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "mercado",
+   "gold": "mercado",
+   "predicted": "merc",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "reino",
+   "gold": "reino",
+   "predicted": "ino",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "segunda",
+   "gold": "segundo",
+   "predicted": "segunda",
+   "upos": "ADJ",
+   "count": 7
+  },
+  {
+   "form": "tecnologia",
+   "gold": "tecnologia",
+   "predicted": "tecno",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "tratado",
+   "gold": "tratado",
+   "predicted": "trat",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "universidade",
+   "gold": "universidade",
+   "predicted": "vers",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "última",
+   "gold": "último",
+   "predicted": "última",
+   "upos": "ADJ",
+   "count": 7
+  },
+  {
+   "form": "acesso",
+   "gold": "acesso",
+   "predicted": "cesso",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "agência",
+   "gold": "agência",
+   "predicted": "gência",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "americana",
+   "gold": "americano",
+   "predicted": "meric",
+   "upos": "ADJ",
+   "count": 6
+  },
+  {
+   "form": "britânica",
+   "gold": "britânico",
+   "predicted": "britân",
+   "upos": "ADJ",
+   "count": 6
+  },
+  {
+   "form": "capital",
+   "gold": "capital",
+   "predicted": "capit",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "completamente",
+   "gold": "completamente",
+   "predicted": "pleta",
+   "upos": "ADV",
+   "count": 6
+  },
+  {
+   "form": "comércio",
+   "gold": "comércio",
+   "predicted": "ércio",
+   "upos": "NOUN",
+   "count": 6
   }
  ]
 }

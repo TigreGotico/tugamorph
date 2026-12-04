@@ -356,13 +356,6 @@
  ],
  "gold_pos": [
   {
-   "form": "ações",
-   "gold": "ação",
-   "predicted": "ções",
-   "upos": "NOUN",
-   "count": 70
-  },
-  {
    "form": "gráfico",
    "gold": "gráfico",
    "predicted": "gráf",
@@ -475,20 +468,6 @@
    "count": 14
   },
   {
-   "form": "resistências",
-   "gold": "resistência",
-   "predicted": "sistências",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
-   "form": "suportes",
-   "gold": "suporte",
-   "predicted": "suportes",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
    "form": "tá",
    "gold": "estar",
    "predicted": "tá",
@@ -526,7 +505,7 @@
   {
    "form": "financeiras",
    "gold": "financeiro",
-   "predicted": "financeiras",
+   "predicted": "financeira",
    "upos": "ADJ",
    "count": 9
   },
@@ -568,7 +547,7 @@
   {
    "form": "demonstracoes",
    "gold": "demonstração",
-   "predicted": "demonstracoes",
+   "predicted": "demonstracoe",
    "upos": "NOUN",
    "count": 8
   },
@@ -594,20 +573,6 @@
    "count": 7
   },
   {
-   "form": "milhões",
-   "gold": "milhão",
-   "predicted": "milhões",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
-   "form": "resultados",
-   "gold": "resultado",
-   "predicted": "sultados",
-   "upos": "NOUN",
-   "count": 7
-  },
-  {
    "form": "unibanco",
    "gold": "unibanco",
    "predicted": "banco",
@@ -620,20 +585,6 @@
    "predicted": "vc",
    "upos": "PRON",
    "count": 7
-  },
-  {
-   "form": "altas",
-   "gold": "alta",
-   "predicted": "altas",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
-   "form": "analistas",
-   "gold": "analista",
-   "predicted": "listas",
-   "upos": "NOUN",
-   "count": 6
   },
   {
    "form": "assista",
@@ -664,23 +615,9 @@
    "count": 6
   },
   {
-   "form": "maiores",
-   "gold": "maior",
-   "predicted": "maiores",
-   "upos": "ADJ",
-   "count": 6
-  },
-  {
    "form": "mercado",
    "gold": "mercado",
    "predicted": "merc",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
-   "form": "operações",
-   "gold": "operação",
-   "predicted": "operações",
    "upos": "NOUN",
    "count": 6
   },
@@ -704,6 +641,69 @@
    "predicted": "sult",
    "upos": "NOUN",
    "count": 6
+  },
+  {
+   "form": "aedu3",
+   "gold": "aedu3",
+   "predicted": "edu3",
+   "upos": "PROPN",
+   "count": 5
+  },
+  {
+   "form": "aumento",
+   "gold": "aumento",
+   "predicted": "umento",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "boa",
+   "gold": "bom",
+   "predicted": "boa",
+   "upos": "ADJ",
+   "count": 5
+  },
+  {
+   "form": "carteira",
+   "gold": "carteira",
+   "predicted": "cart",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "deve",
+   "gold": "dever",
+   "predicted": "deve",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "fechamento",
+   "gold": "fechamento",
+   "predicted": "fech",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "foram",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 5
+  },
+  {
+   "form": "ingles",
+   "gold": "inglês",
+   "predicted": "ingle",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "mensagem",
+   "gold": "mensagem",
+   "predicted": "mens",
+   "upos": "NOUN",
+   "count": 5
   }
  ]
 }

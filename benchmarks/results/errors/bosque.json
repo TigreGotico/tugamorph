@@ -370,13 +370,6 @@
    "count": 55
   },
   {
-   "form": "anos",
-   "gold": "ano",
-   "predicted": "os",
-   "upos": "NOUN",
-   "count": 34
-  },
-  {
    "form": "ano",
    "gold": "ano",
    "predicted": "no",
@@ -391,25 +384,11 @@
    "count": 29
   },
   {
-   "form": "contos",
-   "gold": "conto",
-   "predicted": "tos",
-   "upos": "NOUN",
-   "count": 21
-  },
-  {
    "form": "presidente",
    "gold": "presidente",
    "predicted": "sid",
    "upos": "NOUN",
    "count": 21
-  },
-  {
-   "form": "pessoas",
-   "gold": "pessoa",
-   "predicted": "pessoas",
-   "upos": "NOUN",
-   "count": 20
   },
   {
    "form": "brasil",
@@ -447,32 +426,11 @@
    "count": 17
   },
   {
-   "form": "dias",
-   "gold": "dia",
-   "predicted": "as",
-   "upos": "NOUN",
-   "count": 16
-  },
-  {
    "form": "semana",
    "gold": "semana",
    "predicted": "sem",
    "upos": "NOUN",
    "count": 15
-  },
-  {
-   "form": "vezes",
-   "gold": "vez",
-   "predicted": "vezes",
-   "upos": "NOUN",
-   "count": 15
-  },
-  {
-   "form": "coisas",
-   "gold": "coisa",
-   "predicted": "isas",
-   "upos": "NOUN",
-   "count": 13
   },
   {
    "form": "exemplo",
@@ -482,24 +440,10 @@
    "count": 13
   },
   {
-   "form": "preços",
-   "gold": "preço",
-   "predicted": "ços",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
    "form": "primeiro",
    "gold": "primeiro",
    "predicted": "prim",
    "upos": "ADJ",
-   "count": 13
-  },
-  {
-   "form": "situações",
-   "gold": "situação",
-   "predicted": "situações",
-   "upos": "NOUN",
    "count": 13
   },
   {
@@ -521,13 +465,6 @@
    "gold": "dever",
    "predicted": "deve",
    "upos": "VERB",
-   "count": 12
-  },
-  {
-   "form": "jogos",
-   "gold": "jogo",
-   "predicted": "jogos",
-   "upos": "NOUN",
    "count": 12
   },
   {
@@ -580,24 +517,10 @@
    "count": 11
   },
   {
-   "form": "empresas",
-   "gold": "empresa",
-   "predicted": "empresas",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
    "form": "estado",
    "gold": "estado",
    "predicted": "est",
    "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "grandes",
-   "gold": "grande",
-   "predicted": "grandes",
-   "upos": "ADJ",
    "count": 11
   },
   {
@@ -608,32 +531,11 @@
    "count": 11
   },
   {
-   "form": "meses",
-   "gold": "mês",
-   "predicted": "meses",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
    "form": "nova",
    "gold": "novo",
    "predicted": "nova",
    "upos": "ADJ",
    "count": 11
-  },
-  {
-   "form": "problemas",
-   "gold": "problema",
-   "predicted": "problemas",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "casos",
-   "gold": "caso",
-   "predicted": "casos",
-   "upos": "NOUN",
-   "count": 10
   },
   {
    "form": "corpo",
@@ -704,6 +606,104 @@
    "predicted": "fin",
    "upos": "NOUN",
    "count": 9
+  },
+  {
+   "form": "iniciativa",
+   "gold": "iniciativa",
+   "predicted": "iciat",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "próxima",
+   "gold": "próximo",
+   "predicted": "próxima",
+   "upos": "ADJ",
+   "count": 9
+  },
+  {
+   "form": "questão",
+   "gold": "questão",
+   "predicted": "quest",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "situação",
+   "gold": "situação",
+   "predicted": "situa",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "cidade",
+   "gold": "cidade",
+   "predicted": "ci",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "continua",
+   "gold": "continuar",
+   "predicted": "tinua",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "controle",
+   "gold": "controle",
+   "predicted": "trole",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "cultura",
+   "gold": "cultura",
+   "predicted": "cul",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "linguagem",
+   "gold": "linguagem",
+   "predicted": "lingu",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "ministro",
+   "gold": "ministro",
+   "predicted": "stro",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "ministério",
+   "gold": "ministério",
+   "predicted": "stério",
+   "upos": "PROPN",
+   "count": 8
+  },
+  {
+   "form": "passado",
+   "gold": "passado",
+   "predicted": "pass",
+   "upos": "ADJ",
+   "count": 8
+  },
+  {
+   "form": "qualidade",
+   "gold": "qualidade",
+   "predicted": "qual",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "região",
+   "gold": "região",
+   "predicted": "gi",
+   "upos": "NOUN",
+   "count": 8
   }
  ]
 }

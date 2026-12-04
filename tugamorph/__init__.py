@@ -22,6 +22,7 @@ from typing import Dict, List, Optional, Tuple, Any
 from silabificador import stressed_index, syllabify
 
 from tugamorph._ido_infinitives import ATTESTED_INFINITIVES
+from tugamorph._nominal import singular
 
 
 # ─────────────────────────────────────────────
@@ -863,6 +864,9 @@ _NOMINAL_POS = frozenset({'NOUN', 'PROPN', 'ADJ', 'ADV'})
 # A caller tag from this set keeps a closed-class form out of the function-word table.
 _OPEN_POS = frozenset({'NOUN', 'PROPN', 'ADJ', 'VERB', 'AUX'})
 
+# A caller tag from this set makes the plural rules decide the lemma.
+_NUMBER_POS = frozenset({'NOUN', 'ADJ'})
+
 _CLASS_VOWEL = {1: 'a', 2: 'e', 3: 'i'}
 _VOWEL_CLASS = {'a': 1, 'e': 2, 'i': 3}
 _INFINITIVE_SUFFIX = {'a': 'ar', 'e': 'er', 'i': 'ir'}
@@ -1414,6 +1418,11 @@ class PortugueseMorphAnalyzer:
             result.lemma_guess = result.verbal.lemma_guess
         elif base_word:
             result.lemma_guess = base_word  # replaces the stem lemma, which kept both letters
+
+        if pos_trusted and pos_tag in _NUMBER_POS and '-' not in normalized:
+            plural_of = singular(normalized)
+            if plural_of != normalized:
+                result.lemma_guess = plural_of
 
         if self.config.extract_phonology:
             result.phonology = self._extract_phonology(normalized)

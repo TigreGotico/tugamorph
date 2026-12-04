@@ -363,13 +363,6 @@
    "count": 150
   },
   {
-   "form": "estrelas",
-   "gold": "estrela",
-   "predicted": "estrelas",
-   "upos": "NOUN",
-   "count": 39
-  },
-  {
    "form": "lhe",
    "gold": "lhe",
    "predicted": "ele",
@@ -398,13 +391,6 @@
    "count": 28
   },
   {
-   "form": "grandes",
-   "gold": "grande",
-   "predicted": "grandes",
-   "upos": "ADJ",
-   "count": 24
-  },
-  {
    "form": "coisa",
    "gold": "coisa",
    "predicted": "isa",
@@ -412,32 +398,11 @@
    "count": 22
   },
   {
-   "form": "milhões",
-   "gold": "milhão",
-   "predicted": "milhões",
-   "upos": "NOUN",
-   "count": 20
-  },
-  {
-   "form": "pessoas",
-   "gold": "pessoa",
-   "predicted": "pessoas",
-   "upos": "NOUN",
-   "count": 20
-  },
-  {
    "form": "preciso",
    "gold": "preciso",
    "predicted": "ciso",
    "upos": "ADJ",
    "count": 20
-  },
-  {
-   "form": "homens",
-   "gold": "homem",
-   "predicted": "homens",
-   "upos": "NOUN",
-   "count": 19
   },
   {
    "form": "lo",
@@ -461,13 +426,6 @@
    "count": 15
   },
   {
-   "form": "anos",
-   "gold": "ano",
-   "predicted": "os",
-   "upos": "NOUN",
-   "count": 14
-  },
-  {
    "form": "tinha",
    "gold": "ter",
    "predicted": "tinha",
@@ -478,13 +436,6 @@
    "form": "acendedor",
    "gold": "acendedor",
    "predicted": "cende",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
-   "form": "baobás",
-   "gold": "baobá",
-   "predicted": "baobás",
    "upos": "NOUN",
    "count": 13
   },
@@ -510,13 +461,6 @@
    "count": 12
   },
   {
-   "form": "flores",
-   "gold": "flor",
-   "predicted": "flores",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
    "form": "lugar",
    "gold": "lugar",
    "predicted": "lug",
@@ -529,27 +473,6 @@
    "predicted": "ver",
    "upos": "NOUN",
    "count": 12
-  },
-  {
-   "form": "vezes",
-   "gold": "vez",
-   "predicted": "vezes",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
-   "form": "vulcões",
-   "gold": "vulcão",
-   "predicted": "vulcões",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
-   "form": "olhos",
-   "gold": "olho",
-   "predicted": "olhos",
-   "upos": "NOUN",
-   "count": 11
   },
   {
    "form": "triste",
@@ -594,20 +517,6 @@
    "count": 9
   },
   {
-   "form": "dias",
-   "gold": "dia",
-   "predicted": "as",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
-   "form": "espinhos",
-   "gold": "espinho",
-   "predicted": "espinhos",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
    "form": "primeiro",
    "gold": "primeiro",
    "predicted": "prim",
@@ -633,13 +542,6 @@
    "gold": "bastar",
    "predicted": "basta",
    "upos": "VERB",
-   "count": 8
-  },
-  {
-   "form": "coisas",
-   "gold": "coisa",
-   "predicted": "isas",
-   "upos": "NOUN",
    "count": 8
   },
   {
@@ -678,20 +580,6 @@
    "count": 8
   },
   {
-   "form": "lampiões",
-   "gold": "lampião",
-   "predicted": "lampiões",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
-   "form": "negócios",
-   "gold": "negócio",
-   "predicted": "negócios",
-   "upos": "NOUN",
-   "count": 8
-  },
-  {
    "form": "pergunta",
    "gold": "pergunta",
    "predicted": "gunta",
@@ -704,6 +592,118 @@
    "predicted": "sol",
    "upos": "NOUN",
    "count": 8
+  },
+  {
+   "form": "queria",
+   "gold": "querer",
+   "predicted": "quer",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "seguida",
+   "gold": "seguida",
+   "predicted": "segu",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "viagem",
+   "gold": "viagem",
+   "predicted": "vi",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "asteróide",
+   "gold": "asteróide",
+   "predicted": "steróide",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "dúvida",
+   "gold": "dúvida",
+   "predicted": "dúv",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "importância",
+   "gold": "importância",
+   "predicted": "port",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "lentamente",
+   "gold": "lentamente",
+   "predicted": "lenta",
+   "upos": "ADV",
+   "count": 7
+  },
+  {
+   "form": "possuo",
+   "gold": "possuir",
+   "predicted": "suo",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "redoma",
+   "gold": "redoma",
+   "predicted": "doma",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "roldana",
+   "gold": "roldana",
+   "predicted": "rold",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "ti",
+   "gold": "ti",
+   "predicted": "tu",
+   "upos": "PRON",
+   "count": 7
+  },
+  {
+   "form": "tua",
+   "gold": "teu",
+   "predicted": "tua",
+   "upos": "DET",
+   "count": 7
+  },
+  {
+   "form": "vaidoso",
+   "gold": "vaidoso",
+   "predicted": "vaid",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "acaso",
+   "gold": "acaso",
+   "predicted": "caso",
+   "upos": "NOUN",
+   "count": 6
+  },
+  {
+   "form": "adeus",
+   "gold": "adeus",
+   "predicted": "eus",
+   "upos": "INTJ",
+   "count": 6
+  },
+  {
+   "form": "desenha",
+   "gold": "desenhar",
+   "predicted": "enha",
+   "upos": "VERB",
+   "count": 6
   }
  ]
 }

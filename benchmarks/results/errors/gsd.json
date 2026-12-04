@@ -363,25 +363,11 @@
    "count": 45
   },
   {
-   "form": "anos",
-   "gold": "ano",
-   "predicted": "os",
-   "upos": "NOUN",
-   "count": 45
-  },
-  {
    "form": "a",
    "gold": "a",
    "predicted": "o",
    "upos": "SCONJ",
    "count": 34
-  },
-  {
-   "form": "pessoas",
-   "gold": "pessoa",
-   "predicted": "pessoas",
-   "upos": "NOUN",
-   "count": 31
   },
   {
    "form": "acordo",
@@ -426,24 +412,10 @@
    "count": 18
   },
   {
-   "form": "dias",
-   "gold": "dia",
-   "predicted": "as",
-   "upos": "NOUN",
-   "count": 18
-  },
-  {
    "form": "teve",
    "gold": "ter",
    "predicted": "teve",
    "upos": "VERB",
-   "count": 16
-  },
-  {
-   "form": "vezes",
-   "gold": "vez",
-   "predicted": "vezes",
-   "upos": "NOUN",
    "count": 16
   },
   {
@@ -475,32 +447,11 @@
    "count": 13
   },
   {
-   "form": "países",
-   "gold": "país",
-   "predicted": "países",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
    "form": "primeiro",
    "gold": "primeiro",
    "predicted": "prim",
    "upos": "ADJ",
    "count": 12
-  },
-  {
-   "form": "últimos",
-   "gold": "último",
-   "predicted": "últimos",
-   "upos": "ADJ",
-   "count": 12
-  },
-  {
-   "form": "informações",
-   "gold": "informação",
-   "predicted": "formações",
-   "upos": "NOUN",
-   "count": 11
   },
   {
    "form": "local",
@@ -513,13 +464,6 @@
    "form": "mercado",
    "gold": "mercado",
    "predicted": "merc",
-   "upos": "NOUN",
-   "count": 11
-  },
-  {
-   "form": "minutos",
-   "gold": "minuto",
-   "predicted": "minutos",
    "upos": "NOUN",
    "count": 11
   },
@@ -556,13 +500,6 @@
    "gold": "dever",
    "predicted": "deve",
    "upos": "AUX",
-   "count": 10
-  },
-  {
-   "form": "empresas",
-   "gold": "empresa",
-   "predicted": "empresas",
-   "upos": "NOUN",
    "count": 10
   },
   {
@@ -615,13 +552,6 @@
    "count": 9
   },
   {
-   "form": "ações",
-   "gold": "ação",
-   "predicted": "ções",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
    "form": "dinheiro",
    "gold": "dinheiro",
    "predicted": "nh",
@@ -650,24 +580,10 @@
    "count": 9
   },
   {
-   "form": "meses",
-   "gold": "mês",
-   "predicted": "meses",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
    "form": "nacional",
    "gold": "nacional",
    "predicted": "nacion",
    "upos": "ADJ",
-   "count": 9
-  },
-  {
-   "form": "obras",
-   "gold": "obra",
-   "predicted": "obras",
-   "upos": "NOUN",
    "count": 9
   },
   {
@@ -692,18 +608,102 @@
    "count": 9
   },
   {
-   "form": "recursos",
-   "gold": "recurso",
-   "predicted": "cursos",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
    "form": "segurança",
    "gold": "segurança",
    "predicted": "segur",
    "upos": "NOUN",
    "count": 9
+  },
+  {
+   "form": "semana",
+   "gold": "semana",
+   "predicted": "sem",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "somente",
+   "gold": "somente",
+   "predicted": "so",
+   "upos": "ADV",
+   "count": 9
+  },
+  {
+   "form": "abertura",
+   "gold": "abertura",
+   "predicted": "er",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "americano",
+   "gold": "americano",
+   "predicted": "meric",
+   "upos": "ADJ",
+   "count": 8
+  },
+  {
+   "form": "atacante",
+   "gold": "atacante",
+   "predicted": "tac",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "atividade",
+   "gold": "atividade",
+   "predicted": "tiv",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "central",
+   "gold": "central",
+   "predicted": "centr",
+   "upos": "ADJ",
+   "count": 8
+  },
+  {
+   "form": "disputa",
+   "gold": "disputa",
+   "predicted": "puta",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "economia",
+   "gold": "economia",
+   "predicted": "eco",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "final",
+   "gold": "final",
+   "predicted": "fin",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "foi",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 8
+  },
+  {
+   "form": "passado",
+   "gold": "passado",
+   "predicted": "pass",
+   "upos": "ADJ",
+   "count": 8
+  },
+  {
+   "form": "posição",
+   "gold": "posição",
+   "predicted": "iç",
+   "upos": "NOUN",
+   "count": 8
   }
  ]
 }

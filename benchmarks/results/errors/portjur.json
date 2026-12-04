@@ -370,13 +370,6 @@
    "count": 31
   },
   {
-   "form": "direitos",
-   "gold": "direito",
-   "predicted": "direitos",
-   "upos": "NOUN",
-   "count": 30
-  },
-  {
    "form": "criança",
    "gold": "criança",
    "predicted": "cri",
@@ -403,13 +396,6 @@
    "predicted": "públ",
    "upos": "PROPN",
    "count": 26
-  },
-  {
-   "form": "termos",
-   "gold": "termo",
-   "predicted": "termos",
-   "upos": "NOUN",
-   "count": 25
   },
   {
    "form": "adoção",
@@ -445,13 +431,6 @@
    "predicted": "nº",
    "upos": "NOUN",
    "count": 23
-  },
-  {
-   "form": "anos",
-   "gold": "ano",
-   "predicted": "os",
-   "upos": "NOUN",
-   "count": 21
   },
   {
    "form": "execução",
@@ -594,38 +573,10 @@
    "count": 13
   },
   {
-   "form": "autos",
-   "gold": "auto",
-   "predicted": "utos",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
-   "form": "ações",
-   "gold": "ação",
-   "predicted": "ções",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
    "form": "central",
    "gold": "central",
    "predicted": "centr",
    "upos": "PROPN",
-   "count": 13
-  },
-  {
-   "form": "dias",
-   "gold": "dia",
-   "predicted": "as",
-   "upos": "NOUN",
-   "count": 13
-  },
-  {
-   "form": "pessoas",
-   "gold": "pessoa",
-   "predicted": "pessoas",
-   "upos": "NOUN",
    "count": 13
   },
   {
@@ -664,31 +615,10 @@
    "count": 12
   },
   {
-   "form": "informações",
-   "gold": "informação",
-   "predicted": "formações",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
-   "form": "medidas",
-   "gold": "medida",
-   "predicted": "medidas",
-   "upos": "NOUN",
-   "count": 12
-  },
-  {
    "form": "policial",
    "gold": "policial",
    "predicted": "ci",
    "upos": "ADJ",
-   "count": 12
-  },
-  {
-   "form": "programas",
-   "gold": "programa",
-   "predicted": "programas",
-   "upos": "NOUN",
    "count": 12
   },
   {
@@ -704,6 +634,76 @@
    "predicted": "públ",
    "upos": "ADJ",
    "count": 12
+  },
+  {
+   "form": "sido",
+   "gold": "ser",
+   "predicted": "sido",
+   "upos": "AUX",
+   "count": 12
+  },
+  {
+   "form": "acolhimento",
+   "gold": "acolhimento",
+   "predicted": "lh",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "acórdão",
+   "gold": "acórdão",
+   "predicted": "córd",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "assistência",
+   "gold": "assistência",
+   "predicted": "ssist",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "civil",
+   "gold": "civil",
+   "predicted": "civ",
+   "upos": "ADJ",
+   "count": 11
+  },
+  {
+   "form": "indenização",
+   "gold": "indenização",
+   "predicted": "den",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "judicial",
+   "gold": "judicial",
+   "predicted": "judici",
+   "upos": "ADJ",
+   "count": 11
+  },
+  {
+   "form": "julgamento",
+   "gold": "julgamento",
+   "predicted": "julg",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "prejuízo",
+   "gold": "prejuízo",
+   "predicted": "juízo",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "preço",
+   "gold": "preço",
+   "predicted": "ço",
+   "upos": "NOUN",
+   "count": 11
   }
  ]
 }

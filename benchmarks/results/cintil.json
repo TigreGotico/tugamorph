@@ -9,7 +9,7 @@
  "words": "syntactic words (multiword tokens split)",
  "versions": {
   "tugamorph": "0.0.8a1",
-  "silabificador": "2.2.8a1"
+  "silabificador": "2.3.0a1"
  },
  "sentences": 3840,
  "tokens": 82298,
@@ -204,13 +204,13 @@
   },
   "gold_pos": {
    "tokens": 82298,
-   "all": 65.26,
+   "all": 71.46,
    "content_tokens": 38675,
-   "content": 47.97,
+   "content": 61.16,
    "by_upos": {
     "NOUN": {
      "tokens": 14722,
-     "accuracy": 29.79
+     "accuracy": 58.25
     },
     "VERB": {
      "tokens": 7848,
@@ -218,7 +218,7 @@
     },
     "ADJ": {
      "tokens": 4316,
-     "accuracy": 14.55
+     "accuracy": 35.68
     },
     "ADV": {
      "tokens": 3513,
@@ -236,7 +236,7 @@
    "by_gold_upos": {
     "ADJ": {
      "tokens": 4316,
-     "wrong": 3688
+     "wrong": 2776
     },
     "ADP": {
      "tokens": 12994,
@@ -264,7 +264,7 @@
     },
     "NOUN": {
      "tokens": 14722,
-     "wrong": 10337
+     "wrong": 6147
     },
     "NUM": {
      "tokens": 1405,
@@ -367,7 +367,7 @@
   "content_tokens": 38675,
   "lemma_equals_form": {
    "no_pos": 40.06,
-   "gold_pos": 49.42
+   "gold_pos": 39.15
   },
   "no_analysis": 27.98,
   "verbal_reading_of_non_verbs": {

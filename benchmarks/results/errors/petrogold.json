@@ -356,13 +356,6 @@
  ],
  "gold_pos": [
   {
-   "form": "fluidos",
-   "gold": "fluido",
-   "predicted": "fluidos",
-   "upos": "NOUN",
-   "count": 205
-  },
-  {
    "form": "foi",
    "gold": "ser",
    "predicted": "ser/ir",
@@ -461,25 +454,11 @@
    "count": 50
   },
   {
-   "form": "amostras",
-   "gold": "amostra",
-   "predicted": "mostras",
-   "upos": "NOUN",
-   "count": 49
-  },
-  {
    "form": "produtividade",
    "gold": "produtividade",
    "predicted": "produtiv",
    "upos": "NOUN",
    "count": 49
-  },
-  {
-   "form": "sólidos",
-   "gold": "sólido",
-   "predicted": "sólidos",
-   "upos": "NOUN",
-   "count": 48
   },
   {
    "form": "filtração",
@@ -510,23 +489,9 @@
    "count": 44
   },
   {
-   "form": "experimentos",
-   "gold": "experimento",
-   "predicted": "mentos",
-   "upos": "NOUN",
-   "count": 41
-  },
-  {
    "form": "cisalhamento",
    "gold": "cisalhamento",
    "predicted": "cisalh",
-   "upos": "NOUN",
-   "count": 40
-  },
-  {
-   "form": "resultados",
-   "gold": "resultado",
-   "predicted": "sultados",
    "upos": "NOUN",
    "count": 40
   },
@@ -536,13 +501,6 @@
    "predicted": "esco",
    "upos": "NOUN",
    "count": 37
-  },
-  {
-   "form": "curvas",
-   "gold": "curva",
-   "predicted": "curvas",
-   "upos": "NOUN",
-   "count": 35
   },
   {
    "form": "permeabilidade",
@@ -571,27 +529,6 @@
    "predicted": "observa",
    "upos": "VERB",
    "count": 31
-  },
-  {
-   "form": "testes",
-   "gold": "teste",
-   "predicted": "testes",
-   "upos": "NOUN",
-   "count": 31
-  },
-  {
-   "form": "valores",
-   "gold": "valor",
-   "predicted": "valores",
-   "upos": "NOUN",
-   "count": 31
-  },
-  {
-   "form": "compostos",
-   "gold": "composto",
-   "predicted": "os",
-   "upos": "NOUN",
-   "count": 30
   },
   {
    "form": "percebe",
@@ -629,13 +566,6 @@
    "count": 28
   },
   {
-   "form": "polímeros",
-   "gold": "polímero",
-   "predicted": "polímeros",
-   "upos": "NOUN",
-   "count": 28
-  },
-  {
    "form": "remoção",
    "gold": "remoção",
    "predicted": "mo",
@@ -650,32 +580,11 @@
    "count": 28
   },
   {
-   "form": "tensoativos",
-   "gold": "tensoativo",
-   "predicted": "tensoativos",
-   "upos": "NOUN",
-   "count": 26
-  },
-  {
    "form": "relação",
    "gold": "relação",
    "predicted": "la",
    "upos": "NOUN",
    "count": 25
-  },
-  {
-   "form": "propriedades",
-   "gold": "propriedade",
-   "predicted": "propriedades",
-   "upos": "NOUN",
-   "count": 24
-  },
-  {
-   "form": "características",
-   "gold": "característica",
-   "predicted": "características",
-   "upos": "NOUN",
-   "count": 23
   },
   {
    "form": "reservatório",
@@ -704,6 +613,97 @@
    "predicted": "tempera",
    "upos": "NOUN",
    "count": 21
+  },
+  {
+   "form": "tratamento",
+   "gold": "tratamento",
+   "predicted": "trat",
+   "upos": "NOUN",
+   "count": 21
+  },
+  {
+   "form": "velocidade",
+   "gold": "velocidade",
+   "predicted": "veloc",
+   "upos": "NOUN",
+   "count": 21
+  },
+  {
+   "form": "inicial",
+   "gold": "inicial",
+   "predicted": "ici",
+   "upos": "ADJ",
+   "count": 20
+  },
+  {
+   "form": "medida",
+   "gold": "medida",
+   "predicted": "med",
+   "upos": "NOUN",
+   "count": 20
+  },
+  {
+   "form": "presença",
+   "gold": "presença",
+   "predicted": "sença",
+   "upos": "NOUN",
+   "count": 20
+  },
+  {
+   "form": "solução",
+   "gold": "solução",
+   "predicted": "solu",
+   "upos": "NOUN",
+   "count": 20
+  },
+  {
+   "form": "gráfico",
+   "gold": "gráfico",
+   "predicted": "gráf",
+   "upos": "NOUN",
+   "count": 19
+  },
+  {
+   "form": "injeção",
+   "gold": "injeção",
+   "predicted": "je",
+   "upos": "NOUN",
+   "count": 19
+  },
+  {
+   "form": "necessário",
+   "gold": "necessário",
+   "predicted": "necess",
+   "upos": "ADJ",
+   "count": 19
+  },
+  {
+   "form": "saturação",
+   "gold": "saturação",
+   "predicted": "satura",
+   "upos": "NOUN",
+   "count": 19
+  },
+  {
+   "form": "redução",
+   "gold": "redução",
+   "predicted": "du",
+   "upos": "NOUN",
+   "count": 18
+  },
+  {
+   "form": "íons",
+   "gold": "íon",
+   "predicted": "íom",
+   "upos": "NOUN",
+   "count": 18
+  },
+  {
+   "form": "adsorção",
+   "gold": "adsorção",
+   "predicted": "sor",
+   "upos": "NOUN",
+   "count": 17
   }
  ]
 }

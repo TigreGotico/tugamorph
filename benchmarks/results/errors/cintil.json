@@ -398,13 +398,6 @@
    "count": 160
   },
   {
-   "form": "anos",
-   "gold": "ano",
-   "predicted": "os",
-   "upos": "NOUN",
-   "count": 116
-  },
-  {
    "form": "esta",
    "gold": "esta",
    "predicted": "este",
@@ -468,13 +461,6 @@
    "count": 54
   },
   {
-   "form": "acções",
-   "gold": "acção",
-   "predicted": "acções",
-   "upos": "NOUN",
-   "count": 53
-  },
-  {
    "form": "alguns",
    "gold": "alguns",
    "predicted": "algum",
@@ -496,20 +482,6 @@
    "count": 52
   },
   {
-   "form": "contos",
-   "gold": "conto",
-   "predicted": "tos",
-   "upos": "NOUN",
-   "count": 51
-  },
-  {
-   "form": "pessoas",
-   "gold": "pessoa",
-   "predicted": "pessoas",
-   "upos": "NOUN",
-   "count": 51
-  },
-  {
    "form": "estado",
    "gold": "estado",
    "predicted": "est",
@@ -529,13 +501,6 @@
    "predicted": "milhõer",
    "upos": "NUM",
    "count": 48
-  },
-  {
-   "form": "empresas",
-   "gold": "empresa",
-   "predicted": "empresas",
-   "upos": "NOUN",
-   "count": 46
   },
   {
    "form": "joão",
@@ -622,20 +587,6 @@
    "count": 37
   },
   {
-   "form": "grandes",
-   "gold": "grande",
-   "predicted": "grandes",
-   "upos": "ADJ",
-   "count": 37
-  },
-  {
-   "form": "dólares",
-   "gold": "dólar",
-   "predicted": "dólares",
-   "upos": "NOUN",
-   "count": 36
-  },
-  {
    "form": "questão",
    "gold": "questão",
    "predicted": "quest",
@@ -648,13 +599,6 @@
    "predicted": "públ",
    "upos": "PROPN",
    "count": 36
-  },
-  {
-   "form": "resultados",
-   "gold": "resultado",
-   "predicted": "sultados",
-   "upos": "NOUN",
-   "count": 35
   },
   {
    "form": "todas",
@@ -699,11 +643,67 @@
    "count": 33
   },
   {
-   "form": "preços",
-   "gold": "preço",
-   "predicted": "ços",
+   "form": "ela",
+   "gold": "ela",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 31
+  },
+  {
+   "form": "semana",
+   "gold": "semana",
+   "predicted": "sem",
    "upos": "NOUN",
-   "count": 32
+   "count": 31
+  },
+  {
+   "form": "estas",
+   "gold": "estas",
+   "predicted": "este",
+   "upos": "DET",
+   "count": 30
+  },
+  {
+   "form": "altura",
+   "gold": "altura",
+   "predicted": "al",
+   "upos": "NOUN",
+   "count": 29
+  },
+  {
+   "form": "decisão",
+   "gold": "decisão",
+   "predicted": "deci",
+   "upos": "NOUN",
+   "count": 29
+  },
+  {
+   "form": "nacional",
+   "gold": "nacional",
+   "predicted": "nacion",
+   "upos": "ADJ",
+   "count": 29
+  },
+  {
+   "form": "segunda-feira",
+   "gold": "segunda-feira",
+   "predicted": "feira",
+   "upos": "NOUN",
+   "count": 27
+  },
+  {
+   "form": "acção",
+   "gold": "acção",
+   "predicted": "ac",
+   "upos": "NOUN",
+   "count": 26
+  },
+  {
+   "form": "política",
+   "gold": "político",
+   "predicted": "polít",
+   "upos": "ADJ",
+   "count": 26
   }
  ]
 }
