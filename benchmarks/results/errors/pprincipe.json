@@ -421,7 +421,7 @@
   {
    "form": "guarda-chaves",
    "gold": "guarda-chaves",
-   "predicted": "chaves",
+   "predicted": "guarda-chave",
    "upos": "NOUN",
    "count": 8
   },
@@ -430,13 +430,6 @@
    "gold": "lo",
    "predicted": "la",
    "upos": "PRON",
-   "count": 8
-  },
-  {
-   "form": "pôr-do-sol",
-   "gold": "pôr-do-sol",
-   "predicted": "sol",
-   "upos": "NOUN",
    "count": 8
   },
   {
@@ -703,6 +696,13 @@
    "gold": "ser",
    "predicted": "ser/ir",
    "upos": "AUX",
+   "count": 3
+  },
+  {
+   "form": "muda",
+   "gold": "mudar",
+   "predicted": "muda",
+   "upos": "VERB",
    "count": 3
   }
  ]

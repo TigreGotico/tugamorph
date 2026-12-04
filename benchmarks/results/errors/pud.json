@@ -573,13 +573,6 @@
    "count": 3
   },
   {
-   "form": "porta-voz",
-   "gold": "porta-voz",
-   "predicted": "voz",
-   "upos": "NOUN",
-   "count": 3
-  },
-  {
    "form": "primeiro",
    "gold": "primeiro",
    "predicted": "prim",
@@ -591,20 +584,6 @@
    "gold": "sugerir",
    "predicted": "sugere",
    "upos": "VERB",
-   "count": 3
-  },
-  {
-   "form": "são",
-   "gold": "são",
-   "predicted": "ser",
-   "upos": "ADJ",
-   "count": 3
-  },
-  {
-   "form": "terça-feira",
-   "gold": "terça-feira",
-   "predicted": "feira",
-   "upos": "NOUN",
    "count": 3
   },
   {
@@ -702,6 +681,27 @@
    "form": "apúlia",
    "gold": "apúlia",
    "predicted": "púlia",
+   "upos": "PROPN",
+   "count": 2
+  },
+  {
+   "form": "association",
+   "gold": "association",
+   "predicted": "ssociation",
+   "upos": "PROPN",
+   "count": 2
+  },
+  {
+   "form": "atenas",
+   "gold": "atenas",
+   "predicted": "tenas",
+   "upos": "PROPN",
+   "count": 2
+  },
+  {
+   "form": "augusto",
+   "gold": "augusto",
+   "predicted": "ugusto",
    "upos": "PROPN",
    "count": 2
   }

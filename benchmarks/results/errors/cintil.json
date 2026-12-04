@@ -580,13 +580,6 @@
    "count": 30
   },
   {
-   "form": "segunda-feira",
-   "gold": "segunda-feira",
-   "predicted": "feira",
-   "upos": "NOUN",
-   "count": 27
-  },
-  {
    "form": "monteiro",
    "gold": "monteiro",
    "predicted": "mont",
@@ -702,6 +695,13 @@
    "form": "açores",
    "gold": "açores",
    "predicted": "çores",
+   "upos": "PROPN",
+   "count": 19
+  },
+  {
+   "form": "coimbra",
+   "gold": "coimbra",
+   "predicted": "bra",
    "upos": "PROPN",
    "count": 19
   }

@@ -503,13 +503,6 @@
    "count": 9
   },
   {
-   "form": "três-vias",
-   "gold": "três-via",
-   "predicted": "ver",
-   "upos": "NOUN",
-   "count": 9
-  },
-  {
    "form": "vemos",
    "gold": "ver",
    "predicted": "vemos",
@@ -702,6 +695,13 @@
    "form": "possuem",
    "gold": "possuir",
    "predicted": "possuer",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "requer",
+   "gold": "requerer",
+   "predicted": "requer",
    "upos": "VERB",
    "count": 5
   }

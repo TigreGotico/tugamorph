@@ -699,10 +699,10 @@
    "count": 3
   },
   {
-   "form": "parabéns",
-   "gold": "parabéns",
-   "predicted": "parabém",
-   "upos": "NOUN",
+   "form": "perdeu",
+   "gold": "perder",
+   "predicted": "dar",
+   "upos": "VERB",
    "count": 3
   }
  ]

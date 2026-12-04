@@ -11,7 +11,6 @@ def _rules() -> Dict:
     data = json.loads(path.read_text(encoding='utf8'))
     return {
         'words': frozenset(w for row in data['invariable'] for w in row.get('words', ())),
-        'endings': tuple(e for row in data['invariable'] for e in row.get('endings', ())),
         'irregular': {row['plural']: row['singular'] for row in data['irregular']},
         'rows': data['rules'],
         'feminine': {row['feminine']: row['masculine'] for row in data['gender_irregular']},
@@ -19,11 +18,12 @@ def _rules() -> Dict:
     }
 
 
-def singular_candidates(word: str) -> List[str]:
+def singular_candidates(word: str, listed: Optional[frozenset] = None) -> List[str]:
     """Singular forms the plural rules allow for `word`, most likely first. A word that
-    reads as a singular has none."""
+    reads as a singular has none. A `needs_list` row counts only with a word list and only
+    for a listed candidate."""
     rules = _rules()
-    if word in rules['words'] or word.endswith(rules['endings']):
+    if word in rules['words']:
         return []
     if word in rules['irregular']:
         return [rules['irregular'][word]]
@@ -34,23 +34,30 @@ def singular_candidates(word: str) -> List[str]:
         if (word.endswith(plural) and len(stem) >= row.get('min_stem', 1)
                 and stem[-1] in row.get('after', stem[-1])
                 and stem[-1] not in row.get('not_after', '')
-                and not stem.endswith(tuple(row.get('unless', ())))):
-            found += [stem + s for s in row['singular'] if stem + s not in found]
+                and not stem.endswith(tuple(row.get('unless', ())))
+                and (listed is not None or not row.get('needs_list'))):
+            found += [stem + s for s in row['singular']
+                      if stem + s not in found and (not row.get('needs_list') or stem + s in listed)]
     return found
 
 
 def singular(word: str, listed: Optional[frozenset] = None) -> str:
     """The singular of a plural noun or adjective (``anos`` -> ``ano``), else `word`.
 
-    With a word list, the first candidate on the list wins, and a word on the list that has no
-    listed candidate is a singular already (``lápis``). Without one, the first candidate decides.
+    With a word list, the first candidate on the list wins, and a listed word is a singular
+    already (``lápis``). Without a listed candidate, the first candidate still decides, and a
+    word that no rule fits loses a final -s (``campings`` -> ``camping``, ``stress`` stays).
+    Without a list, the first candidate decides.
     """
-    candidates = singular_candidates(word)
-    if listed is not None:
-        listed_candidate = next((c for c in candidates if c in listed), None)
-        if listed_candidate or word in listed:
-            return listed_candidate or word
-    return next(iter(candidates), word)
+    candidates = singular_candidates(word, listed)
+    if listed is None:
+        return next(iter(candidates), word)
+    listed_candidate = next((c for c in candidates if c in listed), None)
+    if listed_candidate or word in listed or word in _rules()['words']:
+        return listed_candidate or word
+    if candidates:
+        return candidates[0]
+    return word[:-1] if len(word) > 2 and word.endswith('s') and word[-2].isalpha() and word[-2] != 's' else word
 
 
 def masculine(word: str, listed: Optional[frozenset]) -> str:

@@ -664,13 +664,6 @@
    "count": 6
   },
   {
-   "form": "vice-presidente",
-   "gold": "vice-presidente",
-   "predicted": "sid",
-   "upos": "NOUN",
-   "count": 6
-  },
-  {
    "form": "vê",
    "gold": "ver",
    "predicted": "vê",
@@ -702,6 +695,13 @@
    "form": "feitas",
    "gold": "fazer",
    "predicted": "feitar",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "feitos",
+   "gold": "fazer",
+   "predicted": "feitos",
    "upos": "VERB",
    "count": 5
   }

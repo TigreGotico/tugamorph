@@ -1231,7 +1231,8 @@ class PortugueseMorphAnalyzer:
 
         # 0. Irregular whole words short-circuit everything
         whole = self._irregular_whole_words.get(working)
-        if whole:
+        # A NOUN or ADJ tag skips the verb table: vinhas is a plural there, not a form of vir.
+        if whole and not (pos_trusted and pos_tag in _NUMBER_POS):
             lemma, tm, per, num = whole
             result.verbal = VerbalAnalysis(
                 tense_mood=tm,
@@ -1438,21 +1439,22 @@ class PortugueseMorphAnalyzer:
         never a cut root. An untagged word is a plural only when its singular is a listed word, the
         word is no listed word, and no listed infinitive reads it as a verb.
         """
-        if '-' in word:
-            return None
         listed = _lexicon_words()
         if trusted:
             if pos_tag not in _NUMBER_POS:
                 return None
-            lemma = singular(word, listed)
+            # A compound takes the singular of each part (nacionais-comunistas).
+            lemma = '-'.join(singular(part, listed) for part in word.split('-') if part)
             return masculine(lemma, listed) if pos_tag == 'ADJ' else lemma
+        if '-' in word:
+            return None
         if listed is None or word in listed:
             return None
         verbal = result.verbal
         if verbal and verbal.lemma_guess and (verbal.lemma_guess in listed
                                               or verbal.lemma_guess in ATTESTED_INFINITIVES):
             return None
-        return next((c for c in singular_candidates(word) if c in listed), None)
+        return next((c for c in singular_candidates(word, listed) if c in listed), None)
 
     def analyze_batch(self, words: List[str]) -> List[MorphologicalAnalysis]:
         """Analyze a list of words."""

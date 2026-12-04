@@ -559,13 +559,6 @@
    "count": 3
   },
   {
-   "form": "vice-rei",
-   "gold": "vice-rei",
-   "predicted": "rei",
-   "upos": "NOUN",
-   "count": 3
-  },
-  {
    "form": "admira",
    "gold": "admirar",
    "predicted": "mira",
@@ -702,6 +695,13 @@
    "form": "queria",
    "gold": "querer",
    "predicted": "quer",
+   "upos": "VERB",
+   "count": 2
+  },
+  {
+   "form": "sabe",
+   "gold": "saber",
+   "predicted": "sabe",
    "upos": "VERB",
    "count": 2
   }

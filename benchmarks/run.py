@@ -17,7 +17,7 @@ from pathlib import Path
 from tugamorph import PortugueseMorphAnalyzer
 
 from benchmarks.datasets import DATASETS, UD_RELEASE, load
-from benchmarks.ud_map import CONTENT, FEATURES, NON_VERBS, NUMBER, SYSTEMS, TENSE_MOOD_TO_UD
+from benchmarks.ud_map import CONTENT, FEATURES, NOMINAL, NON_VERBS, NUMBER, SYSTEMS, TENSE_MOOD_TO_UD
 
 RESULTS = Path(__file__).parent / "results"
 ERRORS = RESULTS / "errors"
@@ -66,6 +66,7 @@ def new_block():
         "no_analysis": [0, 0],
         "verbal_on_non_verb": {s: {u: [0, 0] for u in NON_VERBS} for s in ("no_pos", "gold_pos")},
         "hosts": [0, 0, 0],  # hosts, no lemma, lemma equal to gold
+        "strip_s": {u: [0, 0] for u in NOMINAL},  # trivial baseline, upos -> [tokens, correct]
     }
 
 
@@ -98,6 +99,11 @@ def score_sentence(scorer, sent, blocks, errors):
                         cell[1] += pred == gold
                 if pred != gold:
                     errors[system][(form.lower(), gold, pred, upos)] += 1
+        if upos in NOMINAL and lemma != "_":
+            guess = form.lower().removesuffix("s")
+            for block in blocks:
+                block["strip_s"][upos][0] += 1
+                block["strip_s"][upos][1] += guess == lemma.lower()
         if upos in CONTENT:
             plain, tagged = scorer.analyze(form, None), scorer.analyze(form, upos)
             for system, analysis in (("no_pos", plain), ("gold_pos", tagged)):
@@ -160,6 +166,7 @@ def finalize(block):
         "gold_values": dict(sorted(block["gold_values"].items())),
         "emitted_values": dict(sorted(block["emitted"].items())),
     }
+    out["strip_s"] = {u: {"tokens": c[0], "accuracy": pct(c[1], c[0])} for u, c in block["strip_s"].items()}
     out["coverage"] = {
         "content_tokens": block["no_analysis"][0],
         "lemma_equals_form": {s: pct(c[1], c[0]) for s, c in block["unchanged"].items()},

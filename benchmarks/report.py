@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 from benchmarks.datasets import DATASETS
-from benchmarks.ud_map import CONTENT, FEATURES, NON_VERBS, NUMBER, SYSTEMS, TENSE_MOOD_TO_UD
+from benchmarks.ud_map import CONTENT, FEATURES, NOMINAL, NON_VERBS, NUMBER, SYSTEMS, TENSE_MOOD_TO_UD
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "benchmarks" / "results"
@@ -72,6 +72,15 @@ def lemma_tables(results):
              for label, _, b in table],
             "l" + "r" * len(CONTENT)))
     return content, every, "\n\n".join(by_upos)
+
+
+def nominal_table(results):
+    """Gold-tag NOUN and ADJ accuracy of the trivial baseline (lowercase, drop a final -s) and of tugamorph."""
+    head = ["Dataset", *(f"{u} {name}" for u in NOMINAL for name in ("strip -s", "tugamorph"))]
+    rows = [(label, *(fmt(v) for u in NOMINAL for v in (b["strip_s"][u]["accuracy"],
+                                                        b["lemma"]["gold_pos"]["by_upos"].get(u, {}).get("accuracy"))))
+            for label, _, b in entries(results)]
+    return md_table(head, rows, "l" + "r" * 4)
 
 
 def feature_tables(results):
@@ -160,7 +169,7 @@ def render(results):
     alt = ", ".join(f"{n} {a[2]:.1f}%" for n, a in figure_data(results)["accuracy"].items())
     versions = results[0]["versions"]
     return PAGE_TEMPLATE.format(
-        content=content, every=every, by_upos=by_upos, scores=scores, mapping=mapping, never=never,
+        content=content, every=every, by_upos=by_upos, nominal=nominal_table(results), scores=scores, mapping=mapping, never=never,
         coverage=coverage_table(results), upos_errors=upos_error_table(results), bosque_errors=bosque_error_table(), error_table=error_table(results), sources=sources, alt=alt, words=results[0]["words"],
         tugamorph=versions["tugamorph"], silabificador=versions["silabificador"],
         first_content=", ".join(CONTENT))
@@ -194,6 +203,12 @@ All tokens that have a gold lemma, function words and punctuation included:
 {every}
 
 {by_upos}
+
+### Nouns and adjectives against a trivial baseline
+
+With a gold tag, `lemmatize` gets a NOUN or ADJ right mostly by leaving the form alone and dropping a plural -s. The table compares its gold-POS accuracy with the baseline that lowercases the form and drops a final -s. With a gold tag the tag does most of the work.
+
+{nominal}
 
 ## Verb features
 

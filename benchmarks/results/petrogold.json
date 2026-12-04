@@ -204,13 +204,13 @@
   },
   "gold_pos": {
    "tokens": 29623,
-   "all": 95.68,
+   "all": 95.84,
    "content_tokens": 14049,
-   "content": 91.53,
+   "content": 91.88,
    "by_upos": {
     "NOUN": {
      "tokens": 7237,
-     "accuracy": 98.88
+     "accuracy": 99.32
     },
     "VERB": {
      "tokens": 2617,
@@ -218,7 +218,7 @@
     },
     "ADJ": {
      "tokens": 1793,
-     "accuracy": 93.7
+     "accuracy": 94.65
     },
     "ADV": {
      "tokens": 832,
@@ -236,7 +236,7 @@
    "by_gold_upos": {
     "ADJ": {
      "tokens": 1793,
-     "wrong": 113
+     "wrong": 96
     },
     "ADP": {
      "tokens": 5127,
@@ -260,7 +260,7 @@
     },
     "NOUN": {
      "tokens": 7237,
-     "wrong": 81
+     "wrong": 49
     },
     "NUM": {
      "tokens": 725,
@@ -362,11 +362,21 @@
    "VerbForm=Part": 1043
   }
  },
+ "strip_s": {
+  "NOUN": {
+   "tokens": 7237,
+   "accuracy": 95.68
+  },
+  "ADJ": {
+   "tokens": 1793,
+   "accuracy": 62.97
+  }
+ },
  "coverage": {
   "content_tokens": 14049,
   "lemma_equals_form": {
    "no_pos": 32.57,
-   "gold_pos": 60.94
+   "gold_pos": 61.13
   },
   "no_analysis": 24.1,
   "verbal_reading_of_non_verbs": {

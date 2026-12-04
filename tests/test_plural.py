@@ -123,12 +123,83 @@ def test_tagged_plural_with_lexicon(analyzer, plural, expected):
     assert analyzer.lemmatize(plural, pos_tag='NOUN') == expected
 
 
-# Rule alone, with no word list: the first candidate decides.
-@pytest.mark.parametrize('plural,expected', [('árvores', 'árvor'), ('padres', 'padr'),
-                                             ('heróis', 'herol'), ('civis', 'civil')])
+# Rule alone, with no word list: the first candidate decides. -es is cut only after a vowel
+# and r or z, -is gives -i unless the plural is on the cited -il list, and the majority of the
+# train-split -óis plurals (lençol) beats the exception heróis.
+WITHOUT_LEXICON = pairs("""
+padres padre, árvores árvore, nazis nazi, ralis rali, sushis sushi, safaris safari,
+sashimis sashimi, gibis gibi, minis mini, civis civil, fuzis fuzil, perfis perfil,
+barris barril, covis covil, gentis gentil, lençóis lençol, heróis herói, espanhóis espanhol,
+sóis sol, anzóis anzol, papéis papel, anéis anel, flores flor, mulheres mulher,
+luzes luz, vezes vez
+""")
+
+
+@pytest.mark.parametrize('plural,expected', [p for p in WITHOUT_LEXICON if p[0] != 'bebês'])
 def test_tagged_plural_without_lexicon(monkeypatch, plural, expected):
     monkeypatch.setattr('tugamorph._lexicon_words', lambda: None)
     assert PortugueseMorphAnalyzer().lemmatize(plural, pos_tag='NOUN') == expected
+
+
+# With the word list, an unlisted word with no listed candidate loses only a final -s.
+UNLISTED = pairs("""
+sashimis sashimi, campings camping, cocktails cocktail, outlets outlet, nazis nazi,
+ralis rali, chassis chassi, sushis sushi, safaris safari, bebês bebê, gibis gibi, minis mini
+""")
+
+
+@pytest.mark.parametrize('plural,expected', UNLISTED)
+def test_unlisted_plural_loses_only_its_s(analyzer, plural, expected):
+    assert analyzer.lemmatize(plural, pos_tag='NOUN') == expected
+
+
+# A NOUN or ADJ tag reaches the plural rules before the irregular verb table.
+@pytest.mark.parametrize('form,tag,lemma', [
+    ('vinhas', 'NOUN', 'vinha'), ('sedes', 'NOUN', 'sede'), ('partes', 'NOUN', 'parte'),
+    ('vinhas', 'VERB', 'vir'), ('somos', 'VERB', 'ser'), ('somos', 'AUX', 'ser'),
+    ('vinhas', None, 'vir'), ('somos', None, 'ser')])
+def test_noun_tag_beats_the_irregular_verb_table(analyzer, form, tag, lemma):
+    assert analyzer.lemmatize(form, pos_tag=tag) == lemma
+
+
+# Plural-tantum nouns are their own lemma. Costas is not one: costa is a noun too.
+@pytest.mark.parametrize('lexicon', [True, False])
+@pytest.mark.parametrize('word', ['férias', 'óculos', 'parabéns', 'núpcias', 'pêsames',
+                                  'arredores', 'víveres', 'afazeres', 'fezes', 'anais'])
+def test_plural_tantum_is_its_own_lemma(monkeypatch, lexicon, word):
+    if not lexicon:
+        monkeypatch.setattr('tugamorph._lexicon_words', lambda: None)
+    assert PortugueseMorphAnalyzer().lemmatize(word, pos_tag='NOUN') == word
+
+
+def test_costas_is_a_plural_of_costa(analyzer):
+    assert analyzer.lemmatize('costas', pos_tag='NOUN') == 'costa'
+
+
+@pytest.mark.parametrize('word', ['português', 'inglês', 'mês', 'freguês', 'país'])
+def test_singular_in_es_or_is_stays_without_lexicon(monkeypatch, word):
+    monkeypatch.setattr('tugamorph._lexicon_words', lambda: None)
+    assert PortugueseMorphAnalyzer().lemmatize(word, pos_tag='NOUN') == word
+
+
+def test_plural_of_a_noun_in_es_is_not_invariable():
+    assert singular('meses') == 'mês'
+
+
+def test_every_invariable_row_lists_words_and_no_endings():
+    data = json.loads(RULES.read_text(encoding='utf8'))
+    assert all(row['words'] and 'endings' not in row for row in data['invariable'])
+
+
+@pytest.mark.parametrize('feminine,masculine', [('judia', 'judeu'), ('sandia', 'sandeu'),
+                                                ('ré', 'réu'), ('má', 'mau'), ('boa', 'bom')])
+def test_irregular_feminine_adjective(monkeypatch, feminine, masculine):
+    monkeypatch.setattr('tugamorph._lexicon_words', lambda: None)
+    assert PortugueseMorphAnalyzer().lemmatize(feminine, pos_tag='ADJ') == masculine
+
+
+def test_avo_stays_a_noun(analyzer):
+    assert analyzer.lemmatize('avó', pos_tag='NOUN') == 'avó'
 
 
 # Untagged: the plural wins when the singular is listed and no listed infinitive reads it.
@@ -239,3 +310,11 @@ def test_feminine_stays_without_lexicon(monkeypatch, feminine, expected):
 @pytest.mark.parametrize('noun', ['menina', 'cadela', 'professora', 'amiga', 'portuguesa', 'alemã'])
 def test_noun_keeps_its_gender(analyzer, noun):
     assert analyzer.lemmatize(noun, pos_tag='NOUN') == noun
+
+
+@pytest.mark.parametrize('form,tag,lemma', [
+    ('nacionais-comunistas', 'ADJ', 'nacional-comunista'), ('segundas-feiras', 'NOUN', 'segunda-feira'),
+    ('guarda-chuvas', 'NOUN', 'guarda-chuva'), ('s', 'NOUN', 's'), ('bons', 'ADJ', 'bom'), ('stress', 'NOUN', 'stress'),
+    ('1m19,32s', 'NOUN', '1m19,32s')])
+def test_compound_and_edge_lemmas(analyzer, form, tag, lemma):
+    assert analyzer.lemmatize(form, pos_tag=tag) == lemma
