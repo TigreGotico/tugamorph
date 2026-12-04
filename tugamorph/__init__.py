@@ -1463,8 +1463,9 @@ class PortugueseMorphAnalyzer:
         return self.analyze(word).segmentation_str()
 
     def lemmatize(self, word: str, pos_tag: Optional[str] = None) -> str:
-        """Return the infinitive for a verb (``cantavam`` → ``cantar``), the derivational root
-        for a suffixed word (``rapidamente`` → ``rapid``), else the root or *word*."""
+        """Return the infinitive for a verb (``cantavam`` → ``cantar``), the singular for a NOUN
+        and the masculine singular for an ADJ (``primeiras`` → ``primeiro``), the form of a
+        ``-mente`` adverb, the derivational root for another suffixed word, else the root or *word*."""
         result = self.analyze(word, pos_tag=pos_tag)
         return result.lemma_guess or result.root or word
 
