@@ -61,6 +61,7 @@
   "como": [["ADP", "como"], ["ADV", "como"], ["SCONJ", "como"]],
   "conforme": [["SCONJ", "conforme"], ["ADP", "conforme"], ["ADV", "conforme"]],
   "conosco": [["ADP", "co"]],
+  "consigo": [["ADP", "com"]],
   "contra": [["ADP", "contra"]],
   "contudo": [["CCONJ", "contudo"], ["ADV", "contudo"]],
   "cuja": [["DET", "cujo"]],

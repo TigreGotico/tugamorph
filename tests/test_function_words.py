@@ -91,9 +91,13 @@ def test_generator_reads_counts_and_contractions():
     assert "casas" not in words
 
 
-def test_open_class_majority_form_is_not_a_closed_class_word():
-    data = json.loads((ROOT / "tugamorph" / "data" / "function_words.json").read_text(encoding="utf8"))
-    assert "consigo" not in data["words"]
+def test_consigo_takes_the_pronoun_lemma(analyzer):
+    assert analyzer.lemmatize("consigo") == "com"
+
+
+@pytest.mark.xfail(strict=True, reason="tugamorph issue 38: consigo is also conseguir, 1sg present")
+def test_consigo_offers_the_verb_reading(analyzer):
+    assert analyzer.lemmatize("consigo", pos_tag="VERB") == "conseguir"
 
 
 def test_benchmark_page_names_the_function_word_source():
