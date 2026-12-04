@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.10a1](https://github.com/TigreGotico/tugamorph/tree/0.0.10a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.0.9a1...0.0.10a1)
+
+**Merged pull requests:**
+
+- fix: nominal lemmas: singular, masculine, no root cutting, -mente [\#39](https://github.com/TigreGotico/tugamorph/pull/39) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.9a1](https://github.com/TigreGotico/tugamorph/tree/0.0.9a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.0.8a1...0.0.9a1)
