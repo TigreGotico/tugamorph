@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.9a1](https://github.com/TigreGotico/tugamorph/tree/0.0.9a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.0.8a1...0.0.9a1)
+
+**Merged pull requests:**
+
+- fix: lift lemma accuracy with closed-class words, determiners and verb evidence [\#37](https://github.com/TigreGotico/tugamorph/pull/37) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.8a1](https://github.com/TigreGotico/tugamorph/tree/0.0.8a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.0.7a2...0.0.8a1)
