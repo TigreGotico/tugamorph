@@ -56,6 +56,7 @@ The result dataclass. Fields:
 | `suffix` | `Optional[Tuple[str, SuffixCategory]]` | Derivational suffix, if any |
 | `clitic` | `Optional[CliticInfo]` | Attached pronoun, if any |
 | `verbal` | `Optional[VerbalAnalysis]` | Verbal decomposition, if a verb |
+| `base` | `Optional[str]` | The word a diminutive derives from (`cafezinho` gives `café`), else `None` |
 | `phonology` | `PhonologicalFeatures` | Syllables / stress / diphthongs |
 | `pos_tag` | `Optional[str]` | UPOS tag used or guessed |
 | `word_length`, `vowel_count`, `consonant_count` | `int` | Character counts |

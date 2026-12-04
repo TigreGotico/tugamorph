@@ -8,8 +8,8 @@
  "variety_evidence": "Literary portion of Porttinari (O Alienista). The README cites Porttinari as 'a large multi-genre treebank for brazilian portuguese' and names no variety itself",
  "words": "syntactic words (multiword tokens split)",
  "versions": {
-  "tugamorph": "0.0.7a1",
-  "silabificador": "2.2.6a1"
+  "tugamorph": "0.0.8a1",
+  "silabificador": "2.2.8a1"
  },
  "sentences": 400,
  "tokens": 10099,
@@ -44,17 +44,83 @@
      "tokens": 388,
      "accuracy": 100.0
     }
+   },
+   "by_gold_upos": {
+    "ADJ": {
+     "tokens": 543,
+     "wrong": 267
+    },
+    "ADP": {
+     "tokens": 1189,
+     "wrong": 0
+    },
+    "ADV": {
+     "tokens": 502,
+     "wrong": 2
+    },
+    "AUX": {
+     "tokens": 249,
+     "wrong": 230
+    },
+    "CCONJ": {
+     "tokens": 361,
+     "wrong": 0
+    },
+    "DET": {
+     "tokens": 1546,
+     "wrong": 893
+    },
+    "INTJ": {
+     "tokens": 7,
+     "wrong": 0
+    },
+    "NOUN": {
+     "tokens": 1723,
+     "wrong": 398
+    },
+    "NUM": {
+     "tokens": 95,
+     "wrong": 16
+    },
+    "PRON": {
+     "tokens": 663,
+     "wrong": 106
+    },
+    "PROPN": {
+     "tokens": 388,
+     "wrong": 0
+    },
+    "PUNCT": {
+     "tokens": 1502,
+     "wrong": 0
+    },
+    "SCONJ": {
+     "tokens": 208,
+     "wrong": 0
+    },
+    "SYM": {
+     "tokens": 1,
+     "wrong": 0
+    },
+    "VERB": {
+     "tokens": 1109,
+     "wrong": 903
+    },
+    "X": {
+     "tokens": 13,
+     "wrong": 0
+    }
    }
   },
   "no_pos": {
    "tokens": 10099,
-   "all": 66.12,
+   "all": 75.71,
    "content_tokens": 4514,
-   "content": 49.16,
+   "content": 53.63,
    "by_upos": {
     "NOUN": {
      "tokens": 1723,
-     "accuracy": 31.75
+     "accuracy": 33.43
     },
     "VERB": {
      "tokens": 1109,
@@ -62,11 +128,11 @@
     },
     "ADJ": {
      "tokens": 543,
-     "accuracy": 19.52
+     "accuracy": 20.81
     },
     "ADV": {
      "tokens": 502,
-     "accuracy": 57.37
+     "accuracy": 91.43
     },
     "AUX": {
      "tokens": 249,
@@ -74,19 +140,85 @@
     },
     "PROPN": {
      "tokens": 388,
-     "accuracy": 66.49
+     "accuracy": 65.21
+    }
+   },
+   "by_gold_upos": {
+    "ADJ": {
+     "tokens": 543,
+     "wrong": 430
+    },
+    "ADP": {
+     "tokens": 1189,
+     "wrong": 236
+    },
+    "ADV": {
+     "tokens": 502,
+     "wrong": 43
+    },
+    "AUX": {
+     "tokens": 249,
+     "wrong": 50
+    },
+    "CCONJ": {
+     "tokens": 361,
+     "wrong": 0
+    },
+    "DET": {
+     "tokens": 1546,
+     "wrong": 17
+    },
+    "INTJ": {
+     "tokens": 7,
+     "wrong": 1
+    },
+    "NOUN": {
+     "tokens": 1723,
+     "wrong": 1147
+    },
+    "NUM": {
+     "tokens": 95,
+     "wrong": 2
+    },
+    "PRON": {
+     "tokens": 663,
+     "wrong": 102
+    },
+    "PROPN": {
+     "tokens": 388,
+     "wrong": 135
+    },
+    "PUNCT": {
+     "tokens": 1502,
+     "wrong": 0
+    },
+    "SCONJ": {
+     "tokens": 208,
+     "wrong": 1
+    },
+    "SYM": {
+     "tokens": 1,
+     "wrong": 0
+    },
+    "VERB": {
+     "tokens": 1109,
+     "wrong": 288
+    },
+    "X": {
+     "tokens": 13,
+     "wrong": 1
     }
    }
   },
   "gold_pos": {
    "tokens": 10099,
-   "all": 66.77,
+   "all": 80.23,
    "content_tokens": 4514,
-   "content": 50.62,
+   "content": 58.51,
    "by_upos": {
     "NOUN": {
      "tokens": 1723,
-     "accuracy": 31.22
+     "accuracy": 38.19
     },
     "VERB": {
      "tokens": 1109,
@@ -94,11 +226,11 @@
     },
     "ADJ": {
      "tokens": 543,
-     "accuracy": 18.23
+     "accuracy": 22.65
     },
     "ADV": {
      "tokens": 502,
-     "accuracy": 56.77
+     "accuracy": 91.63
     },
     "AUX": {
      "tokens": 249,
@@ -106,7 +238,73 @@
     },
     "PROPN": {
      "tokens": 388,
-     "accuracy": 66.49
+     "accuracy": 76.03
+    }
+   },
+   "by_gold_upos": {
+    "ADJ": {
+     "tokens": 543,
+     "wrong": 420
+    },
+    "ADP": {
+     "tokens": 1189,
+     "wrong": 0
+    },
+    "ADV": {
+     "tokens": 502,
+     "wrong": 42
+    },
+    "AUX": {
+     "tokens": 249,
+     "wrong": 49
+    },
+    "CCONJ": {
+     "tokens": 361,
+     "wrong": 0
+    },
+    "DET": {
+     "tokens": 1546,
+     "wrong": 17
+    },
+    "INTJ": {
+     "tokens": 7,
+     "wrong": 1
+    },
+    "NOUN": {
+     "tokens": 1723,
+     "wrong": 1065
+    },
+    "NUM": {
+     "tokens": 95,
+     "wrong": 2
+    },
+    "PRON": {
+     "tokens": 663,
+     "wrong": 102
+    },
+    "PROPN": {
+     "tokens": 388,
+     "wrong": 93
+    },
+    "PUNCT": {
+     "tokens": 1502,
+     "wrong": 0
+    },
+    "SCONJ": {
+     "tokens": 208,
+     "wrong": 1
+    },
+    "SYM": {
+     "tokens": 1,
+     "wrong": 0
+    },
+    "VERB": {
+     "tokens": 1109,
+     "wrong": 204
+    },
+    "X": {
+     "tokens": 13,
+     "wrong": 1
     }
    }
   }
@@ -181,15 +379,15 @@
  "coverage": {
   "content_tokens": 4514,
   "lemma_equals_form": {
-   "no_pos": 38.44,
-   "gold_pos": 38.04
+   "no_pos": 43.58,
+   "gold_pos": 51.75
   },
-  "no_analysis": 33.85,
+  "no_analysis": 29.2,
   "verbal_reading_of_non_verbs": {
    "no_pos": {
     "NOUN": {
      "tokens": 1723,
-     "share": 23.85
+     "share": 22.4
     },
     "PROPN": {
      "tokens": 388,
@@ -197,29 +395,29 @@
     },
     "ADJ": {
      "tokens": 543,
-     "share": 27.07
+     "share": 25.41
     },
     "ADV": {
      "tokens": 502,
-     "share": 18.33
+     "share": 0.4
     }
    },
    "gold_pos": {
     "NOUN": {
      "tokens": 1723,
-     "share": 21.76
+     "share": 0.06
     },
     "PROPN": {
      "tokens": 388,
-     "share": 9.79
+     "share": 0.0
     },
     "ADJ": {
      "tokens": 543,
-     "share": 18.97
+     "share": 0.18
     },
     "ADV": {
      "tokens": 502,
-     "share": 17.73
+     "share": 0.0
     }
    }
   },

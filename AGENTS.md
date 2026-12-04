@@ -9,7 +9,7 @@ pip install -e .
 ```
 
 The standard library plus `silabificador`, which a plain install pulls in and
-which carries syllabification and stress (Python 3.8+).
+which carries syllabification and stress (Python 3.11+).
 
 ## Test
 

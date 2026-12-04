@@ -109,3 +109,10 @@ def test_lexicalised_word_is_no_diminutive(analyzer, word):
 def test_priberam_verified_base(analyzer, word, base):
     r = analyzer.analyze(word)
     assert (r.lemma_guess, r.diminutive_depth) == (base, 1)
+
+
+@pytest.mark.parametrize("word,base", [
+    ("cafezinho", "café"), ("livrinho", "livro"), ("gatinho", "gato"), ("irmãzinha", "irmã"),
+    ("pequenininho", "pequeno"), ("gato", None), ("apito", None), ("carinho", None)])
+def test_result_exposes_the_diminutive_base(analyzer, word, base):
+    assert analyzer.analyze(word).base == base

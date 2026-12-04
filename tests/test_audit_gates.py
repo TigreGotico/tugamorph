@@ -50,9 +50,10 @@ def test_ia_nouns_get_no_verb_lemma(word, tag):
 
 
 @pytest.mark.parametrize("word", [
-    pytest.param(w, marks=pytest.mark.xfail(
-        strict=True, reason="TigreGotico/tugamorph#15"))
-    for w in ("casas", "animais", "papéis", "padaria", "livraria")])
+    pytest.param("casas", marks=pytest.mark.xfail(
+        strict=True, reason="TigreGotico/tugamorph#15: casar is a listed verb, and a noun-like "
+                            "-as drops sabes, falas and deves on PPrincipe")),
+    "animais", "papéis", "padaria", "livraria"])
 def test_noun_has_no_verbal_reading(word):
     r = A.analyze(word)
     assert r.verbal is None or r.verbal.tense_mood == "none"
@@ -98,10 +99,14 @@ def test_vir_forms_lemma(word, lemma):
 
 
 @pytest.mark.parametrize("word", [
-    "vida", "soma", "dia", "tia", "sério", "terreno", "porém", "vinho",
+    "vida", "soma", "dia", "tia", "sério", "terreno", "vinho",
     "vindima", "vírus"])
 def test_lookalike_words_get_no_verb_lemma(word):
     assert A.analyze(word).lemma_guess is None
+
+
+def test_porem_is_a_conjunction_with_its_own_lemma():
+    assert A.analyze("porém").lemma_guess == "porém"
 
 
 def test_via_stays_ver():

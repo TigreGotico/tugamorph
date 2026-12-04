@@ -5,24 +5,10 @@
  "no_pos": [
   {
    "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "DET",
-   "count": 1586
-  },
-  {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "DET",
-   "count": 534
-  },
-  {
-   "form": "as",
-   "gold": "o",
-   "predicted": "as",
-   "upos": "DET",
-   "count": 296
+   "gold": "a",
+   "predicted": "o",
+   "upos": "ADP",
+   "count": 353
   },
   {
    "form": "fluido",
@@ -37,13 +23,6 @@
    "predicted": "fluir",
    "upos": "NOUN",
    "count": 205
-  },
-  {
-   "form": "uma",
-   "gold": "um",
-   "predicted": "uma",
-   "upos": "DET",
-   "count": 163
   },
   {
    "form": "foi",
@@ -81,13 +60,6 @@
    "count": 88
   },
   {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "ADP",
-   "count": 83
-  },
-  {
    "form": "invasão",
    "gold": "invasão",
    "predicted": "va",
@@ -100,13 +72,6 @@
    "predicted": "maier",
    "upos": "ADJ",
    "count": 79
-  },
-  {
-   "form": "mais",
-   "gold": "mais",
-   "predicted": "mir",
-   "upos": "ADV",
-   "count": 73
   },
   {
    "form": "amostra",
@@ -158,13 +123,6 @@
    "count": 51
   },
   {
-   "form": "quando",
-   "gold": "quando",
-   "predicted": "quar",
-   "upos": "SCONJ",
-   "count": 50
-  },
-  {
    "form": "retorno",
    "gold": "retorno",
    "predicted": "torno",
@@ -212,13 +170,6 @@
    "predicted": "por",
    "upos": "ADJ",
    "count": 47
-  },
-  {
-   "form": "esta",
-   "gold": "este",
-   "predicted": "esta",
-   "upos": "DET",
-   "count": 45
   },
   {
    "form": "filtrado",
@@ -263,13 +214,6 @@
    "count": 37
   },
   {
-   "form": "através",
-   "gold": "através",
-   "predicted": "través",
-   "upos": "ADV",
-   "count": 36
-  },
-  {
    "form": "curvas",
    "gold": "curva",
    "predicted": "curvar",
@@ -291,32 +235,11 @@
    "count": 35
   },
   {
-   "form": "sua",
-   "gold": "seu",
-   "predicted": "sua",
-   "upos": "DET",
-   "count": 35
-  },
-  {
    "form": "razão",
    "gold": "razão",
    "predicted": "raz",
    "upos": "NOUN",
    "count": 34
-  },
-  {
-   "form": "bentonita",
-   "gold": "bentonita",
-   "predicted": "benton",
-   "upos": "NOUN",
-   "count": 33
-  },
-  {
-   "form": "durante",
-   "gold": "durante",
-   "predicted": "dur",
-   "upos": "ADP",
-   "count": 31
   },
   {
    "form": "observa",
@@ -340,62 +263,104 @@
    "count": 31
   },
   {
-   "form": "assim",
-   "gold": "assim",
-   "predicted": "ssim",
-   "upos": "ADV",
-   "count": 30
-  },
-  {
    "form": "compostos",
    "gold": "composto",
    "predicted": "os",
    "upos": "NOUN",
    "count": 30
+  },
+  {
+   "form": "percebe",
+   "gold": "perceber",
+   "predicted": "cebe",
+   "upos": "VERB",
+   "count": 30
+  },
+  {
+   "form": "pressão",
+   "gold": "pressão",
+   "predicted": "ss",
+   "upos": "NOUN",
+   "count": 30
+  },
+  {
+   "form": "comportamento",
+   "gold": "comportamento",
+   "predicted": "port",
+   "upos": "NOUN",
+   "count": 28
+  },
+  {
+   "form": "deve",
+   "gold": "dever",
+   "predicted": "deve",
+   "upos": "VERB",
+   "count": 28
+  },
+  {
+   "form": "equação",
+   "gold": "equação",
+   "predicted": "equa",
+   "upos": "NOUN",
+   "count": 28
+  },
+  {
+   "form": "polímeros",
+   "gold": "polímero",
+   "predicted": "polímeros",
+   "upos": "NOUN",
+   "count": 28
+  },
+  {
+   "form": "remoção",
+   "gold": "remoção",
+   "predicted": "mo",
+   "upos": "NOUN",
+   "count": 28
+  },
+  {
+   "form": "reverso",
+   "gold": "reverso",
+   "predicted": "verso",
+   "upos": "ADJ",
+   "count": 28
+  },
+  {
+   "form": "tensoativos",
+   "gold": "tensoativo",
+   "predicted": "tensoativos",
+   "upos": "NOUN",
+   "count": 26
+  },
+  {
+   "form": "relação",
+   "gold": "relação",
+   "predicted": "la",
+   "upos": "NOUN",
+   "count": 25
+  },
+  {
+   "form": "propriedades",
+   "gold": "propriedade",
+   "predicted": "propriedader",
+   "upos": "NOUN",
+   "count": 24
+  },
+  {
+   "form": "características",
+   "gold": "característica",
+   "predicted": "característicar",
+   "upos": "NOUN",
+   "count": 23
   }
  ],
  "gold_pos": [
   {
-   "form": "a",
-   "gold": "o",
-   "predicted": "a",
-   "upos": "DET",
-   "count": 1586
-  },
-  {
-   "form": "os",
-   "gold": "o",
-   "predicted": "os",
-   "upos": "DET",
-   "count": 534
-  },
-  {
-   "form": "as",
-   "gold": "o",
-   "predicted": "as",
-   "upos": "DET",
-   "count": 296
-  },
-  {
-   "form": "fluido",
-   "gold": "fluido",
-   "predicted": "fluir",
-   "upos": "NOUN",
-   "count": 274
-  },
-  {
    "form": "fluidos",
    "gold": "fluido",
-   "predicted": "fluir",
+   "predicted": "fluidos",
    "upos": "NOUN",
    "count": 205
-  },
-  {
-   "form": "uma",
-   "gold": "um",
-   "predicted": "uma",
-   "upos": "DET",
-   "count": 163
   },
   {
    "form": "foi",
@@ -433,32 +398,11 @@
    "count": 88
   },
   {
-   "form": "como",
-   "gold": "como",
-   "predicted": "mo",
-   "upos": "ADP",
-   "count": 83
-  },
-  {
    "form": "invasão",
    "gold": "invasão",
    "predicted": "va",
    "upos": "NOUN",
    "count": 81
-  },
-  {
-   "form": "maior",
-   "gold": "maior",
-   "predicted": "maier",
-   "upos": "ADJ",
-   "count": 79
-  },
-  {
-   "form": "mais",
-   "gold": "mais",
-   "predicted": "mir",
-   "upos": "ADV",
-   "count": 73
   },
   {
    "form": "amostra",
@@ -510,13 +454,6 @@
    "count": 51
   },
   {
-   "form": "quando",
-   "gold": "quando",
-   "predicted": "quar",
-   "upos": "SCONJ",
-   "count": 50
-  },
-  {
    "form": "retorno",
    "gold": "retorno",
    "predicted": "torno",
@@ -526,7 +463,7 @@
   {
    "form": "amostras",
    "gold": "amostra",
-   "predicted": "amostrar",
+   "predicted": "mostras",
    "upos": "NOUN",
    "count": 49
   },
@@ -538,16 +475,9 @@
    "count": 49
   },
   {
-   "form": "menor",
-   "gold": "menor",
-   "predicted": "mener",
-   "upos": "ADJ",
-   "count": 48
-  },
-  {
    "form": "sólidos",
    "gold": "sólido",
-   "predicted": "sól",
+   "predicted": "sólidos",
    "upos": "NOUN",
    "count": 48
   },
@@ -564,13 +494,6 @@
    "predicted": "por",
    "upos": "ADJ",
    "count": 47
-  },
-  {
-   "form": "esta",
-   "gold": "este",
-   "predicted": "esta",
-   "upos": "DET",
-   "count": 45
   },
   {
    "form": "filtrado",
@@ -603,7 +526,7 @@
   {
    "form": "resultados",
    "gold": "resultado",
-   "predicted": "resultar",
+   "predicted": "sultados",
    "upos": "NOUN",
    "count": 40
   },
@@ -615,16 +538,9 @@
    "count": 37
   },
   {
-   "form": "através",
-   "gold": "através",
-   "predicted": "través",
-   "upos": "ADV",
-   "count": 36
-  },
-  {
    "form": "curvas",
    "gold": "curva",
-   "predicted": "curvar",
+   "predicted": "curvas",
    "upos": "NOUN",
    "count": 35
   },
@@ -643,32 +559,11 @@
    "count": 35
   },
   {
-   "form": "sua",
-   "gold": "seu",
-   "predicted": "sua",
-   "upos": "DET",
-   "count": 35
-  },
-  {
    "form": "razão",
    "gold": "razão",
    "predicted": "raz",
    "upos": "NOUN",
    "count": 34
-  },
-  {
-   "form": "bentonita",
-   "gold": "bentonita",
-   "predicted": "benton",
-   "upos": "NOUN",
-   "count": 33
-  },
-  {
-   "form": "durante",
-   "gold": "durante",
-   "predicted": "dur",
-   "upos": "ADP",
-   "count": 31
   },
   {
    "form": "observa",
@@ -680,23 +575,16 @@
   {
    "form": "testes",
    "gold": "teste",
-   "predicted": "tester",
+   "predicted": "testes",
    "upos": "NOUN",
    "count": 31
   },
   {
    "form": "valores",
    "gold": "valor",
-   "predicted": "valorer",
+   "predicted": "valores",
    "upos": "NOUN",
    "count": 31
-  },
-  {
-   "form": "assim",
-   "gold": "assim",
-   "predicted": "ssim",
-   "upos": "ADV",
-   "count": 30
   },
   {
    "form": "compostos",
@@ -704,6 +592,118 @@
    "predicted": "os",
    "upos": "NOUN",
    "count": 30
+  },
+  {
+   "form": "percebe",
+   "gold": "perceber",
+   "predicted": "cebe",
+   "upos": "VERB",
+   "count": 30
+  },
+  {
+   "form": "pressão",
+   "gold": "pressão",
+   "predicted": "ss",
+   "upos": "NOUN",
+   "count": 30
+  },
+  {
+   "form": "comportamento",
+   "gold": "comportamento",
+   "predicted": "port",
+   "upos": "NOUN",
+   "count": 28
+  },
+  {
+   "form": "deve",
+   "gold": "dever",
+   "predicted": "deve",
+   "upos": "VERB",
+   "count": 28
+  },
+  {
+   "form": "equação",
+   "gold": "equação",
+   "predicted": "equa",
+   "upos": "NOUN",
+   "count": 28
+  },
+  {
+   "form": "polímeros",
+   "gold": "polímero",
+   "predicted": "polímeros",
+   "upos": "NOUN",
+   "count": 28
+  },
+  {
+   "form": "remoção",
+   "gold": "remoção",
+   "predicted": "mo",
+   "upos": "NOUN",
+   "count": 28
+  },
+  {
+   "form": "reverso",
+   "gold": "reverso",
+   "predicted": "verso",
+   "upos": "ADJ",
+   "count": 28
+  },
+  {
+   "form": "tensoativos",
+   "gold": "tensoativo",
+   "predicted": "tensoativos",
+   "upos": "NOUN",
+   "count": 26
+  },
+  {
+   "form": "relação",
+   "gold": "relação",
+   "predicted": "la",
+   "upos": "NOUN",
+   "count": 25
+  },
+  {
+   "form": "propriedades",
+   "gold": "propriedade",
+   "predicted": "propriedades",
+   "upos": "NOUN",
+   "count": 24
+  },
+  {
+   "form": "características",
+   "gold": "característica",
+   "predicted": "características",
+   "upos": "NOUN",
+   "count": 23
+  },
+  {
+   "form": "reservatório",
+   "gold": "reservatório",
+   "predicted": "servat",
+   "upos": "NOUN",
+   "count": 23
+  },
+  {
+   "form": "superfície",
+   "gold": "superfície",
+   "predicted": "fície",
+   "upos": "NOUN",
+   "count": 22
+  },
+  {
+   "form": "continha",
+   "gold": "conter",
+   "predicted": "conta",
+   "upos": "VERB",
+   "count": 21
+  },
+  {
+   "form": "temperatura",
+   "gold": "temperatura",
+   "predicted": "tempera",
+   "upos": "NOUN",
+   "count": 21
   }
  ]
 }

@@ -182,6 +182,8 @@ class MorphologicalAnalysis:
 
     # 0 for a word that is no diminutive, 2 for pequenininho (base + -in- + -inho), 3 for a triple
     diminutive_depth: int = 0
+    # The word a diminutive derives from (cafezinho -> "café"), None for any other word
+    base: Optional[str] = None
 
     def segmentation_str(self) -> str:
         """Return a human-readable morpheme segmentation like: [des]-[faz]-[er]"""
@@ -858,6 +860,8 @@ ORAL_DIPHTHONGS = re.compile(r'(ai|au|ei|eu|iu|oi|ou|ui|ãi|ãu|õi|õe)')
 
 _VERBAL_POS = frozenset({'VERB', 'AUX'})
 _NOMINAL_POS = frozenset({'NOUN', 'PROPN', 'ADJ', 'ADV'})
+# A caller tag from this set keeps a closed-class form out of the function-word table.
+_OPEN_POS = frozenset({'NOUN', 'PROPN', 'ADJ', 'VERB', 'AUX'})
 
 _CLASS_VOWEL = {1: 'a', 2: 'e', 3: 'i'}
 _VOWEL_CLASS = {'a': 1, 'e': 2, 'i': 3}
@@ -921,7 +925,45 @@ def _verified_diminutives() -> Dict[str, Optional[str]]:
     return {w: e['base'] for w, e in json.loads(path.read_text(encoding='utf8')).items()}
 
 
+@lru_cache(maxsize=None)
+def _function_words() -> Dict[str, List[List[str]]]:
+    """Form -> [[UPOS, lemma], ...] for closed-class words and contractions, most frequent
+    reading first (data/function_words.json)."""
+    path = Path(__file__).with_name('data') / 'function_words.json'
+    return json.loads(path.read_text(encoding='utf8'))['words']
+
+
+# Finite endings that plural nouns (animais, papéis) and -aria nouns (padaria) share. -as and -es
+# stay out: they end the 2nd person singular of common verbs (sabes, falas) as often as a plural.
+_NOUN_LIKE_ENDINGS = frozenset({'is', 'ais', 'eis', 'aria', 'eria', 'iria', 'ria'})
+_PLURAL_TO_SINGULAR = (('ais', 'al'), ('éis', 'el'), ('eis', 'el'), ('óis', 'ol'), ('is', 'il'), ('s', ''))
+
+
+def _reads_as_noun(word: str, ending: str) -> bool:
+    """True when an untagged `word` with a noun-like verbal `ending` is a noun: its singular
+    (or the word itself, for -aria) is a listed word. Without the list the ending decides."""
+    if ending not in _NOUN_LIKE_ENDINGS:
+        return False
+    listed = _lexicon_words()
+    if listed is None:
+        return True
+    if ending.endswith('ria'):
+        return word in listed
+    return any(word.endswith(plural) and word[:-len(plural)] + singular in listed
+               for plural, singular in _PLURAL_TO_SINGULAR)
+
+
 _FOLD = str.maketrans('áàâãéêíóôõúüç', 'aaaaeeiooouuc')
+
+
+@lru_cache(maxsize=None)
+def _lexicon_words() -> Optional[frozenset]:
+    """The tugalex word list (Portugal), or None when the optional `tugalex` is not installed."""
+    try:
+        from tugalex import TugaLexicon
+    except ImportError:
+        return None
+    return frozenset(TugaLexicon().get_wordlist("lbx"))
 
 
 @lru_cache(maxsize=None)
@@ -929,12 +971,8 @@ def _bases_by_key() -> Dict[str, Tuple[str, ...]]:
     """Accent-folded key -> base words. The optional `tugalex` word list (Portugal)
     adds to DIMINUTIVE_BASES; without it only the cited list applies."""
     words = set(DIMINUTIVE_BASES)
-    try:
-        from tugalex import TugaLexicon
-        # A short word is too often a chance match (apito is not apo + -ito).
-        words.update(w for w in TugaLexicon().get_wordlist("lbx") if len(w) >= 4)
-    except ImportError:
-        pass
+    # A short word is too often a chance match (apito is not apo + -ito).
+    words.update(w for w in _lexicon_words() or () if len(w) >= 4)
     index: Dict[str, List[str]] = {}
     for w in sorted(words, key=lambda w: (w not in DIMINUTIVE_BASES, w)):
         index.setdefault(w.translate(_FOLD), []).append(w)
@@ -1206,6 +1244,19 @@ class PortugueseMorphAnalyzer:
                 result.phonology = self._extract_phonology(normalized)
             return result
 
+        # A closed-class word is never cut. A caller tag picks its reading, and an open-class
+        # tag ("para" as VERB) leaves the word to the stem tables.
+        readings = _function_words().get(working)
+        if readings and not (pos_trusted and pos_tag in _OPEN_POS):
+            upos, lemma = next((r for r in readings if r[0] == pos_tag), readings[0])
+            result.pos_tag = upos if not pos_trusted else pos_tag
+            result.root = working
+            result.lemma_guess = lemma
+            result.morphemes.append(Morpheme(working, MorphemeType.ROOT, label='function_word'))
+            if self.config.extract_phonology:
+                result.phonology = self._extract_phonology(normalized)
+            return result
+
         # 1. Clitics (mesoclitic first, then enclitic)
         if self.config.extract_clitics:
             working = self._extract_clitics(working, result)
@@ -1254,10 +1305,15 @@ class PortugueseMorphAnalyzer:
                 sfx_match = self._find_suffix(working) if self.config.extract_suffixes else None
             vrb_match = self._find_verbal(working) if self.config.extract_verbal else None
 
+            tag_decides = pos_trusted and self.config.pos_disambiguate
+            # A noun, adjective or adverb tag, or a noun-like ending on a listed noun, is no evidence of a verb.
+            if vrb_match and ((tag_decides and pos_tag in _NOMINAL_POS)
+                              or (not pos_trusted and _reads_as_noun(working, vrb_match[0]))):
+                vrb_match = None
+
             sfx_len = len(sfx_match[0]) if sfx_match else 0
             vrb_len = len(vrb_match[0]) if vrb_match else 0
 
-            tag_decides = pos_trusted and self.config.pos_disambiguate
             pos_prefers_verbal = tag_decides and pos_tag in _VERBAL_POS
             pos_prefers_nominal = tag_decides and pos_tag in _NOMINAL_POS
 
@@ -1341,7 +1397,7 @@ class PortugueseMorphAnalyzer:
                 result.morphemes.append(Morpheme(inner, MorphemeType.SUFFIX, label=str(SuffixCategory.DIMINUTIVE)))
             result.morphemes.append(Morpheme(sfx_form, MorphemeType.SUFFIX, label=str(result.suffix[1])))
             if diminutive:
-                result.lemma_guess = diminutive[1]
+                result.lemma_guess = result.base = diminutive[1]
                 result.diminutive_depth = 1 + len(diminutive[2])
             elif result.suffix[1] in _LEMMA_CATS and root:
                 result.lemma_guess = root

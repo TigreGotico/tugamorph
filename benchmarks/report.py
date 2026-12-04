@@ -126,6 +126,30 @@ def error_table(results):
                     [(f"`{f}`", f"`{g}`", f"`{p}`", n) for (f, g, p), n in top], "lllr")
 
 
+def upos_error_table(results):
+    """Wrong lemmas by gold UPOS, all tokens, summed over the datasets."""
+    sums = {s: {} for s in ("no_pos", "gold_pos")}
+    for r in results:
+        for s, cells in sums.items():
+            for u, c in r["lemma"][s]["by_gold_upos"].items():
+                tot = cells.setdefault(u, [0, 0])
+                tot[0] += c["tokens"]
+                tot[1] += c["wrong"]
+    wrong_all = {s: sum(c[1] for c in cells.values()) for s, cells in sums.items()}
+    order = sorted(sums["no_pos"], key=lambda u: -sums["no_pos"][u][1])
+    rows = [(u, sums["no_pos"][u][0], sums["no_pos"][u][1], fmt(100 * sums["no_pos"][u][1] / wrong_all["no_pos"]),
+             sums["gold_pos"][u][1], fmt(100 * sums["gold_pos"][u][1] / wrong_all["gold_pos"])) for u in order]
+    return md_table(["Gold UPOS", "Tokens", "Wrong, no POS", "Share", "Wrong, gold POS", "Share"], rows, "l" + "r" * 5)
+
+
+def bosque_error_table():
+    """The 40 most frequent wrong lemmas of Bosque with no POS."""
+    errors = json.loads((RESULTS / "errors" / "bosque.json").read_text(encoding="utf-8"))
+    return md_table(["Form", "Gold lemma", "Predicted lemma", "UPOS", "Tokens"],
+                    [(f"`{e['form']}`", f"`{e['gold']}`", f"`{e['predicted']}`", e["upos"], e["count"])
+                     for e in errors["no_pos"][:40]], "llllr")
+
+
 def render(results):
     content, every, by_upos = lemma_tables(results)
     scores, mapping, never = feature_tables(results)
@@ -137,7 +161,7 @@ def render(results):
     versions = results[0]["versions"]
     return PAGE_TEMPLATE.format(
         content=content, every=every, by_upos=by_upos, scores=scores, mapping=mapping, never=never,
-        coverage=coverage_table(results), error_table=error_table(results), sources=sources, alt=alt, words=results[0]["words"],
+        coverage=coverage_table(results), upos_errors=upos_error_table(results), bosque_errors=bosque_error_table(), error_table=error_table(results), sources=sources, alt=alt, words=results[0]["words"],
         tugamorph=versions["tugamorph"], silabificador=versions["silabificador"],
         first_content=", ".join(CONTENT))
 
@@ -158,6 +182,8 @@ PAGE_TEMPLATE = """# Benchmarks
 ## Lemma accuracy
 
 `lemmatize` returns the infinitive of a verb and the derivational root of a suffixed word. A UD lemma is the dictionary form, so a derivational root such as `rapid` for `rapidamente` counts as wrong. The baseline column copies the lowercased form and sets the floor for every number.
+
+A closed-class word (preposition, conjunction, pronoun, determiner, frequent adverb) takes its lemma from `tugamorph/data/function_words.json`, which follows the UD Portuguese rules: a determiner or pronoun takes the masculine singular, and a contraction takes the lemma of its first word. CINTIL does not follow them. Its lemma for a determiner or pronoun is the inflected form (`uma` stays `uma`), so the all-token score of CINTIL is far below its floor, and the scores of the other treebanks are above it.
 
 Content words are {first_content}. Each table covers one score:
 
@@ -196,6 +222,18 @@ All columns use content words and no POS, except the last three. "Lemma = form" 
 The ten most frequent wrong lemmas with no POS, summed over the 50-entry lists of all datasets. A pair outside a list is not counted, so each total is a lower bound.
 
 {error_table}
+
+### Wrong lemmas by gold UPOS
+
+Every token with a gold lemma, function words included, summed over all datasets:
+
+{upos_errors}
+
+### Most frequent wrong lemmas in Bosque
+
+The 40 most frequent pairs with no POS:
+
+{bosque_errors}
 
 ## Errors
 

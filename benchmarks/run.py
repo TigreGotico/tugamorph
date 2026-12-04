@@ -147,6 +147,8 @@ def finalize(block):
             "content": pct(content[1], content[0]),
             "by_upos": {u: {"tokens": cells[u][0], "accuracy": pct(cells[u][1], cells[u][0])}
                         for u in CONTENT if u in cells},
+            "by_gold_upos": {u: {"tokens": c[0], "wrong": c[0] - c[1]}
+                             for u, c in sorted(cells.items()) if u != "all"},
         }
     out["verb_features"] = {
         "tokens": block["verbs"],

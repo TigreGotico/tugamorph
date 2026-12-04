@@ -6,7 +6,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/benchmarks-dark.svg">
-  <img alt="Lemma accuracy on content words with gold POS: bosque 43.5%, bosque pt-BR 43.7%, bosque pt-PT 43.4%, gsd 44.5%, pud 41.7%, cintil 41.0%, petrogold 40.1%, porttinari 45.6%, dantestocks 53.9%, portjur 32.6%, pprincipe 56.1%, alienista 50.6%" src="img/benchmarks.svg">
+  <img alt="Lemma accuracy on content words with gold POS: bosque 51.1%, bosque pt-BR 51.6%, bosque pt-PT 50.8%, gsd 50.8%, pud 49.3%, cintil 48.0%, petrogold 46.8%, porttinari 52.4%, dantestocks 60.5%, portjur 37.0%, pprincipe 64.3%, alienista 58.5%" src="img/benchmarks.svg">
 </picture>
 
 `img/plot_benchmarks.py` makes this figure from `benchmarks/results/*.json`. Each bar group has three bars: the baseline that copies the form, `lemmatize(form)` with no POS, and `lemmatize(form, pos_tag=gold UPOS)`.
@@ -15,39 +15,41 @@
 
 `lemmatize` returns the infinitive of a verb and the derivational root of a suffixed word. A UD lemma is the dictionary form, so a derivational root such as `rapid` for `rapidamente` counts as wrong. The baseline column copies the lowercased form and sets the floor for every number.
 
+A closed-class word (preposition, conjunction, pronoun, determiner, frequent adverb) takes its lemma from `tugamorph/data/function_words.json`, which follows the UD Portuguese rules: a determiner or pronoun takes the masculine singular, and a contraction takes the lemma of its first word. CINTIL does not follow them. Its lemma for a determiner or pronoun is the inflected form (`uma` stays `uma`), so the all-token score of CINTIL is far below its floor, and the scores of the other treebanks are above it.
+
 Content words are NOUN, VERB, ADJ, ADV, AUX, PROPN. Each table covers one score:
 
 | Dataset | Variety | Content tokens | form | no POS | gold POS |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| bosque | pt-PT+pt-BR | 12797 | 62.68 | 43.81 | 43.54 |
-| bosque pt-BR | pt-BR | 4809 | 63.73 | 44.10 | 43.73 |
-| bosque pt-PT | pt-PT | 7988 | 62.04 | 43.64 | 43.43 |
-| gsd | pt-BR | 11348 | 59.00 | 44.69 | 44.47 |
-| pud | unspecified | 9339 | 63.78 | 42.24 | 41.73 |
-| cintil | pt-PT (inferred) | 38675 | 62.21 | 41.32 | 41.01 |
-| petrogold | pt-BR | 14049 | 59.22 | 40.55 | 40.12 |
-| porttinari | pt-BR (inferred) | 15817 | 61.16 | 45.73 | 45.58 |
-| dantestocks | pt-BR | 4671 | 68.44 | 53.93 | 53.91 |
-| portjur | pt-BR (inferred) | 9010 | 64.24 | 33.53 | 32.61 |
-| pprincipe | pt-BR (inferred) | 7301 | 55.57 | 55.17 | 56.06 |
-| alienista | pt-BR (inferred) | 4514 | 60.12 | 49.16 | 50.62 |
+| bosque | pt-PT+pt-BR | 12797 | 62.68 | 47.68 | 51.10 |
+| bosque pt-BR | pt-BR | 4809 | 63.73 | 47.56 | 51.63 |
+| bosque pt-PT | pt-PT | 7988 | 62.04 | 47.76 | 50.78 |
+| gsd | pt-BR | 11348 | 59.00 | 48.67 | 50.83 |
+| pud | unspecified | 9339 | 63.78 | 46.20 | 49.32 |
+| cintil | pt-PT (inferred) | 38675 | 62.21 | 45.18 | 47.97 |
+| petrogold | pt-BR | 14049 | 59.22 | 43.18 | 46.81 |
+| porttinari | pt-BR (inferred) | 15817 | 61.16 | 49.43 | 52.42 |
+| dantestocks | pt-BR | 4671 | 68.44 | 57.14 | 60.50 |
+| portjur | pt-BR (inferred) | 9010 | 64.24 | 35.45 | 37.04 |
+| pprincipe | pt-BR (inferred) | 7301 | 55.57 | 60.85 | 64.31 |
+| alienista | pt-BR (inferred) | 4514 | 60.12 | 53.63 | 58.51 |
 
 All tokens that have a gold lemma, function words and punctuation included:
 
 | Dataset | Tokens | form | no POS | gold POS |
 | :--- | ---: | ---: | ---: | ---: |
-| bosque | 27598 | 73.01 | 63.02 | 62.90 |
-| bosque pt-BR | 10313 | 74.03 | 63.60 | 63.42 |
-| bosque pt-PT | 17285 | 72.39 | 62.68 | 62.58 |
-| gsd | 25604 | 72.32 | 65.47 | 65.38 |
-| pud | 18923 | 71.97 | 60.63 | 60.38 |
-| cintil | 82298 | 82.24 | 70.59 | 70.44 |
-| petrogold | 29623 | 70.55 | 60.51 | 60.30 |
-| porttinari | 33580 | 72.64 | 63.96 | 63.89 |
-| dantestocks | 10057 | 79.05 | 71.43 | 71.42 |
-| portjur | 20345 | 74.26 | 58.91 | 58.50 |
-| pprincipe | 16800 | 73.26 | 71.55 | 71.94 |
-| alienista | 10099 | 72.13 | 66.12 | 66.77 |
+| bosque | 27598 | 73.01 | 73.36 | 76.23 |
+| bosque pt-BR | 10313 | 74.03 | 73.59 | 76.59 |
+| bosque pt-PT | 17285 | 72.39 | 73.22 | 76.02 |
+| gsd | 25604 | 72.32 | 75.96 | 77.98 |
+| pud | 18923 | 71.97 | 72.49 | 74.84 |
+| cintil | 82298 | 82.24 | 62.98 | 65.26 |
+| petrogold | 29623 | 70.55 | 71.56 | 74.47 |
+| porttinari | 33580 | 72.64 | 74.72 | 77.29 |
+| dantestocks | 10057 | 79.05 | 78.31 | 80.63 |
+| portjur | 20345 | 74.26 | 68.55 | 71.52 |
+| pprincipe | 16800 | 73.26 | 81.14 | 83.75 |
+| alienista | 10099 | 72.13 | 75.71 | 80.23 |
 
 ### Lemma accuracy by UPOS: form
 
@@ -70,35 +72,35 @@ All tokens that have a gold lemma, function words and punctuation included:
 
 | Dataset | NOUN | VERB | ADJ | ADV | AUX | PROPN |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| bosque | 27.94 | 73.17 | 12.01 | 47.39 | 78.73 | 54.88 |
-| bosque pt-BR | 27.59 | 72.33 | 13.43 | 47.92 | 82.64 | 55.01 |
-| bosque pt-PT | 28.16 | 73.66 | 11.30 | 47.13 | 76.48 | 54.79 |
-| gsd | 29.88 | 77.72 | 14.82 | 47.27 | 86.05 | 63.59 |
-| pud | 31.29 | 76.15 | 13.39 | 39.93 | 85.42 | 71.50 |
-| cintil | 26.16 | 59.86 | 15.15 | 49.62 | 76.37 | 55.88 |
-| petrogold | 28.84 | 75.93 | 8.37 | 38.70 | 68.83 | 79.26 |
-| porttinari | 29.12 | 72.15 | 12.42 | 53.69 | 79.55 | 58.99 |
-| dantestocks | 29.14 | 59.80 | 17.00 | 43.93 | 74.46 | 84.61 |
-| portjur | 23.66 | 74.01 | 8.60 | 52.54 | 79.56 | 34.04 |
-| pprincipe | 38.53 | 72.28 | 27.50 | 59.10 | 88.20 | 63.64 |
-| alienista | 31.75 | 74.03 | 19.52 | 57.37 | 79.92 | 66.49 |
+| bosque | 28.99 | 73.17 | 12.65 | 87.43 | 78.73 | 55.79 |
+| bosque pt-BR | 28.41 | 72.33 | 14.07 | 90.48 | 82.64 | 55.48 |
+| bosque pt-PT | 29.36 | 73.66 | 11.94 | 85.96 | 76.48 | 56.01 |
+| gsd | 31.37 | 77.72 | 15.24 | 87.06 | 86.05 | 62.66 |
+| pud | 32.64 | 76.15 | 13.87 | 76.48 | 85.42 | 71.64 |
+| cintil | 27.41 | 59.86 | 16.27 | 83.77 | 76.37 | 56.88 |
+| petrogold | 30.01 | 75.93 | 8.37 | 73.44 | 68.83 | 78.67 |
+| porttinari | 30.50 | 72.15 | 12.83 | 91.35 | 79.55 | 59.53 |
+| dantestocks | 29.89 | 59.80 | 17.50 | 85.67 | 74.46 | 84.81 |
+| portjur | 25.15 | 73.94 | 9.20 | 73.61 | 79.56 | 35.36 |
+| pprincipe | 39.81 | 72.28 | 30.28 | 91.86 | 88.20 | 63.64 |
+| alienista | 33.43 | 74.03 | 20.81 | 91.43 | 79.92 | 65.21 |
 
 ### Lemma accuracy by UPOS: gold POS
 
 | Dataset | NOUN | VERB | ADJ | ADV | AUX | PROPN |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| bosque | 27.72 | 74.11 | 10.80 | 46.32 | 79.03 | 53.83 |
-| bosque pt-BR | 27.34 | 72.97 | 11.94 | 47.32 | 83.06 | 53.73 |
-| bosque pt-PT | 27.97 | 74.78 | 10.23 | 45.85 | 76.72 | 53.90 |
-| gsd | 29.58 | 78.13 | 13.55 | 46.42 | 87.95 | 63.22 |
-| pud | 30.80 | 76.15 | 12.57 | 39.20 | 86.70 | 70.50 |
-| cintil | 25.72 | 60.82 | 13.72 | 48.76 | 76.62 | 55.20 |
-| petrogold | 28.74 | 75.93 | 5.80 | 38.22 | 69.16 | 78.22 |
-| porttinari | 28.72 | 73.52 | 11.06 | 53.07 | 80.37 | 57.99 |
-| dantestocks | 28.93 | 60.42 | 16.50 | 43.93 | 75.00 | 84.48 |
-| portjur | 23.31 | 74.22 | 4.90 | 52.30 | 80.19 | 31.92 |
-| pprincipe | 37.83 | 75.71 | 27.50 | 58.91 | 89.67 | 63.64 |
-| alienista | 31.22 | 81.61 | 18.23 | 56.77 | 80.32 | 66.49 |
+| bosque | 31.88 | 74.11 | 13.93 | 87.91 | 79.03 | 67.37 |
+| bosque pt-BR | 32.96 | 72.97 | 16.42 | 90.77 | 83.06 | 65.73 |
+| bosque pt-PT | 31.20 | 74.78 | 12.69 | 86.53 | 76.72 | 68.51 |
+| gsd | 34.32 | 78.13 | 16.15 | 87.49 | 87.95 | 72.27 |
+| pud | 34.67 | 76.15 | 15.25 | 76.72 | 86.70 | 84.35 |
+| cintil | 29.79 | 60.82 | 14.55 | 84.12 | 76.62 | 68.20 |
+| petrogold | 34.96 | 75.93 | 12.99 | 73.56 | 69.16 | 88.15 |
+| porttinari | 32.84 | 73.52 | 14.96 | 91.59 | 80.37 | 70.03 |
+| dantestocks | 32.08 | 60.42 | 20.75 | 85.98 | 75.00 | 91.87 |
+| portjur | 27.51 | 74.22 | 5.57 | 73.85 | 80.19 | 46.23 |
+| pprincipe | 45.26 | 75.71 | 32.50 | 92.04 | 89.67 | 75.76 |
+| alienista | 38.19 | 81.61 | 22.65 | 91.63 | 80.32 | 76.03 |
 
 ## Verb features
 
@@ -151,18 +153,18 @@ All columns use content words and no POS, except the last three. "Lemma = form" 
 
 | Dataset | Content tokens | Lemma = form | No analysis | NOUN read as verb | PROPN read as verb | ADJ read as verb | ADV read as verb | Clitic hosts | Host: no lemma | Host: lemma correct |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| bosque | 12797 | 36.02 | 31.21 | 25.35 | 19.33 | 33.33 | 23.69 | 94 | 34.04 | 61.70 |
-| bosque pt-BR | 4809 | 36.08 | 31.61 | 25.40 | 18.07 | 32.41 | 27.38 | 12 | 58.33 | 41.67 |
-| bosque pt-PT | 7988 | 35.99 | 30.97 | 25.32 | 20.21 | 33.80 | 21.92 | 82 | 30.49 | 64.63 |
-| gsd | 14705 | 38.07 | 33.89 | 24.70 | 18.87 | 29.72 | 19.89 | 31 | 38.71 | 48.39 |
-| pud | 11225 | 37.21 | 32.76 | 26.74 | 20.24 | 34.19 | 20.52 | 0 | - | - |
-| cintil | 38675 | 35.61 | 30.79 | 27.08 | 19.05 | 30.24 | 22.43 | 333 | 38.44 | 56.46 |
-| petrogold | 14049 | 31.75 | 28.85 | 23.28 | 12.74 | 36.81 | 15.75 | 223 | 68.61 | 27.80 |
-| porttinari | 15817 | 37.28 | 31.63 | 25.06 | 20.91 | 34.83 | 20.60 | 50 | 58.00 | 32.00 |
-| dantestocks | 4671 | 52.75 | 48.66 | 22.57 | 9.74 | 23.00 | 19.31 | 0 | - | - |
-| portjur | 9010 | 28.27 | 23.55 | 20.25 | 22.91 | 30.09 | 7.51 | 79 | 41.77 | 48.10 |
-| pprincipe | 7301 | 37.91 | 32.74 | 22.94 | 15.15 | 26.53 | 13.39 | 210 | 37.62 | 56.67 |
-| alienista | 4514 | 38.44 | 33.85 | 23.85 | 9.79 | 27.07 | 18.33 | 133 | 36.84 | 63.16 |
+| bosque | 12797 | 40.57 | 28.75 | 24.20 | 18.37 | 29.78 | 0.97 | 94 | 34.04 | 61.70 |
+| bosque pt-BR | 4809 | 40.13 | 29.38 | 24.53 | 17.72 | 28.36 | 0.89 | 12 | 58.33 | 41.67 |
+| bosque pt-PT | 7988 | 40.84 | 28.37 | 23.99 | 18.83 | 30.49 | 1.00 | 82 | 30.49 | 64.63 |
+| gsd | 14705 | 42.07 | 32.39 | 23.32 | 18.09 | 25.59 | 0.84 | 31 | 38.71 | 48.39 |
+| pud | 11225 | 41.49 | 31.16 | 25.00 | 20.17 | 28.58 | 0.47 | 0 | - | - |
+| cintil | 38675 | 40.06 | 27.98 | 25.73 | 18.08 | 25.44 | 2.62 | 333 | 38.44 | 56.46 |
+| petrogold | 14049 | 35.06 | 28.09 | 22.68 | 12.59 | 33.85 | 0.12 | 223 | 68.61 | 27.80 |
+| porttinari | 15817 | 41.82 | 29.01 | 23.79 | 20.14 | 30.40 | 0.31 | 50 | 58.00 | 32.00 |
+| dantestocks | 4671 | 56.13 | 45.94 | 21.61 | 9.68 | 22.50 | 0.93 | 0 | - | - |
+| portjur | 9010 | 31.31 | 23.22 | 19.61 | 22.38 | 24.78 | 0.73 | 79 | 41.77 | 48.10 |
+| pprincipe | 7301 | 43.97 | 24.96 | 22.44 | 13.64 | 25.42 | 0.72 | 210 | 37.62 | 56.67 |
+| alienista | 4514 | 43.58 | 29.20 | 22.40 | 9.79 | 25.41 | 0.40 | 133 | 36.84 | 63.16 |
 
 ## Error classes
 
@@ -170,16 +172,86 @@ The ten most frequent wrong lemmas with no POS, summed over the 50-entry lists o
 
 | Form | Gold lemma | Predicted lemma | Tokens |
 | :--- | :--- | :--- | ---: |
-| `a` | `o` | `a` | 9386 |
-| `os` | `o` | `os` | 2872 |
-| `as` | `o` | `as` | 1867 |
-| `uma` | `um` | `uma` | 1230 |
-| `mais` | `mais` | `mir` | 906 |
-| `como` | `como` | `mo` | 802 |
+| `a` | `a` | `o` | 7366 |
+| `os` | `os` | `o` | 1523 |
+| `as` | `as` | `o` | 984 |
+| `uma` | `uma` | `um` | 744 |
 | `foi` | `ser` | `ser/ir` | 640 |
-| `ainda` | `ainda` | `da` | 330 |
 | `anos` | `ano` | `os` | 323 |
-| `quando` | `quando` | `quar` | 287 |
+| `fluido` | `fluido` | `fluir` | 274 |
+| `ano` | `ano` | `no` | 251 |
+| `foram` | `ser` | `ser/ir` | 215 |
+| `fluidos` | `fluido` | `fluir` | 205 |
+
+### Wrong lemmas by gold UPOS
+
+Every token with a gold lemma, function words included, summed over all datasets:
+
+| Gold UPOS | Tokens | Wrong, no POS | Share | Wrong, gold POS | Share |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| NOUN | 53237 | 37391 | 46.57 | 35783 | 48.88 |
+| ADJ | 15239 | 13035 | 16.23 | 12954 | 17.70 |
+| DET | 41867 | 7934 | 9.88 | 7934 | 10.84 |
+| VERB | 25657 | 7847 | 9.77 | 7522 | 10.28 |
+| PROPN | 15888 | 6141 | 7.65 | 4426 | 6.05 |
+| ADP | 42196 | 3352 | 4.17 | 67 | 0.09 |
+| ADV | 10756 | 1635 | 2.04 | 1603 | 2.19 |
+| AUX | 6744 | 1446 | 1.80 | 1401 | 1.91 |
+| PRON | 8788 | 980 | 1.22 | 980 | 1.34 |
+| NUM | 5286 | 182 | 0.23 | 182 | 0.25 |
+| SCONJ | 3730 | 180 | 0.22 | 180 | 0.25 |
+| X | 576 | 129 | 0.16 | 129 | 0.18 |
+| CCONJ | 6985 | 21 | 0.03 | 21 | 0.03 |
+| INTJ | 163 | 14 | 0.02 | 14 | 0.02 |
+| SYM | 847 | 7 | 0.01 | 7 | 0.01 |
+| PUNCT | 36968 | 2 | 0.00 | 2 | 0.00 |
+
+### Most frequent wrong lemmas in Bosque
+
+The 40 most frequent pairs with no POS:
+
+| Form | Gold lemma | Predicted lemma | UPOS | Tokens |
+| :--- | :--- | :--- | :--- | ---: |
+| `a` | `a` | `o` | ADP | 358 |
+| `a` | `a` | `o` | SCONJ | 109 |
+| `foi` | `ser` | `ser/ir` | AUX | 55 |
+| `anos` | `ano` | `os` | NOUN | 34 |
+| `ano` | `ano` | `no` | NOUN | 32 |
+| `foram` | `ser` | `ser/ir` | AUX | 29 |
+| `contos` | `conto` | `tos` | NOUN | 21 |
+| `presidente` | `presidente` | `sid` | NOUN | 21 |
+| `pessoas` | `pessoa` | `pessoar` | NOUN | 20 |
+| `brasil` | `brasil` | `bras` | PROPN | 18 |
+| `milhões` | `milhão` | `milhõer` | NUM | 18 |
+| `sido` | `ser` | `sido` | AUX | 18 |
+| `são` | `são` | `ser` | PROPN | 18 |
+| `portugal` | `portugal` | `portug` | PROPN | 17 |
+| `dias` | `dia` | `as` | NOUN | 16 |
+| `semana` | `semana` | `sem` | NOUN | 15 |
+| `vezes` | `vez` | `vezer` | NOUN | 15 |
+| `polícia` | `polícia` | `políc` | NOUN | 14 |
+| `coisas` | `coisa` | `coisar` | NOUN | 13 |
+| `exemplo` | `exemplo` | `emplo` | NOUN | 13 |
+| `preços` | `preço` | `ços` | NOUN | 13 |
+| `primeiro` | `primeiro` | `prim` | ADJ | 13 |
+| `situações` | `situação` | `situaçõer` | NOUN | 13 |
+| `unidos` | `unidos` | `dos` | PROPN | 13 |
+| `boa` | `bom` | `boa` | ADJ | 12 |
+| `deve` | `dever` | `deve` | VERB | 12 |
+| `estados` | `estados` | `estar` | PROPN | 12 |
+| `jogos` | `jogo` | `jogos` | NOUN | 12 |
+| `nos` | `nós` | `em` | PRON | 12 |
+| `o` | `ele` | `o` | PRON | 12 |
+| `primeira` | `primeiro` | `prim` | ADJ | 12 |
+| `segurança` | `segurança` | `segur` | NOUN | 12 |
+| `acordo` | `acordo` | `do` | NOUN | 11 |
+| `afirma` | `afirmar` | `firma` | VERB | 11 |
+| `eles` | `eles` | `ele` | PRON | 11 |
+| `empresas` | `empresa` | `empresar` | NOUN | 11 |
+| `estado` | `estado` | `estar` | NOUN | 11 |
+| `grandes` | `grande` | `grander` | ADJ | 11 |
+| `melhor` | `melhor` | `melher` | ADJ | 11 |
+| `mercado` | `mercado` | `mercar` | NOUN | 11 |
 
 ## Errors
 
@@ -191,7 +263,7 @@ The ten most frequent wrong lemmas with no POS, summed over the 50-entry lists o
 - POS map: `tugamorph` reads UPOS names, so the gold UPOS passes through unchanged.
 - Data: each treebank downloads on demand from its UD release tag into a cache directory, and never enters this repository. Set `TUGAMORPH_BENCH_CACHE` to move the cache.
 - Run: `python -m benchmarks.run` writes the result files and the error lists, and `python -m benchmarks.report` writes this page.
-- Versions: tugamorph 0.0.7a1, silabificador 2.2.6a1.
+- Versions: tugamorph 0.0.8a1, silabificador 2.2.8a1.
 
 ## Sources
 
