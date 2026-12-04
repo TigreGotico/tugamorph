@@ -67,10 +67,10 @@ def _accent_last_syllable(stem: str, variant: str) -> str:
     return stem[:at] + accented + stem[at + 1:]
 
 
-def _join(stem: str, suffix: str, base: str, row: Dict, pairs: List) -> Optional[str]:
+def _join(stem: str, suffix: str, base: str, row: Dict, orthography: Dict) -> Optional[str]:
     """Join stem and suffix, or None when the join is no word: a stem that ends in the vowel that
     the suffix starts with (pó, -oso), or in the suffix itself without its last letter (mágic, -ico).
-    Before e or i, c and g change when the base ends in -ca, -co, -ga or -go; c-cedilla becomes c.
+    The stem-final c, g, qu and gu change with the suffix's first letter; see the orthography data.
     A doubled s becomes one."""
     plain_suffix = suffix.translate(_STRIP_ACCENTS)
     core = plain_suffix[:-1]
@@ -78,10 +78,15 @@ def _join(stem: str, suffix: str, base: str, row: Dict, pairs: List) -> Optional
         return None
     if row['reject_double_vowel'] and stem[-1] == plain_suffix[0] and stem[-1] in 'aeiou':
         return None
-    if row['alternation'] and suffix[0] in 'eiéêí':
-        for plain, spelled, *hard_bases in pairs:
-            if stem.endswith(plain) and (not hard_bases or base.endswith(tuple(hard_bases[0]))):
-                return stem[:-len(plain)] + spelled + suffix
+    if suffix[0] in 'eiéêí' and row['alternation']:
+        pairs = orthography['pairs']
+    elif suffix[0] in 'aou':
+        pairs = orthography['back_pairs']
+    else:
+        pairs = []
+    for plain, spelled, *hard_bases in pairs:
+        if stem.endswith(plain) and (not hard_bases or base.endswith(tuple(hard_bases[0]))):
+            return stem[:-len(plain)] + spelled + suffix
     if stem[-1] == 's' and suffix[0] == 's':
         return stem + suffix[1:]
     return stem + suffix
@@ -113,7 +118,7 @@ def _forms(row: Dict, base: str, variant: str) -> List[Derivation]:
         stem = stem.translate(_STRIP_ACCENTS)
         if row['stress'] == 'base_last':
             stem = _accent_last_syllable(stem, variant)
-        form = _join(stem, suffix, lower, row, data['orthography']['pairs'])
+        form = _join(stem, suffix, lower, row, data['orthography'])
         if form is None:
             continue
         if row['kind'] == 'toponym':

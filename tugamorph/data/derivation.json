@@ -146,14 +146,16 @@
   }
  },
  "orthography": {
-  "description": "Before a suffix that starts with e or i, a stem-final c becomes qu and g becomes gu when the base ends in -ca, -co, -ga or -go. A stem-final c-cedilla becomes c. The saved Acordo 1990 and Said Ali 1966 do not state this alternation; the diminutive bases in diminutives.json show it (pouco, pouquinho).",
+  "description": "Before a suffix that starts with e or i, a stem-final c becomes qu and g becomes gu when the base ends in -ca, -co, -cos, -cas, -ga, -go, -gos or -gas. A stem-final c-cedilla becomes c. Before a suffix that starts with a, o or u, a stem-final qu becomes c and gu becomes g when the base ends in -que or -gue. The saved Acordo 1990 and Said Ali 1966 do not state this alternation; the diminutive bases in diminutives.json show it (pouco, pouquinho).",
   "pairs": [
    [
     "c",
     "qu",
     [
      "ca",
-     "co"
+     "co",
+     "cas",
+     "cos"
     ]
    ],
    [
@@ -161,12 +163,30 @@
     "gu",
     [
      "ga",
-     "go"
+     "go",
+     "gos",
+     "gas"
     ]
    ],
    [
     "ç",
     "c"
+   ]
+  ],
+  "back_pairs": [
+   [
+    "qu",
+    "c",
+    [
+     "que"
+    ]
+   ],
+   [
+    "gu",
+    "g",
+    [
+     "gue"
+    ]
    ]
   ],
   "source": "NOT FOUND",
