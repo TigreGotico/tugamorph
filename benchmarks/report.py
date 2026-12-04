@@ -192,7 +192,7 @@ PAGE_TEMPLATE = """# Benchmarks
 
 `lemmatize` returns the infinitive of a verb, the singular of a noun, the masculine singular of an adjective and the form of an adverb in `-mente`. A word with no POS tag that has no verbal reading keeps the derivational root of its suffix, which counts as wrong against a UD lemma. The plural and gender rules are in `tugamorph/data/plural_rules.json`, each row with a source. The baseline column copies the lowercased form and sets the floor for every number.
 
-A closed-class word (preposition, conjunction, pronoun, determiner, frequent adverb) takes its lemma from `tugamorph/data/function_words.json`, which follows the UD Portuguese rules: a determiner or pronoun takes the masculine singular, and a contraction takes the lemma of its first word. CINTIL does not follow them. Its lemma for a determiner or pronoun is the inflected form (`uma` stays `uma`), so the all-token score of CINTIL is far below its floor, and the scores of the other treebanks are above it.
+A closed-class word (preposition, conjunction, pronoun, determiner, frequent adverb) takes its lemma from `tugamorph/data/function_words.json`, which follows the UD Portuguese rules: a determiner or pronoun takes the masculine singular, and a contraction takes the lemma of its first word. CINTIL does not follow them. Its lemma for a determiner or pronoun is the inflected form (`uma` stays `uma`), so the all-token score of CINTIL is far below its floor, and the scores of the other treebanks are above it. The list is drawn from the train splits of the Bosque, GSD and Porttinari treebanks. The test splits of those three treebanks therefore do not hold out the closed-class words.
 
 Content words are {first_content}. Each table covers one score:
 
