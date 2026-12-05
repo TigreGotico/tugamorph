@@ -310,7 +310,7 @@ class AnalysisConfig:
 # Lexicon Data
 # ─────────────────────────────────────────────
 
-# Prefixes: ordered longest-first per category to avoid partial matches
+# Prefixes by category; the analyzer tries the longest first.
 PREFIX_TABLE: List[Tuple[str, PrefixCategory]] = [
     # Position / spatial
     ('circum', PrefixCategory.POSITION),
@@ -384,7 +384,7 @@ PREFIX_TABLE: List[Tuple[str, PrefixCategory]] = [
     ('uni', PrefixCategory.QUANTITY),
 ]
 
-# Suffixes: ordered longest-first per category
+# Suffixes by category; the analyzer tries the longest first.
 SUFFIX_TABLE: List[Tuple[str, SuffixCategory]] = [
     # Scientific / learned
     ('logia', SuffixCategory.SCIENTIFIC),
