@@ -246,3 +246,21 @@ def test_shared_first_and_third_singular_is_third_person(word, tense):
     assert (verbal.tense_mood, verbal.person, verbal.number) == (tense, 3, "sg")
 
 
+@pytest.mark.parametrize("word,reading", [
+    ("falastes", ("falar", "pret_perf", 2, "pl")), ("comestes", ("comer", "pret_perf", 2, "pl")),
+    ("partistes", ("partir", "pret_perf", 2, "pl")), ("falaste", ("falar", "pret_perf", 2, "sg")),
+    ("falais", ("falar", "pres_ind", 2, "pl")), ("comeis", ("comer", "pres_ind", 2, "pl")),
+    ("partis", ("partir", "pres_ind", 2, "pl")), ("vestes", ("vestir", "pres_ind", 2, "sg")),
+    ("prestes", ("prestar", "subj_pres", 2, "sg")), ("restes", ("restar", "subj_pres", 2, "sg"))])
+def test_second_person_plural_preterite(word, reading):
+    result = A.analyze(word, pos_tag="VERB")
+    verbal = result.verbal
+    assert (result.lemma_guess, verbal.tense_mood, verbal.person, verbal.number) == reading
+
+
+@pytest.mark.parametrize("word,tag,lemma", [
+    ("vestes", "NOUN", "veste"), ("estes", None, "este"), ("prestes", None, None)])
+def test_words_in_estes_that_are_no_preterite(word, tag, lemma):
+    assert A.analyze(word, pos_tag=tag).lemma_guess == lemma
+
+
