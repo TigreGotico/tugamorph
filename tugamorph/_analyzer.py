@@ -41,7 +41,6 @@ from tugamorph._lexicon import (
     _verified_diminutives,
     _VOWEL_CLASS,
     VOWELS,
-    _VOWELS,
 )
 from tugamorph._model import (
     AnalysisConfig,
@@ -566,7 +565,7 @@ class PortugueseMorphAnalyzer:
         tugalex word list, wins. With no candidate the host is returned unchanged.
         """
         elided = host[-1:] in _ELIDED_ACCENTS or (
-            host.endswith('i') and len(host) > 1 and host[-2] not in _VOWELS)
+            host.endswith('i') and len(host) > 1 and host[-2] not in VOWELS)
         if clitic not in _RESTORING_CLITICS or not elided:
             return host + ending
         stripped = host.translate(_UNSTRESS)

@@ -42,7 +42,6 @@ _RESTORING_CLITICS = frozenset({'lo', 'la', 'los', 'las'})
 _ELIDED_ACCENTS = frozenset('áêô')
 _UNSTRESS = str.maketrans('áêô', 'aeo')
 _RESTORED_CONSONANTS = ('r', 's', 'z')
-_VOWELS = frozenset('aeiouáéíóúâêôãõ')
 
 # Suffix categories whose root is a stable noun or adjective lemma.
 _LEMMA_CATS = frozenset({
