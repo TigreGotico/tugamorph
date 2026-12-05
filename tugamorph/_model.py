@@ -212,7 +212,7 @@ class MorphologicalAnalysis:
     def to_feature_vector(self) -> List[float]:
         """Numerical vector for embedding / ML input."""
         d = self.to_feature_dict()
-        vec = [
+        return [
             float(d['word_length']),
             float(d['vowel_count']),
             float(d['consonant_count']),
@@ -231,7 +231,6 @@ class MorphologicalAnalysis:
             float(d.get('person') or 0),
             1.0 if d.get('number') == 'sg' else (2.0 if d.get('number') == 'pl' else 0.0),
         ]
-        return vec
 
     def to_json(self, indent: int = 2) -> str:
         return json.dumps(self.to_feature_dict(), ensure_ascii=False, indent=indent)

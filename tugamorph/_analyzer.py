@@ -352,7 +352,7 @@ class PortugueseMorphAnalyzer:
                 # The -ia imperfect looks like many nouns (garantia, mania): lemmatize
                 # it only when the caller tagged the word VERB or AUX.
                 untagged_ia = (_ending in _IA_IMPERFECT
-                               and not (pos_trusted and pos_tag in ('VERB', 'AUX')))
+                               and not (pos_trusted and pos_tag in _VERBAL_POS))
                 ambiguous = _ending in _CLASS_AMBIGUOUS_ENDINGS
                 # The table lists every participle form of its verbs: estada is not estar.
                 participle = result.verbal.tense_mood == 'participle' and whole_word not in _VERB_TABLE
