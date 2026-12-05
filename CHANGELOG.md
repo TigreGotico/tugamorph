@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.6a1](https://github.com/TigreGotico/tugamorph/tree/0.1.6a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.1.5a1...0.1.6a1)
+
+**Merged pull requests:**
+
+- fix: verb lemmas for existe and cria, invariable participles of ser, estar, poder [\#62](https://github.com/TigreGotico/tugamorph/pull/62) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.5a1](https://github.com/TigreGotico/tugamorph/tree/0.1.5a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.1.4a3...0.1.5a1)
