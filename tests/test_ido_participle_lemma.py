@@ -8,7 +8,7 @@ stem, and emits no lemma when neither candidate infinitive is attested.
 import pytest
 
 from tugamorph import PortugueseMorphAnalyzer
-from tugamorph._ido_infinitives import ATTESTED_INFINITIVES
+from tugamorph._infinitives import ATTESTED_INFINITIVES
 
 
 @pytest.fixture(scope="module")

@@ -24,7 +24,7 @@ def test_a_nominal_tag_rules_out_a_verbal_reading(analyzer, word, pos):
 
 
 @pytest.mark.parametrize("word,lemma", [
-    ("casas", "casar"), ("padaria", "padar"), ("mercado", "mercar"), ("cantado", "cantar")])
+    ("casas", "casar"), ("cantaria", "cantar"), ("mercado", "mercar"), ("cantado", "cantar")])
 def test_a_verb_tag_keeps_the_verbal_reading(analyzer, word, lemma):
     assert analyzer.lemmatize(word, pos_tag="VERB") == lemma
 

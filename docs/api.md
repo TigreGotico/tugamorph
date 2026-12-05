@@ -107,8 +107,45 @@ VerbalAnalysis(conjugation_class=None, tense_mood="none", person=None,
 ```
 
 `conjugation_class` is `1` (`-ar`), `2` (`-er`), or `3` (`-ir`). `lemma_guess` is
-the infinitive, for irregular forms and for regular inflections whose
-infinitive the analyzer can rebuild.
+the infinitive of the verb, or `None`.
+
+### Verb lemmas
+
+The verb table `tugamorph/data/verb_paradigms.json` holds every simple form of 15
+irregular verbs: ser, ir, ver, vir, ter, dar, pôr, estar, haver, fazer, dizer,
+poder, saber, querer and trazer. The forms come from the Priberam conjugation
+page of each verb ("Conjugação de <verb>",
+https://dicionario.priberam.org/conjugar/<verb>). The pages show one spelling
+for each form. `scripts/gen_irregular_paradigms.py` makes the table from the
+saved pages. It also adds the `-a`, `-os` and `-as` forms of the participle.
+Compound forms and forms with a clitic are not in the table.
+
+A word with the tag `VERB` or `AUX` gets the infinitive of its verb from the table.
+A word with no tag also reads the table. It does not read the participle, the
+imperative, the pluperfect and the personal infinitive, because many of these
+forms are also nouns or adverbs (`dados`, `sede`, `fora`). Any other tag skips
+the table.
+
+A form of two verbs gets the two lemmas, joined by `/` in this order: ser, ir,
+ver, vir. These forms are:
+
+| Lemma | Forms |
+| :--- | :--- |
+| `ser/ir` | fui, foste, foi, fomos, fostes, foram, fora, foras, fôramos, fôreis, fosse, fosses, fôssemos, fôsseis, fossem, for, fores, formos, fordes, forem |
+| `ver/vir` | vimos, vires, virmos, virdes, virem |
+
+An impersonal infinitive is its own lemma: `vir` gives `vir`.
+
+A regular form gets the lemma that its ending gives, but only when that
+infinitive is in the list `tugamorph/_infinitives.py`. The list holds the
+`-ar`, `-er` and `-ir` words of the tugalex word list (8,491 words);
+`scripts/gen_infinitives.py` makes it. When no listed infinitive fits,
+`lemma_guess` is `None`. A word that is itself an infinitive keeps itself
+(`detectar`). With the tag `VERB` or `AUX`, the analyzer also tries the endings
+that nouns share (`-o`, `-a`, `-e`, `-as`, `-am`, `-em`, `-ara`, `-era`,
+`-ira`) and the other endings of the same length. `falamos` gives `falar`, not
+`faler`. When one ending fits two listed verbs, the `-ar` verb is the lemma
+(`falo` gives `falar`, not `falir`).
 
 The `-ido/-ida/-idos/-idas` participle belongs to the 2nd conjugation
 (`comida` from `comer`) or to the 3rd (`partida` from `partir`). The ending

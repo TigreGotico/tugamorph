@@ -22,7 +22,7 @@ from typing import Dict, List, Optional, Tuple, Any
 from silabificador import stressed_index, syllabify
 
 from tugamorph._derivation import Derivation, derive, gentilic, known_derivations, toponym
-from tugamorph._ido_infinitives import ATTESTED_INFINITIVES
+from tugamorph._infinitives import ATTESTED_INFINITIVES
 from tugamorph._nominal import masculine, singular, singular_candidates
 
 
@@ -530,24 +530,33 @@ _OTHER_INFINITIVES = frozenset({
     'pressupor', 'propor', 'recompor', 'repor', 'sobrepor', 'superpor',
     'supor', 'transpor',
 })
+# Tenses of the verb table that an untagged word skips: their forms are often nouns or adverbs.
+_NOUN_LIKE_TENSES = frozenset({'participle', 'imperative', 'imperative_neg', 'pret_mqp', 'inf_pessoal'})
 
 # A word does not begin with a consonant pair outside _ONSET_PAIRS ("lm" in "realmente" ends "real").
 _VALID_ONSET = re.compile(r'[^aeiouáàâãéêíóôõú]{2}')
 _ONSET_PAIRS = re.compile(r'[pbtdcgfv][lr]|ch|lh|nh|qu|gu|[sxk][tpcmn]|ps|pn|gn|mn|tm|tl|rr|ss')
 
-# Irregular future and conditional stems: the infinitive without accent (pôr → por).
-_IRREGULAR_FUTURE_STEMS = {'ter': 'ter', 'ser': 'ser', 'pôr': 'por', 'vir': 'vir'}
-_FUTURE_ENDINGS = (('ei', 1, 'sg'), ('ás', 2, 'sg'), ('á', 3, 'sg'),
-                   ('emos', 1, 'pl'), ('eis', 2, 'pl'), ('ão', 3, 'pl'))
-_CONDITIONAL_ENDINGS = (('ia', 1, 'sg'), ('ias', 2, 'sg'), ('ia', 3, 'sg'),
-                        ('íamos', 1, 'pl'), ('íeis', 2, 'pl'), ('iam', 3, 'pl'))
+def _verb_paradigms() -> Dict[str, Tuple[str, str, Optional[int], Optional[str]]]:
+    """Form -> (lemma, tense_mood, person, number) for the verbs of data/verb_paradigms.json.
 
-# vir imperfect and gerund (vinha, vindo) share no stem with the infinitive.
-_VIR_WHOLE_WORDS = {
-    'vinha': ('vir', 'imperf', 1, 'sg'), 'vinhas': ('vir', 'imperf', 2, 'sg'),
-    'vínhamos': ('vir', 'imperf', 1, 'pl'), 'vínheis': ('vir', 'imperf', 2, 'pl'),
-    'vinham': ('vir', 'imperf', 3, 'pl'), 'vindo': ('vir', 'gerund', 0, None),
-}
+    A form of two verbs takes both lemmas joined by "/" in table order (fui: "ser/ir",
+    vimos: "ver/vir"). An impersonal infinitive is its own lemma (vir, not "ver/vir").
+    """
+    path = Path(__file__).with_name('data') / 'verb_paradigms.json'
+    table = {}
+    for form, readings in json.loads(path.read_text(encoding='utf8'))['forms'].items():
+        reading = next((r for r in readings if r[1] == 'infinitive'), None)
+        lemma = reading[0] if reading else '/'.join(r[0] for r in readings)
+        _, tm, per, num = reading or readings[0]
+        table[form] = (lemma, tm, per or None, num)
+    return table
+
+
+_VERB_TABLE = _verb_paradigms()
+_ALL_INFINITIVES = ATTESTED_INFINITIVES | _OTHER_INFINITIVES | {
+    form for form, (_, tm, _, _) in _VERB_TABLE.items() if tm == 'infinitive'}
+
 
 # Verbal inflection patterns: (suffix, tense_mood, person, number, conjugation_class_filter)
 # conjugation_class_filter=0 means any class
@@ -716,6 +725,35 @@ VERBAL_ENDINGS: List[Tuple[str, str, int, str, int]] = [
     ('or', 'infinitive', 0, '', 2),  # pôr family
 ]
 
+# Regular endings that also end many nouns (casa, parte, como). The analyzer reads them only
+# under a VERB or AUX tag. Endings from the Priberam conjugation pages of falar, viver and
+# partir-class servir (dicionario.priberam.org/conjugar/<verb>).
+TAGGED_VERBAL_ENDINGS: List[Tuple[str, str, int, str, int]] = [
+    ('o', 'pres_ind', 1, 'sg', 1),
+    ('o', 'pres_ind', 1, 'sg', 2),
+    ('o', 'pres_ind', 1, 'sg', 3),
+    ('a', 'pres_ind', 3, 'sg', 1),
+    ('e', 'pres_ind', 3, 'sg', 2),
+    ('e', 'pres_ind', 3, 'sg', 3),
+    ('e', 'subj_pres', 1, 'sg', 1),
+    ('es', 'subj_pres', 2, 'sg', 1),
+    ('em', 'subj_pres', 3, 'pl', 1),
+    ('a', 'subj_pres', 1, 'sg', 0),
+    ('as', 'subj_pres', 2, 'sg', 0),
+    ('am', 'subj_pres', 3, 'pl', 0),
+    ('amos', 'subj_pres', 1, 'pl', 3),
+    ('i', 'pret_perf', 1, 'sg', 3),
+    ('ara', 'pret_mqp', 1, 'sg', 1),
+    ('aras', 'pret_mqp', 2, 'sg', 1),
+    ('áramos', 'pret_mqp', 1, 'pl', 1),
+    ('era', 'pret_mqp', 1, 'sg', 2),
+    ('eras', 'pret_mqp', 2, 'sg', 2),
+    ('êramos', 'pret_mqp', 1, 'pl', 2),
+    ('ira', 'pret_mqp', 1, 'sg', 3),
+    ('iras', 'pret_mqp', 2, 'sg', 3),
+    ('íramos', 'pret_mqp', 1, 'pl', 3),
+]
+
 # Irregular verb stem → lemma mappings
 # Maps allomorph stems to (lemma, typical_tense_context)
 IRREGULAR_STEMS: Dict[str, Tuple[str, str]] = {
@@ -875,6 +913,8 @@ _NUMBER_POS = frozenset({'NOUN', 'ADJ'})
 _CLASS_VOWEL = {1: 'a', 2: 'e', 3: 'i'}
 _VOWEL_CLASS = {'a': 1, 'e': 2, 'i': 3}
 _INFINITIVE_SUFFIX = {'a': 'ar', 'e': 'er', 'i': 'ir'}
+# Class 0 is an ending of both the -er and the -ir class.
+_CLASS_INFINITIVES = {1: ('ar',), 2: ('er',), 3: ('ir',), 0: ('er', 'ir')}
 
 # Only these clitics take a host that lost its final r, s or z (dá-lo, fê-la).
 _RESTORING_CLITICS = frozenset({'lo', 'la', 'los', 'las'})
@@ -1042,6 +1082,7 @@ class PortugueseMorphAnalyzer:
         self._prefixes = sorted(PREFIX_TABLE, key=lambda x: -len(x[0]))
         self._suffixes = sorted(SUFFIX_TABLE, key=lambda x: -len(x[0]))
         self._verbal = sorted(VERBAL_ENDINGS, key=lambda x: -len(x[0]))
+        self._verbal_tagged = sorted(VERBAL_ENDINGS + TAGGED_VERBAL_ENDINGS, key=lambda x: -len(x[0]))
         self._derived = known_derivations(self.config.known_bases)
 
         clitic_forms = sorted(CLITIC_TABLE.keys(), key=lambda x: -len(x))
@@ -1072,149 +1113,16 @@ class PortugueseMorphAnalyzer:
 
         # word → (lemma, tense_mood, person, number); skips the prefix and stem heuristics
         self._irregular_whole_words: Dict[str, Tuple[str, str, Optional[int], Optional[str]]] = {
-            'disse': ('dizer', 'pret_perf', 1, 'sg'),
-            'dissemos': ('dizer', 'pret_perf', 1, 'pl'),
-            'disseram': ('dizer', 'pret_perf', 3, 'pl'),
-            'disseste': ('dizer', 'pret_perf', 2, 'sg'),
-            'dissesse': ('dizer', 'subj_imperf', 1, 'sg'),
-            'disséssemos': ('dizer', 'subj_imperf', 1, 'pl'),
-            'fui': ('ser/ir', 'pret_perf', 1, 'sg'),
-            'foi': ('ser/ir', 'pret_perf', 3, 'sg'),
-            'fomos': ('ser/ir', 'pret_perf', 1, 'pl'),
-            'foram': ('ser/ir', 'pret_perf', 3, 'pl'),
-            'fosse': ('ser/ir', 'subj_imperf', 1, 'sg'),
-            'fôssemos': ('ser/ir', 'subj_imperf', 1, 'pl'),
-            'fossem': ('ser/ir', 'subj_imperf', 3, 'pl'),
-            'sou': ('ser', 'pres_ind', 1, 'sg'),
-            'somos': ('ser', 'pres_ind', 1, 'pl'),
-            'é': ('ser', 'pres_ind', 3, 'sg'),
-            'era': ('ser', 'imperf', 1, 'sg'),
-            'éramos': ('ser', 'imperf', 1, 'pl'),
-            'eram': ('ser', 'imperf', 3, 'pl'),
-            'estive': ('estar', 'pret_perf', 1, 'sg'),
-            'estivemos': ('estar', 'pret_perf', 1, 'pl'),
-            'estiveram': ('estar', 'pret_perf', 3, 'pl'),
-            'tive': ('ter', 'pret_perf', 1, 'sg'),
-            'tivemos': ('ter', 'pret_perf', 1, 'pl'),
-            'tiveram': ('ter', 'pret_perf', 3, 'pl'),
-            'tenho': ('ter', 'pres_ind', 1, 'sg'),
-            'fiz': ('fazer', 'pret_perf', 1, 'sg'),
-            'fizemos': ('fazer', 'pret_perf', 1, 'pl'),
-            'fizeram': ('fazer', 'pret_perf', 3, 'pl'),
-            'fez': ('fazer', 'pret_perf', 3, 'sg'),
-            'trouxe': ('trazer', 'pret_perf', 1, 'sg'),
-            'trouxemos': ('trazer', 'pret_perf', 1, 'pl'),
-            'trouxeram': ('trazer', 'pret_perf', 3, 'pl'),
-            'pude': ('poder', 'pret_perf', 1, 'sg'),
-            'pudemos': ('poder', 'pret_perf', 1, 'pl'),
-            'puderam': ('poder', 'pret_perf', 3, 'pl'),
-            'quis': ('querer', 'pret_perf', 1, 'sg'),
-            **_VIR_WHOLE_WORDS,
-            **{stem + end: (lemma, tm, per, num)
-               for lemma, stem in _IRREGULAR_FUTURE_STEMS.items()
-               for tm, endings in (('fut_ind', _FUTURE_ENDINGS), ('conditional', _CONDITIONAL_ENDINGS))
-               for end, per, num in endings},
-            'quisemos': ('querer', 'pret_perf', 1, 'pl'),
-            'quiseram': ('querer', 'pret_perf', 3, 'pl'),
-            'soube': ('saber', 'pret_perf', 1, 'sg'),
-            'soubemos': ('saber', 'pret_perf', 1, 'pl'),
-            'souberam': ('saber', 'pret_perf', 3, 'pl'),
-            'pus': ('pôr', 'pret_perf', 1, 'sg'),
-            'pusemos': ('pôr', 'pret_perf', 1, 'pl'),
-            'puseram': ('pôr', 'pret_perf', 3, 'pl'),
             'coube': ('caber', 'pret_perf', 1, 'sg'),
             'coubemos': ('caber', 'pret_perf', 1, 'pl'),
             'couberam': ('caber', 'pret_perf', 3, 'pl'),
-            'houve': ('haver', 'pret_perf', 3, 'sg'),
-            'houvemos': ('haver', 'pret_perf', 1, 'pl'),
-            'houveram': ('haver', 'pret_perf', 3, 'pl'),
-            'vim': ('vir', 'pret_perf', 1, 'sg'),
-            'viemos': ('vir', 'pret_perf', 1, 'pl'),
-            'vieram': ('vir', 'pret_perf', 3, 'pl'),
-            'vou': ('ir', 'pres_ind', 1, 'sg'),
-            'vai': ('ir', 'pres_ind', 3, 'sg'),
-            'vamos': ('ir', 'pres_ind', 1, 'pl'),
-            'vão': ('ir', 'pres_ind', 3, 'pl'),
-            # vir — present, preterite (high-frequency gaps)
-            'vem': ('vir', 'pres_ind', 3, 'sg'),
-            'vêm': ('vir', 'pres_ind', 3, 'pl'),
-            'venho': ('vir', 'pres_ind', 1, 'sg'),
-            'vens': ('vir', 'pres_ind', 2, 'sg'),
-            'vimos': ('vir', 'pret_perf', 1, 'pl'),
-            'veio': ('vir', 'pret_perf', 3, 'sg'),
-            'vieste': ('vir', 'pret_perf', 2, 'sg'),
-            'vieram': ('vir', 'pret_perf', 3, 'pl'),
-            'viesse': ('vir', 'subj_imperf', 1, 'sg'),
-            'viéssemos': ('vir', 'subj_imperf', 1, 'pl'),
-            # pôr — present
-            'ponho': ('pôr', 'pres_ind', 1, 'sg'),
-            'pões': ('pôr', 'pres_ind', 2, 'sg'),
-            'põe': ('pôr', 'pres_ind', 3, 'sg'),
-            'pomos': ('pôr', 'pres_ind', 1, 'pl'),
-            'põem': ('pôr', 'pres_ind', 3, 'pl'),
-            'pôs': ('pôr', 'pret_perf', 3, 'sg'),
-            'puseste': ('pôr', 'pret_perf', 2, 'sg'),
-            'pusesse': ('pôr', 'subj_imperf', 1, 'sg'),
-            # querer — subjunctive/imperfect gaps
-            'quisesse': ('querer', 'subj_imperf', 1, 'sg'),
-            'quisera': ('querer', 'imperf_subj_fut', 1, 'sg'),
-            'quero': ('querer', 'pres_ind', 1, 'sg'),
-            'quer': ('querer', 'pres_ind', 3, 'sg'),
-            'queremos': ('querer', 'pres_ind', 1, 'pl'),
-            'querem': ('querer', 'pres_ind', 3, 'pl'),
-            # saber — subjunctive gaps
-            'soubesse': ('saber', 'subj_imperf', 1, 'sg'),
-            'sei': ('saber', 'pres_ind', 1, 'sg'),
-            # poder — subjunctive
-            'pudesse': ('poder', 'subj_imperf', 1, 'sg'),
-            'posso': ('poder', 'pres_ind', 1, 'sg'),
-            'pode': ('poder', 'pres_ind', 3, 'sg'),
-            'podem': ('poder', 'pres_ind', 3, 'pl'),
             # caber — subjunctive
             'coubesse': ('caber', 'subj_imperf', 1, 'sg'),
-            # haver — present
-            'hei': ('haver', 'pres_ind', 1, 'sg'),
-            'há': ('haver', 'pres_ind', 3, 'sg'),
-            # ter — more forms
-            'temos': ('ter', 'pres_ind', 1, 'pl'),
-            'têm': ('ter', 'pres_ind', 3, 'pl'),
-            'tem': ('ter', 'pres_ind', 3, 'sg'),
-            'tivesse': ('ter', 'subj_imperf', 1, 'sg'),
-            # estar — present
-            'estou': ('estar', 'pres_ind', 1, 'sg'),
-            'está': ('estar', 'pres_ind', 3, 'sg'),
-            'estamos': ('estar', 'pres_ind', 1, 'pl'),
-            'estão': ('estar', 'pres_ind', 3, 'pl'),
-            'esteve': ('estar', 'pret_perf', 3, 'sg'),
-            'estivesse': ('estar', 'subj_imperf', 1, 'sg'),
-            # ser — more forms
-            'és': ('ser', 'pres_ind', 2, 'sg'),
-            'são': ('ser', 'pres_ind', 3, 'pl'),
-            'foste': ('ser/ir', 'pret_perf', 2, 'sg'),
-            'fostes': ('ser/ir', 'pret_perf', 2, 'pl'),
-            'seja': ('ser', 'subj_pres', 3, 'sg'),
-            # fazer — subjunctive
-            'fizesse': ('fazer', 'subj_imperf', 1, 'sg'),
-            'faço': ('fazer', 'pres_ind', 1, 'sg'),
-            'faz': ('fazer', 'pres_ind', 3, 'sg'),
-            'fazemos': ('fazer', 'pres_ind', 1, 'pl'),
-            'fazem': ('fazer', 'pres_ind', 3, 'pl'),
-            # dizer — present
-            'digo': ('dizer', 'pres_ind', 1, 'sg'),
-            'diz': ('dizer', 'pres_ind', 3, 'sg'),
-            'dizemos': ('dizer', 'pres_ind', 1, 'pl'),
-            'dizem': ('dizer', 'pres_ind', 3, 'pl'),
-            'disseste': ('dizer', 'pret_perf', 2, 'sg'),
-            # trazer — present
-            'trago': ('trazer', 'pres_ind', 1, 'sg'),
-            'traz': ('trazer', 'pres_ind', 3, 'sg'),
-            'trazemos': ('trazer', 'pres_ind', 1, 'pl'),
-            'trazem': ('trazer', 'pres_ind', 3, 'pl'),
-            'trouxeste': ('trazer', 'pret_perf', 2, 'sg'),
             # correr — generic ending "remos" beats "emos" by length; pin common forms
             'corremos': ('correr', 'pres_ind', 1, 'pl'),
             'correm': ('correr', 'pres_ind', 3, 'pl'),
             'corre': ('correr', 'pres_ind', 3, 'sg'),
+            **_VERB_TABLE,
         }
 
     def analyze(self, word: str, pos_tag: Optional[str] = None) -> MorphologicalAnalysis:
@@ -1244,8 +1152,9 @@ class PortugueseMorphAnalyzer:
 
         # 0. Irregular whole words short-circuit everything
         whole = self._irregular_whole_words.get(working)
-        # A NOUN or ADJ tag skips the verb table: vinhas is a plural there, not a form of vir.
-        if whole and not (pos_trusted and pos_tag in _NUMBER_POS):
+        # Only a VERB or AUX tag, or no tag, reads the verb table: vinhas is a plural noun,
+        # fora an adverb. An untagged word skips the forms that nouns share (dados, sede, fora).
+        if whole and (pos_tag in _VERBAL_POS if pos_trusted else whole[1] not in _NOUN_LIKE_TENSES):
             lemma, tm, per, num = whole
             result.verbal = VerbalAnalysis(
                 tense_mood=tm,
@@ -1310,7 +1219,7 @@ class PortugueseMorphAnalyzer:
             base_word = working[1:]
 
         # A known infinitive is its own lemma, whatever the stem tables say.
-        infinitive = whole_word if whole_word in ATTESTED_INFINITIVES or whole_word in _OTHER_INFINITIVES else None
+        infinitive = whole_word if whole_word in _ALL_INFINITIVES else None
 
         # 4. Irregular check (stem-based, not whole-word — those were caught in step 0)
         irr_found = self._check_irregular(working, result)
@@ -1403,7 +1312,9 @@ class PortugueseMorphAnalyzer:
                         else:
                             result.verbal.conjugation_class = None
                     else:
-                        result.verbal.lemma_guess = stem + _INFINITIVE_SUFFIX[tv]
+                        lemma = stem + _INFINITIVE_SUFFIX[tv]
+                        # An unlisted infinitive (detectar, Twitter) keeps itself as its lemma.
+                        result.verbal.lemma_guess = lemma if lemma in _ALL_INFINITIVES or lemma == whole_word else None
         elif irr_found:
             result.morphemes.append(
                 Morpheme(working, MorphemeType.ROOT, label=f'irregular:{result.verbal.lemma_guess}'))
@@ -1429,6 +1340,15 @@ class PortugueseMorphAnalyzer:
             result.morphemes.append(Morpheme(working, MorphemeType.ROOT, label='root'))
 
         result.root = root
+
+        # Under a VERB or AUX tag another ending may fit a listed infinitive: falamos is
+        # falar (pret_perf), not faler.
+        if pos_trusted and pos_tag in _VERBAL_POS and not infinitive and not irr_found \
+                and not (result.verbal and result.verbal.lemma_guess):
+            found = self._listed_infinitive(whole_word, self._verbal_tagged)
+            if found:
+                self._apply_verbal(found[0], result)
+                result.verbal.lemma_guess = found[1]
 
         if infinitive:
             result.lemma_guess = infinitive
@@ -1596,7 +1516,7 @@ class PortugueseMorphAnalyzer:
             candidate = stripped + consonant + ending
             found = self.analyze(candidate)
             lemma = found.lemma_guess
-            if found.verbal and lemma in ATTESTED_INFINITIVES | _OTHER_INFINITIVES | listed:
+            if found.verbal and lemma in _ALL_INFINITIVES | listed:
                 return candidate
         return host + ending
 
@@ -1641,6 +1561,23 @@ class PortugueseMorphAnalyzer:
                 result.verbal.tense_mood = tense_ctx
                 return True
         return False
+
+    def _listed_infinitive(self, word: str, endings) -> Optional[Tuple[Tuple, str]]:
+        """(ending entry, infinitive) for the longest endings that fit a listed infinitive.
+        When one ending fits two listed verbs (falo: falar, falir), the -ar verb wins: the
+        -ar class holds most verbs."""
+        hits = []
+        for entry in endings:
+            ending = entry[0]
+            if hits and len(ending) < len(hits[0][0][0]):
+                break
+            if word.endswith(ending) and len(word) - len(ending) >= self.config.min_root_length:
+                stem = word[:-len(ending)]
+                hits += [(entry, stem + suffix) for suffix in _CLASS_INFINITIVES[entry[4]]
+                         if stem + suffix in _ALL_INFINITIVES]
+        if not hits:
+            return None
+        return next((h for h in hits if h[1].endswith('ar')), hits[0])
 
     def _find_verbal(self, word: str) -> Optional[Tuple[str, str, int, str, int]]:
         """Return the longest matching VERBAL_ENDINGS entry, or None."""

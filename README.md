@@ -43,7 +43,7 @@ results = analyzer.analyze_batch(["desfazer", "infelizmente", "disseram"])
 | Prefixes | 57 | 9 categories: negation, position, intensity, temporal, repetition, connection, duality, quantity, size |
 | Derivational suffixes | 89 | 12 categories: scientific, abstract noun, agent, action, place, adjective, diminutive, augmentative, pejorative, gentílico, collective, adverb |
 | Verbal endings | 95 | All tenses, moods, persons, and conjugation classes (1st `-ar`, 2nd `-er`, 3rd `-ir`) |
-| Irregular verbs | 40 stem allomorphs + 58 whole-word lookups | ser, ir, ter, haver, fazer, dizer, poder, querer, saber, pôr, trazer, estar, … |
+| Irregular verbs | 40 stem allomorphs + 836 table forms of 15 verbs | ser, ir, ver, vir, ter, dar, pôr, estar, haver, fazer, dizer, poder, saber, querer, trazer |
 | Clitics | 15 | Pronoun forms with person, number, and case annotation |
 
 ## Analysis pipeline
@@ -65,7 +65,7 @@ Key design decisions:
 
 - **Longest-match-wins** between suffixes and verbal endings. `-logia` (5 chars, scientific) beats `-ia` (2 chars, imperfeito) for "biologia", but equal-length ties go to the verbal reading, as in "cantaria".
 - **Prefix blocklist** prevents false decomposition. "biologia" does not split as `bi-`, and "impossibilidade" does not strip a second `pos-` prefix.
-- **Whole-word irregular table** short-circuits the pipeline for about 60 common suppletive forms (`disseram`, `fizemos`, `vou`, and others).
+- **Whole-word irregular table** short-circuits the pipeline for the 836 simple forms of 15 irregular verbs (`disseram`, `fizemos`, `vou`, and others), from `tugamorph/data/verb_paradigms.json`. See [docs/api.md](docs/api.md#verb-lemmas).
 - **POS-informed disambiguation**: when the caller passes `pos_tag`, VERB/AUX tags force the verbal analysis and NOUN/ADJ tags force the suffix analysis, overriding the length heuristic.
 
 ## Output formats
