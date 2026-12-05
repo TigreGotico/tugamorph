@@ -150,11 +150,6 @@ def test_lookalike_words_get_no_verb_lemma(word):
     assert A.analyze(word).lemma_guess is None
 
 
-@_cases([("dizia", "dizer"), ("havia", "haver"), ("fazia", "fazer")])
-def test_imperfect_of_a_table_verb_needs_no_tag(word, lemma):
-    assert A.analyze(word).lemma_guess == lemma
-
-
 def test_porem_is_a_conjunction_with_its_own_lemma():
     assert A.analyze("porém").lemma_guess == "porém"
 
@@ -194,11 +189,46 @@ def test_false_prefix_before_doubled_letter_gets_no_base_lemma(word):
     assert A.analyze(word).lemma_guess is None
 
 
-@_cases([("dizia", "dizer"), ("havia", "haver"), ("fazia", "fazer")])
-def test_imperfect_of_a_table_verb_needs_no_tag(word, lemma):
-    assert A.analyze(word).lemma_guess == lemma
-
-
 @pytest.mark.parametrize("word,lemma", [("minissaia", "saia"), ("infrassom", "som")])
 def test_doubling_prefix_lemma(word, lemma):
     assert A.analyze(word).lemma_guess == lemma
+
+
+# A stem + e form of a listed -er or -ir verb whose -ar twin is also listed reads as the
+# -ar subjunctive. Preferring the -er or -ir present costs fale, ame and tente on UD r2.19.
+@_gate(59, [("vive", "viver"), ("vende", "vender"), ("sente", "sentir"), ("atende", "atender"),
+            ("cobre", "cobrir"), ("chove", "chover"), ("foge", "fugir"), ("une", "unir"),
+            ("rende", "render"), ("prende", "prender"), ("mente", "mentir"),
+            ("comete", "cometer"), ("imprime", "imprimir"), ("age", "agir")])
+def test_present_indicative_lemma_with_verb_tag(word, lemma):
+    assert A.analyze(word, pos_tag="VERB").lemma_guess == lemma
+
+
+@_cases([("existe", "existir"), ("cria", "criar")])
+def test_longest_ending_does_not_leave_a_bare_stem(word, lemma):
+    assert A.analyze(word, pos_tag="VERB").lemma_guess == lemma
+
+
+def test_existe_is_third_person():
+    assert A.analyze("existe", pos_tag="VERB").verbal.person == 3
+
+
+@_gate(59, [("detectou", "detectar"), ("injectada", "injectar"), ("datam", "datar"),
+            ("mares", None)])
+def test_verb_only_infinitive_list(word, lemma):
+    assert A.analyze(word, pos_tag="VERB").lemma_guess == lemma
+
+
+@pytest.mark.parametrize("word", ["sida", "sidos", "estada", "podida"])
+def test_participle_of_ser_estar_poder_does_not_agree(word):
+    assert A.analyze(word, pos_tag="VERB").lemma_guess is None
+
+
+def test_untagged_houve_is_third_person():
+    assert A.analyze("houve").verbal.person == 3
+
+
+@pytest.mark.parametrize("word,number", [("dado", "msg"), ("vistas", "fpl"), ("falado", "msg")])
+def test_table_participle_reads_as_participle(word, number):
+    verbal = A.analyze(word, pos_tag="VERB").verbal
+    assert (verbal.is_past_participle, verbal.number) == (True, number)

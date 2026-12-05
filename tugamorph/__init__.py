@@ -554,6 +554,7 @@ def _verb_paradigms() -> Dict[str, Tuple[str, str, Optional[int], Optional[str]]
 
 
 _VERB_TABLE = _verb_paradigms()
+_TABLE_LEMMAS = frozenset(lemma for lemma, _, _, _ in _VERB_TABLE.values() if '/' not in lemma)
 _ALL_INFINITIVES = ATTESTED_INFINITIVES | _OTHER_INFINITIVES | {
     form for form, (_, tm, _, _) in _VERB_TABLE.items() if tm == 'infinitive'}
 
@@ -1161,6 +1162,7 @@ class PortugueseMorphAnalyzer:
                 person=per,
                 number=num,
                 is_irregular=True,
+                is_past_participle=tm == 'participle',
                 lemma_guess=lemma,
                 allomorph=working,
             )
@@ -1299,13 +1301,16 @@ class PortugueseMorphAnalyzer:
                 untagged_ia = (_ending in _IA_IMPERFECT
                                and not (pos_trusted and pos_tag in ('VERB', 'AUX')))
                 ambiguous = _ending in _CLASS_AMBIGUOUS_ENDINGS
+                # The table lists every participle form of its verbs: estada is not estar.
+                participle = result.verbal.tense_mood == 'participle' and whole_word not in _VERB_TABLE
                 if not untagged_ia and (ambiguous or tv in _INFINITIVE_SUFFIX):
                     stem = ''.join(p[0] for p in result.prefixes) + root
                     if ambiguous:
                         # "comida" is from "comer", "partida" from "partir": the stem picks the
                         # class. A lemma is set only when exactly one candidate is attested.
                         candidates = {2: stem + 'er', 3: stem + 'ir'}
-                        hits = [c for c, w in candidates.items() if w in ATTESTED_INFINITIVES]
+                        hits = [c for c, w in candidates.items()
+                                if w in ATTESTED_INFINITIVES and not (participle and w in _TABLE_LEMMAS)]
                         if len(hits) == 1:
                             result.verbal.conjugation_class = hits[0]
                             result.verbal.lemma_guess = candidates[hits[0]]
@@ -1314,7 +1319,8 @@ class PortugueseMorphAnalyzer:
                     else:
                         lemma = stem + _INFINITIVE_SUFFIX[tv]
                         # An unlisted infinitive (detectar, Twitter) keeps itself as its lemma.
-                        result.verbal.lemma_guess = lemma if lemma in _ALL_INFINITIVES or lemma == whole_word else None
+                        listed = lemma in _ALL_INFINITIVES and not (participle and lemma in _TABLE_LEMMAS)
+                        result.verbal.lemma_guess = lemma if listed or lemma == whole_word else None
         elif irr_found:
             result.morphemes.append(
                 Morpheme(working, MorphemeType.ROOT, label=f'irregular:{result.verbal.lemma_guess}'))
@@ -1563,21 +1569,30 @@ class PortugueseMorphAnalyzer:
         return False
 
     def _listed_infinitive(self, word: str, endings) -> Optional[Tuple[Tuple, str]]:
-        """(ending entry, infinitive) for the longest endings that fit a listed infinitive.
-        When one ending fits two listed verbs (falo: falar, falir), the -ar verb wins: the
-        -ar class holds most verbs."""
+        """(ending entry, infinitive) for the longest ending that fits a listed infinitive.
+        A stem has a vowel (cria is criar, not crer), and a 2nd person reading loses to a
+        shorter ending (existe is existir, not exir). On one ending the -ar verb wins (falo:
+        falar, not falir). A participle of a table verb is never regular (estada)."""
         hits = []
+        fit = 0  # length of the longest ending with a hit that is not 2nd person
         for entry in endings:
             ending = entry[0]
-            if hits and len(ending) < len(hits[0][0][0]):
+            if len(ending) < fit:
                 break
-            if word.endswith(ending) and len(word) - len(ending) >= self.config.min_root_length:
-                stem = word[:-len(ending)]
-                hits += [(entry, stem + suffix) for suffix in _CLASS_INFINITIVES[entry[4]]
-                         if stem + suffix in _ALL_INFINITIVES]
+            if not word.endswith(ending) or len(word) - len(ending) < self.config.min_root_length:
+                continue
+            stem = word[:-len(ending)]
+            if not any(c in VOWELS for c in stem):
+                continue
+            found = [(entry, stem + suffix) for suffix in _CLASS_INFINITIVES[entry[4]]
+                     if stem + suffix in _ALL_INFINITIVES
+                     and not (entry[1] == 'participle' and stem + suffix in _TABLE_LEMMAS)]
+            hits += found
+            if found and entry[2] != 2:
+                fit = len(ending)
         if not hits:
             return None
-        return next((h for h in hits if h[1].endswith('ar')), hits[0])
+        return min(hits, key=lambda h: (h[0][2] == 2, -len(h[0][0]), not h[1].endswith('ar')))
 
     def _find_verbal(self, word: str) -> Optional[Tuple[str, str, int, str, int]]:
         """Return the longest matching VERBAL_ENDINGS entry, or None."""
