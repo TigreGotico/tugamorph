@@ -147,13 +147,9 @@ def _exceptions(kind: str, base: str, suffixes) -> List[Derivation]:
             if e['kind'] == kind and e['base'].lower() == base.lower() and e['suffix'] in suffixes]
 
 
-def _check_variant(variant: str) -> None:
+def _derive(kind: str, base: str, suffix: Optional[str], pos: Optional[str], variant: str) -> List[Derivation]:
     if variant not in VARIANTS:
         raise ValueError(f'variant must be one of {VARIANTS}, got {variant!r}')
-
-
-def _derive(kind: str, base: str, suffix: Optional[str], pos: Optional[str], variant: str) -> List[Derivation]:
-    _check_variant(variant)
     rows = [r for r in _data()['rows'] if r['kind'] == kind]
     pos = pos or infer_pos(base)
     if suffix:

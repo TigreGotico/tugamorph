@@ -92,7 +92,7 @@ conjugation_class, person, number
 ## Component dataclasses
 
 ```python
-Morpheme(form, mtype: MorphemeType, label="", start=0, end=0)
+Morpheme(form, mtype: MorphemeType, label="")
 ```
 
 ```python
@@ -166,11 +166,11 @@ PhonologicalFeatures(syllable_count=0, syllables=[], stressed_syllable_index=Non
 
 | Enum | Members |
 |---|---|
-| `MorphemeType` | `PREFIX`, `ROOT`, `THEMATIC_VOWEL`, `TENSE_MOOD`, `PERSON_NUMBER`, `SUFFIX`, `CLITIC`, `INTERFIXE` |
+| `MorphemeType` | `PREFIX`, `ROOT`, `THEMATIC_VOWEL`, `TENSE_MOOD`, `SUFFIX`, `CLITIC`, `INTERFIXE` |
 | `PrefixCategory` | `NEGATION`, `REPETITION`, `POSITION`, `INTENSITY`, `CONNECTION`, `DUALITY`, `QUANTITY`, `SIZE`, `TEMPORAL` |
 | `SuffixCategory` | `ADVERB`, `NOUN_ABSTRACT`, `NOUN_AGENT`, `NOUN_ACTION`, `NOUN_PLACE`, `ADJECTIVE`, `DIMINUTIVE`, `AUGMENTATIVE`, `PEJORATIVE`, `SCIENTIFIC`, `GENTILICO`, `COLLECTIVE` |
 | `StressPattern` | `OXYTONE`, `PAROXYTONE`, `PROPAROXYTONE`, `UNKNOWN` |
-| `CliticPosition` | `PROCLITIC`, `ENCLITIC`, `MESOCLITIC`, `NONE` |
+| `CliticPosition` | `ENCLITIC`, `MESOCLITIC`, `NONE` |
 
 Each enum has a readable `__str__` (e.g. `str(StressPattern.PAROXYTONE)` is
 `"paroxytone"`), which is what the feature dict and JSON use.

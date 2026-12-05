@@ -137,7 +137,7 @@ luzes luz, vezes vez
 
 @pytest.mark.parametrize('plural,expected', [p for p in WITHOUT_LEXICON if p[0] != 'bebês'])
 def test_tagged_plural_without_lexicon(monkeypatch, plural, expected):
-    monkeypatch.setattr('tugamorph._lexicon_words', lambda: None)
+    monkeypatch.setattr('tugamorph._analyzer._lexicon_words', lambda: None)
     assert PortugueseMorphAnalyzer().lemmatize(plural, pos_tag='NOUN') == expected
 
 
@@ -168,7 +168,7 @@ def test_noun_tag_beats_the_irregular_verb_table(analyzer, form, tag, lemma):
                                   'arredores', 'víveres', 'afazeres', 'fezes', 'anais'])
 def test_plural_tantum_is_its_own_lemma(monkeypatch, lexicon, word):
     if not lexicon:
-        monkeypatch.setattr('tugamorph._lexicon_words', lambda: None)
+        monkeypatch.setattr('tugamorph._analyzer._lexicon_words', lambda: None)
     assert PortugueseMorphAnalyzer().lemmatize(word, pos_tag='NOUN') == word
 
 
@@ -178,7 +178,7 @@ def test_costas_is_a_plural_of_costa(analyzer):
 
 @pytest.mark.parametrize('word', ['português', 'inglês', 'mês', 'freguês', 'país'])
 def test_singular_in_es_or_is_stays_without_lexicon(monkeypatch, word):
-    monkeypatch.setattr('tugamorph._lexicon_words', lambda: None)
+    monkeypatch.setattr('tugamorph._analyzer._lexicon_words', lambda: None)
     assert PortugueseMorphAnalyzer().lemmatize(word, pos_tag='NOUN') == word
 
 
@@ -194,7 +194,7 @@ def test_every_invariable_row_lists_words_and_no_endings():
 @pytest.mark.parametrize('feminine,masculine', [('judia', 'judeu'), ('sandia', 'sandeu'),
                                                 ('ré', 'réu'), ('má', 'mau'), ('boa', 'bom')])
 def test_irregular_feminine_adjective(monkeypatch, feminine, masculine):
-    monkeypatch.setattr('tugamorph._lexicon_words', lambda: None)
+    monkeypatch.setattr('tugamorph._analyzer._lexicon_words', lambda: None)
     assert PortugueseMorphAnalyzer().lemmatize(feminine, pos_tag='ADJ') == masculine
 
 
@@ -222,7 +222,7 @@ def test_untagged_listed_verb_keeps_verb_reading(analyzer, word, lemma):
 
 
 def test_untagged_without_lexicon_is_unchanged(monkeypatch):
-    monkeypatch.setattr('tugamorph._lexicon_words', lambda: None)
+    monkeypatch.setattr('tugamorph._analyzer._lexicon_words', lambda: None)
     assert PortugueseMorphAnalyzer().lemmatize('anos') == 'os'
 
 
@@ -252,7 +252,7 @@ def test_adjective_masculine_with_lexicon(analyzer, feminine, masculine):
 @pytest.mark.parametrize('feminine,masculine', [('boa', 'bom'), ('má', 'mau'),
                                                 ('espanhola', 'espanhol'), ('andaluza', 'andaluz')])
 def test_irregular_feminine_needs_no_lexicon(monkeypatch, feminine, masculine):
-    monkeypatch.setattr('tugamorph._lexicon_words', lambda: None)
+    monkeypatch.setattr('tugamorph._analyzer._lexicon_words', lambda: None)
     assert PortugueseMorphAnalyzer().lemmatize(feminine, pos_tag='ADJ') == masculine
 
 
@@ -303,7 +303,7 @@ def test_root_field_keeps_the_stem(analyzer):
                                                ('portuguesa', 'portuguesa'),
                                                ('trabalhadora', 'trabalhadora'), ('sã', 'sã')])
 def test_feminine_stays_without_lexicon(monkeypatch, feminine, expected):
-    monkeypatch.setattr('tugamorph._lexicon_words', lambda: None)
+    monkeypatch.setattr('tugamorph._analyzer._lexicon_words', lambda: None)
     assert PortugueseMorphAnalyzer().lemmatize(feminine, pos_tag='ADJ') == expected
 
 
