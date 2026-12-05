@@ -1329,7 +1329,6 @@ class PortugueseMorphAnalyzer:
         elif irr_found:
             result.morphemes.append(
                 Morpheme(working, MorphemeType.ROOT, label=f'irregular:{result.verbal.lemma_guess}'))
-            root = working
         elif suffix_found and result.suffix:
             sfx_form = result.suffix[0]
             root = working[:-len(sfx_form)] if working.endswith(sfx_form) else working
