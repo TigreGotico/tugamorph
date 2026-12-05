@@ -117,11 +117,14 @@ def test_own_infinitive_lemma(word, lemma):
     ("prefixo", None, "[pre]-[fixo]"),
     ("felizmente", "felizmente", "[feliz]-[mente]"),
     ("rapidamente", "rapidamente", "[rapida]-[mente]"),
-    ("ver", None, "[ver]"),
+    pytest.param("ver", "ver", "[ver]", marks=pytest.mark.xfail(
+        strict=True, raises=AssertionError, reason="#55: ver paradigm")),
     ("vimos", "vir", "[vimos]"),
     ("viu", "ver", "[viu]"),
-    ("pôr", None, "[pôr]"),
-    ("tinha", None, "[tinha]"),
+    pytest.param("pôr", "pôr", "[pôr]", marks=pytest.mark.xfail(
+        strict=True, raises=AssertionError, reason="#55: pôr paradigm")),
+    pytest.param("tinha", "ter", "[tinha]", marks=pytest.mark.xfail(
+        strict=True, raises=AssertionError, reason="#55: ter paradigm")),
     ("garantia", None, "[garant]-[ia]"),
     ("realmente", "realmente", "[real]-[mente]"),
 ])
