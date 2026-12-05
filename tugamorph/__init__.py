@@ -1648,10 +1648,9 @@ class PortugueseMorphAnalyzer:
                 continue
             rest = folded[:-len(inner)]
             if inner in ('in', 'it'):
-                for vowel in _base_endings(sfx)[:1]:
-                    found = PortugueseMorphAnalyzer._base(bases, rest + vowel, lexicon)
-                    if found:
-                        return found, (inner,)
+                found = PortugueseMorphAnalyzer._base(bases, rest + _base_endings(sfx)[0], lexicon)
+                if found:
+                    return found, (inner,)
             else:
                 found = PortugueseMorphAnalyzer._resolve_diminutive(rest, inner, lexicon, False)
                 if found:
