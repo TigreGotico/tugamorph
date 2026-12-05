@@ -264,3 +264,10 @@ def test_words_in_estes_that_are_no_preterite(word, tag, lemma):
     assert A.analyze(word, pos_tag=tag).lemma_guess == lemma
 
 
+@pytest.mark.parametrize("word,number", [
+    ("visto", "msg"), ("vista", "fsg"), ("vistos", "mpl"), ("vistas", "fpl")])
+def test_untagged_participle_of_ver(word, number):
+    result = A.analyze(word)
+    verbal = result.verbal
+    assert (result.lemma_guess, verbal.tense_mood, verbal.is_past_participle, verbal.number) == (
+        "ver", "participle", True, number)

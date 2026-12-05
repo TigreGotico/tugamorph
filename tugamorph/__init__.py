@@ -1570,6 +1570,11 @@ class PortugueseMorphAnalyzer:
                 result.verbal.lemma_guess = lemma
                 result.verbal.allomorph = stem
                 result.verbal.tense_mood = tense_ctx
+                # A table form that step 0 skipped keeps its table reading (visto: participle).
+                if word in _VERB_TABLE:
+                    _, tm, per, num = _VERB_TABLE[word]
+                    result.verbal.tense_mood, result.verbal.person, result.verbal.number = tm, per, num
+                    result.verbal.is_past_participle = tm == 'participle'
                 return True
         return False
 
