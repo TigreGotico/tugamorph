@@ -232,3 +232,42 @@ def test_untagged_houve_is_third_person():
 def test_table_participle_reads_as_participle(word, number):
     verbal = A.analyze(word, pos_tag="VERB").verbal
     assert (verbal.is_past_participle, verbal.number) == (True, number)
+# A regular form that is the 1st and the 3rd person singular of one tense reads as the
+# 3rd person, as the forms of the paradigm table do (tinha, tivesse, teria).
+@pytest.mark.parametrize("word,tense", [
+    ("falava", "imperf"), ("comia", "imperf"), ("partia", "imperf"),
+    ("falasse", "subj_imperf"), ("comesse", "subj_imperf"), ("partisse", "subj_imperf"),
+    ("falaria", "conditional"), ("comeria", "conditional"), ("partiria", "conditional"),
+    ("fale", "subj_pres"), ("coma", "subj_pres"), ("parta", "subj_pres"),
+    ("falara", "pret_mqp"), ("comera", "pret_mqp"), ("partira", "pret_mqp"),
+    ("coube", "pret_perf"), ("coubesse", "subj_imperf")])
+def test_shared_first_and_third_singular_is_third_person(word, tense):
+    verbal = A.analyze(word, pos_tag="VERB").verbal
+    assert (verbal.tense_mood, verbal.person, verbal.number) == (tense, 3, "sg")
+
+
+@pytest.mark.parametrize("word,reading", [
+    ("falastes", ("falar", "pret_perf", 2, "pl")), ("comestes", ("comer", "pret_perf", 2, "pl")),
+    ("partistes", ("partir", "pret_perf", 2, "pl")), ("falaste", ("falar", "pret_perf", 2, "sg")),
+    ("falais", ("falar", "pres_ind", 2, "pl")), ("comeis", ("comer", "pres_ind", 2, "pl")),
+    ("partis", ("partir", "pres_ind", 2, "pl")), ("vestes", ("vestir", "pres_ind", 2, "sg")),
+    ("prestes", ("prestar", "subj_pres", 2, "sg")), ("restes", ("restar", "subj_pres", 2, "sg"))])
+def test_second_person_plural_preterite(word, reading):
+    result = A.analyze(word, pos_tag="VERB")
+    verbal = result.verbal
+    assert (result.lemma_guess, verbal.tense_mood, verbal.person, verbal.number) == reading
+
+
+@pytest.mark.parametrize("word,tag,lemma", [
+    ("vestes", "NOUN", "veste"), ("estes", None, "este"), ("prestes", None, None)])
+def test_words_in_estes_that_are_no_preterite(word, tag, lemma):
+    assert A.analyze(word, pos_tag=tag).lemma_guess == lemma
+
+
+@pytest.mark.parametrize("word,number", [
+    ("visto", "msg"), ("vista", "fsg"), ("vistos", "mpl"), ("vistas", "fpl")])
+def test_untagged_participle_of_ver(word, number):
+    result = A.analyze(word)
+    verbal = result.verbal
+    assert (result.lemma_guess, verbal.tense_mood, verbal.is_past_participle, verbal.number) == (
+        "ver", "participle", True, number)

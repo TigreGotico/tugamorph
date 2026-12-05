@@ -352,8 +352,8 @@ class TestVerbalParadigm(unittest.TestCase):
         self._assert_verbal("comido", "participle")
 
     # Imperfeito
-    def test_imperf_1sg_1st(self):
-        self._assert_verbal("cantava", "imperf", person=1, number="sg", conj=1)
+    def test_imperf_3sg_1st(self):
+        self._assert_verbal("cantava", "imperf", person=3, number="sg", conj=1)
 
     def test_imperf_3pl_1st(self):
         self._assert_verbal("cantavam", "imperf", person=3, number="pl", conj=1)
@@ -369,8 +369,8 @@ class TestVerbalParadigm(unittest.TestCase):
         self._assert_verbal("cantarão", "fut_ind", person=3, number="pl")
 
     # Condicional
-    def test_conditional_1sg(self):
-        self._assert_verbal("falaria", "conditional", person=1, number="sg")  # cantaria is a listed noun
+    def test_conditional_3sg(self):
+        self._assert_verbal("falaria", "conditional", person=3, number="sg")  # cantaria is a listed noun
 
     def test_conditional_3pl(self):
         self._assert_verbal("cantariam", "conditional", person=3, number="pl")
@@ -386,8 +386,8 @@ class TestVerbalParadigm(unittest.TestCase):
         self._assert_verbal("cantaram", "pret_perf", person=3, number="pl", conj=1)
 
     # Subjuntivo imperfeito
-    def test_subj_imperf_1sg_1st(self):
-        self._assert_verbal("cantasse", "subj_imperf", person=1, number="sg", conj=1)
+    def test_subj_imperf_3sg_1st(self):
+        self._assert_verbal("cantasse", "subj_imperf", person=3, number="sg", conj=1)
 
     def test_subj_imperf_1pl_2nd(self):
         self._assert_verbal("comêssemos", "subj_imperf", person=1, number="pl", conj=2)
@@ -541,7 +541,7 @@ class TestIrregularVerbs(unittest.TestCase):
         self._assert_irregular("vim", "vir", "pret_perf", 1, "sg")
 
     def test_coube(self):
-        self._assert_irregular("coube", "caber", "pret_perf", 1, "sg")
+        self._assert_irregular("coube", "caber", "pret_perf", 3, "sg")
 
     # Stem-based fallback (not in whole-word table)
     def test_stem_disse_lhe_after_clitic_removal(self):
