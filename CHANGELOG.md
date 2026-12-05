@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.0a1](https://github.com/TigreGotico/tugamorph/tree/1.0.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.1.7a1...1.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: split the analyzer module and drop four unused names [\#67](https://github.com/TigreGotico/tugamorph/pull/67) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.7a1](https://github.com/TigreGotico/tugamorph/tree/0.1.7a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.1.6a1...0.1.7a1)
