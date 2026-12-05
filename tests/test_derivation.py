@@ -166,7 +166,7 @@ def test_c_of_a_cut_cos_base_takes_qu_before_i():
     assert derive("Marrocos", "ino")[0].form == "marroquino"
 
 
-@pytest.mark.xfail(strict=True, reason="issue 47: -ista keeps the final -os, so no cut stem ends in c")
+@pytest.mark.xfail(strict=True, reason="TigreGotico/tugamorph#59: -ista keeps the final -os, so no cut stem ends in c")
 def test_marcos_ista_takes_qu():
     assert derive("Marcos", "ista")[0].form == "marquista"
 

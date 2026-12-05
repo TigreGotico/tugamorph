@@ -483,7 +483,7 @@ class TestIrregularVerbs(unittest.TestCase):
         self._assert_irregular("disseram", "dizer", "pret_perf", 3, "pl")
 
     def test_disse(self):
-        self._assert_irregular("disse", "dizer", "pret_perf", 1, "sg")
+        self._assert_irregular("disse", "dizer", "pret_perf", 3, "sg")
 
     def test_vou(self):
         self._assert_irregular("vou", "ir", "pres_ind", 1, "sg")
@@ -510,7 +510,7 @@ class TestIrregularVerbs(unittest.TestCase):
         self._assert_irregular("somos", "ser", "pres_ind", 1, "pl")
 
     def test_era(self):
-        self._assert_irregular("era", "ser", "imperf", 1, "sg")
+        self._assert_irregular("era", "ser", "imperf", 3, "sg")
 
     def test_tive(self):
         self._assert_irregular("tive", "ter", "pret_perf", 1, "sg")
@@ -519,20 +519,20 @@ class TestIrregularVerbs(unittest.TestCase):
         self._assert_irregular("tenho", "ter", "pres_ind", 1, "sg")
 
     def test_houve(self):
-        # houve is 1sg and 3sg; the verb table keeps the first person on the page.
-        self._assert_irregular("houve", "haver", "pret_perf", 1, "sg")
+        # A form that is 1sg and 3sg of one tense keeps the 3rd person (houve, era, disse).
+        self._assert_irregular("houve", "haver", "pret_perf", 3, "sg")
 
     def test_trouxe(self):
-        self._assert_irregular("trouxe", "trazer", "pret_perf", 1, "sg")
+        self._assert_irregular("trouxe", "trazer", "pret_perf", 3, "sg")
 
     def test_pude(self):
         self._assert_irregular("pude", "poder", "pret_perf", 1, "sg")
 
     def test_quis(self):
-        self._assert_irregular("quis", "querer", "pret_perf", 1, "sg")
+        self._assert_irregular("quis", "querer", "pret_perf", 3, "sg")
 
     def test_soube(self):
-        self._assert_irregular("soube", "saber", "pret_perf", 1, "sg")
+        self._assert_irregular("soube", "saber", "pret_perf", 3, "sg")
 
     def test_pus(self):
         self._assert_irregular("pus", "pôr", "pret_perf", 1, "sg")
