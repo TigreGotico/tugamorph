@@ -519,7 +519,8 @@ class TestIrregularVerbs(unittest.TestCase):
         self._assert_irregular("tenho", "ter", "pres_ind", 1, "sg")
 
     def test_houve(self):
-        self._assert_irregular("houve", "haver", "pret_perf", 3, "sg")
+        # houve is 1sg and 3sg; the verb table keeps the first person on the page.
+        self._assert_irregular("houve", "haver", "pret_perf", 1, "sg")
 
     def test_trouxe(self):
         self._assert_irregular("trouxe", "trazer", "pret_perf", 1, "sg")

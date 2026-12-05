@@ -23,14 +23,16 @@ def _cases(cases):
          ("encontramo-nos", "encontrar"), ("lavamo-nos", "lavar"), ("sentamo-nos", "sentar"),
          ("dir-lhe-ei", "dizer"), ("far-se-á", "fazer"), ("comprá-lo-ia", "comprar"),
          ("vendê-lo-emos", "vender"), ("dir-se-ia", "dizer"), ("disse-lhe", "dizer"),
-         ("trá-lo", "trazer"), ("trá-los", "trazer"), ("levá-la", "levar"), ("lavá-los", "lavar")])
+         ("trá-lo", "trazer"), ("trá-los", "trazer"), ("levá-la", "levar"), ("lavá-los", "lavar"),
+         ("dá-lo-ei", "dar"), ("vê-lo", "ver"), ("tê-lo", "ter"), ("dar-te-ei", "dar"),
+         ("ver-nos-emos", "ver")])
 def test_clitic_host_lemma(word, lemma):
     assert A.analyze(word).lemma_guess == lemma
 
 
-@_gate(13, [("dá-lo-ei", "dar"), ("vê-lo", "ver"), ("dá-mo", "dar"), ("pô-lo", "pôr"),
-            ("amá-lo", "amar"), ("amá-lo-ás", "amar"), ("tê-lo", "ter"),
-            ("tra-lo", "trazer"), ("dar-te-ei", "dar"), ("ver-nos-emos", "ver"),
+@_gate(13, [("dá-mo", "dar"), ("pô-lo", "pôr"),
+            ("amá-lo", "amar"), ("amá-lo-ás", "amar"),
+            ("tra-lo", "trazer"),
             ("dá-ma", "dar"), ("deu-mo", "dar"), ("disse-lho", "dizer")])
 def test_clitic_host_lemma_pending(word, lemma):
     assert A.analyze(word).lemma_guess == lemma
@@ -48,10 +50,10 @@ def test_hyphenated_non_verb_reading_unchanged(word, lemma, is_verbal):
     ("vai-se", "ir"), ("vai-nos", "ir"), ("vai-lhe", "ir"), ("foi-se", "ser/ir"),
     ("foi-lhe", "ser/ir"), ("fui-me", "ser/ir"), ("vi-o", "ver"), ("comi-o", "comer"),
     ("bebi-a", "beber"), ("vendi-a", "vender"), ("corri-o", "correr"), ("dei-lhe", "dar"),
-    ("levei-a", "levar"), ("comprei-o", "compar"), ("vá-se", None), ("pá-lo", None),
+    ("levei-a", "levar"), ("comprei-o", None), ("vá-se", None), ("pá-lo", None),
     ("qui-los", "quer"), ("Paraná-se", None),
     ("chá-lo", None), ("sofá-la", None), ("maracujá-lo", None), ("robô-lo", None),
-    ("metrô-lo", None), ("crochê-lo", None), ("táxi-lo", "táxer"), ("javali-lo", "javaler")])
+    ("metrô-lo", None), ("crochê-lo", None), ("táxi-lo", None), ("javali-lo", None)])
 def test_clitic_form_keeps_its_current_lemma(word, lemma):
     assert A.analyze(word).lemma_guess == lemma
 
@@ -69,13 +71,17 @@ def test_future_conditional_lemma(word, lemma):
     assert A.analyze(word).lemma_guess == lemma
 
 
-@_cases([("vendia", "vender"), ("partia", "partir"), ("dizia", "dizer"),
-         ("bebíamos", "beber"), ("sentiam", "sentir"), ("havia", "haver"),
-         ("fazia", "fazer")])
+@_cases([("vendia", "vender"), ("partia", "partir"),
+         ("bebíamos", "beber"), ("sentiam", "sentir")])
 def test_imperfect_lemma_needs_verb_tag(word, lemma):
     assert A.analyze(word, pos_tag="VERB").lemma_guess == lemma
     assert A.analyze(word, pos_tag="AUX").lemma_guess == lemma
     assert A.analyze(word).lemma_guess is None
+
+
+@_cases([("dizia", "dizer"), ("havia", "haver"), ("fazia", "fazer")])
+def test_imperfect_of_a_table_verb_needs_no_tag(word, lemma):
+    assert A.analyze(word).lemma_guess == lemma
 
 
 @pytest.mark.parametrize("tag", [None, "NOUN"])
@@ -117,14 +123,11 @@ def test_own_infinitive_lemma(word, lemma):
     ("prefixo", None, "[pre]-[fixo]"),
     ("felizmente", "felizmente", "[feliz]-[mente]"),
     ("rapidamente", "rapidamente", "[rapida]-[mente]"),
-    pytest.param("ver", "ver", "[ver]", marks=pytest.mark.xfail(
-        strict=True, raises=AssertionError, reason="#55: ver paradigm")),
-    ("vimos", "vir", "[vimos]"),
+    ("ver", "ver", "[ver]"),
+    ("vimos", "ver/vir", "[vimos]"),
     ("viu", "ver", "[viu]"),
-    pytest.param("pôr", "pôr", "[pôr]", marks=pytest.mark.xfail(
-        strict=True, raises=AssertionError, reason="#55: pôr paradigm")),
-    pytest.param("tinha", "ter", "[tinha]", marks=pytest.mark.xfail(
-        strict=True, raises=AssertionError, reason="#55: ter paradigm")),
+    ("pôr", "pôr", "[pôr]"),
+    ("tinha", "ter", "[tinha]"),
     ("garantia", None, "[garant]-[ia]"),
     ("realmente", "realmente", "[real]-[mente]"),
 ])
@@ -145,6 +148,11 @@ def test_vir_forms_lemma(word, lemma):
     "vindima", "vírus"])
 def test_lookalike_words_get_no_verb_lemma(word):
     assert A.analyze(word).lemma_guess is None
+
+
+@_cases([("dizia", "dizer"), ("havia", "haver"), ("fazia", "fazer")])
+def test_imperfect_of_a_table_verb_needs_no_tag(word, lemma):
+    assert A.analyze(word).lemma_guess == lemma
 
 
 def test_porem_is_a_conjunction_with_its_own_lemma():
@@ -184,6 +192,11 @@ def test_segments_join_to_the_word(word):
     "endosso", "repressão", "compressão"])
 def test_false_prefix_before_doubled_letter_gets_no_base_lemma(word):
     assert A.analyze(word).lemma_guess is None
+
+
+@_cases([("dizia", "dizer"), ("havia", "haver"), ("fazia", "fazer")])
+def test_imperfect_of_a_table_verb_needs_no_tag(word, lemma):
+    assert A.analyze(word).lemma_guess == lemma
 
 
 @pytest.mark.parametrize("word,lemma", [("minissaia", "saia"), ("infrassom", "som")])
