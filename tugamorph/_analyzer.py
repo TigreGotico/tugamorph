@@ -116,19 +116,9 @@ def _bases_by_key() -> Dict[str, Tuple[str, ...]]:
         index.setdefault(w.translate(_FOLD), []).append(w)
     return {k: tuple(v) for k, v in index.items()}
 
+
 class PortugueseMorphAnalyzer:
-    """
-    Full-featured Portuguese morphological analyzer.
-
-    Usage:
-        analyzer = PortugueseMorphAnalyzer()
-        result = analyzer.analyze("extraordinariamente")
-        print(result)
-        print(result.to_json())
-
-    For batch processing:
-        results = analyzer.analyze_batch(["desfazer", "infelizmente", "dir-se-ia"])
-    """
+    """Portuguese morphological analyzer: ``PortugueseMorphAnalyzer().analyze("desfazer")``."""
 
     def __init__(self, config: Optional[AnalysisConfig] = None):
         self.config = config or AnalysisConfig()
@@ -254,7 +244,6 @@ class PortugueseMorphAnalyzer:
             if len(parts) >= 2 and all(len(p) >= 2 for p in parts):
                 result.is_compound = True
                 result.compound_parts = parts
-                # the last part is the head
                 for p in parts[:-1]:
                     result.morphemes.append(Morpheme(p, MorphemeType.ROOT, label='compound_part'))
                     result.morphemes.append(Morpheme('-', MorphemeType.INTERFIXE, label='hyphen'))

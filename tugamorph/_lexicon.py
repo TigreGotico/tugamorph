@@ -10,15 +10,12 @@ from typing import Dict, List, Optional, Tuple
 from tugamorph._model import SuffixCategory
 
 
-# Portuguese digraphs
 DIGRAPHS = {'ch', 'lh', 'nh', 'rr', 'ss', 'qu', 'gu'}
 
-# Vowels (including accented)
 VOWELS = set('aeiouáéíóúâêîôûãõàü')
 ACCENTED_VOWELS = set('áéíóúâêîôûãõà')
 CONSONANTS = set('bcdfghjklmnpqrstvwxyzç')
 
-# Nasal diphthong patterns
 NASAL_DIPHTHONGS = re.compile(
     r'(ão|ãe|õe|ãi|am(?=[^aeiou]|$)|em(?=[^aeiou]|$)|om(?=[^aeiou]|$)|an(?=[^aeiou]|$)|en(?=[^aeiou]|$)|on(?=[^aeiou]|$)|in(?=[^aeiou]|$)|un(?=[^aeiou]|$))')
 ORAL_DIPHTHONGS = re.compile(r'(ai|au|ei|eu|iu|oi|ou|ui|ãi|ãu|õi|õe)')
