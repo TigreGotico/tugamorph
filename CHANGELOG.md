@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.4a3](https://github.com/TigreGotico/tugamorph/tree/0.1.4a3) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.1.4a2...0.1.4a3)
+
+**Merged pull requests:**
+
+- fix: irregular verb paradigms from a table, regular lemmas only for listed infinitives [\#58](https://github.com/TigreGotico/tugamorph/pull/58) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- chore: add the Renovate configuration to the default branch [\#8](https://github.com/TigreGotico/tugamorph/pull/8) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.4a2](https://github.com/TigreGotico/tugamorph/tree/0.1.4a2) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.1.4a1...0.1.4a2)
@@ -7,7 +16,6 @@
 **Merged pull requests:**
 
 - test: strict xfails for irregular verb paradigms and invented lemmas [\#57](https://github.com/TigreGotico/tugamorph/pull/57) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- chore: add the Renovate configuration to the default branch [\#8](https://github.com/TigreGotico/tugamorph/pull/8) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.1.4a1](https://github.com/TigreGotico/tugamorph/tree/0.1.4a1) (2026-12-05)
 
