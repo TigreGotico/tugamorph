@@ -36,7 +36,7 @@ def test_an_untagged_verb_whose_singular_is_not_a_word_stays_verbal(analyzer, wo
 
 
 def test_without_the_word_list_an_ambiguous_ending_is_not_verbal(monkeypatch):
-    monkeypatch.setattr(tugamorph, "_lexicon_words", lambda: None)
+    monkeypatch.setattr(tugamorph._analyzer, "_lexicon_words", lambda: None)
     plain = PortugueseMorphAnalyzer()
     assert not has_verbal(plain.analyze("animais"))
     assert plain.lemmatize("animais", pos_tag="VERB") == "animar"
