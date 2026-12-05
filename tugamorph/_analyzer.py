@@ -563,7 +563,7 @@ class PortugueseMorphAnalyzer:
             candidate = stripped + consonant + ending
             found = self.analyze(candidate)
             lemma = found.lemma_guess
-            if found.verbal and lemma in _ALL_INFINITIVES | listed:
+            if found.verbal and (lemma in _ALL_INFINITIVES or lemma in listed):
                 return candidate
         return host + ending
 
