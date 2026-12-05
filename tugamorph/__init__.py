@@ -562,6 +562,8 @@ _ALL_INFINITIVES = ATTESTED_INFINITIVES | _OTHER_INFINITIVES | {
 # Verbal inflection patterns: (suffix, tense_mood, person, number, conjugation_class_filter)
 # conjugation_class_filter=0 means any class
 # Ordered longest-first for greedy matching
+# A form that is the 1st and the 3rd person singular of one tense (falava, fale) carries
+# person 3, as in data/verb_paradigms.json.
 VERBAL_ENDINGS: List[Tuple[str, str, int, str, int]] = [
     # Subjuntivo imperfeito
     ('ássemos', 'subj_imperf', 1, 'pl', 1),
@@ -576,9 +578,9 @@ VERBAL_ENDINGS: List[Tuple[str, str, int, str, int]] = [
     ('asses', 'subj_imperf', 2, 'sg', 1),
     ('esses', 'subj_imperf', 2, 'sg', 2),
     ('isses', 'subj_imperf', 2, 'sg', 3),
-    ('asse', 'subj_imperf', 1, 'sg', 1),
-    ('esse', 'subj_imperf', 1, 'sg', 2),
-    ('isse', 'subj_imperf', 1, 'sg', 3),
+    ('asse', 'subj_imperf', 3, 'sg', 1),
+    ('esse', 'subj_imperf', 3, 'sg', 2),
+    ('isse', 'subj_imperf', 3, 'sg', 3),
 
     # Subjuntivo futuro
     ('armos', 'subj_fut', 1, 'pl', 1),
@@ -624,8 +626,8 @@ VERBAL_ENDINGS: List[Tuple[str, str, int, str, int]] = [
     ('iam', 'imperf', 3, 'pl', 0),
     ('avas', 'imperf', 2, 'sg', 1),
     ('ias', 'imperf', 2, 'sg', 0),
-    ('ava', 'imperf', 1, 'sg', 1),
-    ('ia', 'imperf', 1, 'sg', 0),
+    ('ava', 'imperf', 3, 'sg', 1),
+    ('ia', 'imperf', 3, 'sg', 0),
 
     # Futuro do indicativo (with thematic vowel — longer matches beat suffix/pret_perf ambiguity)
     ('aremos', 'fut_ind', 1, 'pl', 1),
@@ -667,15 +669,15 @@ VERBAL_ENDINGS: List[Tuple[str, str, int, str, int]] = [
     ('arias', 'conditional', 2, 'sg', 1),
     ('erias', 'conditional', 2, 'sg', 2),
     ('irias', 'conditional', 2, 'sg', 3),
-    ('aria', 'conditional', 1, 'sg', 1),
-    ('eria', 'conditional', 1, 'sg', 2),
-    ('iria', 'conditional', 1, 'sg', 3),
+    ('aria', 'conditional', 3, 'sg', 1),
+    ('eria', 'conditional', 3, 'sg', 2),
+    ('iria', 'conditional', 3, 'sg', 3),
     # Condicional (generic — fallback for irregular stems)
     ('ríamos', 'conditional', 1, 'pl', 0),
     ('ríeis', 'conditional', 2, 'pl', 0),
     ('riam', 'conditional', 3, 'pl', 0),
     ('rias', 'conditional', 2, 'sg', 0),
-    ('ria', 'conditional', 1, 'sg', 0),
+    ('ria', 'conditional', 3, 'sg', 0),
 
     # Presente do indicativo - 1st conj
     ('amos', 'pres_ind', 1, 'pl', 1),
@@ -736,21 +738,21 @@ TAGGED_VERBAL_ENDINGS: List[Tuple[str, str, int, str, int]] = [
     ('a', 'pres_ind', 3, 'sg', 1),
     ('e', 'pres_ind', 3, 'sg', 2),
     ('e', 'pres_ind', 3, 'sg', 3),
-    ('e', 'subj_pres', 1, 'sg', 1),
+    ('e', 'subj_pres', 3, 'sg', 1),
     ('es', 'subj_pres', 2, 'sg', 1),
     ('em', 'subj_pres', 3, 'pl', 1),
-    ('a', 'subj_pres', 1, 'sg', 0),
+    ('a', 'subj_pres', 3, 'sg', 0),
     ('as', 'subj_pres', 2, 'sg', 0),
     ('am', 'subj_pres', 3, 'pl', 0),
     ('amos', 'subj_pres', 1, 'pl', 3),
     ('i', 'pret_perf', 1, 'sg', 3),
-    ('ara', 'pret_mqp', 1, 'sg', 1),
+    ('ara', 'pret_mqp', 3, 'sg', 1),
     ('aras', 'pret_mqp', 2, 'sg', 1),
     ('áramos', 'pret_mqp', 1, 'pl', 1),
-    ('era', 'pret_mqp', 1, 'sg', 2),
+    ('era', 'pret_mqp', 3, 'sg', 2),
     ('eras', 'pret_mqp', 2, 'sg', 2),
     ('êramos', 'pret_mqp', 1, 'pl', 2),
-    ('ira', 'pret_mqp', 1, 'sg', 3),
+    ('ira', 'pret_mqp', 3, 'sg', 3),
     ('iras', 'pret_mqp', 2, 'sg', 3),
     ('íramos', 'pret_mqp', 1, 'pl', 3),
 ]
@@ -1114,11 +1116,11 @@ class PortugueseMorphAnalyzer:
 
         # word → (lemma, tense_mood, person, number); skips the prefix and stem heuristics
         self._irregular_whole_words: Dict[str, Tuple[str, str, Optional[int], Optional[str]]] = {
-            'coube': ('caber', 'pret_perf', 1, 'sg'),
+            'coube': ('caber', 'pret_perf', 3, 'sg'),
             'coubemos': ('caber', 'pret_perf', 1, 'pl'),
             'couberam': ('caber', 'pret_perf', 3, 'pl'),
             # caber — subjunctive
-            'coubesse': ('caber', 'subj_imperf', 1, 'sg'),
+            'coubesse': ('caber', 'subj_imperf', 3, 'sg'),
             # correr — generic ending "remos" beats "emos" by length; pin common forms
             'corremos': ('correr', 'pres_ind', 1, 'pl'),
             'correm': ('correr', 'pres_ind', 3, 'pl'),
