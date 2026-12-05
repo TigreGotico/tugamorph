@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.7a1](https://github.com/TigreGotico/tugamorph/tree/0.1.7a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.1.6a1...0.1.7a1)
+
+**Merged pull requests:**
+
+- fix: person 3 for shared 1sg/3sg forms, vós preterite, untagged participle of ver [\#66](https://github.com/TigreGotico/tugamorph/pull/66) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.6a1](https://github.com/TigreGotico/tugamorph/tree/0.1.6a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/0.1.5a1...0.1.6a1)
