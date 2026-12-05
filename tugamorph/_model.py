@@ -14,7 +14,6 @@ class MorphemeType(Enum):
     ROOT = auto()
     THEMATIC_VOWEL = auto()
     TENSE_MOOD = auto()
-    PERSON_NUMBER = auto()
     SUFFIX = auto()
     CLITIC = auto()
     INTERFIXE = auto()  # linking element in compounds
@@ -67,7 +66,6 @@ class StressPattern(Enum):
 
 
 class CliticPosition(Enum):
-    PROCLITIC = auto()  # before verb: "me disse"
     ENCLITIC = auto()  # after verb: "disse-me"
     MESOCLITIC = auto()  # inside verb: "dir-me-ia"
     NONE = auto()
@@ -78,12 +76,10 @@ class CliticPosition(Enum):
 
 @dataclass
 class Morpheme:
-    """A single morpheme with its type, surface form, and span."""
+    """A single morpheme with its type and surface form."""
     form: str
     mtype: MorphemeType
     label: str = ""
-    start: int = 0
-    end: int = 0
 
     def __repr__(self):
         return f"<{self.mtype}: '{self.form}' ({self.label})>"
