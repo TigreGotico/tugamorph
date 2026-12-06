@@ -45,6 +45,15 @@ def _verb_paradigms() -> Dict[str, Tuple[str, str, Optional[int], Optional[str]]
     return table
 
 
+def _lemma_frequency() -> Dict[str, int]:
+    """Lemma -> corpus count from data/lemma_frequency.tsv; a lemma not in the file counts 0."""
+    path = Path(__file__).with_name('data') / 'lemma_frequency.tsv'
+    rows = (line.split('\t') for line in path.read_text(encoding='utf8').splitlines()
+            if not line.startswith('#'))
+    return {lemma: int(count) for lemma, count in rows}
+
+
+LEMMA_FREQUENCY = _lemma_frequency()
 _VERB_TABLE = _verb_paradigms()
 _TABLE_LEMMAS = frozenset(lemma for lemma, _, _, _ in _VERB_TABLE.values() if '/' not in lemma)
 _ALL_INFINITIVES = ATTESTED_INFINITIVES | _OTHER_INFINITIVES | {

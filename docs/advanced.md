@@ -108,6 +108,26 @@ for r in analyzer.analyze_sentence("O gato comeria o peixe"):
     print(f"{r.original:10} {r.pos_tag or '?':6} {r.segmentation_str()}")
 ```
 
+## Verb lemma choice
+
+Some forms fit two listed verbs with the same ending. `vive` fits the present of `viver` and
+the subjunctive of `vivar`. The analyzer takes the lemma with the higher corpus count. When
+the counts are equal or both lemmas are absent from the count file, the -ar verb wins.
+
+```python
+A.analyze("vive", pos_tag="VERB").lemma_guess   # viver
+A.analyze("prove", pos_tag="VERB").lemma_guess  # provar
+```
+
+The counts are in `tugamorph/data/lemma_frequency.tsv`. `scripts/gen_lemma_frequency.py`
+makes the file from the Linguateca AC/DC list `lemas.totalpt.txt`
+(https://www.linguateca.pt/acesso/tokens/lemas.totalpt.txt). The file keeps the lemmas that
+the analyzer can return as a verb.
+
+Terms of the source, as found: the download page prints no licence. The CETEMPublico part of
+the corpus is limited by "Only its direct commercial exploitation is not allowed". The counts
+come from automatic annotation and are not revised.
+
 ## Extending the lexicon
 
 The lexical tables are plain module-level structures. Append to them before
