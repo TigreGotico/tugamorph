@@ -195,13 +195,33 @@ def test_doubling_prefix_lemma(word, lemma):
 
 
 # A stem + e form of a listed -er or -ir verb whose -ar twin is also listed reads as the
-# -ar subjunctive. Preferring the -er or -ir present costs fale, ame and tente on UD r2.19.
-@_gate(59, [("vive", "viver"), ("vende", "vender"), ("sente", "sentir"), ("atende", "atender"),
-            ("cobre", "cobrir"), ("chove", "chover"), ("foge", "fugir"), ("une", "unir"),
-            ("rende", "render"), ("prende", "prender"), ("mente", "mentir"),
-            ("comete", "cometer"), ("imprime", "imprimir"), ("age", "agir")])
+# present of the more frequent lemma. Counts are from data/lemma_frequency.tsv (Linguateca
+# AC/DC, totalpt): viver 85924 and vivar absent; vender 35520 and vendar 249; sentir 62601 and
+# sentar 12620; chover 3445 and chovar absent.
+@_cases([("vive", "viver"), ("vende", "vender"), ("sente", "sentir"), ("atende", "atender"),
+         ("cobre", "cobrir"), ("chove", "chover"), ("une", "unir"),
+         ("rende", "render"), ("prende", "prender"), ("mente", "mentir"),
+         ("comete", "cometer"), ("imprime", "imprimir"), ("age", "agir")])
 def test_present_indicative_lemma_with_verb_tag(word, lemma):
     assert A.analyze(word, pos_tag="VERB").lemma_guess == lemma
+
+
+# The more frequent -ar verb keeps its subjunctive: provar 22227 against prover 1779.
+@_cases([("prove", "provar"), ("fale", "falar"), ("ame", "amar"), ("tente", "tentar")])
+def test_frequent_ar_verb_keeps_its_subjunctive(word, lemma):
+    assert A.analyze(word, pos_tag="VERB").lemma_guess == lemma
+
+
+@_gate(59, [("foge", "fugir")])
+def test_present_with_a_vowel_change_of_the_stem(word, lemma):
+    assert A.analyze(word, pos_tag="VERB").lemma_guess == lemma
+
+
+def test_frequency_counts_decide_the_tie():
+    from tugamorph._verbs import LEMMA_FREQUENCY
+    assert (LEMMA_FREQUENCY["viver"], LEMMA_FREQUENCY.get("vivar", 0)) == (85924, 0)
+    assert (LEMMA_FREQUENCY["sentir"], LEMMA_FREQUENCY["sentar"]) == (62601, 12620)
+    assert (LEMMA_FREQUENCY["provar"], LEMMA_FREQUENCY["prover"]) == (22227, 1779)
 
 
 @_cases([("existe", "existir"), ("cria", "criar")])
