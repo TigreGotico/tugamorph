@@ -64,6 +64,7 @@ from tugamorph._verbs import (
     _NOUN_LIKE_TENSES,
     _ONSET_PAIRS,
     _TABLE_LEMMAS,
+    LEMMA_FREQUENCY,
     TAGGED_VERBAL_ENDINGS,
     _VALID_ONSET,
     _VERB_TABLE,
@@ -617,8 +618,8 @@ class PortugueseMorphAnalyzer:
     def _listed_infinitive(self, word: str, endings) -> Optional[Tuple[Tuple, str]]:
         """(ending entry, infinitive) for the longest ending that fits a listed infinitive.
         A stem has a vowel (cria is criar, not crer), and a 2nd person reading loses to a
-        shorter ending (existe is existir, not exir). On one ending the -ar verb wins (falo:
-        falar, not falir). A participle of a table verb is never regular (estada)."""
+        shorter ending (existe is existir, not exir). On one ending the more frequent lemma wins
+        (vive: viver, not vivar), and then the -ar verb (falo: falar, not falir). A participle of a table verb is never regular (estada)."""
         hits = []
         fit = 0  # length of the longest ending with a hit that is not 2nd person
         for entry in endings:
@@ -638,7 +639,8 @@ class PortugueseMorphAnalyzer:
                 fit = len(ending)
         if not hits:
             return None
-        return min(hits, key=lambda h: (h[0][2] == 2, -len(h[0][0]), not h[1].endswith('ar')))
+        return min(hits, key=lambda h: (h[0][2] == 2, -len(h[0][0]), -LEMMA_FREQUENCY.get(h[1], 0),
+                                      not h[1].endswith('ar')))
 
     def _find_verbal(self, word: str) -> Optional[Tuple[str, str, int, str, int]]:
         """Return the longest matching VERBAL_ENDINGS entry, or None."""
