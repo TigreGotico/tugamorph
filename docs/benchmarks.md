@@ -4,10 +4,7 @@
 
 `tugamorph` is scored on the test split of every open Universal Dependencies (UD) Portuguese treebank. The scores are percent. The page covers lemmas, verb features and coverage.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="img/benchmarks-dark.svg">
-  <img alt="Lemma accuracy on content words with gold POS: bosque 87.5%, bosque pt-BR 86.8%, bosque pt-PT 88.0%, gsd 92.2%, pud 93.8%, cintil 84.3%, petrogold 91.9%, porttinari 87.9%, dantestocks 84.5%, portjur 88.8%, pprincipe 90.4%, alienista 91.0%" src="img/benchmarks.svg">
-</picture>
+![Lemma accuracy on content words with gold POS: bosque 87.5%, bosque pt-BR 86.8%, bosque pt-PT 88.0%, gsd 92.2%, pud 93.8%, cintil 84.3%, petrogold 91.9%, porttinari 87.9%, dantestocks 84.5%, portjur 88.8%, pprincipe 90.4%, alienista 91.0%](img/benchmarks.png)
 
 `img/plot_benchmarks.py` makes this figure from `benchmarks/results/*.json`. Each bar group has three bars: the baseline that copies the form, `lemmatize(form)` with no POS, and `lemmatize(form, pos_tag=gold UPOS)`.
 
