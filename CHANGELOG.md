@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0a3](https://github.com/TigreGotico/tugamorph/tree/1.2.0a3) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/1.2.0a2...1.2.0a3)
+
+**Merged pull requests:**
+
+- docs: cite sources for the noun-gender data [\#80](https://github.com/TigreGotico/tugamorph/pull/80) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.2.0a2](https://github.com/TigreGotico/tugamorph/tree/1.2.0a2) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/1.2.0a1...1.2.0a2)
