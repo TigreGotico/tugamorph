@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0a2](https://github.com/TigreGotico/tugamorph/tree/1.2.0a2) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/1.2.0a1...1.2.0a2)
+
+**Merged pull requests:**
+
+- docs: plots as one white PNG each [\#78](https://github.com/TigreGotico/tugamorph/pull/78) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.2.0a1](https://github.com/TigreGotico/tugamorph/tree/1.2.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/1.1.0a1...1.2.0a1)
@@ -204,10 +212,6 @@
 **Merged pull requests:**
 
 - docs: add docs/ and examples/ [\#2](https://github.com/TigreGotico/tugamorph/pull/2) ([JarbasAl](https://github.com/JarbasAl))
-
-## [0.0.1](https://github.com/TigreGotico/tugamorph/tree/0.0.1) (2026-02-25)
-
-[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/95118fb763d24a0b9575e9cc88c8e1de06d807d3...0.0.1)
 
 
 
