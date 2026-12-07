@@ -35,7 +35,7 @@ from tugamorph._model import (
     SuffixCategory,
     VerbalAnalysis,
 )
-from tugamorph._nominal import masculine, singular, singular_candidates
+from tugamorph._nominal import masculine, noun_gender, singular, singular_candidates
 from tugamorph._verbs import (
     IRREGULAR_STEM_ENDINGS,
     IRREGULAR_STEMS,

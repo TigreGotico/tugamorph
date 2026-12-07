@@ -74,3 +74,41 @@ def masculine(word: str, listed: Optional[frozenset]) -> str:
                 if found:
                     return found
     return word
+
+
+@lru_cache(maxsize=None)
+def _gender_data() -> Dict:
+    folder = Path(__file__).with_name('data')
+    manual = json.loads((folder / 'noun_gender.json').read_text(encoding='utf8'))
+    corpus = json.loads((folder / 'noun_gender_ud.json').read_text(encoding='utf8'))
+    exceptions = {word: row[0] for word, row in corpus['entries'].items()}
+    for group in manual['exceptions']:
+        exceptions.update(group['words'])
+    rules = sorted(manual['rules'], key=lambda row: -len(row['suffix']))
+    return {'exceptions': exceptions, 'rules': [(row['suffix'], row['gender']) for row in rules]}
+
+
+def rule_gender(word: str) -> Optional[str]:
+    """The gender that the suffix rules give a singular noun, with no exception table."""
+    for suffix, gender in _gender_data()['rules']:
+        if word.endswith(suffix):
+            return gender
+    return None
+
+
+def noun_gender(word: str) -> Optional[str]:
+    """The grammatical gender of a Portuguese noun: ``"Fem"``, ``"Masc"``, ``"Both"`` for a
+    noun with real use of both genders (``personagem``), or ``None`` when no entry or rule
+    applies. A singular or a plural form works (``problemas`` -> ``"Masc"``).
+
+    The exception table decides first, for the form and then for its singular. The suffix
+    rules in data/noun_gender.json decide next, longest suffix first."""
+    word = word.lower()
+    exceptions = _gender_data()['exceptions']
+    if word in exceptions:
+        return exceptions[word]
+    if word.endswith('s'):
+        word = singular(word)
+        if word in exceptions:
+            return exceptions[word]
+    return rule_gender(word)

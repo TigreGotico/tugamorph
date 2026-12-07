@@ -183,6 +183,10 @@ See [advanced.md](advanced.md) for the full toggle list and what each one change
 
 `derive`, `gentilic` and `toponym` return lists of `Derivation`. See [derivation.md](derivation.md).
 
+## Noun gender
+
+`noun_gender(word)` returns `"Fem"`, `"Masc"`, `"Both"` or `None`. See [noun_gender.md](noun_gender.md).
+
 ## Lexical tables
 
 `PREFIX_TABLE`, `SUFFIX_TABLE`, and `IRREGULAR_STEMS` are module-level lists/dicts
