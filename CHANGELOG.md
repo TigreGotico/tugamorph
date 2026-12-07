@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0a1](https://github.com/TigreGotico/tugamorph/tree/1.2.0a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/1.1.0a1...1.2.0a1)
+
+**Merged pull requests:**
+
+- feat: noun\_gender for Portuguese nouns [\#76](https://github.com/TigreGotico/tugamorph/pull/76) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.1.0a1](https://github.com/TigreGotico/tugamorph/tree/1.1.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/1.0.0a1...1.1.0a1)
