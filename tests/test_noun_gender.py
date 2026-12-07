@@ -1,7 +1,7 @@
 """Noun gender (data/noun_gender.json, data/noun_gender_ud.json).
 
 The gold gender of each noun is its UD Portuguese r2.19 vote count, Fem/Masc, from singular
-NOUN tokens (CC BY-SA 4.0, https://universaldependencies.org). It is not read back from the
+NOUN tokens (https://universaldependencies.org, licences in docs/noun_gender.md). It is not read back from the
 suffix rules. tests/data/ud_noun_votes.tsv holds the votes of every form; the gold table
 below must match it. A noun with no UD votes is in UNSOURCED.
 """
@@ -15,27 +15,27 @@ VOTES = Path(__file__).parent / 'data' / 'ud_noun_votes.tsv'
 
 # word, gender, Fem votes, Masc votes
 GOLD = [
-    ('síndrome', 'Fem', 3, 1), ('foto', 'Fem', 10, 0), ('moto', 'Fem', 3, 0), ('mão', 'Fem', 76, 0),
-    ('lei', 'Fem', 202, 0), ('flor', 'Fem', 58, 0), ('mulher', 'Fem', 187, 0),
-    ('análise', 'Fem', 331, 0), ('pele', 'Fem', 11, 0), ('cidade', 'Fem', 229, 0),
-    ('casa', 'Fem', 272, 0), ('mesa', 'Fem', 30, 0), ('liberdade', 'Fem', 96, 0),
-    ('operação', 'Fem', 165, 0), ('viagem', 'Fem', 63, 0), ('ordem', 'Fem', 133, 0),
-    ('paz', 'Fem', 46, 0), ('luz', 'Fem', 59, 0), ('voz', 'Fem', 45, 0), ('cor', 'Fem', 35, 0),
-    ('ponte', 'Fem', 21, 0), ('noite', 'Fem', 163, 2), ('classe', 'Fem', 54, 0),
-    ('árvore', 'Fem', 6, 0), ('mãe', 'Fem', 79, 0), ('série', 'Fem', 132, 1),
-    ('paixão', 'Fem', 12, 0), ('nação', 'Fem', 10, 0), ('aprendizagem', 'Fem', 9, 0),
-    ('juventude', 'Fem', 5, 0),
-    ('problema', 'Masc', 0, 166), ('mapa', 'Masc', 0, 175), ('dia', 'Masc', 1, 706),
-    ('leite', 'Masc', 0, 16), ('sangue', 'Masc', 1, 21), ('livro', 'Masc', 0, 98),
-    ('homem', 'Masc', 0, 130), ('sistema', 'Masc', 0, 413), ('programa', 'Masc', 0, 207),
-    ('diploma', 'Masc', 0, 29), ('tema', 'Masc', 1, 70), ('carro', 'Masc', 0, 85),
-    ('amor', 'Masc', 0, 25), ('calor', 'Masc', 0, 46), ('avião', 'Masc', 0, 25),
-    ('irmão', 'Masc', 0, 21), ('coração', 'Masc', 0, 15), ('país', 'Masc', 0, 389),
-    ('governo', 'Masc', 0, 350), ('ministro', 'Masc', 0, 148), ('pai', 'Masc', 0, 83),
-    ('clima', 'Masc', 0, 40), ('órgão', 'Masc', 0, 76), ('fim', 'Masc', 0, 304),
-    ('tribunal', 'Masc', 0, 48), ('sal', 'Masc', 0, 40), ('sinal', 'Masc', 0, 114),
-    ('nariz', 'Masc', 0, 5),
-    ('personagem', 'Both', 3, 4), ('capital', 'Both', 36, 37),
+    ('síndrome', 'Fem', 7, 1), ('foto', 'Fem', 17, 0), ('moto', 'Fem', 6, 0), ('mão', 'Fem', 122, 0),
+    ('lei', 'Fem', 324, 1), ('flor', 'Fem', 60, 0), ('mulher', 'Fem', 288, 0),
+    ('análise', 'Fem', 356, 0), ('pele', 'Fem', 24, 0), ('cidade', 'Fem', 419, 0),
+    ('casa', 'Fem', 484, 0), ('mesa', 'Fem', 67, 0), ('liberdade', 'Fem', 133, 0),
+    ('operação', 'Fem', 233, 0), ('viagem', 'Fem', 112, 0), ('ordem', 'Fem', 202, 0),
+    ('paz', 'Fem', 139, 0), ('luz', 'Fem', 92, 0), ('voz', 'Fem', 106, 0), ('cor', 'Fem', 48, 0),
+    ('ponte', 'Fem', 66, 0), ('noite', 'Fem', 292, 2), ('classe', 'Fem', 97, 0),
+    ('árvore', 'Fem', 14, 1), ('mãe', 'Fem', 132, 0), ('série', 'Fem', 211, 1),
+    ('paixão', 'Fem', 34, 0), ('nação', 'Fem', 23, 0), ('aprendizagem', 'Fem', 23, 0),
+    ('juventude', 'Fem', 21, 0),
+    ('problema', 'Masc', 0, 375), ('mapa', 'Masc', 0, 192), ('dia', 'Masc', 1, 1038),
+    ('leite', 'Masc', 0, 29), ('sangue', 'Masc', 1, 43), ('livro', 'Masc', 0, 227),
+    ('homem', 'Masc', 0, 282), ('sistema', 'Masc', 0, 532), ('programa', 'Masc', 1, 362),
+    ('diploma', 'Masc', 0, 39), ('tema', 'Masc', 1, 111), ('carro', 'Masc', 0, 159),
+    ('amor', 'Masc', 0, 62), ('calor', 'Masc', 0, 60), ('avião', 'Masc', 0, 56),
+    ('irmão', 'Masc', 0, 37), ('coração', 'Masc', 0, 60), ('país', 'Masc', 0, 669),
+    ('governo', 'Masc', 0, 445), ('ministro', 'Masc', 0, 291), ('pai', 'Masc', 0, 161),
+    ('clima', 'Masc', 0, 69), ('órgão', 'Masc', 0, 88), ('fim', 'Masc', 0, 568),
+    ('tribunal', 'Masc', 1, 109), ('sal', 'Masc', 0, 41), ('sinal', 'Masc', 0, 135),
+    ('nariz', 'Masc', 0, 6),
+    ('personagem', 'Both', 20, 6), ('capital', 'Both', 89, 79),
 ]
 UNSOURCED = [('tribo', 'Fem'), ('cal', 'Fem'), ('pente', 'Masc'), ('cárie', 'Fem')]
 PLURALS = [('problemas', 'Masc'), ('síndromes', 'Fem'), ('cidades', 'Fem'), ('mãos', 'Fem'),
@@ -95,6 +95,6 @@ def test_coverage_of_ud_singular_noun_tokens():
     total = right + wrong + none
     print(f'\nUD singular NOUN tokens: {total}; right {100 * right / total:.2f}%, '
           f'wrong {100 * wrong / total:.2f}%, none {100 * none / total:.2f}%')
-    assert total == 131704
-    assert right / total >= 0.955
-    assert wrong / total <= 0.006
+    assert total == 192770
+    assert right / total >= 0.972
+    assert wrong / total <= 0.0047
