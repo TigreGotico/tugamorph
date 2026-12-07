@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0a4](https://github.com/TigreGotico/tugamorph/tree/1.2.0a4) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/1.2.0a3...1.2.0a4)
+
+**Merged pull requests:**
+
+- docs: quote Ribeiro in modern spelling [\#82](https://github.com/TigreGotico/tugamorph/pull/82) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.2.0a3](https://github.com/TigreGotico/tugamorph/tree/1.2.0a3) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/1.2.0a2...1.2.0a3)
