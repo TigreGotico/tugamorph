@@ -5,6 +5,7 @@ NOUN tokens (https://universaldependencies.org, licences in docs/noun_gender.md)
 suffix rules. tests/data/ud_noun_votes.tsv holds the votes of every form; the gold table
 below must match it. A noun with no UD votes is in UNSOURCED.
 """
+import json
 from pathlib import Path
 
 import pytest
@@ -143,3 +144,28 @@ def test_coverage_of_ud_singular_noun_tokens():
     assert total == 183739
     assert shares['right'] / total >= 0.98
     assert shares['wrong'] / total <= 0.0039
+
+
+MANUAL = json.loads((Path(__file__).parents[1] / 'tugamorph' / 'data' / 'noun_gender.json').read_text(encoding='utf8'))
+STILL_UNSOURCED = {'automobilista', 'motorista', 'taxista', 'terrorista', 'gerente', 'adolescente', 'servente'}
+
+
+def test_only_the_listed_entries_are_unsourced():
+    marked = {w for g in MANUAL['exceptions'] if 'unsourced' in g['source'] for w in g['words']}
+    marked_plurals = {w for w in marked if w.endswith('s') and w[:-1] in marked}
+    assert marked - marked_plurals == STILL_UNSOURCED
+    assert all('unsourced' not in row['source'] for row in MANUAL['rules'])
+
+
+def test_every_group_cites_a_named_source():
+    for group in MANUAL['exceptions']:
+        assert group['source'].startswith(('text2spoken', 'native speaker', 'Priberam', 'common-gender',
+                                           'free gender', 'unsourced', 'nouns that are also', 'UD r2.19'))
+    assert all('Ribeiro 1885' in r['source'] and 'Said Ali' in r['source'] for r in MANUAL['rules'])
+
+
+def test_personagem_is_free_gender_not_common_gender():
+    groups = {w: g['source'] for g in MANUAL['exceptions'] for w in g['words']}
+    assert groups['personagem'].startswith('free gender') and 'nome feminino ou masculino' in groups['personagem']
+    assert groups['estudante'].startswith('common-gender')
+    assert noun_gender('personagem') == noun_gender('personagens') == 'Both'
