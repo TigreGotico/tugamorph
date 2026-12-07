@@ -4,6 +4,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Dict, List, Optional
 
+from tugamorph._lexicon import _function_words
+
 
 @lru_cache(maxsize=None)
 def _rules() -> Dict:
@@ -84,13 +86,14 @@ def _gender_data() -> Dict:
     exceptions = {word: row[0] for word, row in corpus['entries'].items()}
     for group in manual['exceptions']:
         exceptions.update(group['words'])
-    rules = sorted(manual['rules'], key=lambda row: -len(row['suffix']))
+    rules = sorted(corpus['rules'], key=lambda row: -len(row['suffix']))
     return {'exceptions': exceptions, 'rules': [(row['suffix'], row['gender']) for row in rules]}
 
 
-def rule_gender(word: str) -> Optional[str]:
-    """The gender that the suffix rules give a singular noun, with no exception table."""
-    for suffix, gender in _gender_data()['rules']:
+def suffix_gender(word: str, rules) -> Optional[str]:
+    """The gender of the first rule, ``(suffix, gender, ...)``, whose suffix ends `word`.
+    Rules come longest suffix first."""
+    for suffix, gender, *_ in rules:
         if word.endswith(suffix):
             return gender
     return None
@@ -98,17 +101,20 @@ def rule_gender(word: str) -> Optional[str]:
 
 def noun_gender(word: str) -> Optional[str]:
     """The grammatical gender of a Portuguese noun: ``"Fem"``, ``"Masc"``, ``"Both"`` for a
-    noun with real use of both genders (``personagem``), or ``None`` when no entry or rule
-    applies. A singular or a plural form works (``problemas`` -> ``"Masc"``).
+    noun with both genders (``personagem``, ``estudante``), or ``None`` when no entry or rule
+    applies, and for a closed-class word (``uma``, ``agora``). A singular or a plural form
+    works (``problemas`` -> ``"Masc"``).
 
     The exception table decides first, for the form and then for its singular. The suffix
-    rules in data/noun_gender.json decide next, longest suffix first."""
+    rules in data/noun_gender_ud.json decide next, longest suffix first."""
+    data = _gender_data()
     word = word.lower()
-    exceptions = _gender_data()['exceptions']
-    if word in exceptions:
-        return exceptions[word]
+    if word in data['exceptions']:
+        return data['exceptions'][word]
+    if word in _function_words():
+        return None
     if word.endswith('s'):
         word = singular(word)
-        if word in exceptions:
-            return exceptions[word]
-    return rule_gender(word)
+        if word in data['exceptions']:
+            return data['exceptions'][word]
+    return suffix_gender(word, data['rules'])

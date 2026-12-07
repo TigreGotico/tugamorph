@@ -1,19 +1,28 @@
 """Generate tugamorph/data/noun_gender_ud.json from the UD Portuguese treebanks.
 
-The table lists the nouns whose gender the suffix rules in data/noun_gender.json get wrong
-or do not decide, with the UD vote counts as the source.
+The file holds the suffix rules and the nouns that the rules get wrong or leave open, with
+the UD vote counts as the source.
 
-A form is a singular NOUN token with a Gender feature, lowercased. A form with at least 3
-votes of which one gender holds 90% or more takes that gender. A form with at least 5
-votes and no such majority is "Both". A form enters the table when the suffix rules give
-another answer, has 3 letters or more and no manual exception covers it.
+Votes. A form is a lowercase alphabetic word of 3 letters or more. Its votes are the
+singular NOUN tokens with a Gender feature. A form counts only when at least 50% of its
+tokens, over all UPOS except PROPN, are NOUN: tagging noise (uma, agora, importante) does not
+enter. A PROPN token does not count, because a capitalised noun (Lei, Tribunal) joins the
+lowercase form.
+
+Rules. A suffix of CANDIDATES is a rule when, over the forms that no longer rule claims, it
+has at least 5 forms, at least 90% of its votes and at least 85% of its forms agree with its
+majority gender. Candidates are tried longest first.
+
+Entries. Let M be the gender of the larger vote and m the smaller. A form with 3 votes or
+more and a minority share under 20% takes M, unless the rules already give M. A form with a
+minority of 3 votes or more and a share of 20% or more is "Both", unless the rules give M.
 
 All 25 files of the nine treebanks plus CINTIL are sources. Licences: CC BY-SA 4.0 (most),
 CC BY (DANTEStocks, Porttinari), CC BY-SA 3.0 (PUD), CC BY-NC-ND 4.0 (CINTIL).
 
 The script also writes tests/data/ud_noun_votes.tsv (form, Fem votes, Masc votes), the
-fixture of the coverage test, and prints the held-out score: an exception table built from
-the train splits only, scored on the dev and test splits.
+fixture of the coverage test, and prints the held-out score: rules and entries built from
+the train splits only, with the manual exceptions, scored on the dev and test splits.
 
 Usage: TUGAMORPH_BENCH_CACHE=<dir> python3 scripts/gen_noun_gender.py
 <dir>/r2.19/UD_Portuguese-*/*.conllu must exist.
@@ -27,98 +36,149 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from benchmarks.datasets import UD_RELEASE, cache_dir  # noqa: E402
-from tugamorph._nominal import rule_gender  # noqa: E402
+from tugamorph._nominal import suffix_gender  # noqa: E402
 
+CANDIDATES = (
+    "ície", "dade", "ção", "são", "agem", "tude", "ose", "gem", "ez", "eza", "ura", "ância",
+    "ência", "ema", "oma", "grama", "ume", "or", "ismo", "mento", "ice", "ista", "ite", "ente",
+    "ão", "ã", "l", "z", "m", "s", "e", "a", "o")
 LICENCE = ("Derived from the UD Portuguese treebanks, https://universaldependencies.org. "
            "Licences: CC BY-SA 4.0 (Alienista, Bosque, GSD, PetroGold, PortJur, PPrincipe), "
            "CC BY 4.0 (DANTEStocks, Porttinari), CC BY-SA 3.0 (PUD), CC BY-NC-ND 4.0 (CINTIL). "
            "Attribution to the treebank authors.")
+MIN_LETTERS = 3
+MIN_NOUN_SHARE = 0.5
 MIN_VOTES = 3
-MIN_VOTES_BOTH = 5
-MIN_SHARE = 0.9
+MAX_MINORITY_SHARE = 0.2
+MIN_MINORITY_VOTES = 3
+MIN_RULE_FORMS = 5
+MIN_RULE_TOKEN_SHARE = 0.9
+MIN_RULE_FORM_SHARE = 0.85
 
 
 def votes(paths):
-    """Form -> Counter of Gender over singular NOUN tokens."""
+    """Form -> Counter of Gender over singular NOUN tokens, and the number of forms with votes
+    that the letter filter and the noun-share filter dropped."""
     counts = defaultdict(Counter)
+    tokens, nouns = Counter(), Counter()
     for path in paths:
         for line in path.read_text(encoding="utf-8").splitlines():
             cols = line.split("\t")
-            if len(cols) < 6 or not cols[0].isdigit() or cols[3] != "NOUN":
+            if len(cols) < 6 or not cols[0].isdigit():
                 continue
+            form = cols[1].lower()
+            if cols[3] == "PROPN":
+                continue
+            tokens[form] += 1
+            if cols[3] != "NOUN":
+                continue
+            nouns[form] += 1
             feats = dict(f.split("=", 1) for f in cols[5].split("|") if "=" in f)
             if feats.get("Number") == "Sing" and feats.get("Gender") in ("Fem", "Masc"):
-                counts[cols[1].lower()][feats["Gender"]] += 1
-    return counts
+                counts[form][feats["Gender"]] += 1
+    plain = {form: c for form, c in counts.items() if len(form) >= MIN_LETTERS and form.isalpha()}
+    kept = {form: c for form, c in plain.items() if nouns[form] / tokens[form] >= MIN_NOUN_SHARE}
+    return kept, len(counts) - len(plain), len(plain) - len(kept)
 
 
-def gender_of(counter):
-    total = sum(counter.values())
-    gender, top = counter.most_common(1)[0]
-    if total >= MIN_VOTES and top / total >= MIN_SHARE:
-        return gender
-    return "Both" if total >= MIN_VOTES_BOTH else None
+def select_rules(counts):
+    """[(suffix, gender, evidence)] chosen from the candidates, longest suffix first."""
+    rules = []
+    for suffix in sorted(CANDIDATES, key=lambda s: (-len(s), s)):
+        fem = masc = fem_forms = masc_forms = 0
+        for form, c in counts.items():
+            if form.endswith(suffix) and suffix_gender(form, rules) is None:
+                fem, masc = fem + c["Fem"], masc + c["Masc"]
+                fem_forms, masc_forms = (fem_forms + (c["Fem"] >= c["Masc"]),
+                                         masc_forms + (c["Fem"] < c["Masc"]))
+        gender = "Fem" if fem >= masc else "Masc"
+        right, wrong = (fem, masc) if gender == "Fem" else (masc, fem)
+        forms_right, forms_wrong = (fem_forms, masc_forms) if gender == "Fem" else (masc_forms, fem_forms)
+        forms = forms_right + forms_wrong
+        if forms >= MIN_RULE_FORMS and right / (right + wrong) >= MIN_RULE_TOKEN_SHARE \
+                and forms_right / forms >= MIN_RULE_FORM_SHARE:
+            evidence = (f"UD r2.19 singular NOUN forms, {gender} right/wrong: "
+                        f"{forms_right}/{forms_wrong} forms, {right}/{wrong} tokens")
+            rules.append((suffix, gender, evidence))
+    return rules
 
 
-def build(counts, covered):
+def build(counts, rules, covered):
     entries = {}
-    for form, counter in counts.items():
-        gender = gender_of(counter)
-        if gender and len(form) >= 3 and form.isalpha() and form not in covered and rule_gender(form) != gender:
-            entries[form] = [gender, counter["Fem"], counter["Masc"]]
+    for form, c in counts.items():
+        total = c["Fem"] + c["Masc"]
+        major = "Fem" if c["Fem"] >= c["Masc"] else "Masc"
+        minor = c["Masc" if major == "Fem" else "Fem"]
+        if form in covered or total < MIN_VOTES or suffix_gender(form, rules) == major:
+            continue
+        if minor / total < MAX_MINORITY_SHARE:
+            entries[form] = [major, c["Fem"], c["Masc"]]
+        elif minor >= MIN_MINORITY_VOTES:
+            entries[form] = ["Both", c["Fem"], c["Masc"]]
     return dict(sorted(entries.items()))
 
 
-def score(counts, table):
-    """Share of tokens that `table` (form -> gender) plus the suffix rules get right."""
-    right = wrong = none = 0
-    for form, counter in counts.items():
-        predicted = table.get(form) or rule_gender(form)
-        for gender, n in counter.items():
-            if predicted is None:
-                none += n
-            elif predicted in (gender, "Both"):
-                right += n
-            else:
-                wrong += n
-    total = right + wrong + none
-    return f"{total} tokens: right {100 * right / total:.2f}%, wrong {100 * wrong / total:.2f}%, none {100 * none / total:.2f}%"
+def table(counts, manual_words):
+    rules = select_rules(counts)
+    entries = build(counts, rules, manual_words)
+    return rules, entries
+
+
+def score(counts, rules, entries, manual_words):
+    """Token shares (right, both, wrong, none) of the table, in percent."""
+    n = Counter()
+    for form, c in counts.items():
+        predicted = manual_words.get(form) or (entries.get(form) or [None])[0] \
+            or suffix_gender(form, rules)
+        for gender, votes_ in c.items():
+            key = ("none" if predicted is None else "both" if predicted == "Both"
+                   else "right" if predicted == gender else "wrong")
+            n[key] += votes_
+    total = sum(n.values())
+    return total, {k: 100 * n[k] / total for k in ("right", "both", "wrong", "none")}
 
 
 def main():
     root = cache_dir() / UD_RELEASE
     paths = sorted(root.glob("UD_Portuguese-*/*.conllu"))
-    counts = votes(paths)
-    manual = {w for group in json.loads((ROOT / "tugamorph/data/noun_gender.json").read_text(
-        encoding="utf-8"))["exceptions"] for w in group["words"]}
-    entries = build(counts, manual)
-    train = votes(p for p in paths if p.name.endswith("-train.conllu"))
-    held = votes(p for p in paths if not p.name.endswith("-train.conllu"))
-    table = {w: row[0] for w, row in build(train, manual).items()}
-    table.update({w: g for group in json.loads((ROOT / "tugamorph/data/noun_gender.json").read_text(
-        encoding="utf-8"))["exceptions"] for w, g in group["words"].items()})
-    print("held out (table from train splits):", score(held, table))
-    fixture = ROOT / "tests" / "data" / "ud_noun_votes.tsv"
-    fixture.parent.mkdir(exist_ok=True)
-    fixture.write_text("".join(f"{w}\t{c['Fem']}\t{c['Masc']}\n" for w, c in sorted(counts.items())),
-                       encoding="utf-8")
+    manual_words = {w: g for group in json.loads((ROOT / "tugamorph/data/noun_gender.json").read_text(
+        encoding="utf-8"))["exceptions"] for w, g in group["words"].items()}
+    counts, short, noise = votes(paths)
+    rules, entries = table(counts, manual_words)
+    is_train = lambda p: p.name.endswith("-train.conllu")  # noqa: E731
+    train = votes(p for p in paths if is_train(p))[0]
+    held = votes(p for p in paths if not is_train(p))[0]
+    t_rules, t_entries = table(train, manual_words)
+    for label, data, r, e in (("in sample", counts, rules, entries), ("held out", held, t_rules, t_entries)):
+        total, shares = score(data, r, e, manual_words)
+        print(f"{label}: {total} tokens, " + ", ".join(f"{k} {v:.2f}%" for k, v in shares.items()))
+    print("held-out rules:", " ".join(f"{s}:{g}" for s, g, _ in t_rules))
     head = {
         "source": f"UD Portuguese {UD_RELEASE} votes Fem/Masc: the entry [gender, Fem votes, Masc "
                   "votes] counts singular NOUN tokens of the form. Generated by "
                   "scripts/gen_noun_gender.py.",
         "licence": LICENCE,
-        "rule": "A form with at least 3 votes and a 90% majority takes that gender. A form with "
-                "at least 5 votes and no such majority is Both. Only forms that the suffix rules "
-                "get wrong or leave undecided are listed.",
+        "rule": "The longest matching suffix rule decides. A form gets an entry when the rules "
+                "give another answer or none: its gender when the minority holds under 20% of "
+                "the votes, Both when the minority has 3 votes and 20% or more. A form needs 3 "
+                "votes and at least 50% of its tokens tagged NOUN.",
     }
     out = ROOT / "tugamorph" / "data" / "noun_gender_ud.json"
-    rows = [json.dumps(head, ensure_ascii=False, indent=1)[:-2] + ",", ' "entries": {']
+    rows = [json.dumps(head, ensure_ascii=False, indent=1)[:-2] + ",", ' "rules": [']
+    rows += [f'  {{"suffix": {json.dumps(s, ensure_ascii=False)}, "gender": "{g}", "source": '
+             f'{json.dumps(e, ensure_ascii=False)}}},' for s, g, e in rules]
+    rows[-1] = rows[-1].rstrip(",")
+    rows += [" ],", ' "entries": {']
     rows += [f"  {json.dumps(w, ensure_ascii=False)}: {json.dumps(r)}," for w, r in entries.items()]
     rows[-1] = rows[-1].rstrip(",")
     rows += [" }", "}"]
     out.write_text("\n".join(rows) + "\n", encoding="utf-8")
     json.loads(out.read_text(encoding="utf-8"))
-    print(f"{len(paths)} files, {len(counts)} forms -> {len(entries)} exceptions -> {out}")
+    fixture = ROOT / "tests" / "data" / "ud_noun_votes.tsv"
+    fixture.write_text("".join(f"{w}\t{c['Fem']}\t{c['Masc']}\n" for w, c in sorted(counts.items())),
+                       encoding="utf-8")
+    print(f"{len(paths)} files, {len(counts)} forms kept; dropped with votes: {short} by the letter "
+          f"filter, {noise} by the noun-share filter; {len(rules)} rules, {len(entries)} entries -> {out}")
 
 
 if __name__ == "__main__":
