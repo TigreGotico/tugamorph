@@ -73,13 +73,13 @@ The first row measures the data that the package ships, on the data that made it
 | Claim | Source |
 | :--- | :--- |
 | Greek derivatives in `-ma` and `-ta` are masculine (`clima`, `cometa`). | Júlio Ribeiro, Grammatica Portugueza, 1885, §217, pp. 92-93. It covers `-ma` and `-ta` as a class, so it supports `-ema` and `-grama` in part. |
-| `asthma`, `cataplasma` and `khrisma` are feminine. `apostema` takes either gender. | Ribeiro 1885, pp. 92-93. |
-| `problema`, `telegrama`, `lema` and `sistema` are masculine. | Said Ali, Gramática elementar, 9th ed., 1966, pp. 27-28. |
+| `asthma`, `cataplasma` and `khrisma` are feminine. `apostema` takes either gender. | Ribeiro 1885, pp. 92-93 for the feminine nouns, p. 96 for `apostema`. |
+| `problema`, `telegrama`, `lema` and `sistema` are masculine. | Said Ali, Gramática elementar, 9th ed., 1966, p. 28. |
 | A common-gender noun has one ending and two grammatical genders, marked by `o` or `a`. | Said Ali 1966, p. 26. |
 | `problema`, `morfema` and `telegrama` are `nome masculino`. `gema`, `alfazema`, `piracema`, `ema`, `algema`, `seriema`, `jurema` and `postema` are `nome feminino`. | Dicionário Priberam. The `nome masculino` label on the `gema` page belongs to the verb `gemer`. |
-| `postema` is feminine in the data. | Priberam. Ribeiro 1885, p. 92, lists `apostema` in either gender. |
+| `postema` is feminine in the data. | Priberam. Ribeiro 1885, p. 96, lists `apostema` in either gender. |
 | The common-gender nouns are `nome de dois géneros`. `agente` also has a masculine-only sense. | Priberam. |
-| `personagem` is `nome feminino ou masculino`. | Priberam, and Ribeiro 1885, p. 92, for free gender. |
+| `personagem` is `nome feminino ou masculino`. | Priberam, and Ribeiro 1885, p. 96, lists `personagem` among the nouns that are masculine or feminine without a difference in meaning. |
 | `cal` and `cárie` are `nome feminino`. `pente`, `mal`, `bem` and `nada` are `nome masculino`. | Priberam. |
 | `bens` is a plural of `bem`. | Priberam labels it `nome masculino plural`. |
 | `males` | Priberam has no label for it. It appears only in examples under `mal`. |

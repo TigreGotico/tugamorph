@@ -2,8 +2,8 @@
  "licence": "The text2spoken entries are the NOUN_GENDER table of the text2spoken repository. The UD vote counts in the sources derive from the UD Portuguese r2.19 treebanks, https://universaldependencies.org: see data/noun_gender_ud.json for the licences.",
  "meaning": "Both marks a noun that takes both genders. A common-gender noun (o/a estudante) keeps its meaning. A noun such as capital or grama changes its meaning with the gender.",
  "rules": [
-  {"suffix": "ema", "gender": "Masc", "source": "Greek neuter nouns in -ma (problema, sistema, cinema, morfema), UD r2.19 singular NOUN forms Masc right/wrong: 15/4 forms; Ribeiro 1885 Grammatica Portugueza §217 pp. 92-93 gives the rule for Greek derivatives in -ma and -ta (os derivados do Grego terminados em ma e ta, ex.: Clima, cometa), PARTIAL: the rule covers -ma and -ta, not -ema as a suffix; Said Ali 1966 Gramática elementar 9th ed. pp. 27-28 lists o problema, o telegrama, o lema, o sistema; Priberam lists problema, morfema and telegrama as nome masculino"},
-  {"suffix": "grama", "gender": "Masc", "source": "Greek neuter nouns in -gramma (programa, telegrama, quilograma, holograma), UD r2.19 singular NOUN forms Masc right/wrong: 10/2 forms; Ribeiro 1885 Grammatica Portugueza §217 pp. 92-93 gives the rule for Greek derivatives in -ma and -ta (os derivados do Grego terminados em ma e ta, ex.: Clima, cometa), PARTIAL: the rule covers -ma and -ta, not -gramma as a suffix; Said Ali 1966 Gramática elementar 9th ed. pp. 27-28 lists o telegrama; Priberam lists telegrama as nome masculino"}
+  {"suffix": "ema", "gender": "Masc", "source": "Greek neuter nouns in -ma (problema, sistema, cinema, morfema), UD r2.19 singular NOUN forms Masc right/wrong: 15/4 forms; Ribeiro 1885 Grammatica Portugueza §217 pp. 92-93 gives the rule for Greek derivatives in -ma and -ta (os derivados do Grego terminados em ma e ta, ex.: Clima, cometa), PARTIAL: the rule covers -ma and -ta, not -ema as a suffix; Said Ali 1966 Gramática elementar 9th ed. p. 28 lists o problema, o telegrama, o lema, o sistema; Priberam lists problema, morfema and telegrama as nome masculino"},
+  {"suffix": "grama", "gender": "Masc", "source": "Greek neuter nouns in -gramma (programa, telegrama, quilograma, holograma), UD r2.19 singular NOUN forms Masc right/wrong: 10/2 forms; Ribeiro 1885 Grammatica Portugueza §217 pp. 92-93 gives the rule for Greek derivatives in -ma and -ta (os derivados do Grego terminados em ma e ta, ex.: Clima, cometa), PARTIAL: the rule covers -ma and -ta, not -gramma as a suffix; Said Ali 1966 Gramática elementar 9th ed. p. 28 lists o telegrama; Priberam lists telegrama as nome masculino"}
  ],
  "exceptions": [
   {"source": "text2spoken NOUN_GENDER", "words": {
@@ -622,7 +622,7 @@
    "cárie": "Fem",
    "cáries": "Fem"
   }},
-  {"source": "Priberam: gema, alfazema, piracema, ema, algema, seriema, jurema and postema are nome feminino (the gema page also prints nome masculino, but for the verb gemer, ato de gemer, not for gema); postema stays Fem per Priberam, and Ribeiro 1885 p. 92 gives apostema in either gender; exceptions to the manual -ema rule, UD r2.19 votes Fem/Masc: gema 1/0, alfazema 1/0, piracema 1/0, ema 1/0, algema none, seriema none, jurema none, postema none", "words": {
+  {"source": "Priberam: gema, alfazema, piracema, ema, algema, seriema, jurema and postema are nome feminino (the gema page also prints nome masculino, but for the verb gemer, ato de gemer, not for gema); postema stays Fem per Priberam, and Ribeiro 1885 p. 96, item 5, lists apostema among the nouns that are indifferentemente masculinos ou femininos (aneurisma, apostema, guia, personagem, sentinela); exceptions to the manual -ema rule, UD r2.19 votes Fem/Masc: gema 1/0, alfazema 1/0, piracema 1/0, ema 1/0, algema none, seriema none, jurema none, postema none", "words": {
    "algema": "Fem",
    "algemas": "Fem",
    "seriema": "Fem",
@@ -651,7 +651,7 @@
    "espiral": "Fem",
    "espirais": "Fem"
   }},
-  {"source": "common-gender nouns that take both articles (o/a estudante): Said Ali 1966 Gramática elementar 9th ed. p. 26 defines comuns de dois gêneros (substantivos que têm uma só terminação e dois gêneros gramaticais, assinalando-se êstes com o artigo o ou a); Priberam labels each word nome de dois géneros (automobilista, motorista, taxista, gerente and adolescente: adjetivo de dois géneros e nome de dois géneros; paciente also has a nome masculino label; agente also has a nome masculino sense, agentivo, that is masculine only); UD r2.19 votes Fem/Masc: estudante 6/13, cliente 3/51, paciente 0/3, visitante 0/4, cronista 0/3, automobilista 0/3, artista 9/31, jornalista 5/36, dentista 0/1, turista 0/2, colega 3/26, intérprete 2/15, jovem 13/35, pianista 2/21, motorista 0/12, taxista 0/8, terrorista 0/3, atleta 4/18, agente 4/53, gerente 0/10, presidente 24/564, adolescente 1/4, mártir none, servente none, personagem 20/6, colunista 0/2, burocrata 0/2", "words": {
+  {"source": "common-gender nouns that take both articles (o/a estudante): Said Ali 1966 Gramática elementar 9th ed. p. 26 defines comuns de dois gêneros (substantivos que têm uma só terminação e dois gêneros gramaticais, assinalando-se êstes com o artigo o ou a); Priberam labels each word nome de dois géneros (automobilista, motorista, taxista, gerente, adolescente, terrorista and servente: adjetivo de dois géneros e nome de dois géneros; paciente also has a nome masculino label; agente also has a nome masculino sense, agentivo, that is masculine only); UD r2.19 votes Fem/Masc: estudante 6/13, cliente 3/51, paciente 0/3, visitante 0/4, cronista 0/3, automobilista 0/3, artista 9/31, jornalista 5/36, dentista 0/1, turista 0/2, colega 3/26, intérprete 2/15, jovem 13/35, pianista 2/21, motorista 0/12, taxista 0/8, terrorista 0/3, atleta 4/18, agente 4/53, gerente 0/10, presidente 24/564, adolescente 1/4, mártir none, servente none, personagem 20/6, colunista 0/2, burocrata 0/2", "words": {
    "estudante": "Both",
    "estudantes": "Both",
    "cliente": "Both",
@@ -705,7 +705,7 @@
    "adolescente": "Both",
    "servente": "Both"
   }},
-  {"source": "free gender, not common gender: Priberam labels personagem nome feminino ou masculino, and Ribeiro 1885 p. 92 gives apostema in either gender; UD r2.19 votes Fem/Masc: personagem 20/6", "words": {
+  {"source": "free gender, not common gender: Priberam labels personagem nome feminino ou masculino, and Ribeiro 1885 p. 96, item 5, lists personagem among the nouns that are indifferentemente masculinos ou femininos (aneurisma, apostema, guia, personagem, sentinela); UD r2.19 votes Fem/Masc: personagem 20/6", "words": {
    "personagem": "Both",
    "personagens": "Both"
   }}
