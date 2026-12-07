@@ -79,7 +79,7 @@ The first row measures the data that the package ships, on the data that made it
 | `problema`, `morfema` and `telegrama` are `nome masculino`. `gema`, `alfazema`, `piracema`, `ema`, `algema`, `seriema`, `jurema` and `postema` are `nome feminino`. | Dicionário Priberam. The `nome masculino` label on the `gema` page belongs to the verb `gemer`. |
 | `postema` is feminine in the data. | Priberam. Ribeiro 1885, p. 96, lists `apostema` in either gender. |
 | The common-gender nouns are `nome de dois géneros`. `agente` also has a masculine-only sense. | Priberam. |
-| `personagem` is `nome feminino ou masculino`. | Priberam, and Ribeiro 1885, p. 96, lists `personagem` among the nouns that are «indifferentemente masculinos ou femininos». |
+| `personagem` is `nome feminino ou masculino`. | Priberam, and Ribeiro 1885, p. 96, lists `personagem` among the nouns that are «indiferentemente masculinos ou femininos» (modern spelling; the 1885 print has «indifferentemente»). |
 | `cal` and `cárie` are `nome feminino`. `pente`, `mal`, `bem` and `nada` are `nome masculino`. | Priberam. |
 | `bens` is a plural of `bem`. | Priberam labels it `nome masculino plural`. |
 | `males` | Priberam has no label for it. It appears only in examples under `mal`. |

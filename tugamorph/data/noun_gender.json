@@ -622,7 +622,7 @@
    "cárie": "Fem",
    "cáries": "Fem"
   }},
-  {"source": "Priberam: gema, alfazema, piracema, ema, algema, seriema, jurema and postema are nome feminino (the gema page also prints nome masculino, but for the verb gemer, ato de gemer, not for gema); postema stays Fem per Priberam, and Ribeiro 1885 p. 96, item 5, lists apostema among the nouns that are indifferentemente masculinos ou femininos; exceptions to the manual -ema rule, UD r2.19 votes Fem/Masc: gema 1/0, alfazema 1/0, piracema 1/0, ema 1/0, algema none, seriema none, jurema none, postema none", "words": {
+  {"source": "Priberam: gema, alfazema, piracema, ema, algema, seriema, jurema and postema are nome feminino (the gema page also prints nome masculino, but for the verb gemer, ato de gemer, not for gema); postema stays Fem per Priberam, and Ribeiro 1885 p. 96, item 5, lists apostema among the nouns that are indiferentemente masculinos ou femininos (modern spelling; the 1885 print has indifferentemente); exceptions to the manual -ema rule, UD r2.19 votes Fem/Masc: gema 1/0, alfazema 1/0, piracema 1/0, ema 1/0, algema none, seriema none, jurema none, postema none", "words": {
    "algema": "Fem",
    "algemas": "Fem",
    "seriema": "Fem",
@@ -705,7 +705,7 @@
    "adolescente": "Both",
    "servente": "Both"
   }},
-  {"source": "free gender, not common gender: Priberam labels personagem nome feminino ou masculino, and Ribeiro 1885 p. 96, item 5, lists personagem among the nouns that are indifferentemente masculinos ou femininos (aneurisma, apostema, guia, personagem, sentinela); UD r2.19 votes Fem/Masc: personagem 20/6", "words": {
+  {"source": "free gender, not common gender: Priberam labels personagem nome feminino ou masculino, and Ribeiro 1885 p. 96, item 5, lists personagem among the nouns that are indiferentemente masculinos ou femininos (modern spelling; the 1885 print has indifferentemente) (aneurisma, apostema, guia, personagem, sentinela); UD r2.19 votes Fem/Masc: personagem 20/6", "words": {
    "personagem": "Both",
    "personagens": "Both"
   }}
