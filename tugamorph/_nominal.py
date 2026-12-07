@@ -101,15 +101,8 @@ def suffix_gender(word: str, rules) -> Optional[str]:
     return None
 
 
-def noun_gender(word: str) -> Optional[str]:
-    """The grammatical gender of a Portuguese noun: ``"Fem"``, ``"Masc"``, ``"Both"`` for a
-    noun with both genders (``personagem``, ``estudante``), or ``None`` when no entry or rule
-    applies, and for a closed-class word (``uma``, ``agora``). A singular or a plural form
-    works (``problemas`` -> ``"Masc"``).
-
-    The exception table decides first, for the form and then for its singular. The suffix
-    rules in data/noun_gender.json and data/noun_gender_ud.json decide next, longest suffix first."""
-    data = _gender_data()
+def gender_by(word: str, data: Dict) -> Optional[str]:
+    """`noun_gender` over the gender tables `data` (``exceptions`` and ``rules``)."""
     word = word.lower()
     if word in data['exceptions']:
         return data['exceptions'][word]
@@ -120,3 +113,15 @@ def noun_gender(word: str) -> Optional[str]:
         if word in data['exceptions']:
             return data['exceptions'][word]
     return suffix_gender(word, data['rules'])
+
+
+def noun_gender(word: str) -> Optional[str]:
+    """The grammatical gender of a Portuguese noun: ``"Fem"``, ``"Masc"``, ``"Both"`` for a
+    noun with both genders (``personagem``, ``estudante``), or ``None`` when no entry or rule
+    applies, and for a closed-class word (``uma``, ``agora``). A singular or a plural form
+    works (``problemas`` -> ``"Masc"``).
+
+    The exception table decides first, for the form and then for its singular. The suffix
+    rules in data/noun_gender.json and data/noun_gender_ud.json decide next, longest suffix
+    first."""
+    return gender_by(word, _gender_data())

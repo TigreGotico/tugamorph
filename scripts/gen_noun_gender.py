@@ -15,7 +15,7 @@ has at least 5 forms, at least 90% of its votes and at least 85% of its forms ag
 majority gender. Candidates are tried longest first.
 
 Entries. Let M be the gender of the larger vote and m the smaller. A form with 3 votes or
-more (2 when all agree) and a minority share under 20% takes M, unless the rules already give M. A form with a
+more and a minority share under 20% takes M, unless the rules already give M. A form with a
 minority of 3 votes or more and a share of 20% or more is "Both", unless the rules give M.
 
 All 25 files of the nine treebanks plus CINTIL are sources. Licences: CC BY-SA 4.0 (most),
@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from benchmarks.datasets import UD_RELEASE, cache_dir  # noqa: E402
-from tugamorph._nominal import suffix_gender  # noqa: E402
+from tugamorph._nominal import gender_by, singular, suffix_gender  # noqa: E402
 
 CANDIDATES = (
     "ície", "dade", "ção", "são", "agem", "tude", "ose", "gem", "ez", "eza", "ura", "ância",
@@ -50,7 +50,6 @@ LICENCE = ("Derived from the UD Portuguese treebanks, https://universaldependenc
 MIN_LETTERS = 3
 MIN_NOUN_SHARE = 0.5
 MIN_VOTES = 3
-MIN_UNANIMOUS_VOTES = 2
 MAX_MINORITY_SHARE = 0.2
 MIN_MINORITY_VOTES = 3
 MIN_RULE_FORMS = 5
@@ -112,6 +111,7 @@ def by_length(rules):
 
 
 def build(counts, rules, covered):
+    base = {"exceptions": covered, "rules": rules}
     entries = {}
     for form, c in counts.items():
         total = c["Fem"] + c["Masc"]
@@ -119,7 +119,8 @@ def build(counts, rules, covered):
         minor = c["Masc" if major == "Fem" else "Fem"]
         if form in covered or suffix_gender(form, rules) == major:
             continue
-        if total < MIN_VOTES and not (total >= MIN_UNANIMOUS_VOTES and minor == 0):
+        if total < MIN_VOTES or (form.endswith("s") and singular(form) in counts
+                                 and gender_by(singular(form), base)):
             continue
         if minor / total < MAX_MINORITY_SHARE:
             entries[form] = [major, c["Fem"], c["Masc"]]
@@ -135,18 +136,29 @@ def table(counts, manual_words, fixed):
     return rules, entries
 
 
-def score(counts, rules, entries, manual_words):
-    """Token shares (right, both, wrong, none) of the table, in percent."""
+def score(counts, data):
+    """Token counts (right, both, wrong, none) of `gender_by` over `data`, the votes of
+    `counts` being the gold."""
     n = Counter()
     for form, c in counts.items():
-        predicted = manual_words.get(form) or (entries.get(form) or [None])[0] \
-            or suffix_gender(form, rules)
+        predicted = gender_by(form, data)
         for gender, votes_ in c.items():
             key = ("none" if predicted is None else "both" if predicted == "Both"
                    else "right" if predicted == gender else "wrong")
             n[key] += votes_
+    return n
+
+
+def gender_data(rules, entries, manual_words, fixed):
+    exceptions = {w: row[0] for w, row in entries.items()}
+    exceptions.update(manual_words)
+    return {"exceptions": exceptions, "rules": by_length(rules + fixed)}
+
+
+def row(label, scored_on, n):
     total = sum(n.values())
-    return total, {k: 100 * n[k] / total for k in ("right", "both", "wrong", "none")}
+    shares = " | ".join(f"{100 * n[k] / total:.2f}%" for k in ("right", "both", "wrong", "none"))
+    return f"| {label} | {scored_on} | {total:,} | {shares} |"
 
 
 def main():
@@ -161,9 +173,10 @@ def main():
     train = votes(p for p in paths if is_train(p))[0]
     held = votes(p for p in paths if not is_train(p))[0]
     t_rules, t_entries = table(train, manual_words, fixed)
-    for label, data, r, e in (("in sample", counts, rules, entries), ("held out", held, t_rules, t_entries)):
-        total, shares = score(data, by_length(r + fixed), e, manual_words)
-        print(f"{label}: {total} tokens, " + ", ".join(f"{k} {v:.2f}%" for k, v in shares.items()))
+    print(row("Rules and entries from all splits, with the manual entries", "all splits",
+              score(counts, gender_data(rules, entries, manual_words, fixed))))
+    print(row("Rules and entries from the train splits only, with the manual entries",
+              "dev and test splits", score(held, gender_data(t_rules, t_entries, manual_words, fixed))))
     print("held-out rules:", " ".join(f"{s}:{g}" for s, g, _ in t_rules))
     head = {
         "source": f"UD Portuguese {UD_RELEASE} votes Fem/Masc: the entry [gender, Fem votes, Masc "
@@ -173,7 +186,7 @@ def main():
         "rule": "The longest matching suffix rule decides. A form gets an entry when the rules "
                 "give another answer or none: its gender when the minority holds under 20% of "
                 "the votes, Both when the minority has 3 votes and 20% or more. A form needs 3 "
-                "votes (2 when all agree) and at least 50% of its tokens tagged NOUN.",
+                "votes and at least 50% of its tokens tagged NOUN. A plural form has no entry when its singular has votes and the rules or the manual entries give it a gender.",
     }
     out = ROOT / "tugamorph" / "data" / "noun_gender_ud.json"
     rows = [json.dumps(head, ensure_ascii=False, indent=1)[:-2] + ",", ' "rules": [']

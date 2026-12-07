@@ -622,7 +622,15 @@
    "cárie": "Fem",
    "cáries": "Fem"
   }},
-  {"source": "unsourced; exceptions to the manual -ema rule, UD r2.19 votes Fem/Masc: gema 1/0, alfazema 1/0, piracema 1/0, ema 1/0", "words": {
+  {"source": "unsourced; exceptions to the manual -ema rule, UD r2.19 votes Fem/Masc: gema 1/0, alfazema 1/0, piracema 1/0, ema 1/0, algema none, seriema none, jurema none, postema none", "words": {
+   "algema": "Fem",
+   "algemas": "Fem",
+   "seriema": "Fem",
+   "seriemas": "Fem",
+   "jurema": "Fem",
+   "juremas": "Fem",
+   "postema": "Fem",
+   "postemas": "Fem",
    "gema": "Fem",
    "gemas": "Fem",
    "alfazema": "Fem",
@@ -639,7 +647,11 @@
    "bens": "Masc",
    "nada": "Masc"
   }},
-  {"source": "common-gender nouns that take both articles (o/a estudante), unsourced; UD r2.19 votes Fem/Masc: estudante 6/13, cliente 3/51, paciente 0/3, visitante 0/4, cronista 0/3, automobilista 0/3, artista 9/31, jornalista 5/36, dentista 0/1, turista 0/2, colega 3/26, intérprete 2/15, jovem 13/35, pianista 2/21, motorista 0/12, taxista 0/8, terrorista 0/3, atleta 4/18, agente 4/53, gerente 0/10, presidente 24/564, adolescente 1/4, mártir none, servente none, personagem 20/6", "words": {
+  {"source": "UD r2.19 votes Fem/Masc: espiral 2/0", "words": {
+   "espiral": "Fem",
+   "espirais": "Fem"
+  }},
+  {"source": "common-gender nouns that take both articles (o/a estudante), unsourced; UD r2.19 votes Fem/Masc: estudante 6/13, cliente 3/51, paciente 0/3, visitante 0/4, cronista 0/3, automobilista 0/3, artista 9/31, jornalista 5/36, dentista 0/1, turista 0/2, colega 3/26, intérprete 2/15, jovem 13/35, pianista 2/21, motorista 0/12, taxista 0/8, terrorista 0/3, atleta 4/18, agente 4/53, gerente 0/10, presidente 24/564, adolescente 1/4, mártir none, servente none, personagem 20/6, colunista 0/2, burocrata 0/2", "words": {
    "estudante": "Both",
    "estudantes": "Both",
    "cliente": "Both",
@@ -689,7 +701,11 @@
    "servente": "Both",
    "serventes": "Both",
    "personagem": "Both",
-   "personagems": "Both"
+   "personagems": "Both",
+   "colunista": "Both",
+   "colunistas": "Both",
+   "burocrata": "Both",
+   "burocratas": "Both"
   }}
  ]
 }
