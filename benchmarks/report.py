@@ -181,10 +181,7 @@ PAGE_TEMPLATE = """# Benchmarks
 
 `tugamorph` is scored on the test split of every open Universal Dependencies (UD) Portuguese treebank. The scores are percent. The page covers lemmas, verb features and coverage.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="img/benchmarks-dark.svg">
-  <img alt="Lemma accuracy on content words with gold POS: {alt}" src="img/benchmarks.svg">
-</picture>
+![Lemma accuracy on content words with gold POS: {alt}](img/benchmarks.png)
 
 `img/plot_benchmarks.py` makes this figure from `benchmarks/results/*.json`. Each bar group has three bars: the baseline that copies the form, `lemmatize(form)` with no POS, and `lemmatize(form, pos_tag=gold UPOS)`.
 
