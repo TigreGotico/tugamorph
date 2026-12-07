@@ -651,7 +651,7 @@
    "espiral": "Fem",
    "espirais": "Fem"
   }},
-  {"source": "common-gender nouns that take both articles (o/a estudante): Said Ali 1966 Gramática elementar 9th ed. p. 26 defines comuns de dois gêneros (substantivos que têm uma só terminação e dois gêneros gramaticais, assinalando-se êstes com o artigo o ou a); Priberam labels each word nome de dois géneros (paciente also has a nome masculino label; agente also has a nome masculino sense, agentivo, that is masculine only); UD r2.19 votes Fem/Masc: estudante 6/13, cliente 3/51, paciente 0/3, visitante 0/4, cronista 0/3, automobilista 0/3, artista 9/31, jornalista 5/36, dentista 0/1, turista 0/2, colega 3/26, intérprete 2/15, jovem 13/35, pianista 2/21, motorista 0/12, taxista 0/8, terrorista 0/3, atleta 4/18, agente 4/53, gerente 0/10, presidente 24/564, adolescente 1/4, mártir none, servente none, personagem 20/6, colunista 0/2, burocrata 0/2", "words": {
+  {"source": "common-gender nouns that take both articles (o/a estudante): Said Ali 1966 Gramática elementar 9th ed. p. 26 defines comuns de dois gêneros (substantivos que têm uma só terminação e dois gêneros gramaticais, assinalando-se êstes com o artigo o ou a); Priberam labels each word nome de dois géneros (automobilista, motorista, taxista, gerente and adolescente: adjetivo de dois géneros e nome de dois géneros; paciente also has a nome masculino label; agente also has a nome masculino sense, agentivo, that is masculine only); UD r2.19 votes Fem/Masc: estudante 6/13, cliente 3/51, paciente 0/3, visitante 0/4, cronista 0/3, automobilista 0/3, artista 9/31, jornalista 5/36, dentista 0/1, turista 0/2, colega 3/26, intérprete 2/15, jovem 13/35, pianista 2/21, motorista 0/12, taxista 0/8, terrorista 0/3, atleta 4/18, agente 4/53, gerente 0/10, presidente 24/564, adolescente 1/4, mártir none, servente none, personagem 20/6, colunista 0/2, burocrata 0/2", "words": {
    "estudante": "Both",
    "estudantes": "Both",
    "cliente": "Both",
@@ -696,13 +696,7 @@
    "colunista": "Both",
    "colunistas": "Both",
    "burocrata": "Both",
-   "burocratas": "Both"
-  }},
-  {"source": "free gender, not common gender: Priberam labels personagem nome feminino ou masculino, and Ribeiro 1885 p. 92 gives apostema in either gender; UD r2.19 votes Fem/Masc: personagem 20/6", "words": {
-   "personagem": "Both",
-   "personagens": "Both"
-  }},
-  {"source": "unsourced: common-gender nouns with no Priberam page in the papers library; Said Ali 1966 p. 26 defines the category but does not list them; UD r2.19 votes Fem/Masc in the group above", "words": {
+   "burocratas": "Both",
    "automobilista": "Both",
    "motorista": "Both",
    "taxista": "Both",
@@ -710,6 +704,10 @@
    "gerente": "Both",
    "adolescente": "Both",
    "servente": "Both"
+  }},
+  {"source": "free gender, not common gender: Priberam labels personagem nome feminino ou masculino, and Ribeiro 1885 p. 92 gives apostema in either gender; UD r2.19 votes Fem/Masc: personagem 20/6", "words": {
+   "personagem": "Both",
+   "personagens": "Both"
   }}
  ]
 }

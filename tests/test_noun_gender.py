@@ -50,7 +50,7 @@ GOLD = [
 ]
 COMMON_GENDER = ['paciente', 'visitante', 'cronista', 'automobilista', 'jornalista', 'colega',
                  'intérprete', 'atleta', 'presidente', 'jovem', 'colunista', 'burocrata']
-# Greek neuter -ma nouns, gender from the dictionary (unsourced grammar fact)
+# Greek neuter -ma nouns, gender from the dictionary
 GREEK_NEUTER = ['morfema', 'lexema', 'anagrama', 'holograma', 'cardiograma', 'organograma',
                 'histograma', 'pentagrama', 'epigrama', 'monograma']
 # Feminine -ema nouns, exceptions to the Greek neuter rule
@@ -148,20 +148,18 @@ def test_coverage_of_ud_singular_noun_tokens():
 
 
 MANUAL = json.loads((Path(__file__).parents[1] / 'tugamorph' / 'data' / 'noun_gender.json').read_text(encoding='utf8'))
-STILL_UNSOURCED = {'automobilista', 'motorista', 'taxista', 'terrorista', 'gerente', 'adolescente', 'servente'}
 
 
-def test_only_the_listed_entries_are_unsourced():
+def test_no_entry_is_unsourced():
     marked = {w for g in MANUAL['exceptions'] if 'unsourced' in g['source'] for w in g['words']}
-    marked_plurals = {w for w in marked if w.endswith('s') and w[:-1] in marked}
-    assert marked - marked_plurals == STILL_UNSOURCED
+    assert marked == set()
     assert all('unsourced' not in row['source'] for row in MANUAL['rules'])
 
 
 def test_every_group_cites_a_named_source():
     for group in MANUAL['exceptions']:
         assert group['source'].startswith(('text2spoken', 'native speaker', 'Priberam', 'common-gender',
-                                           'free gender', 'unsourced', 'nouns that are also', 'UD r2.19'))
+                                           'free gender', 'nouns that are also', 'UD r2.19'))
     assert all('Ribeiro 1885' in r['source'] and 'Said Ali' in r['source'] for r in MANUAL['rules'])
 
 

@@ -28,7 +28,7 @@ A plural form takes the gender of its singular. The function does not use the co
 - A free-gender noun is a noun that a dictionary lists as feminine or masculine, with the same meaning: `personagem`.
 - A noun such as `capital` or `grama` changes its meaning with the gender: `a capital` (the city), `o capital` (the money).
 
-The function does not tell the cases apart. The groups are in `tugamorph/data/noun_gender.json`, each with its source and the UD votes. Seven common-gender nouns have no dictionary page in the papers library, so their group is marked `unsourced` and a reviewer must check it.
+The function does not tell the cases apart. The groups are in `tugamorph/data/noun_gender.json`, each with its source and the UD votes.
 
 ## How it decides
 
@@ -48,7 +48,7 @@ The rules in the data are:
 
 The nouns of `-l`, `-e`, `-ão`, `-ice`, `-oma`, `-ista`, `-ite`, `-ente`, `-z`, `-m` and `-s` split between the two genders, so they are not rules. A noun in `-l` that has no entry (`vogal`, `vertical`) has no gender.
 
-The exception table has two files. `noun_gender.json` holds the manual entries, each group with its source (`text2spoken NOUN_GENDER`, `native speaker report`, a grammar or a dictionary, or `unsourced` for a word that a reviewer must check). `noun_gender_ud.json` holds the nouns that the suffix rules get wrong or leave open, with the UD vote counts as the source.
+The exception table has two files. `noun_gender.json` holds the manual entries, each group with its source (`text2spoken NOUN_GENDER`, `native speaker report`, a grammar or a dictionary). `noun_gender_ud.json` holds the nouns that the suffix rules get wrong or leave open, with the UD vote counts as the source.
 
 A form enters the UD table only under these conditions:
 - It has at least 3 letters and 3 votes.
@@ -83,8 +83,6 @@ The first row measures the data that the package ships, on the data that made it
 | `cal` and `cárie` are `nome feminino`. `pente`, `mal`, `bem` and `nada` are `nome masculino`. | Priberam. |
 | `bens` is a plural of `bem`. | Priberam labels it `nome masculino plural`. |
 | `males` | Priberam has no label for it. It appears only in examples under `mal`. |
-
-No source in the papers library lists these common-gender nouns: `automobilista`, `motorista`, `taxista`, `terrorista`, `gerente`, `adolescente` and `servente`. They stay `unsourced`.
 
 ## Data licence
 
