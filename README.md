@@ -46,6 +46,8 @@ results = analyzer.analyze_batch(["desfazer", "infelizmente", "disseram"])
 | Irregular verbs | 40 stem allomorphs + 836 table forms of 15 verbs | ser, ir, ver, vir, ter, dar, pôr, estar, haver, fazer, dizer, poder, saber, querer, trazer |
 | Clitics | 15 | Pronoun forms with person, number, and case annotation |
 
+`noun_gender("problema")` returns the gender of a noun (`"Masc"`), from an exception table and suffix rules. See [docs/noun_gender.md](docs/noun_gender.md).
+
 ## Analysis pipeline
 
 ```
