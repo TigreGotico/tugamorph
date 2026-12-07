@@ -27,23 +27,25 @@ A plural form takes the gender of its singular. The function does not use the co
 ## How it decides
 
 1. The exception table. It lists a form first, then the singular of the form.
-2. A closed-class word has no gender.
+2. A closed-class word has no gender, unless the exception table lists it as a noun (`o mal`, `o bem`).
 3. The suffix rules, longest suffix first. The first rule that matches decides.
 4. `None`.
 
-`scripts/gen_noun_gender.py` chooses the suffix rules from a list of candidate suffixes, longest first. A candidate is a rule when it has at least 5 forms, and at least 90% of its votes and 85% of its forms agree with its majority gender. Each rule in `tugamorph/data/noun_gender_ud.json` carries its counts as its source. The rules in the data are:
+`scripts/gen_noun_gender.py` chooses the suffix rules from a list of candidate suffixes, longest first. A candidate is a rule when it has at least 5 forms, and at least 90% of its votes and 85% of its forms agree with its majority gender. Each rule in `tugamorph/data/noun_gender_ud.json` carries its counts as its source. Two manual rules in `noun_gender.json` hold first and replace a generated rule of the same suffix: `-ema` and `-grama`, the Greek neuter nouns (`problema`, `morfema`, `telegrama`, `holograma`), all Masc. The grammar fact has no source, and the UD counts support it. Their few feminine nouns (`gema`, `alfazema`, `grama`) are manual exceptions. A manual rule for `-oma` or `-ama` is not in the data, because `soma`, `coma`, `goma` and `cama` are feminine.
+
+The rules in the data are:
 
 | Gender | Suffixes |
 | :--- | :--- |
 | `Fem` | `-ância`, `-ência`, `-agem`, `-dade`, `-tude`, `-eza`, `-ose`, `-são`, `-ura`, `-ção`, `-ez`, `-a` |
-| `Masc` | `-mento`, `-ismo`, `-ume`, `-or`, `-l`, `-o` |
+| `Masc` | `-ema`, `-grama` (manual), `-mento`, `-ismo`, `-ume`, `-or`, `-o` |
 
-The nouns of `-e`, `-ão`, `-ice`, `-oma`, `-ista`, `-ite`, `-ente`, `-z`, `-m` and `-s` split between the two genders, so they are not rules. Short groups such as `-ema` and `-grama` stay out of the rules and are in the exception table.
+The nouns of `-l`, `-e`, `-ão`, `-ice`, `-oma`, `-ista`, `-ite`, `-ente`, `-z`, `-m` and `-s` split between the two genders, so they are not rules. A noun in `-l` that has no entry (`vogal`, `vertical`) has no gender.
 
 The exception table has two files. `noun_gender.json` holds the manual entries, each group with its source (`text2spoken NOUN_GENDER`, `native speaker report`, or `unsourced` for a word that a reviewer must check). `noun_gender_ud.json` holds the nouns that the suffix rules get wrong or leave open, with the UD vote counts as the source.
 
 A form enters the UD table only under these conditions:
-- It has at least 3 letters and 3 votes.
+- It has at least 3 letters and 3 votes, or 2 votes that all give the same gender.
 - At least 50% of its tokens, PROPN tokens excluded, are tagged NOUN. This keeps out tagging noise (`uma`, `agora`, `importante`).
 - The rules give another answer. A form whose majority gender equals the rule answer has no entry.
 - Its minority holds under 20% of the votes (the entry is the majority gender), or has 3 votes or more and 20% or more of the votes (the entry is `"Both"`).
@@ -54,8 +56,8 @@ The score counts singular NOUN tokens of the UD Portuguese treebanks. Each token
 
 | Table | Scored on | Tokens | Right | Both | Wrong | No answer |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| Rules and entries from all splits, with the manual entries | all splits | 183,739 | 98.08% | 0.81% | 0.39% | 0.71% |
-| Rules and entries from the train splits only, with the manual entries | dev and test splits | 51,245 | 97.43% | 0.82% | 0.44% | 1.31% |
+| Rules and entries from all splits, with the manual entries | all splits | 183,739 | 98.31% | 0.82% | 0.34% | 0.53% |
+| Rules and entries from the train splits only, with the manual entries | dev and test splits | 51,245 | 97.38% | 1.01% | 0.38% | 1.23% |
 
 The first row measures the data that the package ships, on the data that made it. The second row chooses the suffix rules and the entries from the train splits and scores the other splits. The manual entries are in both rows and have no held-out check. PUD and PPrincipe have no train split, so they count as held out.
 

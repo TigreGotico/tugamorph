@@ -86,8 +86,10 @@ def _gender_data() -> Dict:
     exceptions = {word: row[0] for word, row in corpus['entries'].items()}
     for group in manual['exceptions']:
         exceptions.update(group['words'])
-    rules = sorted(corpus['rules'], key=lambda row: -len(row['suffix']))
-    return {'exceptions': exceptions, 'rules': [(row['suffix'], row['gender']) for row in rules]}
+    by_suffix = {row['suffix']: row['gender'] for row in corpus['rules']}
+    by_suffix.update({row['suffix']: row['gender'] for row in manual['rules']})
+    rules = sorted(by_suffix.items(), key=lambda row: -len(row[0]))
+    return {'exceptions': exceptions, 'rules': rules}
 
 
 def suffix_gender(word: str, rules) -> Optional[str]:
@@ -106,7 +108,7 @@ def noun_gender(word: str) -> Optional[str]:
     works (``problemas`` -> ``"Masc"``).
 
     The exception table decides first, for the form and then for its singular. The suffix
-    rules in data/noun_gender_ud.json decide next, longest suffix first."""
+    rules in data/noun_gender.json and data/noun_gender_ud.json decide next, longest suffix first."""
     data = _gender_data()
     word = word.lower()
     if word in data['exceptions']:

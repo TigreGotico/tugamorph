@@ -9,12 +9,13 @@ tokens, over all UPOS except PROPN, are NOUN: tagging noise (uma, agora, importa
 enter. A PROPN token does not count, because a capitalised noun (Lei, Tribunal) joins the
 lowercase form.
 
-Rules. A suffix of CANDIDATES is a rule when, over the forms that no longer rule claims, it
+Rules. The manual rules of data/noun_gender.json hold first and replace a generated rule of
+the same suffix. A suffix of CANDIDATES is a rule when, over the forms that no longer rule claims, it
 has at least 5 forms, at least 90% of its votes and at least 85% of its forms agree with its
 majority gender. Candidates are tried longest first.
 
 Entries. Let M be the gender of the larger vote and m the smaller. A form with 3 votes or
-more and a minority share under 20% takes M, unless the rules already give M. A form with a
+more (2 when all agree) and a minority share under 20% takes M, unless the rules already give M. A form with a
 minority of 3 votes or more and a share of 20% or more is "Both", unless the rules give M.
 
 All 25 files of the nine treebanks plus CINTIL are sources. Licences: CC BY-SA 4.0 (most),
@@ -41,7 +42,7 @@ from tugamorph._nominal import suffix_gender  # noqa: E402
 CANDIDATES = (
     "ície", "dade", "ção", "são", "agem", "tude", "ose", "gem", "ez", "eza", "ura", "ância",
     "ência", "ema", "oma", "grama", "ume", "or", "ismo", "mento", "ice", "ista", "ite", "ente",
-    "ão", "ã", "l", "z", "m", "s", "e", "a", "o")
+    "ão", "ã", "z", "m", "s", "e", "a", "o")
 LICENCE = ("Derived from the UD Portuguese treebanks, https://universaldependencies.org. "
            "Licences: CC BY-SA 4.0 (Alienista, Bosque, GSD, PetroGold, PortJur, PPrincipe), "
            "CC BY 4.0 (DANTEStocks, Porttinari), CC BY-SA 3.0 (PUD), CC BY-NC-ND 4.0 (CINTIL). "
@@ -49,6 +50,7 @@ LICENCE = ("Derived from the UD Portuguese treebanks, https://universaldependenc
 MIN_LETTERS = 3
 MIN_NOUN_SHARE = 0.5
 MIN_VOTES = 3
+MIN_UNANIMOUS_VOTES = 2
 MAX_MINORITY_SHARE = 0.2
 MIN_MINORITY_VOTES = 3
 MIN_RULE_FORMS = 5
@@ -81,13 +83,15 @@ def votes(paths):
     return kept, len(counts) - len(plain), len(plain) - len(kept)
 
 
-def select_rules(counts):
-    """[(suffix, gender, evidence)] chosen from the candidates, longest suffix first."""
+def select_rules(counts, fixed):
+    """[(suffix, gender, evidence)] chosen from the candidates, longest suffix first. The
+    `fixed` manual rules take part in the claim of a form but are not part of the result."""
     rules = []
-    for suffix in sorted(CANDIDATES, key=lambda s: (-len(s), s)):
+    fixed_suffixes = {r[0] for r in fixed}
+    for suffix in sorted(set(CANDIDATES) - fixed_suffixes, key=lambda s: (-len(s), s)):
         fem = masc = fem_forms = masc_forms = 0
         for form, c in counts.items():
-            if form.endswith(suffix) and suffix_gender(form, rules) is None:
+            if form.endswith(suffix) and suffix_gender(form, by_length(rules + fixed)) is None:
                 fem, masc = fem + c["Fem"], masc + c["Masc"]
                 fem_forms, masc_forms = (fem_forms + (c["Fem"] >= c["Masc"]),
                                          masc_forms + (c["Fem"] < c["Masc"]))
@@ -103,13 +107,19 @@ def select_rules(counts):
     return rules
 
 
+def by_length(rules):
+    return sorted(rules, key=lambda r: -len(r[0]))
+
+
 def build(counts, rules, covered):
     entries = {}
     for form, c in counts.items():
         total = c["Fem"] + c["Masc"]
         major = "Fem" if c["Fem"] >= c["Masc"] else "Masc"
         minor = c["Masc" if major == "Fem" else "Fem"]
-        if form in covered or total < MIN_VOTES or suffix_gender(form, rules) == major:
+        if form in covered or suffix_gender(form, rules) == major:
+            continue
+        if total < MIN_VOTES and not (total >= MIN_UNANIMOUS_VOTES and minor == 0):
             continue
         if minor / total < MAX_MINORITY_SHARE:
             entries[form] = [major, c["Fem"], c["Masc"]]
@@ -118,9 +128,10 @@ def build(counts, rules, covered):
     return dict(sorted(entries.items()))
 
 
-def table(counts, manual_words):
-    rules = select_rules(counts)
-    entries = build(counts, rules, manual_words)
+def table(counts, manual_words, fixed):
+    """The generated rules and entries, and the rules (manual first) that decide."""
+    rules = select_rules(counts, fixed)
+    entries = build(counts, by_length(rules + fixed), manual_words)
     return rules, entries
 
 
@@ -141,16 +152,17 @@ def score(counts, rules, entries, manual_words):
 def main():
     root = cache_dir() / UD_RELEASE
     paths = sorted(root.glob("UD_Portuguese-*/*.conllu"))
-    manual_words = {w: g for group in json.loads((ROOT / "tugamorph/data/noun_gender.json").read_text(
-        encoding="utf-8"))["exceptions"] for w, g in group["words"].items()}
+    manual = json.loads((ROOT / "tugamorph/data/noun_gender.json").read_text(encoding="utf-8"))
+    manual_words = {w: g for group in manual["exceptions"] for w, g in group["words"].items()}
+    fixed = [(r["suffix"], r["gender"]) for r in manual["rules"]]
     counts, short, noise = votes(paths)
-    rules, entries = table(counts, manual_words)
+    rules, entries = table(counts, manual_words, fixed)
     is_train = lambda p: p.name.endswith("-train.conllu")  # noqa: E731
     train = votes(p for p in paths if is_train(p))[0]
     held = votes(p for p in paths if not is_train(p))[0]
-    t_rules, t_entries = table(train, manual_words)
+    t_rules, t_entries = table(train, manual_words, fixed)
     for label, data, r, e in (("in sample", counts, rules, entries), ("held out", held, t_rules, t_entries)):
-        total, shares = score(data, r, e, manual_words)
+        total, shares = score(data, by_length(r + fixed), e, manual_words)
         print(f"{label}: {total} tokens, " + ", ".join(f"{k} {v:.2f}%" for k, v in shares.items()))
     print("held-out rules:", " ".join(f"{s}:{g}" for s, g, _ in t_rules))
     head = {
@@ -161,7 +173,7 @@ def main():
         "rule": "The longest matching suffix rule decides. A form gets an entry when the rules "
                 "give another answer or none: its gender when the minority holds under 20% of "
                 "the votes, Both when the minority has 3 votes and 20% or more. A form needs 3 "
-                "votes and at least 50% of its tokens tagged NOUN.",
+                "votes (2 when all agree) and at least 50% of its tokens tagged NOUN.",
     }
     out = ROOT / "tugamorph" / "data" / "noun_gender_ud.json"
     rows = [json.dumps(head, ensure_ascii=False, indent=1)[:-2] + ",", ' "rules": [']

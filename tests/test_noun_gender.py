@@ -43,10 +43,18 @@ GOLD = [
     ('cunha', 'Fem', 8, 1),
     ('estudante', 'Both', 6, 13),
     ('cliente', 'Both', 3, 51),
+    ('espiral', 'Fem', 2, 0),
     ('personagem', 'Both', 20, 6), ('capital', 'Both', 89, 79),
 ]
 COMMON_GENDER = ['paciente', 'visitante', 'cronista', 'automobilista', 'jornalista', 'colega',
                  'intérprete', 'atleta', 'presidente', 'jovem']
+# Greek neuter -ma nouns, gender from the dictionary (unsourced grammar fact)
+GREEK_NEUTER = ['morfema', 'lexema', 'anagrama', 'holograma', 'cardiograma', 'organograma',
+                'histograma', 'pentagrama', 'epigrama', 'monograma']
+# Feminine and masculine -l nouns that no rule decides: the answer is None
+OPEN_CLASS_L = ['vogal', 'credencial', 'diagonal', 'vertical', 'cascavel', 'moral']
+# Nouns that are also closed-class words: UD NOUN votes bem 0/59, mal 0/37
+HOMOGRAPHS = [('mal', 'Masc'), ('males', 'Masc'), ('bem', 'Masc'), ('bens', 'Masc'), ('nada', 'Masc')]
 UNSOURCED = [('tribo', 'Fem'), ('cal', 'Fem'), ('pente', 'Masc'), ('cárie', 'Fem')]
 PLURALS = [('problemas', 'Masc'), ('síndromes', 'Fem'), ('cidades', 'Fem'), ('mãos', 'Fem'),
            ('leis', 'Fem'), ('flores', 'Fem'), ('corações', 'Masc'), ('países', 'Masc'),
@@ -74,9 +82,25 @@ def test_plural_takes_the_gender_of_its_singular(word, gender):
     assert noun_gender(word) == gender
 
 
-@pytest.mark.parametrize('word', ['tatu', 'bambu', 'lápis', 'xyz', '', 'uma', 'agora', 'sim', 'as'])
+@pytest.mark.parametrize('word', ['tatu', 'lápis', 'xyz', '', 'uma', 'agora', 'sim', 'as'])
 def test_no_entry_and_no_rule_gives_none(word):
     assert noun_gender(word) is None
+
+
+@pytest.mark.parametrize('word', GREEK_NEUTER)
+def test_greek_neuter_nouns_are_masculine(word):
+    assert noun_gender(word) == 'Masc'
+    assert noun_gender(word + 's') == 'Masc'
+
+
+@pytest.mark.parametrize('word', OPEN_CLASS_L)
+def test_l_nouns_without_an_entry_have_no_gender(word):
+    assert noun_gender(word) is None
+
+
+@pytest.mark.parametrize('word,gender', HOMOGRAPHS)
+def test_noun_that_is_also_a_closed_class_word(word, gender):
+    assert noun_gender(word) == gender
 
 
 @pytest.mark.parametrize('word', COMMON_GENDER)
@@ -109,5 +133,5 @@ def test_coverage_of_ud_singular_noun_tokens():
     print(f'\nUD singular NOUN tokens: {total}; ' + ', '.join(
         f'{k} {100 * v / total:.2f}%' for k, v in shares.items()))
     assert total == 183739
-    assert shares['right'] / total >= 0.98
-    assert shares['wrong'] / total <= 0.004
+    assert shares['right'] / total >= 0.983
+    assert shares['wrong'] / total <= 0.0035
