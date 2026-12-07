@@ -700,7 +700,7 @@
   }},
   {"source": "free gender, not common gender: Priberam labels personagem nome feminino ou masculino, and Ribeiro 1885 p. 92 gives apostema in either gender; UD r2.19 votes Fem/Masc: personagem 20/6", "words": {
    "personagem": "Both",
-   "personagems": "Both"
+   "personagens": "Both"
   }},
   {"source": "unsourced: common-gender nouns with no Priberam page in the papers library; Said Ali 1966 p. 26 defines the category but does not list them; UD r2.19 votes Fem/Masc in the group above", "words": {
    "automobilista": "Both",

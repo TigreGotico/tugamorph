@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 
 from tugamorph import noun_gender
+from tugamorph._nominal import _gender_data
 
 VOTES = Path(__file__).parent / 'data' / 'ud_noun_votes.tsv'
 
@@ -169,3 +170,9 @@ def test_personagem_is_free_gender_not_common_gender():
     assert groups['personagem'].startswith('free gender') and 'nome feminino ou masculino' in groups['personagem']
     assert groups['estudante'].startswith('common-gender')
     assert noun_gender('personagem') == noun_gender('personagens') == 'Both'
+
+
+def test_personagens_is_an_exception_table_key():
+    words = {w for g in MANUAL['exceptions'] for w in g['words']}
+    assert 'personagens' in words and 'personagems' not in words
+    assert _gender_data()['exceptions']['personagens'] == 'Both'
