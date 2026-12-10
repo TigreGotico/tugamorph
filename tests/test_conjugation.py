@@ -34,7 +34,7 @@ for lemma, tm, person, number, form in read_rows("priberam_conjugation.tsv"):
 
 # Cells where the conjugator ships another form than the saved Priberam page, and why.
 PRIBERAM_DIFFERENCES = {
-    ("ler", ("pres_ind", 3, "pl")): ("lêem", "AO90 base IX 7 removes the circumflex: leem"),
+    ("ler", ("pres_ind", 3, "pl")): ("lêem", "AO90 Base IX 7 removes the circumflex: leem"),
     ("devir", ("participle", None, "msg")): ("devido", "C&C p. 455 gives convindo for convir; devir follows vir"),
 }
 
@@ -68,7 +68,7 @@ GRAMMAR = {
     "C&C p.428 restringir subj": ("restringir", ("subj_pres", 3, "sg"), ("restrinja",)),
     "C&C p.428 extinguir 1sg": ("extinguir", ("pres_ind", 1, "sg"), ("extingo",)),
     "C&C p.428 extinguir subj": ("extinguir", ("subj_pres", 3, "sg"), ("extinga",)),
-    # C&C p. 437-438, -ear, -iar, and the five verbs (incendiar)
+    # C&C pp. 437-438, -ear, -iar, and the five verbs (incendiar)
     "C&C p.438 passear 1sg": ("passear", ("pres_ind", 1, "sg"), ("passeio",)),
     "C&C p.438 passear 2sg": ("passear", ("pres_ind", 2, "sg"), ("passeias",)),
     "C&C p.438 passear 1pl": ("passear", ("pres_ind", 1, "pl"), ("passeamos",)),
@@ -85,14 +85,14 @@ GRAMMAR = {
     "C&C p.438 incendiar subj 2sg": ("incendiar", ("subj_pres", 2, "sg"), ("incendeies",)),
     "C&C p.438 incendiar subj 1pl": ("incendiar", ("subj_pres", 1, "pl"), ("incendiemos",)),
     "C&C p.438 incendiar imperative 2sg": ("incendiar", ("imperative", 2, "sg"), ("incendeia",)),
-    "C&C p.438 criar": ("criar", ("pres_ind", 1, "sg"), ("crio",)),
-    "AO90 base II 2 e: negociar": ("negociar", ("pres_ind", 1, "sg"), ("negocio", "negoceio")),
-    "AO90 base II 2 e: premiar": ("premiar", ("pres_ind", 1, "sg"), ("premio", "premeio")),
-    # AO90 base II 2 g: -oar and -uar
-    "AO90 base II 2 g: abençoar": ("abençoar", ("pres_ind", 2, "sg"), ("abençoas",)),
-    "AO90 base II 2 g: destoar": ("destoar", ("pres_ind", 1, "sg"), ("destoo",)),
-    "AO90 base II 2 g: acentuar": ("acentuar", ("pres_ind", 1, "sg"), ("acentuo",)),
-    # Said Ali pp. 76-77, "cair", and AO90 base XI 1
+    "C&C p.439 criar": ("criar", ("pres_ind", 1, "sg"), ("crio",)),
+    "AO90 Base V 2 e: negociar": ("negociar", ("pres_ind", 1, "sg"), ("negocio", "negoceio")),
+    "AO90 Base V 2 e: premiar": ("premiar", ("pres_ind", 1, "sg"), ("premio", "premeio")),
+    # AO90 Base V 2 g: -oar and -uar
+    "AO90 Base V 2 g: abençoar": ("abençoar", ("pres_ind", 2, "sg"), ("abençoas",)),
+    "AO90 Base V 2 g: destoar": ("destoar", ("pres_ind", 1, "sg"), ("destoo",)),
+    "AO90 Base V 2 g: acentuar": ("acentuar", ("pres_ind", 1, "sg"), ("acentuo",)),
+    # Said Ali p. 77, "cair", and AO90 Base X 1
     "Said Ali cair 1sg": ("cair", ("pres_ind", 1, "sg"), ("caio",)),
     "Said Ali cair 2sg": ("cair", ("pres_ind", 2, "sg"), ("cais",)),
     "Said Ali cair 3sg": ("cair", ("pres_ind", 3, "sg"), ("cai",)),
@@ -113,11 +113,11 @@ GRAMMAR = {
     "Said Ali cair imperative 2sg": ("cair", ("imperative", 2, "sg"), ("cai",)),
     "Said Ali cair imperative 2pl": ("cair", ("imperative", 2, "pl"), ("caí",)),
     "Said Ali cair gerund": ("cair", ("gerund", None, None), ("caindo",)),
-    "AO90 base XI 1 atrair subj 3pl": ("atrair", ("subj_pres", 3, "pl"), ("atraiam",)),
-    "AO90 base XI 1 atrair subj imperfect": ("atrair", ("subj_imperf", 3, "sg"), ("atraísse",)),
-    "AO90 base XI 1 atrair imperative 2pl": ("atrair", ("imperative", 2, "pl"), ("atraí",)),
+    "AO90 Base X 1 atrair subj 3pl": ("atrair", ("subj_pres", 3, "pl"), ("atraiam",)),
+    "AO90 Base X 1 atrair subj imperfect": ("atrair", ("subj_imperf", 3, "sg"), ("atraísse",)),
+    "AO90 Base X 1 atrair imperative 2pl": ("atrair", ("imperative", 2, "pl"), ("atraí",)),
     "Said Ali sair: same model": ("sair", ("pres_ind", 1, "pl"), ("saímos",)),
-    # C&C p. 436, -uir; AO90 base XI 1: influíste
+    # C&C p. 436 names influir as the model; AO90 Base X 1: influíste
     "C&C p.436 instruir 1sg": ("instruir", ("pres_ind", 1, "sg"), ("instruo",)),
     "C&C p.436 instruir 2sg": ("instruir", ("pres_ind", 2, "sg"), ("instruis",)),
     "C&C p.436 instruir 3sg": ("instruir", ("pres_ind", 3, "sg"), ("instrui",)),
@@ -126,13 +126,13 @@ GRAMMAR = {
     "C&C p.436 construir 3sg": ("construir", ("pres_ind", 3, "sg"), ("construi", "constrói")),
     "C&C p.436 construir 3pl": ("construir", ("pres_ind", 3, "pl"), ("construem", "constroem")),
     "C&C p.436 destruir 2sg": ("destruir", ("pres_ind", 2, "sg"), ("destruis", "destróis")),
-    "AO90 base XI 1 influir preterite 2sg": ("influir", ("pret_perf", 2, "sg"), ("influíste",)),
-    "C&C p.436 arguir 1sg": ("arguir", ("pres_ind", 1, "sg"), ("arguo",)),
-    # C&C p. 455, -uzir
+    "AO90 Base X 1 influir preterite 2sg": ("influir", ("pret_perf", 2, "sg"), ("influíste",)),
+    "AO90 Base X 7 arguir 1sg": ("arguir", ("pres_ind", 1, "sg"), ("arguo",)),
+    # C&C p. 455, -uzir; p. 405, the imperative
     "C&C p.455 conduzir 3sg": ("conduzir", ("pres_ind", 3, "sg"), ("conduz",)),
-    "C&C p.455 aduzir imperative": ("aduzir", ("imperative", 2, "sg"), ("aduz", "aduze")),
+    "C&C p.405 aduzir imperative": ("aduzir", ("imperative", 2, "sg"), ("aduz", "aduze")),
     "C&C p.405 traduzir imperative": ("traduzir", ("imperative", 2, "sg"), ("traduz", "traduze")),
-    # C&C p. 433, servir; Said Ali, mentir
+    # C&C p. 433, servir; Said Ali p. 78, mentir
     "C&C p.433 servir 1sg": ("servir", ("pres_ind", 1, "sg"), ("sirvo",)),
     "C&C p.433 servir 2sg": ("servir", ("pres_ind", 2, "sg"), ("serves",)),
     "C&C p.433 servir 1pl": ("servir", ("pres_ind", 1, "pl"), ("servimos",)),
@@ -159,7 +159,7 @@ GRAMMAR = {
     "C&C p.435 agredir 1pl": ("agredir", ("pres_ind", 1, "pl"), ("agredimos",)),
     "C&C p.435 agredir 3pl": ("agredir", ("pres_ind", 3, "pl"), ("agridem",)),
     "C&C p.435 agredir imperative 2sg": ("agredir", ("imperative", 2, "sg"), ("agride",)),
-    "C&C p.435 prevenir 1sg": ("prevenir", ("pres_ind", 1, "sg"), ("previno",)),
+    "C&C pp.434-435 prevenir 1sg": ("prevenir", ("pres_ind", 1, "sg"), ("previno",)),
     "C&C p.435 frigir 1sg": ("frigir", ("pres_ind", 1, "sg"), ("frijo",)),
     "C&C p.435 frigir 2sg": ("frigir", ("pres_ind", 2, "sg"), ("freges",)),
     "C&C p.435 frigir subj 1pl": ("frigir", ("subj_pres", 1, "pl"), ("frijamos",)),
@@ -201,10 +201,10 @@ GRAMMAR = {
     "C&C p.440 ler 1sg": ("ler", ("pres_ind", 1, "sg"), ("leio",)),
     "C&C p.440 ler 3pl": ("ler", ("pres_ind", 3, "pl"), ("leem",)),
     "C&C p.440 ler imperative 2sg": ("ler", ("imperative", 2, "sg"), ("lê",)),
-    "AO90 base IX 7 releem": ("reler", ("pres_ind", 3, "pl"), ("releem",)),
-    "AO90 base IX 7 tresleem": ("tresler", ("pres_ind", 3, "pl"), ("tresleem",)),
-    "AO90 base IX 7 descreem": ("descrer", ("pres_ind", 3, "pl"), ("descreem",)),
-    # C&C p. 443-444, perder; p. 450, valer; pp. 439-440, caber; p. 447, requerer
+    "AO90 Base IX 7 releem": ("reler", ("pres_ind", 3, "pl"), ("releem",)),
+    "AO90 Base IX 7 tresleem": ("tresler", ("pres_ind", 3, "pl"), ("tresleem",)),
+    "AO90 Base IX 7 descreem": ("descrer", ("pres_ind", 3, "pl"), ("descreem",)),
+    # C&C pp. 443-444, perder; p. 450, valer; pp. 439-440, caber; p. 447, requerer
     "C&C p.444 perder 1sg": ("perder", ("pres_ind", 1, "sg"), ("perco",)),
     "C&C p.444 perder 2sg": ("perder", ("pres_ind", 2, "sg"), ("perdes",)),
     "C&C p.444 perder subj 1pl": ("perder", ("subj_pres", 1, "pl"), ("percamos",)),
@@ -214,14 +214,14 @@ GRAMMAR = {
     "C&C p.450 valer subj 1pl": ("valer", ("subj_pres", 1, "pl"), ("valhamos",)),
     "C&C p.450 equivaler": ("equivaler", ("pres_ind", 1, "sg"), ("equivalho",)),
     "C&C p.450 desvaler": ("desvaler", ("subj_pres", 3, "sg"), ("desvalha",)),
-    "C&C p.440 caber 1sg": ("caber", ("pres_ind", 1, "sg"), ("caibo",)),
-    "C&C p.440 caber preterite 1sg": ("caber", ("pret_perf", 1, "sg"), ("coube",)),
-    "C&C p.440 caber preterite 3pl": ("caber", ("pret_perf", 3, "pl"), ("couberam",)),
-    "C&C p.440 caber preterite 1pl": ("caber", ("pret_perf", 1, "pl"), ("coubemos",)),
-    "C&C p.440 caber pluperfect 1pl": ("caber", ("pret_mqp", 1, "pl"), ("coubéramos",)),
-    "C&C p.440 caber subj 1pl": ("caber", ("subj_pres", 1, "pl"), ("caibamos",)),
-    "C&C p.440 caber subj imperfect 2pl": ("caber", ("subj_imperf", 2, "pl"), ("coubésseis",)),
-    "C&C p.440 caber subj future 1pl": ("caber", ("subj_fut", 1, "pl"), ("coubermos",)),
+    "C&C pp.439-440 caber 1sg": ("caber", ("pres_ind", 1, "sg"), ("caibo",)),
+    "C&C pp.439-440 caber preterite 1sg": ("caber", ("pret_perf", 1, "sg"), ("coube",)),
+    "C&C pp.439-440 caber preterite 3pl": ("caber", ("pret_perf", 3, "pl"), ("couberam",)),
+    "C&C pp.439-440 caber preterite 1pl": ("caber", ("pret_perf", 1, "pl"), ("coubemos",)),
+    "C&C pp.439-440 caber pluperfect 1pl": ("caber", ("pret_mqp", 1, "pl"), ("coubéramos",)),
+    "C&C pp.439-440 caber subj 1pl": ("caber", ("subj_pres", 1, "pl"), ("caibamos",)),
+    "C&C pp.439-440 caber subj imperfect 2pl": ("caber", ("subj_imperf", 2, "pl"), ("coubésseis",)),
+    "C&C pp.439-440 caber subj future 1pl": ("caber", ("subj_fut", 1, "pl"), ("coubermos",)),
     "Said Ali requerer 1sg": ("requerer", ("pres_ind", 1, "sg"), ("requeiro",)),
     "Said Ali requerer 3sg": ("requerer", ("pres_ind", 3, "sg"), ("requer",)),
     "Said Ali requerer subj 1pl": ("requerer", ("subj_pres", 1, "pl"), ("requeiramos",)),
@@ -252,7 +252,7 @@ GRAMMAR = {
     "C&C p.456 entregar": ("entregar", ("participle", None, "msg"), ("entregado", "entregue")),
     "C&C p.456 matar": ("matar", ("participle", None, "msg"), ("matado", "morto")),
     "C&C p.456 pagar": ("pagar", ("participle", None, "msg"), ("pago",)),
-    "C&C p.456 empregar": ("empregar", ("participle", None, "msg"), ("empregado", "empregue")),
+    "C&C p.457 empregar": ("empregar", ("participle", None, "msg"), ("empregado", "empregue")),
     "C&C p.456 eleger": ("eleger", ("participle", None, "msg"), ("elegido", "eleito")),
     "C&C p.457 imprimir": ("imprimir", ("participle", None, "msg"), ("imprimido", "impresso")),
     "C&C p.457 extinguir": ("extinguir", ("participle", None, "msg"), ("extinguido", "extinto")),
@@ -305,10 +305,10 @@ GRAMMAR = {
     "C&C p.443 desfazer future": ("desfazer", ("fut_ind", 1, "sg"), ("desfarei",)),
     "C&C p.451 antever": ("antever", ("pres_ind", 3, "sg"), ("antevê",)),
     "C&C p.451 rever 3pl": ("rever", ("pres_ind", 3, "pl"), ("reveem",)),
-    "AO90 base IX 7 preveem": ("prever", ("pres_ind", 3, "pl"), ("preveem",)),
+    "AO90 Base IX 7 preveem": ("prever", ("pres_ind", 3, "pl"), ("preveem",)),
     "C&C p.455 sobrevir": ("sobrevir", ("pres_ind", 3, "sg"), ("sobrevém",)),
-    # AO90 base IX 7 and the Priberam page of "ver"
-    "AO90 base IX 7 veem": ("ver", ("pres_ind", 3, "pl"), ("veem",)),
+    # AO90 Base IX 7 and the Priberam page of "ver"
+    "AO90 Base IX 7 veem": ("ver", ("pres_ind", 3, "pl"), ("veem",)),
 }
 
 
@@ -329,7 +329,7 @@ def test_the_cells_that_a_defective_verb_lacks():
     assert sorted(cell[0] for cell in conjugate("prazer") if cell[1:] != (None, None) and cell[2] == "pl") == []
 
 
-@pytest.mark.parametrize("verb", ["doer", "moer", "roer", "aguar", "averiguar", "adequar", "jazer", "intermediar",
+@pytest.mark.parametrize("verb", ["doer", "moer", "roer", "adequar", "jaguar", "minguar", "jazer", "intermediar",
                                   "explodir", "extorquir", "reaver", "espedir", "arrancor"])
 def test_a_verb_without_a_source_raises(verb):
     with pytest.raises(ValueError):
@@ -438,3 +438,123 @@ def test_the_treebank_verbs_are_forms_of_their_lemmas():
     assert set(tokens) == {"bosque", "gsd", "porttinari", "pud"}
     for name in tokens:
         assert hits[name] / tokens[name] >= TREEBANK_GATE, (name, hits[name], tokens[name])
+
+
+# AO90 Base X 1 and C&C p. 86: a stressed "i" or "u" in hiatus takes the acute accent (saúde, faísca,
+# ruína, miúdo). Each verb has a source in tugamorph/data/hiatus_stems.tsv, or is an -izar verb after a vowel.
+STRESSED = (("pres_ind", 1, "sg"), ("pres_ind", 2, "sg"), ("pres_ind", 3, "sg"), ("pres_ind", 3, "pl"),
+            ("subj_pres", 1, "sg"), ("subj_pres", 2, "sg"), ("subj_pres", 3, "sg"), ("subj_pres", 3, "pl"),
+            ("imperative", 2, "sg"), ("imperative", 3, "sg"), ("imperative", 3, "pl"), ("imperative_neg", 2, "sg"))
+HIATUS = {
+    "saudar": ("saúdo", "saúdas", "saúda", "saúdam", "saúde", "saúdes", "saúde", "saúdem", "saúda", "saúde",
+               "saúdem", "saúdes"),
+    "enraizar": ("enraízo", "enraízas", "enraíza", "enraízam", "enraíze", "enraízes", "enraíze", "enraízem",
+                 "enraíza", "enraíze", "enraízem", "enraízes"),
+    "faiscar": ("faísco", "faíscas", "faísca", "faíscam", "faísque", "faísques", "faísque", "faísquem",
+                "faísca", "faísque", "faísquem", "faísques"),
+    "arruinar": ("arruíno", "arruínas", "arruína", "arruínam", "arruíne", "arruínes", "arruíne", "arruínem",
+                 "arruína", "arruíne", "arruínem", "arruínes"),
+    "ajuizar": ("ajuízo", "ajuízas", "ajuíza", "ajuízam", "ajuíze", "ajuízes", "ajuíze", "ajuízem",
+                "ajuíza", "ajuíze", "ajuízem", "ajuízes"),
+    "amiudar": ("amiúdo", "amiúdas", "amiúda", "amiúdam", "amiúde", "amiúdes", "amiúde", "amiúdem",
+                "amiúda", "amiúde", "amiúdem", "amiúdes"),
+    "judaizar": ("judaízo", "judaízas", "judaíza", "judaízam", "judaíze", "judaízes", "judaíze", "judaízem",
+                 "judaíza", "judaíze", "judaízem", "judaízes"),
+    "homogeneizar": ("homogeneízo", "homogeneízas", "homogeneíza", "homogeneízam", "homogeneíze",
+                     "homogeneízes", "homogeneíze", "homogeneízem", "homogeneíza", "homogeneíze",
+                     "homogeneízem", "homogeneízes"),
+    "europeizar": ("europeízo", "europeízas", "europeíza", "europeízam", "europeíze", "europeízes", "europeíze",
+                   "europeízem", "europeíza", "europeíze", "europeízem", "europeízes"),
+    "descafeinar": ("descafeíno", "descafeínas", "descafeína", "descafeínam", "descafeíne", "descafeínes",
+                    "descafeíne", "descafeínem", "descafeína", "descafeíne", "descafeínem", "descafeínes"),
+    "proibir": ("proíbo", "proíbes", "proíbe", "proíbem", "proíba", "proíbas", "proíba", "proíbam",
+                "proíbe", "proíba", "proíbam", "proíbas"),
+    "coibir": ("coíbo", "coíbes", "coíbe", "coíbem", "coíba", "coíbas", "coíba", "coíbam",
+               "coíbe", "coíba", "coíbam", "coíbas"),
+    "reunir": ("reúno", "reúnes", "reúne", "reúnem", "reúna", "reúnas", "reúna", "reúnam",
+               "reúne", "reúna", "reúnam", "reúnas"),
+    # the prefix keeps the accent of its base
+    "desenraizar": ("desenraízo", "desenraízas", "desenraíza", "desenraízam", "desenraíze", "desenraízes",
+                    "desenraíze", "desenraízem", "desenraíza", "desenraíze", "desenraízem", "desenraízes"),
+    "ressaudar": ("ressaúdo", "ressaúdas", "ressaúda", "ressaúdam", "ressaúde", "ressaúdes", "ressaúde",
+                  "ressaúdem", "ressaúda", "ressaúde", "ressaúdem", "ressaúdes"),
+}
+
+
+@pytest.mark.parametrize("verb", HIATUS)
+def test_a_stressed_i_or_u_in_hiatus_takes_the_accent(verb):
+    forms = conjugate(verb)
+    assert tuple(forms[cell] for cell in STRESSED) == tuple((form,) for form in HIATUS[verb])
+
+
+@pytest.mark.parametrize("verb, cell, form", [
+    ("saudar", ("pres_ind", 1, "pl"), "saudamos"), ("saudar", ("pres_ind", 2, "pl"), "saudais"),
+    ("saudar", ("subj_pres", 1, "pl"), "saudemos"), ("saudar", ("imperative", 2, "pl"), "saudai"),
+    ("saudar", ("pret_perf", 1, "sg"), "saudei"), ("saudar", ("pres_ind", 1, "sg"), "saúdo"),
+    ("arruinar", ("pres_ind", 1, "pl"), "arruinamos"), ("arruinar", ("pret_perf", 1, "sg"), "arruinei"),
+    ("faiscar", ("subj_pres", 1, "pl"), "faisquemos"), ("faiscar", ("pret_perf", 1, "sg"), "faisquei"),
+    ("proibir", ("pres_ind", 1, "pl"), "proibimos"), ("reunir", ("pres_ind", 1, "pl"), "reunimos"),
+    ("proibir", ("imperative", 2, "pl"), "proibi"), ("enraizar", ("pres_ind", 1, "pl"), "enraizamos"),
+])
+def test_a_stressed_ending_takes_no_accent(verb, cell, form):
+    assert conjugate(verb)[cell] == (form,)
+
+
+@pytest.mark.parametrize("verb, first_person", [
+    ("pautar", "pauto"), ("causar", "causo"), ("cuidar", "cuido"), ("reinar", "reino"), ("baixar", "baixo"),
+    ("treinar", "treino"), ("boiar", "boio"), ("apoiar", "apoio"), ("peneirar", "peneiro"),
+    ("desunir", "desuno"), ("pairar", "pairo"),
+])
+def test_a_diphthong_or_a_consonant_before_the_stress_takes_no_accent(verb, first_person):
+    assert conjugate(verb)[("pres_ind", 1, "sg")] == (first_person,)
+
+
+@pytest.mark.parametrize("verb, first_person", [("reusar", "reuso"), ("esmiuçar", "esmiuço"), ("abaular", "abaulo")])
+def test_a_verb_with_no_evidence_of_a_hiatus_keeps_the_plain_form(verb, first_person):
+    assert conjugate(verb)[("pres_ind", 1, "sg")] == (first_person,)
+
+
+# Ribeiro 1885, "Grammatica Portugueza", p. 124, "11) Parir": "Pairo, pares, pare; parimos, paris; parem".
+# Said Ali 1931, "Gramática Histórica", p. 149: "Em caibo e pairo patenteia-se a metathese de capio e pario".
+# The present subjunctive paira derives from pairo (C&C p. 404).
+PARIR = {
+    "pres_ind": ("pairo", "pares", "pare", "parimos", "paris", "parem"),
+    "subj_pres": ("paira", "pairas", "paira", "pairamos", "pairais", "pairam"),
+}
+
+
+@pytest.mark.parametrize("tense", PARIR)
+def test_parir_takes_pair_in_the_cells_that_the_grammars_print(tense):
+    forms = conjugate("parir")
+    persons = ((1, "sg"), (2, "sg"), (3, "sg"), (1, "pl"), (2, "pl"), (3, "pl"))
+    assert tuple(forms[(tense, *person)] for person in persons) == tuple((form,) for form in PARIR[tense])
+    assert forms[("imperative", 2, "sg")] == ("pare",) and forms[("imperative", 3, "sg")] == ("paira",)
+
+
+# AO90 Base X 7 prints both paradigms of the verbs of the type of aguar, apaniguar, apaziguar,
+# apropinquar, averiguar, desaguar, enxaguar and obliquar, for both varieties.
+GUAR = {
+    "averiguar": ("averiguo", "averíguo", "averigue", "averígue"),
+    "enxaguar": ("enxaguo", "enxáguo", "enxague", "enxágue"),
+    "aguar": ("aguo", "águo", "ague", "águe"),
+    "desaguar": ("desaguo", "deságuo", "desague", "deságue"),
+    "apaziguar": ("apaziguo", "apazíguo", "apazigue", "apazígue"),
+    "obliquar": ("obliquo", "oblíquo", "oblique", "oblíque"),
+}
+
+
+@pytest.mark.parametrize("variety", ["pt-PT", "pt-BR"])
+@pytest.mark.parametrize("verb", GUAR)
+def test_the_guar_verbs_have_the_two_paradigms_of_ao90(verb, variety):
+    forms, (plain, marked, subj, subj_marked) = conjugate(verb, variety), GUAR[verb]
+    assert forms[("pres_ind", 1, "sg")] == (plain, marked)
+    assert forms[("pres_ind", 3, "sg")] == (plain[:-1] + "a", marked[:-1] + "a")
+    assert forms[("subj_pres", 3, "sg")] == (subj, subj_marked)
+    assert forms[("pres_ind", 1, "pl")] == (plain[:-1] + "amos",)
+    assert forms[("subj_pres", 1, "pl")] == (subj + "mos",)
+    assert forms[("pret_perf", 1, "sg")] == (plain[:-1] + "ei",)
+
+
+def test_a_prefixed_guar_verb_follows_its_base():
+    assert conjugate("sobreaguar")[("pres_ind", 1, "sg")] == ("sobreaguo", "sobreáguo")
+    assert conjugate("desapaziguar")[("pres_ind", 1, "sg")] == ("desapaziguo", "desapazíguo")

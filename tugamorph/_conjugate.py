@@ -155,6 +155,7 @@ def _regular(inf: str, *, stem: str | None = None, s1: tuple[str, ...] = (), rh:
 # ----------------------------------------------------------------------------------------
 
 _TABLE_PATH = Path(__file__).with_name("data") / "verb_cells.tsv"
+_HIATUS_PATH = Path(__file__).with_name("data") / "hiatus_stems.tsv"
 
 
 @lru_cache(maxsize=1)
@@ -247,14 +248,14 @@ def _swap(stem: str, old: str, new: str) -> str:
 
 
 # -ir verbs with "e" before the ending whose 1st person singular has "i": sirvo, sirva,
-# but serves (C&C p. 433, model "servir", and Said Ali: "seguir").
+# but serves (C&C p. 433, model "servir", p. 434 for the list with "seguir"; Said Ali p. 79).
 _SERVIR_PEDIR = ("pedir", "despedir", "expedir", "impedir", "medir")       # C&C p. 434, p. 452: peço, meço
 _SERVIR_I = ("agredir", "denegrir", "prevenir", "progredir", "regredir", "transgredir")  # C&C pp. 434-435
-_DORMIR = ("dormir", "tossir", "engolir", "cobrir")                         # C&C p. 435
+_DORMIR = ("dormir", "tossir", "engolir", "cobrir")                         # C&C pp. 433, 435
 _POLIR = ("polir", "sortir")                                                # C&C p. 435: pulo, surto
-_ACUDIR = ("acudir", "bulir", "consumir", "cuspir", "escapulir", "fugir", "sacudir", "subir", "sumir")  # C&C p. 436
+_ACUDIR = ("acudir", "bulir", "consumir", "cuspir", "escapulir", "fugir", "sacudir", "subir", "sumir")  # C&C pp. 435-436
 _ACUDIR_BOTH = ("entupir", "desentupir")                                    # C&C p. 436: entopes or entupes
-_SEGUIR = ("seguir", "perseguir", "conseguir", "prosseguir", "subseguir", "desconseguir")  # Said Ali, "servir" list
+_SEGUIR = ("seguir", "perseguir", "conseguir", "prosseguir", "subseguir", "desconseguir")  # C&C p. 434, Said Ali p. 79
 _ARGUIR = ("arguir", "redarguir")
 # C&C p. 436, obs. 3 and 4: "u" in the stem and no alternation; "e" in the stem and no "i" in the 1st person.
 _NO_ALTERNATION = frozenset({"resumir", "presumir", "assumir", "reassumir", "aludir", "curtir", "iludir", "urdir",
@@ -267,9 +268,12 @@ _DEFECTIVE_1 = ("banir", "abolir", "aturdir", "brandir", "brunir", "carpir", "co
                 "exaurir", "fremir", "fulgir", "haurir", "imergir", "jungir", "retorquir", "ungir")
 _DEFECTIVE_2 = ("falir", "aguerrir", "combalir", "delinquir", "embair", "empedernir", "fornir", "puir",
                 "remir", "renhir", "precaver", "comedir", "descomedir", "foragir")
-# Stems whose stressed "i" or "u" forms a hiatus with the letter before it: AO90 base XI, 1 gives the
-# accent (proíbo, reúno); the spelling does not show which verbs they are.
-_HIATUS_STEM = {"proibir": "proíb", "coibir": "coíb", "reunir": "reún", "desunir": "desún"}
+# A stressed "i" or "u" in hiatus with the vowel before it takes an acute accent (AO90 Base X 1, C&C p. 86:
+# saúda, faísca, arruína). The spelling of the verb does not show the hiatus: data/hiatus_stems.tsv lists the
+# verbs with a source, and the verbs in vowel + "iz" + "ar" follow a rule.
+_IZAR = re.compile(r"(?<![qg])[aeou]iz$")
+# AO90 Base X 7: these verbs have two paradigms, one stressed on the "u" and one on the vowel before "gu" or "qu".
+_GUAR = ("aguar", "apaniguar", "apaziguar", "apropinquar", "averiguar", "enxaguar", "obliquar")
 
 # Verbs with two participles (C&C pp. 455-457): the regular one and the short one.
 _PARTICIPLES = {
@@ -287,14 +291,47 @@ _ONLY_SHORT_PARTICIPLE = {"pagar": "pago"}
 # These verbs and their derivatives have no regular participle (C&C p. 455).
 _SHORT_ONLY = {"abrir": "aberto", "cobrir": "coberto"}
 
+@lru_cache(maxsize=1)
+def _hiatus_table() -> dict[str, str]:
+    """Infinitive -> stem with the accent, for the verbs with a hiatus (scripts/gen_hiatus_stems.py)."""
+    with _HIATUS_PATH.open(encoding="utf8") as handle:
+        rows = (line.rstrip("\n").split("\t") for line in handle if not line.startswith("#"))
+        return {inf: stem for inf, stem, _ in rows if stem}
+
+
+def _hiatus_stem(inf: str) -> str | None:
+    """The stem of *inf* with the accent of the hiatus, or None."""
+    stem = inf[:-2]
+    if _IZAR.search(stem):
+        return stem[:-2] + "íz"
+    table = _hiatus_table()
+    if inf in table:
+        return table[inf]
+    for base, marked in table.items():
+        prefix = inf[:-len(base)]
+        if inf.endswith(base) and prefix and (_is_prefix(prefix) or prefix[-1] == base[0] and _is_prefix(prefix[:-1])):
+            return prefix + marked
+    return None
+
+
+def _guar_stems(inf: str) -> tuple[str, str] | None:
+    """The stem stressed on the "u" and the stem stressed on the vowel before "gu" or "qu"."""
+    if not _derived(inf, _GUAR):
+        return None
+    stem = inf[:-2]
+    head = stem[:-2]
+    i = _last_vowel(head)
+    return stem, head[:i] + {"a": "á", "e": "é", "i": "í", "o": "ó", "u": "ú"}[head[i]] + head[i + 1:] + stem[-2:]
+
+
 # The verb is irregular or defective, and no source here prints its forms.
 _NO_SOURCE = {
-    "jazer": "defective in the present; Said Ali prints no paradigm",
+    "jazer": "defective; Said Ali p. 73 says the first person singular and the present subjunctive are not used",
     "adjazer": "derived from jazer", "subjazer": "derived from jazer",
     "reaver": "defective, C&C p. 461; the forms of haver that keep the v are not in the table",
     "desquerer": "derived from querer; C&C p. 447 names only requerer, bem-querer and malquerer",
     "sobreir": "derived from ir", "sobresser": "derived from ser", "preterir": "defective",
-    "desabrir": "C&C p. 456 obs. 2: no regular participle, no paradigm",
+    "desabrir": "C&C p. 455 obs. 2: desabrido is no participle of desabrir; no source prints its forms",
     "languir": "-quir/-guir verb with no source", "espedir": "variant of despedir, no source",
     "cochir": "vowel alternation with no source", "gornir": "vowel alternation with no source",
     "desgornir": "vowel alternation with no source", "rostir": "vowel alternation with no source",
@@ -308,12 +345,11 @@ _NO_SOURCE = {
     "desremediar": "derived from remediar; C&C p. 438 names five verbs",
 }
 
-# C&C p. 438 (obs. 3): five -iar verbs take "ei" in the stressed forms (odeio).
+# C&C p. 438, item 3: five -iar verbs take "ei" in the stressed forms (incendeio).
 _IAR_EI = ("mediar", "ansiar", "incendiar", "odiar", "remediar")
 # C&C p. 439: these -iar verbs waver between anuncio and incendeio.
 _IAR_BOTH = ("agenciar", "comerciar", "negociar", "obsequiar", "premiar", "sentenciar")
-# C&C p. 438: "mobiliar" stresses its "bi" in Brazil (mobílio).
-_MOBILIAR_BR = "mobíli"
+# C&C p. 438: "mobiliar" stresses its "bi" in Brazil (mobílio), and Portugal prefers "mobilar".
 
 
 def _short_participles(cells: dict[Cell, list[str]], forms: tuple[str, ...], keep_regular: bool) -> None:
@@ -413,8 +449,8 @@ def _make(inf: str, br: bool) -> tuple[str, dict[Cell, list[str]]]:
         raise NoParadigm(f"{inf}: -or verb that is no compound of pôr")
     if inf in ("prover", "desprover"):
         return "prover", _prover(inf)
-    if inf.endswith(("guar", "quar")) :
-        raise NoParadigm(f"{inf}: -guar and -quar verbs differ in the stress of the stem; no source here")
+    if inf.endswith(("guar", "quar")) and not _guar_stems(inf):
+        raise NoParadigm(f"{inf}: -guar or -quar verb that AO90 Base X 7 and C&C p. 86 do not name; the sources do not give its stress")
     if inf.endswith("quir") and not _derived(inf, ("retorquir",)):
         raise NoParadigm(f"{inf}: -quir verb with no source")
     if inf in ("soer", "transir") or (_derived(inf, ("prazer",)) and inf not in ("comprazer", "descomprazer")):
@@ -431,13 +467,13 @@ def _make(inf: str, br: bool) -> tuple[str, dict[Cell, list[str]]]:
         kind = "rir"
         cells = _regular(inf, br=br, pres=[stem + x for x in ("io", "is", "i", "imos", "ides", "iem")],
                          subj=[stem + x for x in ("ia", "ias", "ia", "iamos", "iais", "iam")])
-    elif inf.endswith("air"):  # Said Ali, "cair": caio, cais, cai, caímos, caís, caem
+    elif inf.endswith("air"):  # Said Ali p. 77, "cair": caio, cais, cai, caímos, caís, caem
         kind = "air"
         cells = _regular(inf, br=br, hiatus=True,
                          pres=[stem + x for x in ("io", "is", "i", "ímos", "ís", "em")],
                          subj=[stem + x for x in ("ia", "ias", "ia", "iamos", "iais", "iam")])
     elif inf.endswith("uir") and (inf in _ARGUIR or not inf.endswith(("guir", "quir"))):
-        kind = "uir"  # C&C p. 436 (model "influir"): influo, influis, influi, influímos, influís, influem
+        kind = "uir"  # C&C p. 436 names "influir" as the model; AO90 Base X 1 gives the accents (influíste)
         cells = _regular(inf, br=br, hiatus=True,
                          pres=[stem + x for x in ("o", "is", "i", "ímos", "ís", "em")],
                          subj=[stem + x for x in ("a", "as", "a", "amos", "ais", "am")])
@@ -447,27 +483,33 @@ def _make(inf: str, br: bool) -> tuple[str, dict[Cell, list[str]]]:
             cells[("pres_ind", 3, "sg")].append(root + "ói")
             cells[("pres_ind", 3, "pl")].append(root + "oem")
             cells[("imperative", 2, "sg")].append(root + "ói")
-    elif inf.endswith("uzir"):  # C&C p. 455: conduz; the imperative is conduz or conduze
+    elif inf.endswith("uzir"):  # C&C p. 455: conduz; p. 405: the imperative is conduz or conduze
         kind = "uzir"
         cells = _regular(inf, br=br)
         cells[("pres_ind", 3, "sg")] = [stem]
         cells[("imperative", 2, "sg")] = [stem, stem + "e"]
-    elif inf.endswith("ear"):  # C&C p. 437: passeio, passeamos
+    elif inf.endswith("ear"):  # C&C pp. 437-438: passeio, passeamos
         kind = "ear"
         cells = _regular(inf, br=br, s1=(stem + "i",), rh=(stem + "i",), raw=True, rh_only=True)
-    elif inf.endswith("iar") and inf in _IAR_EI:  # C&C p. 438: odeio, odiamos
+    elif inf.endswith("iar") and inf in _IAR_EI:  # C&C p. 438: incendeio, incendiamos
         kind = "iar-ei"
         cells = _regular(inf, br=br, s1=(stem[:-1] + "ei",), rh=(stem[:-1] + "ei",), raw=True, rh_only=True)
-    elif inf.endswith("iar") and _derived(inf, _IAR_BOTH):  # C&C p. 439
+    elif inf.endswith("iar") and _derived(inf, _IAR_BOTH):  # C&C p. 439, AO90 Base V 2 e: negoceio or negocio
         kind = "iar-both"
         both = (stem, stem[:-1] + "ei")
         cells = _regular(inf, br=br, s1=both, rh=both, raw=True, rh_only=True)
     elif inf == "mobiliar" and br:
         kind = "iar-mobiliar"
         cells = _regular(inf, br=br, s1=("mobíli",), rh=("mobíli",), raw=True, rh_only=True)
-    elif inf in _HIATUS_STEM:  # AO90 base XI, 1: proíbo, reúno, but proibimos
+    elif inf == "parir":  # pairo (Ribeiro 1885 p. 124, "11) Parir"; Said Ali 1931 p. 149); paira follows from it
         kind = "alternation"
-        cells = _regular(inf, br=br, s1=(_HIATUS_STEM[inf],), rh=(_HIATUS_STEM[inf],), raw=True, rh_only=True)
+        cells = _regular(inf, br=br, s1=("pair",), raw=True)
+    elif guar := _guar_stems(inf):  # AO90 Base X 7: averiguo or averíguo; the two stresses are two paradigms
+        kind = "guar"
+        cells = _regular(inf, br=br, s1=guar, rh=guar, rh_only=True)
+    elif hiatus := _hiatus_stem(inf):  # proíbo, saúdo, but proibimos
+        kind = "hiatus"
+        cells = _regular(inf, br=br, s1=(hiatus,), rh=(hiatus,), rh_only=True)
     elif inf == "caber":  # C&C pp. 439-440: caibo, coube; "no sentido próprio" no imperative
         kind = "alternation"
         cells = _regular(inf, br=br, s1=("caib",), raw=True, strong="coub")
@@ -475,13 +517,13 @@ def _make(inf: str, br: bool) -> tuple[str, dict[Cell, list[str]]]:
     elif _derived(inf, ("valer", "equivaler")):  # C&C p. 450: valho
         kind = "alternation"
         cells = _regular(inf, br=br, s1=(stem + "h",), raw=True)
-    elif inf == "perder":  # C&C p. 443-444: perco
+    elif inf == "perder":  # C&C pp. 443-444: perco
         kind = "alternation"
         cells = _regular(inf, br=br, s1=("perc",), raw=True)
     elif inf == "requerer":  # C&C p. 447: requeiro, requeira
         kind = "alternation"
         cells = _regular(inf, br=br, s1=("requeir",), raw=True)
-        cells[("pres_ind", 3, "sg")] = [stem]  # Said Ali: requer
+        cells[("pres_ind", 3, "sg")] = [stem]  # Said Ali p. 74: requer
     elif inf.endswith("ouvir") and _derived(inf, ("ouvir",)):  # C&C p. 453: ouço; oiço too in Portugal
         kind = "alternation"
         spelled = (stem[:-3] + "ouç",) if br else (stem[:-3] + "ouç", stem[:-3] + "oiç")
@@ -493,7 +535,7 @@ def _make(inf: str, br: bool) -> tuple[str, dict[Cell, list[str]]]:
         elif _derived(inf, _SERVIR_I):  # C&C pp. 434-435: agrido, agrides
             kind = "alternation"
             cells = _regular(inf, br=br, s1=(_swap(stem, "e", "i"),), rh=(_swap(stem, "e", "i"),))
-        elif _derived(inf, _SEGUIR):  # Said Ali, "servir" list: sigo, segues
+        elif _derived(inf, _SEGUIR):  # C&C p. 434, Said Ali p. 79: sigo, segues
             kind = "alternation"
             cells = _regular(inf, br=br, s1=(_swap(stem, "e", "i"),))
         elif inf == "frigir":  # C&C p. 435: frijo, freges
@@ -507,13 +549,13 @@ def _make(inf: str, br: bool) -> tuple[str, dict[Cell, list[str]]]:
             cells = _regular(inf, br=br, s1=(_swap(stem, "o", "u"),))
         elif inf in _NO_ALTERNATION:
             pass
-        elif inf in _ACUDIR or inf[2:] in _ACUDIR and inf.startswith("re"):  # C&C p. 436: acudo, acodes
+        elif inf in _ACUDIR or inf[2:] in _ACUDIR and inf.startswith("re"):  # C&C pp. 435-436: acudo, acodes
             kind = "alternation"
             cells = _regular(inf, br=br, rh=(_swap(stem, "u", "o"),))
         elif _derived(inf, _ACUDIR_BOTH):  # C&C p. 436: entopes or entupes
             kind = "alternation"
             cells = _regular(inf, br=br, rh=(stem, _swap(stem, "u", "o")))
-        elif stem[_last_vowel(stem)] == "e":  # C&C p. 433: the verbs with "e" in the infinitive
+        elif stem[_last_vowel(stem)] == "e":  # C&C p. 434, obs. 1: the verbs with "e" in the infinitive
             kind = "alternation"
             cells = _regular(inf, br=br, s1=(_swap(stem, "e", "i"),))
     if cells is None:

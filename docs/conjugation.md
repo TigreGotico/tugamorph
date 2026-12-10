@@ -46,7 +46,7 @@ The `variety` argument is `"pt-PT"` (the default) or `"pt-BR"`. Another value ra
 | First person plural of the preterite of an -ar verb | `falámos` | `falamos` | C&C p. 85 |
 | `dar`, present subjunctive and imperative, first person plural | `dêmos` | `demos` | Priberam, C&C p. 85 |
 | `ouvir` and `reouvir`, present, first person singular and the cells made from it | `ouço`, `oiço` | `ouço` | C&C p. 453 |
-| `mobiliar`, stressed forms | `mobilio` | `mobílio` | C&C p. 438 |
+| `mobiliar`, stressed forms | `mobilio` (the regular paradigm; no source prints it) | `mobílio` | C&C p. 438 prints `mobílio` for Brazil and says that Portugal prefers `mobilar` |
 
 C&C is Cunha and Cintra, *Nova Gramática do Português Contemporâneo*.
 
@@ -62,17 +62,19 @@ The forms come from three kinds of source:
 - The saved Priberam conjugation pages of 15 verbs (`ser`, `ir`, `ver`, `vir`, `ter`, `dar`, `pôr`, `estar`, `haver`, `fazer`, `dizer`, `poder`, `saber`, `querer`, `trazer`). `scripts/gen_irregular_paradigms.py` writes them to `tugamorph/data/verb_cells.tsv`.
 - Compounds of these verbs add a prefix to the forms of the base. A monosyllable takes an accent (`obténs`, `obtém`, `intervém`). `pôr` loses its circumflex (`compor`, but `compôs`).
 - C&C and Said Ali, *Gramática Elementar*, for the classes of the verb: the spelling changes of the stem (`ficar`, `fiquei`; `vencer`, `venço`), the vowel changes (`servir`, `sirvo`; `dormir`, `durmo`; `acudir`, `acodes`), `-ear`, `-iar`, `-air`, `-uir`, `-uzir`, `ler`, `crer`, `rir`, `perder`, `valer`, `caber` and the defective verbs.
+- AO90 Base X 1 and C&C p. 86 for the accent of a stressed `i` or `u` in hiatus (`saúdo`, `faísco`). AO90 Base X 7 for the two paradigms of `aguar`, `apaniguar`, `apaziguar`, `apropinquar`, `averiguar`, `desaguar`, `enxaguar` and `obliquar` (`averiguo` and `averíguo`). Both paradigms are in the cells of both varieties, the regular spelling first.
+- Ribeiro, *Grammatica Portugueza* (1885), p. 124, and Said Ali, *Grammatica Historica* (1931), p. 149, for `parir`: `pairo`, `pares`, `pare`. The present subjunctive `paira` follows from the first person.
 
 The sources disagree in these cells. The conjugator ships the reading in the last column.
 
 | Cell | Reading A | Reading B | Shipped |
 | :--- | :--- | :--- | :--- |
-| `ler`, present, third person plural | Priberam page: `lêem` | AO90 base IX 7 and C&C p. 440: `leem` | `leem` |
-| `ver`, present, third person plural | `verb_paradigms.json`: `vêem` | Priberam page: `veem`, AO90 base IX 7 | `veem` |
+| `ler`, present, third person plural | Priberam page: `lêem` | AO90 Base IX 7 and C&C p. 440: `leem` | `leem` |
+| `ver`, present, third person plural | `verb_paradigms.json`: `vêem` | Priberam page: `veem`, AO90 Base IX 7 | `veem` |
 | `devir`, participle | Priberam page: `devido` | C&C p. 455: the participle of a compound of `vir` is `vindo` (`convindo`) | `devindo` |
 | `dar`, present subjunctive and preterite, first person plural | Priberam: `dêmos` (subjunctive), `demos` (preterite) | C&C p. 85: `demos` (subjunctive), `dêmos` (preterite) | The Priberam reading |
-| `engolir` | C&C p. 435: the model `dormir` (`engulo`) | Said Ali: the model `acudir` | `engulo` |
-| `submergir`, `aspergir` | C&C p. 436: regular (`asperjo`) | Said Ali: the model `servir` | Regular |
+| `engolir` | C&C p. 435: the model `dormir` (`engulo`) | Said Ali p. 76: the model `acudir` | `engulo` |
+| `submergir`, `aspergir` | C&C p. 436: spelled like a regular verb (`asperjo`) | Said Ali p. 79: `submergir` follows the model `servir` | Regular |
 | `adequar` | C&C p. 461: only the personal infinitive and the participle | The treebanks hold `adequem` and `adequavam` | Refused |
 
 The analyzer keeps `vêem` in its own table. `conjugate` reads the saved page.
@@ -87,6 +89,8 @@ Four more choices:
 ## What the conjugator does not cover
 
 - An irregular verb that no class above names and that is not on the refused list. The conjugator gives such a verb the regular paradigm. It cannot tell that the verb is irregular.
+- A word that is no attested verb but ends in `-ar`, `-er` or `-ir` (`xyzar`). The conjugator gives it the regular paradigm. A caller that needs an attested verb tests `infinitive in ATTESTED_INFINITIVES` (`from tugamorph import ATTESTED_INFINITIVES`).
+- A verb in the list of undecided verbs of the section on the hiatus. The conjugator spells its stressed forms without an accent.
 - A hyphenated word (`bem-fazer`) and a reflexive form (`lavar-se`).
 - A defective verb that C&C does not list. The conjugator gives such a verb a full paradigm.
 - A verb that the table below lists as refused. The list names the reasons.
@@ -99,37 +103,72 @@ Four more choices:
 
 ### Attested infinitives by class
 
-The list `ATTESTED_INFINITIVES` and the infinitives of the verb table hold 8518 entries. The conjugator accepts 8393, refuses 47 with `NoParadigm`, and rejects 78 that are no infinitive (a hyphen, or no verb ending).
+The list `ATTESTED_INFINITIVES` and the infinitives of the verb table hold 8518 entries. The conjugator accepts 8401, refuses 39 with `NoParadigm`, and rejects 78 that are no infinitive (a hyphen, or no verb ending).
 
 | Class | Infinitives | Source |
 | :--- | :--- | :--- |
 | The 15 verbs of the table | 15 | Priberam pages of the 15 verbs (`data/verb_cells.tsv`) |
 | Compounds of a verb of the table | 65 | The base verb, with the accents of the Priberam pages of reobter and reconvir |
 | prover, desprover | 2 | C&C p. 451 |
-| Regular verbs, with the spelling changes of the stem | 7701 | C&C pp. 404-405 and p. 428 |
+| Regular verbs, with the spelling changes of the stem | 7675 | C&C pp. 404-405 and p. 428 |
 | -ear | 303 | C&C pp. 437-438 |
-| ansiar, incendiar, mediar, odiar, remediar | 5 | C&C pp. 438-439 |
-| -iar verbs with two forms (negocio, negoceio) | 9 | C&C p. 439, AO90 base II 2 e |
-| -air (cair, sair, trair) | 20 | Said Ali pp. 76-77, AO90 base XI 1 |
-| -uir (influir, construir) | 58 | C&C p. 436, AO90 base XI 1 |
+| ansiar, incendiar, mediar, odiar, remediar | 5 | C&C p. 438 |
+| -iar verbs with two forms (negocio, negoceio) | 9 | C&C p. 439, AO90 Base V 2 e |
+| -air (cair, sair, trair) | 20 | Said Ali p. 77, AO90 Base X 1 |
+| -uir (influir, construir) | 58 | C&C p. 436, AO90 Base X 1 |
 | -uzir (conduzir) | 22 | C&C p. 455 |
-| ler, crer and their derivatives | 4 | C&C p. 440, AO90 base IX 7 |
+| ler, crer and their derivatives | 4 | C&C p. 440, AO90 Base IX 7 |
+| Verbs with an accent on a stressed i or u in hiatus (saúdo, faísco) | 29 | AO90 Base X 1, C&C p. 86; the table below |
+| -guar and -quar verbs with two paradigms (averiguo, averíguo) | 8 | AO90 Base X 7, C&C p. 86 |
 | rir, sorrir | 1 | C&C p. 453 |
-| Verbs with a vowel or consonant change in the stem | 142 | C&C pp. 433-436, 439-440, 443-453 |
+| Verbs with a vowel or consonant change in the stem | 139 | C&C pp. 433-436, 439-440, 443-453 |
 | Defective verbs | 46 | C&C pp. 446, 460-461 |
+
+### Verbs with a hiatus
+
+402 attested infinitives have a stem that ends in a vowel, `i` or `u`, and consonants. In 63 of them the `u` is the silent `u` of `gu` or `qu` (`inquirir`), which is no vowel. Of the other 339: 29 take the accent, 189 are attested without it (a diphthong: `causa`, `cuida`), and 121 have no evidence either way and keep the plain form. `scripts/gen_hiatus_stems.py` writes the evidence to `tugamorph/data/hiatus_stems.tsv`. A source is a token of a UD treebank (`ud:`), a word of the tugalex lists (`tugalex:`) or a word of the saved Priberam pages (`priberam:`): a form of the verb, or a cognate such as `ruína`.
+
+The 7 attested verbs in a vowel and `-izar` follow a rule: the `i` of the suffix is a syllable of its own (`ajuizar`, `desajuizar`, `desenraizar`, `enraizar`, `europeizar`, `homogeneizar`, `judaizar`). The word lists hold an accented cognate of three of them (`juízo`, `judaísmo`, `europeísmo`). No source holds a stem-stressed form of any of the seven.
+
+| Infinitive | Stem with the accent | Source |
+| :--- | :--- | :--- |
+| `amiudar` | `amiúd` | tugalex:amiúde |
+| `arruinar` | `arruín` | tugalex:ruína |
+| `balaustrar` | `balaústr` | tugalex:balaústre |
+| `ciumar` | `ciúm` | tugalex:ciúme |
+| `coibir` | `coíb` | priberam:coíbe |
+| `descafeinar` | `descafeín` | tugalex:cafeína |
+| `desmiudar` | `desmiúd` | tugalex:miúdo |
+| `enciumar` | `enciúm` | tugalex:ciúme |
+| `ensanduichar` | `ensanduích` | tugalex:sanduíche |
+| `enviuvar` | `enviúv` | tugalex:viúvo |
+| `faiscar` | `faísc` | tugalex:faísco |
+| `faulhar` | `faúlh` | tugalex:faúlha |
+| `gauchar` | `gaúch` | tugalex:gaúcho |
+| `miudar` | `miúd` | tugalex:miúdo |
+| `proibir` | `proíb` | ud:proíbe |
+| `refaiscar` | `refaísc` | tugalex:faísco |
+| `ressaudar` | `ressaúd` | tugalex:saúde |
+| `reunir` | `reún` | ud:reúne |
+| `ruidar` | `ruíd` | tugalex:ruído |
+| `sanduichar` | `sanduích` | tugalex:sanduíche |
+| `saudar` | `saúd` | tugalex:saúde |
+| `viuvar` | `viúv` | tugalex:viúvo |
+
+Verbs that are not decided (121): `abajoujar`, `abaular`, `ableitar`, `abrasileirar`, `acoitar`, `adeusar`, `aflautar`, `afrouxar`, `ajeitar`, `ajoujar`, `aleijar`, `aloirar`, `alourar`, `alveitar`, `amainar`, `amaneirar`, `amanteigar`, `aplainar`, `apoucar`, `aproveitar`, `arraigar`, `arreigar`, `azougar`, `baicar`, `conteirar`, `defraudar`, `desabeirar`, `desaceitar`, `desacoitar`, `desagoirar`, `desajeitar`, `desajoujar`, `desaplaudir`, `desaproveitar`, `desarraigar`, `desarreigar`, `desaugar`, `desaurir`, `desaçaimar`, `descoimar`, `descoitar`, `descoutar`, `desdeixar`, `desdoirar`, `desdourar`, `deseivar`, `deseixar`, `desembainhar`, `desembandeirar`, `desemparceirar`, `desempoeirar`, `desempoleirar`, `desencarreirar`, `desendeusar`, `desenfaixar`, `desenfeixar`, `desenfeudar`, `desenfileirar`, `desenjaular`, `desenroupar`, `desentaipar`, `desentesourar`, `desentrincheirar`, `desesteirar`, `deslouvar`, `desmadeirar`, `desmoirar`, `desmourar`, `desnoivar`, `desqueixar`, `destoucar`, `destreinar`, `embainhar`, `embandeirar`, `embeiçar`, `emparceirar`, `empoeirar`, `empoleirar`, `empreitar`, `encarreirar`, `endeusar`, `enfaixar`, `enfeixar`, `enfeudar`, `enfileirar`, `enjaular`, `enjeitar`, `enroupar`, `entaipar`, `entesourar`, `entrincheirar`, `escaqueirar`, `esfaimar`, `esmiuçar`, `foiçar`, `fouçar`, `instaurar`, `joeirar`, `louvar`, `poitar`, `protoalveitar`, `reaproveitar`, `rebeijar`, `recuidar`, `redoirar`, `redourar`, `reencaixar`, `reendireitar`, `reinstaurar`, `reouvir`, `repairar`, `reteimar`, `retoucar`, `reusar`, `sobredoirar`, `sobredourar`, `sobrepairar`, `subaproveitar`, `subempreitar`, `tresloucar`, `tresnoitar`.
 
 ### Refused infinitives
 
 | Reason | Count | Infinitives |
 | :--- | :--- | :--- |
-| -guar and -quar verbs differ in the stress of the stem; no source here | 13 | adequar, aguar, antiquar, apaniguar, apaziguar, averiguar, contiguar, desaguar, desapaziguar, jaguar, minguar, obliquar, sobreaguar |
+| -guar or -quar verb that AO90 Base X 7 and C&C p. 86 do not name; the sources do not give its stress | 5 | adequar, antiquar, contiguar, jaguar, minguar |
 | -oer verb: no source prints the paradigm | 6 | condoer, corroer, doer, moer, remoer, roer |
 | -quir verb with no source | 5 | conquir, extorquir, faquir, ressequir, suquir |
 | -quir/-guir verb with no source | 1 | languir |
-| C&C p. 456 obs. 2: no regular participle, no paradigm | 1 | desabrir |
+| C&C p. 455 obs. 2: desabrido is no participle of desabrir; no source prints its forms | 1 | desabrir |
 | defective | 1 | preterir |
-| defective in the present; Said Ali prints no paradigm | 1 | jazer |
 | defective, C&C p. 461; the forms of haver that keep the v are not in the table | 1 | reaver |
+| defective; Said Ali p. 73 says the first person singular and the present subjunctive are not used | 1 | jazer |
 | derived from ir | 1 | sobreir |
 | derived from jazer | 2 | adjazer, subjazer |
 | derived from mediar; C&C p. 438 names five verbs | 1 | intermediar |
@@ -151,15 +190,15 @@ Each row counts the VERB and AUX tokens of the test split whose lemma `conjugate
 | Treebank | Tokens | Lemmas | Hits | Misses | Recall |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | bosque | 3212 | 764 | 3190 | 22 | 0.9932 |
-| gsd | 3152 | 733 | 3144 | 8 | 0.9975 |
+| gsd | 3153 | 734 | 3145 | 8 | 0.9975 |
 | porttinari | 4332 | 797 | 4331 | 1 | 0.9998 |
-| pud | 1371 | 370 | 1371 | 0 | 1.0000 |
+| pud | 1371 | 370 | 1370 | 1 | 0.9993 |
 
-Tokens of refused lemmas, left out: 11.
+Tokens of refused lemmas, left out: 10.
 
 ### Read-back by the analyzer
 
-`PortugueseMorphAnalyzer.analyze` reads 46008 of 69884 forms of 1323 verbs (65.8%) with the verb as lemma. With `pos_tag="VERB"` it reads 61293 (87.7%).
+`PortugueseMorphAnalyzer.analyze` reads 46043 of 69944 forms of 1324 verbs (65.8%) with the verb as lemma. With `pos_tag="VERB"` it reads 61329 (87.7%).
 
 <!-- conjugation-tables:end -->
 

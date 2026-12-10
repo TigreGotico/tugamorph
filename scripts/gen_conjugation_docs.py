@@ -5,6 +5,7 @@ Usage: python3 scripts/gen_conjugation_docs.py [--check]
 """
 import collections
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -12,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from conjugation_treebank import read_fixture, report  # noqa: E402
+from gen_hiatus_stems import CANDIDATE, IZAR, candidates  # noqa: E402
 from tugamorph import NoParadigm, conjugate  # noqa: E402
 from tugamorph._conjugate import _paradigm  # noqa: E402
 from tugamorph._verbs import _ALL_INFINITIVES  # noqa: E402
@@ -26,12 +28,15 @@ CLASSES = {
     "prover": ("prover, desprover", "C&C p. 451"),
     "regular": ("Regular verbs, with the spelling changes of the stem", "C&C pp. 404-405 and p. 428"),
     "ear": ("-ear", "C&C pp. 437-438"),
-    "iar-ei": ("ansiar, incendiar, mediar, odiar, remediar", "C&C pp. 438-439"),
-    "iar-both": ("-iar verbs with two forms (negocio, negoceio)", "C&C p. 439, AO90 base II 2 e"),
-    "air": ("-air (cair, sair, trair)", "Said Ali pp. 76-77, AO90 base XI 1"),
-    "uir": ("-uir (influir, construir)", "C&C p. 436, AO90 base XI 1"),
+    "iar-ei": ("ansiar, incendiar, mediar, odiar, remediar", "C&C p. 438"),
+    "iar-both": ("-iar verbs with two forms (negocio, negoceio)", "C&C p. 439, AO90 Base V 2 e"),
+    "air": ("-air (cair, sair, trair)", "Said Ali p. 77, AO90 Base X 1"),
+    "uir": ("-uir (influir, construir)", "C&C p. 436, AO90 Base X 1"),
     "uzir": ("-uzir (conduzir)", "C&C p. 455"),
-    "ler": ("ler, crer and their derivatives", "C&C p. 440, AO90 base IX 7"),
+    "ler": ("ler, crer and their derivatives", "C&C p. 440, AO90 Base IX 7"),
+    "hiatus": ("Verbs with an accent on a stressed i or u in hiatus (saúdo, faísco)",
+               "AO90 Base X 1, C&C p. 86; the table below"),
+    "guar": ("-guar and -quar verbs with two paradigms (averiguo, averíguo)", "AO90 Base X 7, C&C p. 86"),
     "rir": ("rir, sorrir", "C&C p. 453"),
     "alternation": ("Verbs with a vowel or consonant change in the stem", "C&C pp. 433-436, 439-440, 443-453"),
     "defective": ("Defective verbs", "C&C pp. 446, 460-461"),
@@ -61,6 +66,34 @@ def classes():
     return kinds, refused, malformed
 
 
+def hiatus():
+    """The lines of the section on the hiatus, from the committed list and the candidates."""
+    rows = [line.split("\t") for line in (ROOT / "tugamorph" / "data" / "hiatus_stems.tsv").read_text(
+        encoding="utf8").splitlines() if not line.startswith("#")]
+    accent = [(inf, stem, source) for inf, stem, source in rows if stem]
+    plain = [row for row in rows if not row[1]]
+    names = {inf for inf, _, _ in rows}
+    found = candidates(_ALL_INFINITIVES)
+    rule = [inf for inf, stem, _ in found if IZAR.search(stem)]
+    open_ = [inf for inf, stem, _ in found if inf not in names and inf not in rule]
+    shape = [i for i in _ALL_INFINITIVES if re.fullmatch("[a-zà-ú]+", i) and CANDIDATE.search(i[:-2])]
+    return [
+        "### Verbs with a hiatus",
+        f"{len(shape)} attested infinitives have a stem that ends in a vowel, `i` or `u`, and consonants. In "
+        f"{len(shape) - len(found)} of them the `u` is the silent `u` of `gu` or `qu` (`inquirir`), which is no vowel. "
+        f"Of the other {len(found)}: {len(accent) + len(rule)} take the accent, {len(plain)} are attested without "
+        f"it (a diphthong: `causa`, `cuida`), and {len(open_)} have no evidence either way and keep the plain form. "
+        f"`scripts/gen_hiatus_stems.py` writes the evidence to `tugamorph/data/hiatus_stems.tsv`. A source is a token of "
+        "a UD treebank (`ud:`), a word of the tugalex lists (`tugalex:`) or a word of the saved Priberam pages "
+        "(`priberam:`): a form of the verb, or a cognate such as `ruína`.",
+        f"The {len(rule)} attested verbs in a vowel and `-izar` follow a rule: the `i` of the suffix is a syllable of "
+        f"its own ({', '.join(f'`{v}`' for v in rule)}). The word lists hold an accented cognate of three of them "
+        "(`juízo`, `judaísmo`, `europeísmo`). No source holds a stem-stressed form of any of the seven.",
+        table(["Infinitive", "Stem with the accent", "Source"], [[f"`{i}`", f"`{s}`", src] for i, s, src in accent]),
+        f"Verbs that are not decided ({len(open_)}): " + ", ".join(f"`{v}`" for v in open_) + ".",
+    ]
+
+
 def priberam():
     rows = read_tsv("priberam_conjugation.tsv")
     differing = 0
@@ -79,6 +112,7 @@ def render():
            f"`NoParadigm`, and rejects {len(malformed)} that are no infinitive (a hyphen, or no verb ending).",
            table(["Class", "Infinitives", "Source"],
                  [[CLASSES[k][0], kinds[k], CLASSES[k][1]] for k in CLASSES if kinds[k]]),
+           *hiatus(),
            "### Refused infinitives",
            table(["Reason", "Count", "Infinitives"],
                  [[reason, len(verbs), ", ".join(verbs)] for reason, verbs in sorted(refused.items())]),
