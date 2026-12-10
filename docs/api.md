@@ -187,6 +187,10 @@ See [advanced.md](advanced.md) for the full toggle list and what each one change
 
 `noun_gender(word)` returns `"Fem"`, `"Masc"`, `"Both"` or `None`. See [noun_gender.md](noun_gender.md).
 
+## Conjugation
+
+`conjugate(infinitive, variety="pt-PT")` returns a dict from `(tense_mood, person, number)` to a tuple of forms. `verb_forms(infinitive, variety="pt-PT")` returns the forms as a `frozenset`. `NoParadigm`, a subclass of `ValueError`, marks a verb without a source. See [conjugation.md](conjugation.md).
+
 ## Lexical tables
 
 `PREFIX_TABLE`, `SUFFIX_TABLE`, and `IRREGULAR_STEMS` are module-level lists/dicts

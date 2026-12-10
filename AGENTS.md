@@ -29,6 +29,7 @@ None configured.
 - `tugamorph/_model.py` — enums (`MorphemeType`, `PrefixCategory`, `SuffixCategory`, `StressPattern`, `CliticPosition`) and dataclasses (`Morpheme`, `CliticInfo`, `VerbalAnalysis`, `PhonologicalFeatures`, `MorphologicalAnalysis`, `AnalysisConfig`).
 - `tugamorph/_affixes.py` — `PREFIX_TABLE`, `SUFFIX_TABLE` and `CLITIC_TABLE`.
 - `tugamorph/_verbs.py` — the verb table read from `tugamorph/data/verb_paradigms.json` (made by `scripts/gen_irregular_paradigms.py`), `VERBAL_ENDINGS`, `TAGGED_VERBAL_ENDINGS`, `IRREGULAR_STEMS` and `IRREGULAR_STEM_ENDINGS`. `tugamorph/_infinitives.py` is made by `scripts/gen_infinitives.py`.
+- `tugamorph/_conjugate.py` — `conjugate`, `verb_forms` and `NoParadigm`: the simple forms of a verb, from `tugamorph/data/verb_cells.tsv` (made by `scripts/gen_irregular_paradigms.py`) and the verb classes of Cunha & Cintra; the verbs with an accented hiatus are in `tugamorph/data/hiatus_stems.tsv` (made by `scripts/gen_hiatus_stems.py`). Docs: `docs/conjugation.md`.
 - `tugamorph/_lexicon.py` — letter classes, part-of-speech sets, diminutive data and closed-class words.
 - `tugamorph/_analyzer.py` — `PortugueseMorphAnalyzer`, `lemmatize_word`, `is_past_participle` and the optional tugalex word list (`_lexicon_words`, which tests patch on this module).
 - `benchmarks/` — UD treebank benchmark (`python -m benchmarks.run`, then `python -m benchmarks.report`); results in `benchmarks/results/`, page `docs/benchmarks.md`.

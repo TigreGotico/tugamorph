@@ -98,4 +98,4 @@ The UD counts derive from the Portuguese treebanks of [Universal Dependencies](h
 The data files `noun_gender.json`, `noun_gender_ud.json` and `tests/data/ud_noun_votes.tsv` carry these terms with attribution to the treebank authors.
 
 ---
-[← Derivation](derivation.md) · [Home](index.md)
+[← Derivation](derivation.md) · [Home](index.md) · [Conjugation →](conjugation.md)

@@ -48,6 +48,8 @@ results = analyzer.analyze_batch(["desfazer", "infelizmente", "disseram"])
 
 `noun_gender("problema")` returns the gender of a noun (`"Masc"`), from an exception table and suffix rules. See [docs/noun_gender.md](docs/noun_gender.md).
 
+`conjugate("ficar")` returns the simple forms of a verb, by tense, person and number (`fico`, `fiquei`, `ficámos`). See [docs/conjugation.md](docs/conjugation.md).
+
 ## Analysis pipeline
 
 ```
