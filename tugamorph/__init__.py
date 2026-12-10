@@ -11,6 +11,7 @@ caller's `pos_tag` argument.
 
 from tugamorph._affixes import CLITIC_TABLE, PREFIX_TABLE, SUFFIX_TABLE
 from tugamorph._analyzer import is_past_participle, lemmatize_word, PortugueseMorphAnalyzer
+from tugamorph._conjugate import NoParadigm, conjugate, verb_forms
 from tugamorph._derivation import Derivation, derive, gentilic, known_derivations, toponym
 from tugamorph._infinitives import ATTESTED_INFINITIVES
 from tugamorph._lexicon import (
