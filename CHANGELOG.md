@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.0a1](https://github.com/TigreGotico/tugamorph/tree/1.3.0a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/1.2.0a4...1.3.0a1)
+
+**Merged pull requests:**
+
+- feat: conjugate and verb\_forms give the simple forms of a Portuguese verb [\#84](https://github.com/TigreGotico/tugamorph/pull/84) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.2.0a4](https://github.com/TigreGotico/tugamorph/tree/1.2.0a4) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/1.2.0a3...1.2.0a4)
