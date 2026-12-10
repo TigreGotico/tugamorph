@@ -103,14 +103,14 @@ Four more choices:
 
 ### Attested infinitives by class
 
-The list `ATTESTED_INFINITIVES` and the infinitives of the verb table hold 8518 entries. The conjugator accepts 8401, refuses 39 with `NoParadigm`, and rejects 78 that are no infinitive (a hyphen, or no verb ending).
+The list `ATTESTED_INFINITIVES` and the infinitives of the verb table hold 8518 entries. The conjugator accepts 8400, refuses 40 with `NoParadigm`, and rejects 78 that are no infinitive (a hyphen, or no verb ending).
 
 | Class | Infinitives | Source |
 | :--- | :--- | :--- |
 | The 15 verbs of the table | 15 | Priberam pages of the 15 verbs (`data/verb_cells.tsv`) |
 | Compounds of a verb of the table | 65 | The base verb, with the accents of the Priberam pages of reobter and reconvir |
 | prover, desprover | 2 | C&C p. 451 |
-| Regular verbs, with the spelling changes of the stem | 7675 | C&C pp. 404-405 and p. 428 |
+| Regular verbs, with the spelling changes of the stem | 7672 | C&C pp. 404-405 and p. 428 |
 | -ear | 303 | C&C pp. 437-438 |
 | ansiar, incendiar, mediar, odiar, remediar | 5 | C&C p. 438 |
 | -iar verbs with two forms (negocio, negoceio) | 9 | C&C p. 439, AO90 Base V 2 e |
@@ -118,7 +118,7 @@ The list `ATTESTED_INFINITIVES` and the infinitives of the verb table hold 8518 
 | -uir (influir, construir) | 58 | C&C p. 436, AO90 Base X 1 |
 | -uzir (conduzir) | 22 | C&C p. 455 |
 | ler, crer and their derivatives | 4 | C&C p. 440, AO90 Base IX 7 |
-| Verbs with an accent on a stressed i or u in hiatus (saúdo, faísco) | 29 | AO90 Base X 1, C&C p. 86; the table below |
+| Verbs with an accent on a stressed i or u in hiatus (saúdo, faísco) | 31 | AO90 Base X 1, C&C p. 86; the table below |
 | -guar and -quar verbs with two paradigms (averiguo, averíguo) | 8 | AO90 Base X 7, C&C p. 86 |
 | rir, sorrir | 1 | C&C p. 453 |
 | Verbs with a vowel or consonant change in the stem | 139 | C&C pp. 433-436, 439-440, 443-453 |
@@ -126,14 +126,14 @@ The list `ATTESTED_INFINITIVES` and the infinitives of the verb table hold 8518 
 
 ### Verbs with a hiatus
 
-402 attested infinitives have a stem that ends in a vowel, `i` or `u`, and consonants. In 63 of them the `u` is the silent `u` of `gu` or `qu` (`inquirir`), which is no vowel. Of the other 339: 29 take the accent, 189 are attested without it (a diphthong: `causa`, `cuida`), and 121 have no evidence either way and keep the plain form. `scripts/gen_hiatus_stems.py` writes the evidence to `tugamorph/data/hiatus_stems.tsv`. A source is a token of a UD treebank (`ud:`), a word of the tugalex lists (`tugalex:`) or a word of the saved Priberam pages (`priberam:`): a form of the verb, or a cognate such as `ruína`.
+402 attested infinitives have a stem that ends in a vowel, `i` or `u`, and consonants. In 63 of them the `u` is the silent `u` of `gu` or `qu` (`inquirir`), which is no vowel. Of the other 339: 31 take the accent, 198 are attested without it (a diphthong: `causa`, `cuida`), 1 refused with `NoParadigm`, and 109 have no evidence either way and keep the plain form. `scripts/gen_hiatus_stems.py` writes the evidence to `tugamorph/data/hiatus_stems.tsv`. A source is a token of a UD treebank (`ud:`), a word of the tugalex lists (`tugalex:`), a word of the saved Priberam pages (`priberam:`), a form in the WikiPron list (`wikipron:`) or the text of AO90 Base XIV 1 (`ao90:`): a form of the verb, or a cognate such as `ruína`. The WikiPron list is the pt-BR list. The accent rule is the same in both varieties (AO90), so the list serves both. WikiPron gives only forms of the verb itself. A verb with no source whose stem, after its prefixes, matches a tugalex word that ends in the accented vowel (`baú` for `abaular`) is refused with `NoParadigm`: the sources do not decide between the hiatus and the diphthong. A verb that ends in another verb attested without the accent takes that reading.
 
 The 7 attested verbs in a vowel and `-izar` follow a rule: the `i` of the suffix is a syllable of its own (`ajuizar`, `desajuizar`, `desenraizar`, `enraizar`, `europeizar`, `homogeneizar`, `judaizar`). The word lists hold an accented cognate of three of them (`juízo`, `judaísmo`, `europeísmo`). No source holds a stem-stressed form of any of the seven.
 
 | Infinitive | Stem with the accent | Source |
 | :--- | :--- | :--- |
 | `amiudar` | `amiúd` | tugalex:amiúde |
-| `arruinar` | `arruín` | tugalex:ruína |
+| `arruinar` | `arruín` | ao90:base XIV 1 |
 | `balaustrar` | `balaústr` | tugalex:balaústre |
 | `ciumar` | `ciúm` | tugalex:ciúme |
 | `coibir` | `coíb` | priberam:coíbe |
@@ -142,20 +142,24 @@ The 7 attested verbs in a vowel and `-izar` follow a rule: the `i` of the suffix
 | `enciumar` | `enciúm` | tugalex:ciúme |
 | `ensanduichar` | `ensanduích` | tugalex:sanduíche |
 | `enviuvar` | `enviúv` | tugalex:viúvo |
-| `faiscar` | `faísc` | tugalex:faísco |
-| `faulhar` | `faúlh` | tugalex:faúlha |
+| `esmiuçar` | `esmiúç` | ao90:base XIV 1 |
+| `faiscar` | `faísc` | ao90:base XIV 1 |
+| `faulhar` | `faúlh` | ao90:base XIV 1 |
 | `gauchar` | `gaúch` | tugalex:gaúcho |
 | `miudar` | `miúd` | tugalex:miúdo |
 | `proibir` | `proíb` | ud:proíbe |
 | `refaiscar` | `refaísc` | tugalex:faísco |
 | `ressaudar` | `ressaúd` | tugalex:saúde |
 | `reunir` | `reún` | ud:reúne |
+| `reusar` | `reús` | wikipron:reúso |
 | `ruidar` | `ruíd` | tugalex:ruído |
 | `sanduichar` | `sanduích` | tugalex:sanduíche |
 | `saudar` | `saúd` | tugalex:saúde |
 | `viuvar` | `viúv` | tugalex:viúvo |
 
-Verbs that are not decided (121): `abajoujar`, `abaular`, `ableitar`, `abrasileirar`, `acoitar`, `adeusar`, `aflautar`, `afrouxar`, `ajeitar`, `ajoujar`, `aleijar`, `aloirar`, `alourar`, `alveitar`, `amainar`, `amaneirar`, `amanteigar`, `aplainar`, `apoucar`, `aproveitar`, `arraigar`, `arreigar`, `azougar`, `baicar`, `conteirar`, `defraudar`, `desabeirar`, `desaceitar`, `desacoitar`, `desagoirar`, `desajeitar`, `desajoujar`, `desaplaudir`, `desaproveitar`, `desarraigar`, `desarreigar`, `desaugar`, `desaurir`, `desaçaimar`, `descoimar`, `descoitar`, `descoutar`, `desdeixar`, `desdoirar`, `desdourar`, `deseivar`, `deseixar`, `desembainhar`, `desembandeirar`, `desemparceirar`, `desempoeirar`, `desempoleirar`, `desencarreirar`, `desendeusar`, `desenfaixar`, `desenfeixar`, `desenfeudar`, `desenfileirar`, `desenjaular`, `desenroupar`, `desentaipar`, `desentesourar`, `desentrincheirar`, `desesteirar`, `deslouvar`, `desmadeirar`, `desmoirar`, `desmourar`, `desnoivar`, `desqueixar`, `destoucar`, `destreinar`, `embainhar`, `embandeirar`, `embeiçar`, `emparceirar`, `empoeirar`, `empoleirar`, `empreitar`, `encarreirar`, `endeusar`, `enfaixar`, `enfeixar`, `enfeudar`, `enfileirar`, `enjaular`, `enjeitar`, `enroupar`, `entaipar`, `entesourar`, `entrincheirar`, `escaqueirar`, `esfaimar`, `esmiuçar`, `foiçar`, `fouçar`, `instaurar`, `joeirar`, `louvar`, `poitar`, `protoalveitar`, `reaproveitar`, `rebeijar`, `recuidar`, `redoirar`, `redourar`, `reencaixar`, `reendireitar`, `reinstaurar`, `reouvir`, `repairar`, `reteimar`, `retoucar`, `reusar`, `sobredoirar`, `sobredourar`, `sobrepairar`, `subaproveitar`, `subempreitar`, `tresloucar`, `tresnoitar`.
+Refused (1): `abaular` (tugalex:baú).
+
+Verbs that are not decided (109): `abajoujar`, `ableitar`, `abrasileirar`, `acoitar`, `adeusar`, `aflautar`, `ajeitar`, `ajoujar`, `aleijar`, `aloirar`, `alourar`, `alveitar`, `amainar`, `amaneirar`, `amanteigar`, `aplainar`, `apoucar`, `aproveitar`, `arraigar`, `arreigar`, `baicar`, `conteirar`, `defraudar`, `desabeirar`, `desaceitar`, `desacoitar`, `desagoirar`, `desajeitar`, `desajoujar`, `desaplaudir`, `desaproveitar`, `desarraigar`, `desarreigar`, `desaugar`, `desaurir`, `desaçaimar`, `descoimar`, `descoitar`, `descoutar`, `desdeixar`, `desdoirar`, `desdourar`, `deseivar`, `deseixar`, `desembainhar`, `desembandeirar`, `desemparceirar`, `desempoeirar`, `desempoleirar`, `desencarreirar`, `desendeusar`, `desenfaixar`, `desenfeixar`, `desenfeudar`, `desenfileirar`, `desenroupar`, `desentaipar`, `desentesourar`, `desentrincheirar`, `desesteirar`, `deslouvar`, `desmadeirar`, `desmoirar`, `desmourar`, `desnoivar`, `desqueixar`, `destoucar`, `destreinar`, `embainhar`, `embandeirar`, `embeiçar`, `emparceirar`, `empoeirar`, `empoleirar`, `empreitar`, `encarreirar`, `endeusar`, `enfaixar`, `enfeixar`, `enfeudar`, `enfileirar`, `enjeitar`, `enroupar`, `entaipar`, `entesourar`, `entrincheirar`, `escaqueirar`, `esfaimar`, `instaurar`, `protoalveitar`, `reaproveitar`, `rebeijar`, `recuidar`, `redoirar`, `redourar`, `reencaixar`, `reendireitar`, `reinstaurar`, `reouvir`, `repairar`, `reteimar`, `retoucar`, `sobredoirar`, `sobredourar`, `sobrepairar`, `subaproveitar`, `subempreitar`, `tresloucar`, `tresnoitar`.
 
 ### Refused infinitives
 
@@ -176,6 +180,7 @@ Verbs that are not decided (121): `abajoujar`, `abaular`, `ableitar`, `abrasilei
 | derived from remediar; C&C p. 438 names five verbs | 1 | desremediar |
 | derived from ser | 1 | sobresser |
 | old form of pôr | 1 | poer |
+| the sources do not decide between a hiatus and a diphthong (refused:tugalex:baú) | 1 | abaular |
 | variant of despedir, no source | 1 | espedir |
 | vowel alternation with no source | 9 | cochir, desgornir, eclodir, erodir, explodir, gornir, implodir, rebolir, rostir |
 

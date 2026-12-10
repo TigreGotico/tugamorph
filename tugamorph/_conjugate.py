@@ -292,11 +292,21 @@ _ONLY_SHORT_PARTICIPLE = {"pagar": "pago"}
 _SHORT_ONLY = {"abrir": "aberto", "cobrir": "coberto"}
 
 @lru_cache(maxsize=1)
+def _hiatus_rows() -> list[list[str]]:
+    with _HIATUS_PATH.open(encoding="utf8") as handle:
+        return [line.rstrip("\n").split("\t") for line in handle if not line.startswith("#")]
+
+
+@lru_cache(maxsize=1)
 def _hiatus_table() -> dict[str, str]:
     """Infinitive -> stem with the accent, for the verbs with a hiatus (scripts/gen_hiatus_stems.py)."""
-    with _HIATUS_PATH.open(encoding="utf8") as handle:
-        rows = (line.rstrip("\n").split("\t") for line in handle if not line.startswith("#"))
-        return {inf: stem for inf, stem, _ in rows if stem}
+    return {inf: stem for inf, stem, _ in _hiatus_rows() if stem}
+
+
+@lru_cache(maxsize=1)
+def _hiatus_refused() -> dict[str, str]:
+    """Infinitive -> source, for the verbs that the sources leave between a hiatus and a diphthong."""
+    return {inf: source for inf, _, source in _hiatus_rows() if source.startswith("refused:")}
 
 
 def _hiatus_stem(inf: str) -> str | None:
@@ -447,6 +457,8 @@ def _make(inf: str, br: bool) -> tuple[str, dict[Cell, list[str]]]:
         return "compound", cells
     if inf.endswith(("or", "ôr")):
         raise NoParadigm(f"{inf}: -or verb that is no compound of pôr")
+    if inf in _hiatus_refused():
+        raise NoParadigm(f"{inf}: the sources do not decide between a hiatus and a diphthong ({_hiatus_refused()[inf]})")
     if inf in ("prover", "desprover"):
         return "prover", _prover(inf)
     if inf.endswith(("guar", "quar")) and not _guar_stems(inf):

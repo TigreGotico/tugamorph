@@ -476,6 +476,10 @@ HIATUS = {
     # the prefix keeps the accent of its base
     "desenraizar": ("desenraízo", "desenraízas", "desenraíza", "desenraízam", "desenraíze", "desenraízes",
                     "desenraíze", "desenraízem", "desenraíza", "desenraíze", "desenraízem", "desenraízes"),
+    "esmiuçar": ("esmiúço", "esmiúças", "esmiúça", "esmiúçam", "esmiúce", "esmiúces", "esmiúce", "esmiúcem",
+                 "esmiúça", "esmiúce", "esmiúcem", "esmiúces"),
+    "reusar": ("reúso", "reúsas", "reúsa", "reúsam", "reúse", "reúses", "reúse", "reúsem",
+               "reúsa", "reúse", "reúsem", "reúses"),
     "ressaudar": ("ressaúdo", "ressaúdas", "ressaúda", "ressaúdam", "ressaúde", "ressaúdes", "ressaúde",
                   "ressaúdem", "ressaúda", "ressaúde", "ressaúdem", "ressaúdes"),
 }
@@ -509,8 +513,14 @@ def test_a_diphthong_or_a_consonant_before_the_stress_takes_no_accent(verb, firs
     assert conjugate(verb)[("pres_ind", 1, "sg")] == (first_person,)
 
 
-@pytest.mark.parametrize("verb, first_person", [("reusar", "reuso"), ("esmiuçar", "esmiuço"), ("abaular", "abaulo")])
-def test_a_verb_with_no_evidence_of_a_hiatus_keeps_the_plain_form(verb, first_person):
+def test_a_verb_that_the_sources_leave_between_a_hiatus_and_a_diphthong_is_refused():
+    with pytest.raises(NoParadigm, match="do not decide between a hiatus and a diphthong"):
+        conjugate("abaular")
+
+
+@pytest.mark.parametrize("verb, first_person", [("louvar", "louvo"), ("enjaular", "enjaulo"),
+                                                ("desenjaular", "desenjaulo")])
+def test_a_verb_attested_without_the_accent_keeps_the_plain_form(verb, first_person):
     assert conjugate(verb)[("pres_ind", 1, "sg")] == (first_person,)
 
 

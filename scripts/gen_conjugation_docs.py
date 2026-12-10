@@ -71,7 +71,8 @@ def hiatus():
     rows = [line.split("\t") for line in (ROOT / "tugamorph" / "data" / "hiatus_stems.tsv").read_text(
         encoding="utf8").splitlines() if not line.startswith("#")]
     accent = [(inf, stem, source) for inf, stem, source in rows if stem]
-    plain = [row for row in rows if not row[1]]
+    refused = [row for row in rows if row[2].startswith("refused:")]
+    plain = [row for row in rows if not row[1] and row not in refused]
     names = {inf for inf, _, _ in rows}
     found = candidates(_ALL_INFINITIVES)
     rule = [inf for inf, stem, _ in found if IZAR.search(stem)]
@@ -82,14 +83,21 @@ def hiatus():
         f"{len(shape)} attested infinitives have a stem that ends in a vowel, `i` or `u`, and consonants. In "
         f"{len(shape) - len(found)} of them the `u` is the silent `u` of `gu` or `qu` (`inquirir`), which is no vowel. "
         f"Of the other {len(found)}: {len(accent) + len(rule)} take the accent, {len(plain)} are attested without "
-        f"it (a diphthong: `causa`, `cuida`), and {len(open_)} have no evidence either way and keep the plain form. "
+        f"it (a diphthong: `causa`, `cuida`), {len(refused)} refused with `NoParadigm`, and {len(open_)} have no evidence either way and "
+        "keep the plain form. "
         f"`scripts/gen_hiatus_stems.py` writes the evidence to `tugamorph/data/hiatus_stems.tsv`. A source is a token of "
-        "a UD treebank (`ud:`), a word of the tugalex lists (`tugalex:`) or a word of the saved Priberam pages "
-        "(`priberam:`): a form of the verb, or a cognate such as `ruína`.",
+        "a UD treebank (`ud:`), a word of the tugalex lists (`tugalex:`), a word of the saved Priberam pages "
+        "(`priberam:`), a form in the WikiPron list (`wikipron:`) or the text of AO90 Base XIV 1 (`ao90:`): "
+        "a form of the verb, or a cognate such as `ruína`. The WikiPron list is the pt-BR list. The accent rule "
+        "is the same in both varieties (AO90), so the list serves both. WikiPron gives only forms of the verb itself. "
+        "A verb with no source whose stem, after its prefixes, matches a tugalex word that ends in the accented "
+        "vowel (`baú` for `abaular`) is refused with `NoParadigm`: the sources do not decide between the hiatus "
+        "and the diphthong. A verb that ends in another verb attested without the accent takes that reading.",
         f"The {len(rule)} attested verbs in a vowel and `-izar` follow a rule: the `i` of the suffix is a syllable of "
         f"its own ({', '.join(f'`{v}`' for v in rule)}). The word lists hold an accented cognate of three of them "
         "(`juízo`, `judaísmo`, `europeísmo`). No source holds a stem-stressed form of any of the seven.",
         table(["Infinitive", "Stem with the accent", "Source"], [[f"`{i}`", f"`{s}`", src] for i, s, src in accent]),
+        f"Refused ({len(refused)}): " + ", ".join(f"`{r[0]}` ({r[2][8:]})" for r in refused) + ".",
         f"Verbs that are not decided ({len(open_)}): " + ", ".join(f"`{v}`" for v in open_) + ".",
     ]
 
