@@ -1,0 +1,442 @@
+{
+ "description": "Plural to singular and feminine to masculine rules for Portuguese nouns and adjectives. Candidate singulars of every matching row are tried in file order. Fields of gender rows: feminine and masculine (suffixes; the masculine must be a listed word) or, in gender_irregular, whole words that apply without a word list. Fields of plural rows: plural (suffix), singular (replacement suffixes, most likely first), after and not_after (letters allowed or barred just before the suffix), min_stem (shortest stem), unless (stem endings that block the row), needs_list (the candidate counts only when it is a listed word), source and quote (a string found in the saved source text; NOT FOUND where no saved grammar states the row). A singular noun in -ês or -ís is no plural: the one-letter -s row excludes ê and í. Invariable rows list words whose lemma is the form.",
+ "invariable": [
+  {
+   "words": [
+    "lápis",
+    "pires",
+    "ourives",
+    "simples"
+   ],
+   "source": "Said Ali 1966, Gramática elementar, 'Formação do plural' and 'Plural dos adjetivos'",
+   "quote": "o lápis, os lápis; o pires, os pires; o ourives, Os ourives."
+  },
+  {
+   "words": [
+    "ônibus",
+    "vírus",
+    "bônus",
+    "campus",
+    "atlas",
+    "tênis",
+    "oásis",
+    "cais",
+    "gás",
+    "país",
+    "reles"
+   ],
+   "source": "NOT FOUND"
+  },
+  {
+   "words": [
+    "anais",
+    "exéquias",
+    "alvissaras",
+    "fezes",
+    "arras",
+    "núpcias",
+    "arredores",
+    "primícias",
+    "endoenças",
+    "víveres",
+    "esponsais",
+    "férias",
+    "fastos",
+    "penates"
+   ],
+   "source": "Said Ali 1966, Gramática elementar, 'Nomes usados no plural'",
+   "quote": "Alguns substantivos só se usam no plural."
+  },
+  {
+   "words": [
+    "óculos",
+    "parabéns",
+    "pêsames",
+    "afazeres"
+   ],
+   "source": "NOT FOUND"
+  }
+ ],
+ "irregular": [
+  {
+   "plural": "réis",
+   "singular": "real",
+   "source": "Said Ali 1966, Gramática elementar, 'Formação do plural'",
+   "quote": "Real, nome de moeda, faz réis."
+  },
+  {
+   "plural": "caracteres",
+   "singular": "caráter",
+   "source": "Said Ali 1966, Gramática elementar, 'Formação do plural'",
+   "quote": "Caráter faz o plural caracteres"
+  },
+  {
+   "plural": "fósseis",
+   "singular": "fóssil",
+   "source": "Said Ali 1966, Gramática elementar, 'Formação do plural'",
+   "quote": "O nome fóssil (com acento na penúltima) faz fósseis."
+  },
+  {
+   "plural": "males",
+   "singular": "mal",
+   "source": "Said Ali 1966, Gramática elementar, 'Formação do plural'",
+   "quote": "mal, males; cônsul, cônsules."
+  },
+  {
+   "plural": "cônsules",
+   "singular": "cônsul",
+   "source": "Said Ali 1966, Gramática elementar, 'Formação do plural'",
+   "quote": "mal, males; cônsul, cônsules."
+  },
+  {
+   "plural": "mães",
+   "singular": "mãe",
+   "source": "NOT FOUND"
+  },
+  {
+   "plural": "meses",
+   "singular": "mês",
+   "source": "Ciberdúvidas, 'A pronúncia dos plurais de mês e vez' (secondary; quotes the form only)",
+   "quote": "mês / meses , vez / vezes"
+  },
+  {
+   "plural": "países",
+   "singular": "país",
+   "source": "NOT FOUND"
+  },
+  {
+   "plural": "gases",
+   "singular": "gás",
+   "source": "NOT FOUND"
+  },
+  {
+   "plural": "reses",
+   "singular": "rês",
+   "source": "NOT FOUND"
+  },
+  {
+   "plural": "fregueses",
+   "singular": "freguês",
+   "source": "NOT FOUND"
+  },
+  {
+   "plural": "ardis",
+   "singular": "ardil",
+   "source": "Said Ali 1966, Gramática elementar, 'Plural dos adjetivos' and 'Formação do plural'",
+   "quote": "ardil ardis"
+  },
+  {
+   "plural": "covis",
+   "singular": "covil",
+   "source": "Said Ali 1966, Gramática elementar, 'Plural dos adjetivos' and 'Formação do plural'",
+   "quote": "covil covis"
+  },
+  {
+   "plural": "esmeris",
+   "singular": "esmeril",
+   "source": "Said Ali 1966, Gramática elementar, 'Plural dos adjetivos' and 'Formação do plural'",
+   "quote": "esmeril esmeris"
+  },
+  {
+   "plural": "barris",
+   "singular": "barril",
+   "source": "Said Ali 1966, Gramática elementar, 'Plural dos adjetivos' and 'Formação do plural'",
+   "quote": "barril barris"
+  },
+  {
+   "plural": "gentis",
+   "singular": "gentil",
+   "source": "Said Ali 1966, Gramática elementar, 'Plural dos adjetivos' and 'Formação do plural'",
+   "quote": "gentil gentis"
+  },
+  {
+   "plural": "vis",
+   "singular": "vil",
+   "source": "Said Ali 1966, Gramática elementar, 'Plural dos adjetivos' and 'Formação do plural'",
+   "quote": "vil vis"
+  },
+  {
+   "plural": "sutis",
+   "singular": "sutil",
+   "source": "Said Ali 1966, Gramática elementar, 'Plural dos adjetivos' and 'Formação do plural'",
+   "quote": "sutil sutis"
+  },
+  {
+   "plural": "civis",
+   "singular": "civil",
+   "source": "NOT FOUND"
+  },
+  {
+   "plural": "fuzis",
+   "singular": "fuzil",
+   "source": "NOT FOUND"
+  },
+  {
+   "plural": "hostis",
+   "singular": "hostil",
+   "source": "NOT FOUND"
+  },
+  {
+   "plural": "infantis",
+   "singular": "infantil",
+   "source": "NOT FOUND"
+  },
+  {
+   "plural": "juvenis",
+   "singular": "juvenil",
+   "source": "NOT FOUND"
+  },
+  {
+   "plural": "perfis",
+   "singular": "perfil",
+   "source": "NOT FOUND"
+  },
+  {
+   "plural": "subtis",
+   "singular": "subtil",
+   "source": "NOT FOUND"
+  },
+  {
+   "plural": "heróis",
+   "singular": "herói",
+   "source": "NOT FOUND"
+  },
+  {
+   "plural": "árvores",
+   "singular": "árvore",
+   "source": "NOT FOUND"
+  }
+ ],
+ "rules": [
+  {
+   "plural": "ões",
+   "singular": [
+    "ão"
+   ],
+   "source": "Said Ali 1966, Gramática elementar, 'Formação do plural'",
+   "quote": "lição lições opinião opiniões tubarão tubarões"
+  },
+  {
+   "plural": "ães",
+   "singular": [
+    "ão"
+   ],
+   "source": "Said Ali 1966, Gramática elementar, 'Formação do plural'",
+   "quote": "pão pães escrivão escrivães"
+  },
+  {
+   "plural": "ãos",
+   "singular": [
+    "ão"
+   ],
+   "source": "Said Ali 1966, Gramática elementar, 'Formação do plural'",
+   "quote": "irmão irmãos alão alãos"
+  },
+  {
+   "plural": "uis",
+   "singular": [
+    "ul"
+   ],
+   "min_stem": 2,
+   "source": "Said Ali 1966, Gramática elementar, 'Plural dos adjetivos'",
+   "quote": "igual iguais azul azuis"
+  },
+  {
+   "plural": "ais",
+   "singular": [
+    "al"
+   ],
+   "min_stem": 2,
+   "source": "Said Ali 1966, Gramática elementar, 'Formação do plural'",
+   "quote": "canal canais paul pauis"
+  },
+  {
+   "plural": "óis",
+   "singular": [
+    "ol"
+   ],
+   "source": "Said Ali 1966, Gramática elementar, 'Formação do plural'; ol over ói by train count, ol 13 and ói 3 plural NOUN and ADJ tokens in the Bosque, GSD and Porttinari train splits",
+   "quote": "metal metais rouxinol rouxinóis"
+  },
+  {
+   "plural": "éis",
+   "singular": [
+    "el"
+   ],
+   "source": "Said Ali 1966, Gramática elementar, 'Formação do plural'",
+   "quote": "anel anéis pincel pincéis"
+  },
+  {
+   "plural": "veis",
+   "singular": [
+    "vel"
+   ],
+   "min_stem": 2,
+   "source": "Said Ali 1966, Gramática elementar, 'Plural dos adjetivos'",
+   "quote": "amável amáveis sensível sensíveis"
+  },
+  {
+   "plural": "eis",
+   "singular": [
+    "il",
+    "el"
+   ],
+   "min_stem": 2,
+   "source": "Said Ali 1966, Gramática elementar, 'Plural dos adjetivos'",
+   "quote": "útil úteis gentil gentis fácil fáceis vil vis"
+  },
+  {
+   "plural": "is",
+   "singular": [
+    "il"
+   ],
+   "min_stem": 2,
+   "not_after": "aeiouáéíóúâêôãõü",
+   "source": "Said Ali 1966, Gramática elementar, 'Formação do plural'",
+   "quote": "ardil ardis covil covis esmeril esmeris barril barris",
+   "needs_list": true
+  },
+  {
+   "plural": "ns",
+   "singular": [
+    "m"
+   ],
+   "source": "Said Ali 1966, Gramática elementar, 'Formação do plural'",
+   "quote": "Os que acabam em vogal nasal simples seguem a mesma regra, mas na escrita mudam m final em n"
+  },
+  {
+   "plural": "res",
+   "singular": [
+    "r"
+   ],
+   "min_stem": 1,
+   "source": "Said Ali 1966, Gramática elementar, 'Formação do plural'",
+   "quote": "mar mares cruz cruzes",
+   "after": "aeiouáàâãéêíóôõúü"
+  },
+  {
+   "plural": "zes",
+   "singular": [
+    "z"
+   ],
+   "min_stem": 1,
+   "source": "Said Ali 1966, Gramática elementar, 'Formação do plural'",
+   "quote": "mar mares cruz cruzes",
+   "after": "aeiouáàâãéêíóôõúü"
+  },
+  {
+   "plural": "eses",
+   "singular": [
+    "ês"
+   ],
+   "unless": [
+    "t"
+   ],
+   "source": "Cunha & Cintra, Nova Gramática do Português Contemporâneo, quoted in Ciberdúvidas, 'Os vírus' (secondary; the quote has no page)",
+   "quote": "quando oxítonos, formam o plural acrescentando também -es ao singular"
+  },
+  {
+   "plural": "s",
+   "singular": [
+    ""
+   ],
+   "after": "aeiouáàâãéóôõúü",
+   "source": "Said Ali 1966, Gramática elementar, 'Formação do plural'",
+   "quote": "Aos nomes terminados em vogal acrescenta-se s"
+  }
+ ],
+ "gender_irregular": [
+  {
+   "feminine": "boa",
+   "masculine": "bom",
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "bom. boa; chim, china"
+  },
+  {
+   "feminine": "má",
+   "masculine": "mau",
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "Mau faz má."
+  },
+  {
+   "feminine": "espanhola",
+   "masculine": "espanhol",
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "espanhol, espanhola; andaluz, andaluza"
+  },
+  {
+   "feminine": "andaluza",
+   "masculine": "andaluz",
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "espanhol, espanhola; andaluz, andaluza"
+  },
+  {
+   "feminine": "judia",
+   "masculine": "judeu",
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "judeu judia"
+  },
+  {
+   "feminine": "sandia",
+   "masculine": "sandeu",
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "sandeu sandia"
+  },
+  {
+   "feminine": "ré",
+   "masculine": "réu",
+   "source": "Said Ali 1966, Gramática elementar, 'Formação do feminino'",
+   "quote": "réu ré"
+  }
+ ],
+ "gender": [
+  {
+   "feminine": "ona",
+   "masculine": [
+    "ão"
+   ],
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "sabichão sabichona"
+  },
+  {
+   "feminine": "esa",
+   "masculine": [
+    "ês"
+   ],
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "Vinho português. Fruta portuguêsa."
+  },
+  {
+   "feminine": "eia",
+   "masculine": [
+    "eu"
+   ],
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "europeu européia"
+  },
+  {
+   "feminine": "ora",
+   "masculine": [
+    "or"
+   ],
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "animador animadora"
+  },
+  {
+   "feminine": "ã",
+   "masculine": [
+    "ão"
+   ],
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "são sã alemão alemã"
+  },
+  {
+   "feminine": "a",
+   "masculine": [
+    "o"
+   ],
+   "source": "Said Ali 1966, Gramática elementar, 'Gênero dos adjetivos'",
+   "quote": "belo, bela; pequeno, pequena"
+  }
+ ]
+}
