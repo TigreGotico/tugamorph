@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.0a1](https://github.com/TigreGotico/tugamorph/tree/1.4.0a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/1.3.0a1...1.4.0a1)
+
+**Merged pull requests:**
+
+- feat: Mirandese verb morphology \(tugamorph.mwl\) [\#86](https://github.com/TigreGotico/tugamorph/pull/86) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.3.0a1](https://github.com/TigreGotico/tugamorph/tree/1.3.0a1) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/1.2.0a4...1.3.0a1)
