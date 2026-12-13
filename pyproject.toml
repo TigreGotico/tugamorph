@@ -28,7 +28,7 @@ Homepage = "https://github.com/TigreGotico/tugamorph"
 version = {attr = "tugamorph.version.VERSION_STR"}
 
 [tool.setuptools.package-data]
-tugamorph = ["data/*.json", "data/*.tsv"]
+tugamorph = ["data/*.json", "data/*.tsv", "mwl/data/*.tsv", "mwl/data/*.md"]
 
 [tool.setuptools.packages.find]
 include = ["tugamorph*"]
