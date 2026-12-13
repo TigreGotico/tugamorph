@@ -70,10 +70,10 @@ def conjugate(infinitive: str) -> Paradigm:
     The labels are those of `tugamorph.conjugate`. Raises ValueError for a word that is no
     infinitive, and NoParadigm (a ValueError) for an infinitive that the table does not list.
     """
-    if not re.fullmatch(r"[a-zà-ú]+(ar|er|ir|or|ôr)", infinitive):
-        raise ValueError(f"{infinitive!r} is not an infinitive")
     paradigms = _load()[0]
     if infinitive not in paradigms:
+        if not re.fullmatch(r"[a-zà-ú]*(ar|er|ir|or|ôr)", infinitive):
+            raise ValueError(f"{infinitive!r} is not an infinitive")
         raise NoParadigm(f"{infinitive}: not in the Sendim em Linha verb table")
     return dict(paradigms[infinitive])
 

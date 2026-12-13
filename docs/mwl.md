@@ -32,8 +32,10 @@ An infinitive that is not in the table raises `NoParadigm`. A word that is no in
 is a `VerbalAnalysis` with the extra field `archive_count`. The infinitive is in `lemma_guess`.
 The list is empty for an unknown form.
 
-`archive_count` is how many times the form occurs in the Sendim em Linha archive. Two readings
-of one form carry the same count, because the count is for the form.
+`archive_count` is how many times the form occurs in the Sendim em Linha archive. The site gives one count
+for each cell. A cell with two forms (`ye; yê`) has one row per form, and both rows carry the
+count of the cell. A form can therefore have a different count in two cells. A verb with two
+infinitives (`traer; traier`) has the same paradigm under both.
 
 ## Data
 

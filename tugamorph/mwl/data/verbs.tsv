@@ -58976,95 +58976,184 @@ traduzir	personal_infinitive	present	3sg	traduzir	18
 traduzir	personal_infinitive	present	1pl	traduzirmos	0
 traduzir	personal_infinitive	present	2pl	traduzirdes	0
 traduzir	personal_infinitive	present	3pl	traduzíren	0
-traer; traier	nominal	infinitive		traer	48
-traer; traier	nominal	infinitive		traier	48
-traer; traier	nominal	participle		traído	1
-traer; traier	nominal	participle		trazido	1
-traer; traier	nominal	gerund		traendo	10
-traer; traier	nominal	gerund		traiendo	10
-traer; traier	indicative	present	1sg	trago	3
-traer; traier	indicative	present	1sg	traio	3
-traer; traier	indicative	present	2sg	trais	1
-traer; traier	indicative	present	3sg	trai	30
-traer; traier	indicative	present	1pl	traemos	0
-traer; traier	indicative	present	1pl	traiémos	0
-traer; traier	indicative	present	2pl	traiéis	0
-traer; traier	indicative	present	3pl	tráien	8
-traer; traier	indicative	present	3pl	trázen	8
-traer; traier	indicative	imperfect	1sg	traie	16
-traer; traier	indicative	imperfect	2sg	traies	0
-traer; traier	indicative	imperfect	3sg	traie	16
-traer; traier	indicative	imperfect	1pl	traiemos	0
-traer; traier	indicative	imperfect	2pl	traiedes	0
-traer; traier	indicative	imperfect	3pl	traien	9
-traer; traier	indicative	perfect	1sg	troixe	2
-traer; traier	indicative	perfect	1sg	truxe	2
-traer; traier	indicative	perfect	2sg	traíste	1
-traer; traier	indicative	perfect	2sg	traziste	1
-traer; traier	indicative	perfect	3sg	troixo	3
-traer; traier	indicative	perfect	3sg	truxo	3
-traer; traier	indicative	perfect	1pl	traímos	1
-traer; traier	indicative	perfect	1pl	trazimos	1
-traer; traier	indicative	perfect	2pl	traístes	0
-traer; traier	indicative	perfect	2pl	trazistes	0
-traer; traier	indicative	perfect	3pl	traírun	6
-traer; traier	indicative	perfect	3pl	trazírun	6
-traer; traier	indicative	pluperfect	1sg	traíra	0
-traer; traier	indicative	pluperfect	2sg	traíras	0
-traer; traier	indicative	pluperfect	3sg	traíra	0
-traer; traier	indicative	pluperfect	1pl	traíramos	0
-traer; traier	indicative	pluperfect	2pl	traírades	0
-traer; traier	indicative	pluperfect	3pl	traíran	0
-traer; traier	indicative	future	1sg	trairei	0
-traer; traier	indicative	future	2sg	trairás	1
-traer; traier	indicative	future	3sg	trairá	0
-traer; traier	indicative	future	1pl	trairemos	0
-traer; traier	indicative	future	2pl	traireis	0
-traer; traier	indicative	future	3pl	trairan	0
-traer; traier	subjunctive	present	1sg	traiga	12
-traer; traier	subjunctive	present	1sg	traia	12
-traer; traier	subjunctive	present	2sg	traigas	3
-traer; traier	subjunctive	present	2sg	traias	3
-traer; traier	subjunctive	present	3sg	traiga	12
-traer; traier	subjunctive	present	3sg	traia	12
-traer; traier	subjunctive	present	1pl	trágamos	1
-traer; traier	subjunctive	present	1pl	tráiamos	1
-traer; traier	subjunctive	present	2pl	trágades	1
-traer; traier	subjunctive	present	2pl	tráiades	1
-traer; traier	subjunctive	present	3pl	trágan	12
-traer; traier	subjunctive	present	3pl	tráian	12
-traer; traier	subjunctive	imperfect	1sg	traísse	0
-traer; traier	subjunctive	imperfect	2sg	traísses	0
-traer; traier	subjunctive	imperfect	3sg	traísse	0
-traer; traier	subjunctive	imperfect	1pl	traíssemos	0
-traer; traier	subjunctive	imperfect	2pl	traíssedes	0
-traer; traier	subjunctive	imperfect	3pl	traíssen	1
-traer; traier	subjunctive	future	1sg	trair	4
-traer; traier	subjunctive	future	2sg	traires	0
-traer; traier	subjunctive	future	3sg	trair	4
-traer; traier	subjunctive	future	1pl	trairmos	0
-traer; traier	subjunctive	future	2pl	trairdes	0
-traer; traier	subjunctive	future	3pl	traíren	0
-traer; traier	conditional	present	1sg	trairie	0
-traer; traier	conditional	present	2sg	trairies	0
-traer; traier	conditional	present	3sg	trairie	0
-traer; traier	conditional	present	1pl	trairiemos	0
-traer; traier	conditional	present	2pl	trairiedes	0
-traer; traier	conditional	present	3pl	trairien	2
-traer; traier	imperative	present	2sg	trai	30
-traer; traier	imperative	present	2pl	traiei	0
-traer; traier	personal_infinitive	present	1sg	traer	48
-traer; traier	personal_infinitive	present	1sg	traier	48
-traer; traier	personal_infinitive	present	2sg	traeres	0
-traer; traier	personal_infinitive	present	2sg	traieres	0
-traer; traier	personal_infinitive	present	3sg	traer	48
-traer; traier	personal_infinitive	present	3sg	traier	48
-traer; traier	personal_infinitive	present	1pl	traermos	0
-traer; traier	personal_infinitive	present	1pl	traiermos	0
-traer; traier	personal_infinitive	present	2pl	traerdes	0
-traer; traier	personal_infinitive	present	2pl	traierdes	0
-traer; traier	personal_infinitive	present	3pl	traeren	0
-traer; traier	personal_infinitive	present	3pl	traieren	0
+traer	nominal	infinitive		traer	48
+traer	nominal	infinitive		traier	48
+traier	nominal	infinitive		traer	48
+traier	nominal	infinitive		traier	48
+traer	nominal	participle		traído	1
+traer	nominal	participle		trazido	1
+traier	nominal	participle		traído	1
+traier	nominal	participle		trazido	1
+traer	nominal	gerund		traendo	10
+traer	nominal	gerund		traiendo	10
+traier	nominal	gerund		traendo	10
+traier	nominal	gerund		traiendo	10
+traer	indicative	present	1sg	trago	3
+traer	indicative	present	1sg	traio	3
+traier	indicative	present	1sg	trago	3
+traier	indicative	present	1sg	traio	3
+traer	indicative	present	2sg	trais	1
+traier	indicative	present	2sg	trais	1
+traer	indicative	present	3sg	trai	30
+traier	indicative	present	3sg	trai	30
+traer	indicative	present	1pl	traemos	0
+traer	indicative	present	1pl	traiémos	0
+traier	indicative	present	1pl	traemos	0
+traier	indicative	present	1pl	traiémos	0
+traer	indicative	present	2pl	traiéis	0
+traier	indicative	present	2pl	traiéis	0
+traer	indicative	present	3pl	tráien	8
+traer	indicative	present	3pl	trázen	8
+traier	indicative	present	3pl	tráien	8
+traier	indicative	present	3pl	trázen	8
+traer	indicative	imperfect	1sg	traie	16
+traier	indicative	imperfect	1sg	traie	16
+traer	indicative	imperfect	2sg	traies	0
+traier	indicative	imperfect	2sg	traies	0
+traer	indicative	imperfect	3sg	traie	16
+traier	indicative	imperfect	3sg	traie	16
+traer	indicative	imperfect	1pl	traiemos	0
+traier	indicative	imperfect	1pl	traiemos	0
+traer	indicative	imperfect	2pl	traiedes	0
+traier	indicative	imperfect	2pl	traiedes	0
+traer	indicative	imperfect	3pl	traien	9
+traier	indicative	imperfect	3pl	traien	9
+traer	indicative	perfect	1sg	troixe	2
+traer	indicative	perfect	1sg	truxe	2
+traier	indicative	perfect	1sg	troixe	2
+traier	indicative	perfect	1sg	truxe	2
+traer	indicative	perfect	2sg	traíste	1
+traer	indicative	perfect	2sg	traziste	1
+traier	indicative	perfect	2sg	traíste	1
+traier	indicative	perfect	2sg	traziste	1
+traer	indicative	perfect	3sg	troixo	3
+traer	indicative	perfect	3sg	truxo	3
+traier	indicative	perfect	3sg	troixo	3
+traier	indicative	perfect	3sg	truxo	3
+traer	indicative	perfect	1pl	traímos	1
+traer	indicative	perfect	1pl	trazimos	1
+traier	indicative	perfect	1pl	traímos	1
+traier	indicative	perfect	1pl	trazimos	1
+traer	indicative	perfect	2pl	traístes	0
+traer	indicative	perfect	2pl	trazistes	0
+traier	indicative	perfect	2pl	traístes	0
+traier	indicative	perfect	2pl	trazistes	0
+traer	indicative	perfect	3pl	traírun	6
+traer	indicative	perfect	3pl	trazírun	6
+traier	indicative	perfect	3pl	traírun	6
+traier	indicative	perfect	3pl	trazírun	6
+traer	indicative	pluperfect	1sg	traíra	0
+traier	indicative	pluperfect	1sg	traíra	0
+traer	indicative	pluperfect	2sg	traíras	0
+traier	indicative	pluperfect	2sg	traíras	0
+traer	indicative	pluperfect	3sg	traíra	0
+traier	indicative	pluperfect	3sg	traíra	0
+traer	indicative	pluperfect	1pl	traíramos	0
+traier	indicative	pluperfect	1pl	traíramos	0
+traer	indicative	pluperfect	2pl	traírades	0
+traier	indicative	pluperfect	2pl	traírades	0
+traer	indicative	pluperfect	3pl	traíran	0
+traier	indicative	pluperfect	3pl	traíran	0
+traer	indicative	future	1sg	trairei	0
+traier	indicative	future	1sg	trairei	0
+traer	indicative	future	2sg	trairás	1
+traier	indicative	future	2sg	trairás	1
+traer	indicative	future	3sg	trairá	0
+traier	indicative	future	3sg	trairá	0
+traer	indicative	future	1pl	trairemos	0
+traier	indicative	future	1pl	trairemos	0
+traer	indicative	future	2pl	traireis	0
+traier	indicative	future	2pl	traireis	0
+traer	indicative	future	3pl	trairan	0
+traier	indicative	future	3pl	trairan	0
+traer	subjunctive	present	1sg	traiga	12
+traer	subjunctive	present	1sg	traia	12
+traier	subjunctive	present	1sg	traiga	12
+traier	subjunctive	present	1sg	traia	12
+traer	subjunctive	present	2sg	traigas	3
+traer	subjunctive	present	2sg	traias	3
+traier	subjunctive	present	2sg	traigas	3
+traier	subjunctive	present	2sg	traias	3
+traer	subjunctive	present	3sg	traiga	12
+traer	subjunctive	present	3sg	traia	12
+traier	subjunctive	present	3sg	traiga	12
+traier	subjunctive	present	3sg	traia	12
+traer	subjunctive	present	1pl	trágamos	1
+traer	subjunctive	present	1pl	tráiamos	1
+traier	subjunctive	present	1pl	trágamos	1
+traier	subjunctive	present	1pl	tráiamos	1
+traer	subjunctive	present	2pl	trágades	1
+traer	subjunctive	present	2pl	tráiades	1
+traier	subjunctive	present	2pl	trágades	1
+traier	subjunctive	present	2pl	tráiades	1
+traer	subjunctive	present	3pl	trágan	12
+traer	subjunctive	present	3pl	tráian	12
+traier	subjunctive	present	3pl	trágan	12
+traier	subjunctive	present	3pl	tráian	12
+traer	subjunctive	imperfect	1sg	traísse	0
+traier	subjunctive	imperfect	1sg	traísse	0
+traer	subjunctive	imperfect	2sg	traísses	0
+traier	subjunctive	imperfect	2sg	traísses	0
+traer	subjunctive	imperfect	3sg	traísse	0
+traier	subjunctive	imperfect	3sg	traísse	0
+traer	subjunctive	imperfect	1pl	traíssemos	0
+traier	subjunctive	imperfect	1pl	traíssemos	0
+traer	subjunctive	imperfect	2pl	traíssedes	0
+traier	subjunctive	imperfect	2pl	traíssedes	0
+traer	subjunctive	imperfect	3pl	traíssen	1
+traier	subjunctive	imperfect	3pl	traíssen	1
+traer	subjunctive	future	1sg	trair	4
+traier	subjunctive	future	1sg	trair	4
+traer	subjunctive	future	2sg	traires	0
+traier	subjunctive	future	2sg	traires	0
+traer	subjunctive	future	3sg	trair	4
+traier	subjunctive	future	3sg	trair	4
+traer	subjunctive	future	1pl	trairmos	0
+traier	subjunctive	future	1pl	trairmos	0
+traer	subjunctive	future	2pl	trairdes	0
+traier	subjunctive	future	2pl	trairdes	0
+traer	subjunctive	future	3pl	traíren	0
+traier	subjunctive	future	3pl	traíren	0
+traer	conditional	present	1sg	trairie	0
+traier	conditional	present	1sg	trairie	0
+traer	conditional	present	2sg	trairies	0
+traier	conditional	present	2sg	trairies	0
+traer	conditional	present	3sg	trairie	0
+traier	conditional	present	3sg	trairie	0
+traer	conditional	present	1pl	trairiemos	0
+traier	conditional	present	1pl	trairiemos	0
+traer	conditional	present	2pl	trairiedes	0
+traier	conditional	present	2pl	trairiedes	0
+traer	conditional	present	3pl	trairien	2
+traier	conditional	present	3pl	trairien	2
+traer	imperative	present	2sg	trai	30
+traier	imperative	present	2sg	trai	30
+traer	imperative	present	2pl	traiei	0
+traier	imperative	present	2pl	traiei	0
+traer	personal_infinitive	present	1sg	traer	48
+traer	personal_infinitive	present	1sg	traier	48
+traier	personal_infinitive	present	1sg	traer	48
+traier	personal_infinitive	present	1sg	traier	48
+traer	personal_infinitive	present	2sg	traeres	0
+traer	personal_infinitive	present	2sg	traieres	0
+traier	personal_infinitive	present	2sg	traeres	0
+traier	personal_infinitive	present	2sg	traieres	0
+traer	personal_infinitive	present	3sg	traer	48
+traer	personal_infinitive	present	3sg	traier	48
+traier	personal_infinitive	present	3sg	traer	48
+traier	personal_infinitive	present	3sg	traier	48
+traer	personal_infinitive	present	1pl	traermos	0
+traer	personal_infinitive	present	1pl	traiermos	0
+traier	personal_infinitive	present	1pl	traermos	0
+traier	personal_infinitive	present	1pl	traiermos	0
+traer	personal_infinitive	present	2pl	traerdes	0
+traer	personal_infinitive	present	2pl	traierdes	0
+traier	personal_infinitive	present	2pl	traerdes	0
+traier	personal_infinitive	present	2pl	traierdes	0
+traer	personal_infinitive	present	3pl	traeren	0
+traer	personal_infinitive	present	3pl	traieren	0
+traier	personal_infinitive	present	3pl	traeren	0
+traier	personal_infinitive	present	3pl	traieren	0
 trasmitir	nominal	infinitive		trasmitir	11
 trasmitir	nominal	participle		trasmitido	0
 trasmitir	nominal	gerund		trasmitindo	0

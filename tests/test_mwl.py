@@ -27,6 +27,10 @@ GOLD = [
     ("ser", ("pres_ind", 3, "sg"), ("ye", "yê")),
     ("ser", ("pret_perf", 3, "pl"), ("fúrun",)),
     ("ser", ("imperative", 2, "sg"), ("sei", "sé")),
+    ("ir", ("pres_ind", 1, "sg"), ("bou",)),
+    ("ir", ("pres_ind", 2, "pl"), ("ides",)),
+    ("traer", ("pres_ind", 1, "sg"), ("trago", "traio")),
+    ("traier", ("pres_ind", 1, "sg"), ("trago", "traio")),
     ("tener", ("participle", None, "msg"), ("tubido", "tenido")),
     ("tener", ("pres_ind", 1, "sg"), ("tengo",)),
     ("tener", ("pret_perf", 3, "sg"), ("tubo",)),
@@ -75,3 +79,8 @@ def test_analyze_carries_count_and_class():
 def test_import_tugamorph_does_not_load_mwl():
     code = "import sys, tugamorph; sys.exit(any(m.startswith('tugamorph.mwl') for m in sys.modules))"
     assert subprocess.run([sys.executable, "-c", code]).returncode == 0
+
+
+def test_two_infinitives_share_a_lemma_cell():
+    assert {a.lemma_guess for a in analyze("trai")} == {"traer", "traier"}
+    assert ("infinitive", None, None) in conjugate("traer")
