@@ -242,6 +242,13 @@ def _candidates(form: str) -> set[str]:
     """Infinitives whose rule paradigm can hold *form*: take off an ending, the accent and the spelling."""
     plain = form.translate(_PLAIN)
     out = set()
+    # The future and conditional add their ending to the whole infinitive (Convenção pp. 37-39).
+    for ending in _FUTURE + _CONDITIONAL:
+        suffix = ending.translate(_PLAIN)
+        if plain.endswith(suffix) and len(plain) > len(suffix):
+            infinitive = plain[:-len(suffix)]
+            if infinitive.endswith(("ar", "er", "ir")):
+                out.add(infinitive)
     for suffix in _SUFFIXES:
         if not plain.endswith(suffix) or len(plain) == len(suffix):
             continue
@@ -252,7 +259,9 @@ def _candidates(form: str) -> set[str]:
                 stems.add(stem[:-len(spelled)] + base)
         if stem.endswith("ei"):
             stems.add(stem[:-1])  # -ear: bareio -> bare-
-        out.update(s + e for s in stems if any(ch in _VOWELS for ch in s) for e in ("ar", "er", "ir"))
+            stems.add(stem[:-2] + "i")  # its -iar twin: arrodeio -> arrodi-
+        out.update(s + e for s in stems for e in ("ar", "er", "ir")
+                   if e != "ar" or any(ch in _VOWELS for ch in s))
     return out
 
 

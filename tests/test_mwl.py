@@ -112,6 +112,18 @@ def test_rules(infinitive, cell, forms):
     assert set(conjugate(infinitive)[cell]) == set(forms)
 
 
+@pytest.mark.parametrize("infinitive", sorted(
+    {inf for name in ("mwl_convencao.tsv", "mwl_ferreira.tsv") for inf, _, _ in _rows(name)}
+    | {"arrodiar", "crer", "negociar", "rir"}
+))
+def test_analyze_finds_every_conjugated_form(infinitive):
+    """Every form that conjugate makes is found by analyze in the same cell."""
+    for cell, forms in conjugate(infinitive).items():
+        for form in forms:
+            readings = analyze(form, infinitives={infinitive})
+            assert cell in {(a.tense_mood, a.person, a.number) for a in readings}, (infinitive, cell, form)
+
+
 def test_defective_doler_has_third_persons_only():
     paradigm = conjugate("doler")
     assert paradigm[("pres_ind", 3, "sg")] == ("duole",)  # duôle, without the circumflex (Adenda)
