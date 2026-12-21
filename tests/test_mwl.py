@@ -163,6 +163,18 @@ def test_analyze_regular_form_and_filter():
     assert analyze("qwrtx") == []
 
 
+@pytest.mark.parametrize("form", ["Canto", "CANTO", "Cantarei", "CANTAREI", "Cantórun", "CANTÓRUN"])
+def test_analyze_ignores_case(form):
+    """Case does not change the readings, including at the start of a sentence."""
+    assert analyze(form) == analyze(form.lower())
+
+
+@pytest.mark.parametrize("form", ["123ar", "123", "Canto.", "", "qwrtx", "ÁÉÍÓÚ", "çAR", "💣ar"])
+def test_analyze_returns_a_list_for_arbitrary_strings(form):
+    """A string that makes no valid infinitive candidate has no readings."""
+    assert analyze(form) == []
+
+
 def test_import_tugamorph_does_not_load_mwl():
     code = "import sys, tugamorph; sys.exit(any(m.startswith('tugamorph.mwl') for m in sys.modules))"
     assert subprocess.run([sys.executable, "-c", code]).returncode == 0

@@ -21,6 +21,7 @@ from tugamorph._conjugate import Cell, Paradigm
 _DATA = Path(__file__).with_name("data")
 _PERSONS = ((1, "sg"), (2, "sg"), (3, "sg"), (1, "pl"), (2, "pl"), (3, "pl"))
 _CLASS = {"ar": 1, "er": 2, "ir": 3}
+_INFINITIVE_RE = re.compile(r"[a-zçáéíóúâêôãõ]*(ar|er|ir)")
 
 # The endings of the three models: Convenção pp. 37 (cantar), 38 (comer), 39 (partir).
 # Ferreira, lessons "Cunjugaçon de ls berbos an -ar / -er / -ir", §2 (beilar, nacer, bibir), agree.
@@ -205,7 +206,7 @@ def conjugate(infinitive: str) -> Paradigm:
     cells of data/irregular.tsv replace the rule cells of an irregular verb. An empty cell there
     removes the cell (a defective verb). Raises ValueError for a word that is no infinitive.
     """
-    if not re.fullmatch(r"[a-zçáéíóúâêôãõ]*(ar|er|ir)", infinitive):
+    if not _INFINITIVE_RE.fullmatch(infinitive):
         raise ValueError(f"{infinitive!r} is not an infinitive")
     cells: dict[Cell, list[str]] = {}
     for kind in _kinds(infinitive):
@@ -271,11 +272,14 @@ def analyze(form: str, infinitives: frozenset[str] | set[str] | None = None) -> 
     Every infinitive has a rule paradigm, so the infinitive in `lemma_guess` is a guess: "canto"
     gives cantar, canter and cantir. Pass *infinitives* to keep the readings of those verbs only.
     """
+    form = form.lower()
     candidates = _candidates(form) | set(_tables()[1])
     if infinitives is not None:
         candidates &= set(infinitives)
     readings = []
     for infinitive in sorted(candidates):
+        if not _INFINITIVE_RE.fullmatch(infinitive):
+            continue
         for (tense_mood, person, number), forms in conjugate(infinitive).items():
             if form in forms:
                 readings.append(MwlAnalysis(
