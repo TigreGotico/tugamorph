@@ -1,43 +1,35 @@
-# Mirandese verb table
+# Mirandese verb data
 
-`verbs.tsv` holds the simple forms of 940 Mirandese verbs, one row per form.
+The conjugator `tugamorph.mwl` makes the forms of a verb from rules (`_verbs.py`). These two
+files give the facts that a rule cannot give. `scripts/build_mwl.py` generates both.
 
-| Column | Contents |
+| File | Contents |
 | :--- | :--- |
-| `infinitive` | The infinitive of the verb. |
-| `mode` | `nominal`, `indicative`, `subjunctive`, `conditional`, `imperative` or `personal_infinitive`. |
-| `tense` | `infinitive`, `participle`, `gerund`, `present`, `imperfect`, `perfect`, `pluperfect` or `future`. |
-| `person` | `1sg`, `2sg`, `3sg`, `1pl`, `2pl`, `3pl`. Empty for a nominal form. |
-| `form` | The form. |
-| `archive_count` | How many times the form occurs in the text archive of Sendim em Linha. |
+| `classes.tsv` | The -iar verbs that Ferreira's lessons list by class: `iar1` (stress before the i: antrúbio), `iar2` (stress on the i: bario), `regular` (a diphthong before -iar: ansaiar), or two classes. Columns: `infinitive`, `classes` (`;` between two), `source`. |
+| `irregular.tsv` | The cells of the irregular verbs that differ from the rules. Columns: `infinitive`, `tense_mood`, `person`, `number`, `forms` (`;` between two forms; empty: the verb has no such cell), `source`. |
 
-A cell that the site lists with two forms (`ye; yê`) has one row per form. Both rows hold the
-count of the cell, because the site gives one count for it.
+Each row names its source and page:
 
-## Source
-
-The forms are from Verbix, as shown on sendim.net/berbos (Sendim em Linha). Verbix makes them
-from the Convenção Ortográfica da Língua Mirandesa (Manuela Barros Ferreira et al., Câmara
-Municipal de Miranda do Douro, 1999). The pages were downloaded on 2026-12-13.
-
-The archive counts are from Sendim em Linha. They count the forms in its Mirandese texts: La
-Jinela, La Stória and the course of Mirandese.
+- Convenção Ortográfica da Língua Mirandesa, Câmara Municipal de Miranda do Douro and Centro de
+  Linguística da Universidade de Lisboa, 1999, pp. 37-59 (the verb paradigms).
+- Amadeu Ferreira, the verb lessons of the course of Mirandese of the SAL, 2007, on
+  sendim.net/gramatica/berbos.
+- The Adenda to the Convenção, which drops the circumflex of iê and uô (Manuela Barros Ferreira,
+  "Resposta a uma recensão crítica da Convenção Ortográfica da Língua Mirandesa", Revista de
+  Filoloxía Asturiana, p. 341).
 
 ## Licence
 
-The forms are under Creative Commons BY-NC 3.0
-(https://creativecommons.org/licenses/by-nc/3.0/). The sendim.net footer says that Sendim em
-Linha uses them with that licence. Use of this table must name Verbix and Sendim em Linha, and
-must be non-commercial.
-
-The facts about the site, from its terms check:
-
-- sendim.net has no robots.txt (HTTP 404). Its pages carry `index, follow`.
-- The footer reads "© <year> Sendim em Linha", "Powered by 2GigaLabs". The site has no page of
-  terms of use, privacy or licence.
-- The verb pages carry the BY-NC note for the Verbix conjugations. The counts are the site's own.
+Apache-2.0, as the package. The files hold verb forms and class names with the page of the
+source that prints them. They hold no copy of a verb table. The package does not contain the
+Verbix table of sendim.net (CC BY-NC 3.0): `scripts/score_mwl.py` reads a local copy of it to
+measure the conjugator, and that copy stays outside the repository.
 
 ## Rebuild
 
-`python3 scripts/build_mwl.py verbs.jsonl` writes `verbs.tsv` from the saved pages and prints the
-counts of verbs in, forms in and rows out.
+    python3 scripts/build_mwl.py convencao convencao_ortografica_lingua_mirandesa_1999.pdf
+    python3 scripts/build_mwl.py classes sendim_gramatica/berbos.md
+    python3 scripts/build_mwl.py irregular
+
+The first command writes `tests/data/mwl_convencao.tsv`, the paradigms as printed. The last one
+keeps the cells that differ from the rules. Each command prints the counts in and out.
