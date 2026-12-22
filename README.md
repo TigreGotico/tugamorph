@@ -242,7 +242,7 @@ python -m unittest discover tests -v
 
 Apache-2.0. The text is in [LICENSE](LICENSE).
 
-Some data files come from sources with their own terms. These files name them:
+Some data files derive from other sources. Each file names its source, and the terms where they are known:
 
-- `tugamorph/data/lemma_frequency.tsv`, `function_words.json` and `noun_gender_ud.json`, in the header of each file.
+- `lemma_frequency.tsv`, `function_words.json`, `noun_gender.json`, `noun_gender_ud.json`, `verb_paradigms.json` and `verb_cells.tsv` in `tugamorph/data/`, in the header of the file.
 - `tugamorph/mwl/data/`, in its `README.md`.
