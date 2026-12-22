@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.0a1](https://github.com/TigreGotico/tugamorph/tree/1.5.0a1) (2026-12-22)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/1.4.0a1...1.5.0a1)
+
+**Merged pull requests:**
+
+- feat\(mwl\): conjugate Mirandese verbs from cited rules; drop the Verbix table from the package [\#88](https://github.com/TigreGotico/tugamorph/pull/88) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.4.0a1](https://github.com/TigreGotico/tugamorph/tree/1.4.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/1.3.0a1...1.4.0a1)
@@ -244,6 +252,10 @@
 **Merged pull requests:**
 
 - docs: add docs/ and examples/ [\#2](https://github.com/TigreGotico/tugamorph/pull/2) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.0.1](https://github.com/TigreGotico/tugamorph/tree/0.0.1) (2026-02-25)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/95118fb763d24a0b9575e9cc88c8e1de06d807d3...0.0.1)
 
 
 
