@@ -1,6 +1,29 @@
 # API reference
 
-Everything you import lives in the top-level `tugamorph` package.
+<!-- agent-hint
+covers: the public classes and functions
+source: tugamorph/__init__.py, tugamorph/_model.py
+generated: no
+verify: python -c "from tugamorph import PortugueseMorphAnalyzer as A; assert A().lemmatize('flores', pos_tag='NOUN') == 'flor'"
+see: advanced.md
+-->
+
+All names are in the `tugamorph` package.
+
+## Example
+
+```python
+from tugamorph import PortugueseMorphAnalyzer
+
+analyzer = PortugueseMorphAnalyzer()
+print(analyzer.lemmatize("flores", pos_tag="NOUN"))
+```
+
+```text
+flor
+```
+
+## Imports
 
 ```python
 from tugamorph import (
@@ -15,9 +38,9 @@ from tugamorph import (
 
 ## `PortugueseMorphAnalyzer`
 
-The orchestrator. Build one and reuse it.
+Build one and use it again.
 
-```python
+```text
 PortugueseMorphAnalyzer(config: Optional[AnalysisConfig] = None)
 ```
 
@@ -30,17 +53,17 @@ constructor pre-sorts the lexical tables for greedy longest-first matching.
 |---|---|---|
 | `analyze(word, pos_tag=None)` | `MorphologicalAnalysis` | Full analysis of one word |
 | `analyze_batch(words)` | `List[MorphologicalAnalysis]` | `analyze` over a list |
+| `lemmatize(word, pos_tag=None)` | `str` | The lemma (see [Recipes](advanced.md#nominal-lemmas)) |
 | `segment(word)` | `str` | Just the `[a]-[b]-[c]` segmentation string |
 | `analyze_sentence(sentence)` | `List[MorphologicalAnalysis]` | Analyze each word with its heuristic POS guess |
 
-```python
+```text
 analyze(word: str, pos_tag: Optional[str] = None) -> MorphologicalAnalysis
 ```
 
 `pos_tag` is an optional trusted UPOS hint (`"VERB"`, `"NOUN"`, `"ADJ"`, `"ADV"`,
 `"AUX"`, `"PROPN"`, …). When supplied it replaces the heuristic guess and drives
-verbal-vs-suffix disambiguation directly. `analyze_sentence` passes its heuristic
-guess for each word this way.
+verbal-vs-suffix disambiguation directly. Without it, the analyzer guesses a tag from a closed-class list and from suffixes. A word with a hyphen gets the guess `PUNCT`.
 
 ## `MorphologicalAnalysis`
 
@@ -66,7 +89,7 @@ The result dataclass. Fields:
 
 ### Result methods
 
-```python
+```text
 segmentation_str() -> str          # "[des]-[faz]-[er]"
 to_feature_dict() -> Dict[str, Any]
 to_feature_vector() -> List[float] # 17-dim
@@ -91,19 +114,19 @@ conjugation_class, person, number
 
 ## Component dataclasses
 
-```python
+```text
 Morpheme(form, mtype: MorphemeType, label="")
 ```
 
-```python
+```text
 CliticInfo(form, position: CliticPosition, person=None,
            number=None, case=None)   # number 'sg'/'pl'; case 'acc'/'dat'/'refl'
 ```
 
-```python
+```text
 VerbalAnalysis(conjugation_class=None, tense_mood="none", person=None,
                number=None, thematic_vowel=None, is_irregular=False,
-               lemma_guess=None, allomorph=None)
+               is_past_participle=False, lemma_guess=None, allomorph=None)
 ```
 
 `conjugation_class` is `1` (`-ar`), `2` (`-er`), or `3` (`-ir`). `lemma_guess` is
@@ -154,7 +177,7 @@ candidate infinitive that the lexicon attests. When neither candidate is a
 word, as in the noun `avenida`, `lemma_guess` and `conjugation_class` stay
 `None`.
 
-```python
+```text
 PhonologicalFeatures(syllable_count=0, syllables=[], stressed_syllable_index=None,
                      stress_pattern=StressPattern.UNKNOWN,
                      has_nasal_diphthong=False, has_oral_diphthong=False,
@@ -197,4 +220,4 @@ See [advanced.md](advanced.md) for the full toggle list and what each one change
 intended to be extended in place. See [advanced.md](advanced.md#extending-the-lexicon).
 
 ---
-[← Quickstart](quickstart.md) · [Home](../README.md) · [Advanced →](advanced.md)
+[← Analysis](analysis.md) · [Home](index.md) · [Recipes →](advanced.md)

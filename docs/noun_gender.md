@@ -1,5 +1,13 @@
 # Noun gender
 
+<!-- agent-hint
+covers: noun_gender and its data
+source: tugamorph/_nominal.py, tugamorph/data/noun_gender.json, tugamorph/data/noun_gender_ud.json
+generated: no
+verify: python -c "from tugamorph import noun_gender as g; assert [g('problema'), g('síndromes'), g('estudante'), g('tatu')] == ['Masc','Fem','Both',None]"
+see: conjugation.md
+-->
+
 `noun_gender(word)` returns the grammatical gender of a Portuguese noun.
 
 ```python
@@ -59,14 +67,7 @@ A form enters the UD table only under these conditions:
 
 ## Accuracy
 
-The score counts singular NOUN tokens of the UD Portuguese treebanks. Each token has one gold gender. A token is right when the function returns that gender. An answer of `"Both"` has its own column. It is not counted as right.
-
-| Table | Scored on | Tokens | Right | Both | Wrong | No answer |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| Rules and entries from all splits, with the manual entries | all splits | 183,739 | 98.02% | 0.82% | 0.38% | 0.78% |
-| Rules and entries from the train splits only, with the manual entries | dev and test splits | 51,245 | 97.15% | 1.01% | 0.41% | 1.43% |
-
-The first row measures the data that the package ships, on the data that made it. The second row chooses the suffix rules and the entries from the train splits and scores the other splits. The manual entries are in both rows and have no held-out check. PUD and PPrincipe have no train split, so they count as held out.
+A test scores the function on the singular NOUN tokens of the UD Portuguese treebanks, from the vote counts in `tests/data/ud_noun_votes.tsv`. Each token has one gold gender, and `"Both"` does not count as right. The test requires at least 98% right and at most 0.39% wrong. The data that the package ships comes from the same tokens, so the score is not a held-out one.
 
 ## Sources
 

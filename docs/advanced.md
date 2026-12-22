@@ -1,6 +1,14 @@
-# Advanced
+# Recipes
 
-Recipes, the configuration knobs, and how to extend the lexicon.
+<!-- agent-hint
+covers: configuration, lemmas and how to extend the tables
+source: tugamorph/_analyzer.py, tugamorph/_model.py
+generated: no
+verify: python -c "from tugamorph import PortugueseMorphAnalyzer as A; a=A(); assert a.analyze('vive', pos_tag='VERB').lemma_guess == 'viver' and a.analyze('vendia').lemma_guess != 'vender'"
+see: api.md
+-->
+
+This page shows how to configure the analyzer, read lemmas and extend the tables.
 
 ## Configuration
 
@@ -26,7 +34,7 @@ config = AnalysisConfig(
 analyzer = PortugueseMorphAnalyzer(config)
 ```
 
-Turn a stage off and the corresponding fields stay at their defaults. For example
+The example above only shows the fields and their defaults, except `known_bases`, which is empty by default. Turn a stage off and the related fields stay at their defaults. For example
 with `extract_prefixes=False`, `result.prefixes` is always `[]` and the prefix is
 left on the root.
 
@@ -37,6 +45,9 @@ analyzer handles enclitics (after the verb) and mesoclitics (inside a future or
 conditional form):
 
 ```python
+from tugamorph import PortugueseMorphAnalyzer
+
+analyzer = PortugueseMorphAnalyzer()
 analyzer.analyze("disse-me").clitic
 # CliticInfo(form='me', position=<CliticPosition.ENCLITIC>, person=1, number='sg', case='acc/dat')
 
@@ -59,19 +70,13 @@ r.is_compound        # True
 r.compound_parts     # ['guarda', 'chuva']
 ```
 
-## Verbal-vs-suffix disambiguation
+## Verbal or suffix reading
 
-Many endings are ambiguous between a derivational suffix and a verbal inflection.
-The default rule is **longest match wins**, and equal-length ties go to the verbal
-reading. A POS tag overrides this:
+Many endings can be a derivational suffix or a verbal inflection. The longest match wins. The part of speech then decides, and without `pos_tag` the analyzer guesses it. A tag forces the reading:
 
 ```python
-# Without a hint, length heuristics decide.
-analyzer.analyze("cantaria")
-
-# A trusted tag forces the reading.
-analyzer.analyze("cantaria", pos_tag="NOUN")   # suffix reading
-analyzer.analyze("cantaria", pos_tag="VERB")   # verbal reading
+analyzer.analyze("cantaria", pos_tag="NOUN").suffix             # the suffix -aria
+analyzer.analyze("cantaria", pos_tag="VERB").verbal.lemma_guess  # 'cantar'
 ```
 
 The `-ia` imperfect of the 2nd and 3rd conjugation gets a lemma only when
@@ -104,8 +109,7 @@ With `pos_disambiguate=True`, a `pos_tag` that the caller passes breaks the
 tie. `analyze_sentence` tags each word with a heuristic guess:
 
 ```python
-for r in analyzer.analyze_sentence("O gato comeria o peixe"):
-    print(f"{r.original:10} {r.pos_tag or '?':6} {r.segmentation_str()}")
+results = analyzer.analyze_sentence("O gato comeria o peixe")
 ```
 
 ## Verb lemma choice
@@ -115,8 +119,8 @@ the subjunctive of `vivar`. The analyzer takes the lemma with the higher corpus 
 the counts are equal or both lemmas are absent from the count file, the -ar verb wins.
 
 ```python
-A.analyze("vive", pos_tag="VERB").lemma_guess   # viver
-A.analyze("prove", pos_tag="VERB").lemma_guess  # provar
+analyzer.analyze("vive", pos_tag="VERB").lemma_guess   # viver
+analyzer.analyze("prove", pos_tag="VERB").lemma_guess  # provar
 ```
 
 The counts are in `tugamorph/data/lemma_frequency.tsv`. `scripts/gen_lemma_frequency.py`
@@ -171,7 +175,7 @@ rows = [analyzer.analyze(w).to_feature_dict() for w in words]
 # rows is a list of flat dicts with identical core keys
 ```
 
-## Sibling libraries
+## Related libraries
 
 - [silabificador](https://github.com/TigreGotico/silabificador) supplies the
   syllabification used by the phonology stage.
@@ -181,4 +185,4 @@ rows = [analyzer.analyze(w).to_feature_dict() for w in words]
   transcriptions and dialect mappings, complementary for downstream phonetics.
 
 ---
-[← API reference](api.md) · [Home](../README.md) · [Phonology →](phonology.md)
+[← API](api.md) · [Home](index.md) · [Phonology →](phonology.md)

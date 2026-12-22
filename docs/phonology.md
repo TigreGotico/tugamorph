@@ -1,13 +1,21 @@
 # Phonology
 
-Every analysis carries a `PhonologicalFeatures` object on `result.phonology`,
-estimated from orthography. When [silabificador](https://github.com/TigreGotico/silabificador)
-is installed (the default), syllabification comes from its rule-based engine.
-Otherwise the analyzer uses a built-in heuristic syllabifier.
+<!-- agent-hint
+covers: the syllable, stress and diphthong fields
+source: tugamorph/_analyzer.py, tugamorph/_model.py
+generated: no
+verify: python -c "from tugamorph import PortugueseMorphAnalyzer as A; a=A(); assert str(a.analyze('cantar').phonology.stress_pattern) == 'oxytone'"
+see: api.md
+-->
+
+Each result has a `PhonologicalFeatures` object in `result.phonology`. The analyzer reads it from the spelling, and [silabificador](https://github.com/TigreGotico/silabificador) splits the syllables.
 
 ## The fields
 
 ```python
+from tugamorph import PortugueseMorphAnalyzer
+
+analyzer = PortugueseMorphAnalyzer()
 r = analyzer.analyze("extraordinariamente")
 p = r.phonology
 
@@ -15,6 +23,7 @@ p.syllable_count            # 9
 p.syllables                 # ['ex', 'tra', 'or', 'di', 'na', 'ri', 'a', 'men', 'te']
 p.stressed_syllable_index   # 0-indexed position of the stressed syllable
 p.stress_pattern            # <StressPattern.PAROXYTONE>
+
 p.has_nasal_diphthong       # ão / ãe / õe present?
 p.has_oral_diphthong        # ai / ei / ou / …?
 p.has_hiatus                # adjacent vowels not forming a diphthong?
@@ -40,9 +49,6 @@ analyzer.analyze("rápido").phonology.stress_pattern    # proparoxytone (accent)
 
 ## Diphthongs and hiatus
 
-These flags feed phonological feature engineering directly. Use real Portuguese to
-see them light up:
-
 ```python
 analyzer.analyze("pão").phonology.has_nasal_diphthong   # True  (ão)
 analyzer.analyze("pai").phonology.has_oral_diphthong    # True  (ai)
@@ -53,9 +59,11 @@ analyzer.analyze("saída").phonology.has_hiatus          # True  (a-í)
 
 The phonology fields surface in `to_feature_dict()` as `syllable_count`,
 `syllables`, `stressed_syllable_index`, `stress_pattern` (as a string),
-`has_nasal_diphthong`, `has_oral_diphthong`, and `has_hiatus`. The numeric vector
+`has_nasal_diphthong`, `has_oral_diphthong`, and `has_hiatus`. 
+
+The numeric vector
 includes `syllable_count`, `has_nasal_diphthong`, `has_oral_diphthong`, and
 `has_hiatus`. See [api.md](api.md) for the full ordering.
 
 ---
-[← Advanced](advanced.md) · [Home](../README.md)
+[← Recipes](advanced.md) · [Home](index.md) · [Derivation →](derivation.md)
