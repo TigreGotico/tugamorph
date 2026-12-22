@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.1a1](https://github.com/TigreGotico/tugamorph/tree/1.5.1a1) (2026-12-22)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/1.5.0a1...1.5.1a1)
+
+**Merged pull requests:**
+
+- fix: give the licence as an SPDX expression and ship the licence text [\#91](https://github.com/TigreGotico/tugamorph/pull/91) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.0a1](https://github.com/TigreGotico/tugamorph/tree/1.5.0a1) (2026-12-22)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/1.4.0a1...1.5.0a1)
