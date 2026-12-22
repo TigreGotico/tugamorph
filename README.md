@@ -240,4 +240,9 @@ python -m unittest discover tests -v
 
 ## License
 
-MIT
+Apache-2.0. The text is in [LICENSE](LICENSE).
+
+Some data files come from sources with their own terms. These files name them:
+
+- `tugamorph/data/lemma_frequency.tsv`, `function_words.json` and `noun_gender_ud.json`, in the header of each file.
+- `tugamorph/mwl/data/`, in its `README.md`.
