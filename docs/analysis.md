@@ -46,7 +46,7 @@ flowchart TD
     I --> Z
 ```
 
-The longest match wins between a suffix and a verbal ending, and a tie goes to the verbal ending. Only a `pos_tag` that the caller passes to `analyze()` overrides this. In `analyze()`, a guessed tag goes into the result and decides nothing. `analyze_sentence()` guesses a tag for each word from its context and passes it on, so there the guess decides. [Recipes](advanced.md#verbal-or-suffix-reading) gives the exception for noun-like endings such as `-aria`.
+The longest match wins between a suffix and a verbal ending, and a tie goes to the verbal ending. Only a `pos_tag` that the caller passes to `analyze()` overrides this. In `analyze()`, a guessed tag goes into the result and decides nothing. `analyze_sentence()` guesses a tag for each word and passes it on, so there the guess decides. [Recipes](advanced.md#verbal-or-suffix-reading) gives the exception for noun-like endings such as `-aria`.
 
 A list of blocked stems stops false prefix splits, such as `bi-` in `biologia`.
 
