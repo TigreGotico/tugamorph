@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.1a2](https://github.com/TigreGotico/tugamorph/tree/1.5.1a2) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/tugamorph/compare/1.5.1a1...1.5.1a2)
+
+**Merged pull requests:**
+
+- docs: README, docs index, navigation and agent hints [\#94](https://github.com/TigreGotico/tugamorph/pull/94) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.1a1](https://github.com/TigreGotico/tugamorph/tree/1.5.1a1) (2026-12-22)
 
 [Full Changelog](https://github.com/TigreGotico/tugamorph/compare/1.5.0a1...1.5.1a1)
