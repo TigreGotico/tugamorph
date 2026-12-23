@@ -1,0 +1,709 @@
+{
+ "dataset": "gsd",
+ "release": "r2.19",
+ "note": "Forms and lemmas only, most frequent first.",
+ "no_pos": [
+  {
+   "form": "a",
+   "gold": "a",
+   "predicted": "o",
+   "upos": "ADP",
+   "count": 272
+  },
+  {
+   "form": "ano",
+   "gold": "ano",
+   "predicted": "no",
+   "upos": "NOUN",
+   "count": 45
+  },
+  {
+   "form": "a",
+   "gold": "a",
+   "predicted": "o",
+   "upos": "SCONJ",
+   "count": 34
+  },
+  {
+   "form": "acordo",
+   "gold": "acordo",
+   "predicted": "do",
+   "upos": "NOUN",
+   "count": 26
+  },
+  {
+   "form": "cidade",
+   "gold": "cidade",
+   "predicted": "ci",
+   "upos": "NOUN",
+   "count": 26
+  },
+  {
+   "form": "presidente",
+   "gold": "presidente",
+   "predicted": "sid",
+   "upos": "NOUN",
+   "count": 26
+  },
+  {
+   "form": "primeira",
+   "gold": "primeiro",
+   "predicted": "prim",
+   "upos": "ADJ",
+   "count": 21
+  },
+  {
+   "form": "empresa",
+   "gold": "empresa",
+   "predicted": "empr",
+   "upos": "NOUN",
+   "count": 19
+  },
+  {
+   "form": "decisão",
+   "gold": "decisão",
+   "predicted": "deci",
+   "upos": "NOUN",
+   "count": 18
+  },
+  {
+   "form": "teve",
+   "gold": "ter",
+   "predicted": "teve",
+   "upos": "VERB",
+   "count": 16
+  },
+  {
+   "form": "maior",
+   "gold": "maior",
+   "predicted": "maier",
+   "upos": "ADJ",
+   "count": 14
+  },
+  {
+   "form": "região",
+   "gold": "região",
+   "predicted": "gi",
+   "upos": "NOUN",
+   "count": 14
+  },
+  {
+   "form": "sendo",
+   "gold": "ser",
+   "predicted": "sendo",
+   "upos": "AUX",
+   "count": 14
+  },
+  {
+   "form": "capital",
+   "gold": "capital",
+   "predicted": "capit",
+   "upos": "NOUN",
+   "count": 13
+  },
+  {
+   "form": "relação",
+   "gold": "relação",
+   "predicted": "la",
+   "upos": "NOUN",
+   "count": 13
+  },
+  {
+   "form": "família",
+   "gold": "família",
+   "predicted": "famíl",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "primeiro",
+   "gold": "primeiro",
+   "predicted": "prim",
+   "upos": "ADJ",
+   "count": 12
+  },
+  {
+   "form": "local",
+   "gold": "local",
+   "predicted": "loc",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "mercado",
+   "gold": "mercado",
+   "predicted": "mercar",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "prisão",
+   "gold": "prisão",
+   "predicted": "pri",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "setor",
+   "gold": "setor",
+   "predicted": "seter",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "tinha",
+   "gold": "ter",
+   "predicted": "tinha",
+   "upos": "VERB",
+   "count": 11
+  },
+  {
+   "form": "ataque",
+   "gold": "ataque",
+   "predicted": "taque",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "aumento",
+   "gold": "aumento",
+   "predicted": "umento",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "deve",
+   "gold": "dever",
+   "predicted": "deve",
+   "upos": "AUX",
+   "count": 10
+  },
+  {
+   "form": "diretor",
+   "gold": "diretor",
+   "predicted": "direter",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "empresas",
+   "gold": "empresa",
+   "predicted": "empresar",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "estado",
+   "gold": "estado",
+   "predicted": "estar",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "início",
+   "gold": "início",
+   "predicted": "ício",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "período",
+   "gold": "período",
+   "predicted": "íodo",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "população",
+   "gold": "população",
+   "predicted": "popula",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "resultado",
+   "gold": "resultado",
+   "predicted": "resultar",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "sido",
+   "gold": "ser",
+   "predicted": "sido",
+   "upos": "AUX",
+   "count": 10
+  },
+  {
+   "form": "apoio",
+   "gold": "apoio",
+   "predicted": "poio",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "dinheiro",
+   "gold": "dinheiro",
+   "predicted": "nh",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "engenharia",
+   "gold": "engenharia",
+   "predicted": "engenh",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "exemplo",
+   "gold": "exemplo",
+   "predicted": "emplo",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "importante",
+   "gold": "importante",
+   "predicted": "port",
+   "upos": "ADJ",
+   "count": 9
+  },
+  {
+   "form": "nacional",
+   "gold": "nacional",
+   "predicted": "nacion",
+   "upos": "ADJ",
+   "count": 9
+  },
+  {
+   "form": "obras",
+   "gold": "obra",
+   "predicted": "obrar",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "polícia",
+   "gold": "polícia",
+   "predicted": "políc",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "prefeito",
+   "gold": "prefeito",
+   "predicted": "feito",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "próxima",
+   "gold": "próximo",
+   "predicted": "próxima",
+   "upos": "ADJ",
+   "count": 9
+  },
+  {
+   "form": "público",
+   "gold": "público",
+   "predicted": "públ",
+   "upos": "ADJ",
+   "count": 9
+  },
+  {
+   "form": "segurança",
+   "gold": "segurança",
+   "predicted": "segur",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "semana",
+   "gold": "semana",
+   "predicted": "sem",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "vagas",
+   "gold": "vaga",
+   "predicted": "vagar",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "abertura",
+   "gold": "abertura",
+   "predicted": "er",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "americano",
+   "gold": "americano",
+   "predicted": "meric",
+   "upos": "ADJ",
+   "count": 8
+  },
+  {
+   "form": "atacante",
+   "gold": "atacante",
+   "predicted": "tac",
+   "upos": "NOUN",
+   "count": 8
+  }
+ ],
+ "gold_pos": [
+  {
+   "form": "a",
+   "gold": "a",
+   "predicted": "o",
+   "upos": "SCONJ",
+   "count": 34
+  },
+  {
+   "form": "teve",
+   "gold": "ter",
+   "predicted": "teve",
+   "upos": "VERB",
+   "count": 16
+  },
+  {
+   "form": "sendo",
+   "gold": "ser",
+   "predicted": "sendo",
+   "upos": "AUX",
+   "count": 14
+  },
+  {
+   "form": "tinha",
+   "gold": "ter",
+   "predicted": "tinha",
+   "upos": "VERB",
+   "count": 11
+  },
+  {
+   "form": "deve",
+   "gold": "dever",
+   "predicted": "deve",
+   "upos": "AUX",
+   "count": 10
+  },
+  {
+   "form": "sido",
+   "gold": "ser",
+   "predicted": "sido",
+   "upos": "AUX",
+   "count": 10
+  },
+  {
+   "form": "foi",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 8
+  },
+  {
+   "form": "afirma",
+   "gold": "afirmar",
+   "predicted": "firma",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "perdeu",
+   "gold": "perder",
+   "predicted": "dar",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "precisa",
+   "gold": "precisar",
+   "predicted": "cisa",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "conta",
+   "gold": "contar",
+   "predicted": "ta",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "cruzeiro",
+   "gold": "cruzeiro",
+   "predicted": "cruz",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "dá",
+   "gold": "dar",
+   "predicted": "dá",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "foram",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 6
+  },
+  {
+   "form": "pretende",
+   "gold": "pretender",
+   "predicted": "tende",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "prevê",
+   "gold": "prever",
+   "predicted": "vê",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "devido",
+   "gold": "dever",
+   "predicted": "dev",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "ela",
+   "gold": "ela",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 5
+  },
+  {
+   "form": "explica",
+   "gold": "explicar",
+   "predicted": "pl",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "representa",
+   "gold": "representar",
+   "predicted": "senta",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "brasil",
+   "gold": "brasil",
+   "predicted": "bras",
+   "upos": "PROPN",
+   "count": 4
+  },
+  {
+   "form": "espera",
+   "gold": "esperar",
+   "predicted": "espera",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "existe",
+   "gold": "existir",
+   "predicted": "iste",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "existem",
+   "gold": "existir",
+   "predicted": "exister",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "indicou",
+   "gold": "indicar",
+   "predicted": "cou",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "procura",
+   "gold": "procurar",
+   "predicted": "proc",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "sendo",
+   "gold": "ser",
+   "predicted": "sendo",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "são",
+   "gold": "são",
+   "predicted": "ser",
+   "upos": "PROPN",
+   "count": 4
+  },
+  {
+   "form": "acho",
+   "gold": "achar",
+   "predicted": "cho",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "acompanha",
+   "gold": "acompanhar",
+   "predicted": "panha",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "chega",
+   "gold": "chegar",
+   "predicted": "chega",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "comba",
+   "gold": "comba",
+   "predicted": "ba",
+   "upos": "PROPN",
+   "count": 3
+  },
+  {
+   "form": "econômica",
+   "gold": "econômico",
+   "predicted": "econômica",
+   "upos": "ADJ",
+   "count": 3
+  },
+  {
+   "form": "econômicas",
+   "gold": "econômico",
+   "predicted": "econômica",
+   "upos": "ADJ",
+   "count": 3
+  },
+  {
+   "form": "fica",
+   "gold": "ficar",
+   "predicted": "fica",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "garante",
+   "gold": "garantir",
+   "predicted": "gar",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "gosto",
+   "gold": "gostar",
+   "predicted": "gosto",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "indica",
+   "gold": "indicar",
+   "predicted": "ca",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "manteve",
+   "gold": "manter",
+   "predicted": "manteve",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "me",
+   "gold": "eu",
+   "predicted": "me",
+   "upos": "PRON",
+   "count": 3
+  },
+  {
+   "form": "milhão",
+   "gold": "milhão",
+   "predicted": "milh",
+   "upos": "NUM",
+   "count": 3
+  },
+  {
+   "form": "milhões",
+   "gold": "milhão",
+   "predicted": "milhõer",
+   "upos": "NUM",
+   "count": 3
+  },
+  {
+   "form": "possui",
+   "gold": "possuir",
+   "predicted": "possuer",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "primeiro",
+   "gold": "primeiro",
+   "predicted": "prim",
+   "upos": "ADV",
+   "count": 3
+  },
+  {
+   "form": "sabe",
+   "gold": "saber",
+   "predicted": "sabe",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "sr.",
+   "gold": "senhor",
+   "predicted": "sr.",
+   "upos": "PROPN",
+   "count": 3
+  },
+  {
+   "form": "tinham",
+   "gold": "ter",
+   "predicted": "tinhar",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "unidos",
+   "gold": "unidos",
+   "predicted": "dos",
+   "upos": "PROPN",
+   "count": 3
+  },
+  {
+   "form": "acompanhe",
+   "gold": "acompanhar",
+   "predicted": "panhe",
+   "upos": "VERB",
+   "count": 2
+  },
+  {
+   "form": "acontece",
+   "gold": "acontecer",
+   "predicted": "tece",
+   "upos": "VERB",
+   "count": 2
+  }
+ ]
+}

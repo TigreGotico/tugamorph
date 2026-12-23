@@ -38,7 +38,6 @@ from tugamorph import (
     VOWELS,
     CONSONANTS,
     ACCENTED_VOWELS,
-    _HAS_TAGGER,
 )
 
 
@@ -353,8 +352,8 @@ class TestVerbalParadigm(unittest.TestCase):
         self._assert_verbal("comido", "participle")
 
     # Imperfeito
-    def test_imperf_1sg_1st(self):
-        self._assert_verbal("cantava", "imperf", person=1, number="sg", conj=1)
+    def test_imperf_3sg_1st(self):
+        self._assert_verbal("cantava", "imperf", person=3, number="sg", conj=1)
 
     def test_imperf_3pl_1st(self):
         self._assert_verbal("cantavam", "imperf", person=3, number="pl", conj=1)
@@ -370,8 +369,8 @@ class TestVerbalParadigm(unittest.TestCase):
         self._assert_verbal("cantarão", "fut_ind", person=3, number="pl")
 
     # Condicional
-    def test_conditional_1sg(self):
-        self._assert_verbal("cantaria", "conditional", person=1, number="sg")
+    def test_conditional_3sg(self):
+        self._assert_verbal("falaria", "conditional", person=3, number="sg")  # cantaria is a listed noun
 
     def test_conditional_3pl(self):
         self._assert_verbal("cantariam", "conditional", person=3, number="pl")
@@ -387,8 +386,8 @@ class TestVerbalParadigm(unittest.TestCase):
         self._assert_verbal("cantaram", "pret_perf", person=3, number="pl", conj=1)
 
     # Subjuntivo imperfeito
-    def test_subj_imperf_1sg_1st(self):
-        self._assert_verbal("cantasse", "subj_imperf", person=1, number="sg", conj=1)
+    def test_subj_imperf_3sg_1st(self):
+        self._assert_verbal("cantasse", "subj_imperf", person=3, number="sg", conj=1)
 
     def test_subj_imperf_1pl_2nd(self):
         self._assert_verbal("comêssemos", "subj_imperf", person=1, number="pl", conj=2)
@@ -484,7 +483,7 @@ class TestIrregularVerbs(unittest.TestCase):
         self._assert_irregular("disseram", "dizer", "pret_perf", 3, "pl")
 
     def test_disse(self):
-        self._assert_irregular("disse", "dizer", "pret_perf", 1, "sg")
+        self._assert_irregular("disse", "dizer", "pret_perf", 3, "sg")
 
     def test_vou(self):
         self._assert_irregular("vou", "ir", "pres_ind", 1, "sg")
@@ -511,7 +510,7 @@ class TestIrregularVerbs(unittest.TestCase):
         self._assert_irregular("somos", "ser", "pres_ind", 1, "pl")
 
     def test_era(self):
-        self._assert_irregular("era", "ser", "imperf", 1, "sg")
+        self._assert_irregular("era", "ser", "imperf", 3, "sg")
 
     def test_tive(self):
         self._assert_irregular("tive", "ter", "pret_perf", 1, "sg")
@@ -520,19 +519,20 @@ class TestIrregularVerbs(unittest.TestCase):
         self._assert_irregular("tenho", "ter", "pres_ind", 1, "sg")
 
     def test_houve(self):
+        # A form that is 1sg and 3sg of one tense keeps the 3rd person (houve, era, disse).
         self._assert_irregular("houve", "haver", "pret_perf", 3, "sg")
 
     def test_trouxe(self):
-        self._assert_irregular("trouxe", "trazer", "pret_perf", 1, "sg")
+        self._assert_irregular("trouxe", "trazer", "pret_perf", 3, "sg")
 
     def test_pude(self):
         self._assert_irregular("pude", "poder", "pret_perf", 1, "sg")
 
     def test_quis(self):
-        self._assert_irregular("quis", "querer", "pret_perf", 1, "sg")
+        self._assert_irregular("quis", "querer", "pret_perf", 3, "sg")
 
     def test_soube(self):
-        self._assert_irregular("soube", "saber", "pret_perf", 1, "sg")
+        self._assert_irregular("soube", "saber", "pret_perf", 3, "sg")
 
     def test_pus(self):
         self._assert_irregular("pus", "pôr", "pret_perf", 1, "sg")
@@ -541,7 +541,7 @@ class TestIrregularVerbs(unittest.TestCase):
         self._assert_irregular("vim", "vir", "pret_perf", 1, "sg")
 
     def test_coube(self):
-        self._assert_irregular("coube", "caber", "pret_perf", 1, "sg")
+        self._assert_irregular("coube", "caber", "pret_perf", 3, "sg")
 
     # Stem-based fallback (not in whole-word table)
     def test_stem_disse_lhe_after_clitic_removal(self):
@@ -1072,7 +1072,7 @@ class TestRegressions(unittest.TestCase):
 # ─────────────────────────────────────────────────
 
 class TestPOSTagging(unittest.TestCase):
-    """Test POS tag assignment (heuristic mode — no tugatagger installed)."""
+    """Test POS tag assignment (heuristic guess)."""
 
     def setUp(self):
         self.a = PortugueseMorphAnalyzer()
@@ -1231,7 +1231,7 @@ class TestPOSDisambiguation(unittest.TestCase):
 # ─────────────────────────────────────────────────
 
 class TestSyllabification(unittest.TestCase):
-    """Test syllable extraction (heuristic fallback mode)."""
+    """Test syllable extraction."""
 
     def setUp(self):
         self.a = PortugueseMorphAnalyzer()
@@ -1290,13 +1290,6 @@ class TestSyllabification(unittest.TestCase):
         r = self.a.analyze("música")
         n = len(r.phonology.syllables)
         self.assertEqual(r.phonology.stressed_syllable_index, n - 3)
-
-    def test_disabled_syllabifier_fallback(self):
-        """With use_syllabifier=False, should still get syllable count."""
-        cfg = AnalysisConfig(use_syllabifier=False)
-        a = PortugueseMorphAnalyzer(config=cfg)
-        r = a.analyze("casa")
-        self.assertGreater(r.phonology.syllable_count, 0)
 
 
 # ─────────────────────────────────────────────────
@@ -1359,12 +1352,6 @@ class TestSentenceAnalysis(unittest.TestCase):
 class TestConfigNewFeatures(unittest.TestCase):
     """Test config toggles for POS and syllabifier."""
 
-    def test_disable_pos_tagger(self):
-        cfg = AnalysisConfig(use_pos_tagger=False)
-        a = PortugueseMorphAnalyzer(config=cfg)
-        r = a.analyze("casa")
-        self.assertIsNone(r.pos_tag)
-
     def test_disable_pos_disambiguate(self):
         """With pos_disambiguate=False, POS hint doesn't override length rules.
         Use biologia (suffix strictly longer) to verify."""
@@ -1374,10 +1361,6 @@ class TestConfigNewFeatures(unittest.TestCase):
         # -logia (5 chars) > -ia (2 chars) → suffix wins even with VERB hint
         self.assertIsNotNone(r.suffix)
         self.assertEqual(r.suffix[0], "logia")
-
-    def test_integration_flags_available(self):
-        from tugamorph import _HAS_TAGGER
-        self.assertIsInstance(_HAS_TAGGER, bool)
 
 
 # ─────────────────────────────────────────────────
@@ -1563,3 +1546,175 @@ class TestBroaderVocabulary(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class TestLemmatization(unittest.TestCase):
+    """Regular verb lemmatization — infinitive reconstruction from root + conjugation class."""
+
+    def setUp(self):
+        self.a = PortugueseMorphAnalyzer()
+
+    def test_1st_conj_imperfect(self):
+        self.assertEqual(self.a.lemmatize("cantavam"), "cantar")
+
+    def test_1st_conj_present(self):
+        self.assertEqual(self.a.lemmatize("cantou"), "cantar")
+
+    def test_2nd_conj_subjunctive(self):
+        self.assertEqual(self.a.lemmatize("corresse"), "correr")
+
+    def test_1st_conj_participle(self):
+        self.assertEqual(self.a.lemmatize("aprovado"), "aprovar")
+
+    def test_1st_conj_participle_fem(self):
+        self.assertEqual(self.a.lemmatize("anunciada"), "anunciar")
+
+    def test_irregular_whole_word(self):
+        self.assertEqual(self.a.lemmatize("disseram"), "dizer")
+
+    def test_irregular_stem_vir(self):
+        self.assertEqual(self.a.lemmatize("vem"), "vir")
+
+    def test_irregular_stem_por(self):
+        self.assertEqual(self.a.lemmatize("põe"), "pôr")
+
+    def test_module_lemmatize_word(self):
+        from tugamorph import lemmatize_word
+        self.assertEqual(lemmatize_word("cantavam"), "cantar")
+        self.assertEqual(lemmatize_word("disseram"), "dizer")
+
+
+class TestPastParticiple(unittest.TestCase):
+    """Past participle detection via pos_tag='VERB' hint."""
+
+    def setUp(self):
+        self.a = PortugueseMorphAnalyzer()
+
+    def _ppt(self, word):
+        r = self.a.analyze(word, pos_tag="VERB")
+        return bool(r.verbal and r.verbal.is_past_participle)
+
+    def test_masculine_singular(self):
+        self.assertTrue(self._ppt("aprovado"))
+
+    def test_feminine_singular(self):
+        self.assertTrue(self._ppt("anunciada"))
+
+    def test_2nd_conj_participle(self):
+        self.assertTrue(self._ppt("corrida"))
+
+    def test_gerund_not_ppt(self):
+        self.assertFalse(self._ppt("correndo"))
+
+    def test_module_is_past_participle(self):
+        from tugamorph import is_past_participle
+        self.assertTrue(is_past_participle("aprovado"))
+        self.assertFalse(is_past_participle("correndo"))
+
+
+class TestExpandedIrregulars(unittest.TestCase):
+    """Spot-checks for forms added to _irregular_whole_words."""
+
+    def setUp(self):
+        self.a = PortugueseMorphAnalyzer()
+
+    def _lemma(self, word):
+        r = self.a.analyze(word)
+        return r.lemma_guess
+
+    def test_vir_forms(self):
+        self.assertEqual(self._lemma("vem"), "vir")
+        self.assertEqual(self._lemma("veio"), "vir")
+
+    def test_por_forms(self):
+        self.assertEqual(self._lemma("põe"), "pôr")
+
+    def test_dizer_forms(self):
+        self.assertEqual(self._lemma("disseram"), "dizer")
+
+    def test_fazer_forms(self):
+        self.assertEqual(self._lemma("faço"), "fazer")
+
+    def test_estar_forms(self):
+        self.assertEqual(self._lemma("está"), "estar")
+
+    def test_ser_forms(self):
+        self.assertEqual(self._lemma("são"), "ser")
+
+
+class TestSentenceTags(unittest.TestCase):
+    """analyze_sentence tags each word with the heuristic."""
+
+    def setUp(self):
+        self.a = PortugueseMorphAnalyzer()
+
+    def test_sentence_tags(self):
+        got = [(r.original, r.pos_tag) for r in self.a.analyze_sentence("O gato dorme na cama.")]
+        self.assertEqual(got, [("O", "DET"), ("gato", "NOUN"), ("dorme", "NOUN"),
+                               ("na", "ADP"), ("cama", "NOUN")])
+
+    def test_sentence_returns_list(self):
+        results = self.a.analyze_sentence("O gato dorme na cama.")
+        self.assertIsInstance(results, list)
+        self.assertGreater(len(results), 0)
+
+    def test_all_results_are_analyses(self):
+        results = self.a.analyze_sentence("Ela cantava muito bem.")
+        for r in results:
+            self.assertIsInstance(r, MorphologicalAnalysis)
+
+
+class TestSyllabifierIsRequired(unittest.TestCase):
+    """`silabificador` is a dependency, not an extra.
+
+    A plain install must carry it, and the analyser must use it rather than
+    the orthographic estimate. The estimate divides `cantavamos` as
+    ca-nta-va-mos, where the syllabifier gives can-ta-va-mos, so it is wrong
+    and not only coarser.
+    A fallback that returns wrong syllables silently is the failure this
+    dependency removes.
+    """
+
+    def test_the_package_imports_with_no_extras(self):
+        import tugamorph
+        self.assertTrue(hasattr(tugamorph, "PortugueseMorphAnalyzer"))
+
+    def test_the_syllabifier_is_importable(self):
+        from silabificador import syllabify
+        self.assertTrue(callable(syllabify))
+
+    def test_the_analyser_takes_syllables_from_it(self):
+        r = PortugueseMorphAnalyzer().analyze("cantavamos")
+        self.assertEqual(r.phonology.syllables, ["can", "ta", "va", "mos"])
+
+
+class TestStressFromSilabificador(unittest.TestCase):
+    """Stress index and pattern of words whose stress the old ending rule got wrong.
+
+    Expected indexes are the dictionary stress of each word (Priberam /
+    AO90 accentuation rules): arrais, ademais, anis, negus, depois, autobus,
+    aerobus and pompom end in a stressed syllable; in a hyphenated compound the
+    stress sits in the last element.
+    """
+
+    CASES = [
+        ("arrais", 1, StressPattern.OXYTONE),
+        ("ademais", 2, StressPattern.OXYTONE),
+        ("anis", 1, StressPattern.OXYTONE),
+        ("negus", 1, StressPattern.OXYTONE),
+        ("depois", 1, StressPattern.OXYTONE),
+        ("autobus", 2, StressPattern.OXYTONE),
+        ("aerobus", 3, StressPattern.OXYTONE),
+        ("pompom", 1, StressPattern.OXYTONE),
+        ("pré-venda", 1, StressPattern.PAROXYTONE),
+        ("pós-modernista", 3, StressPattern.PAROXYTONE),
+        ("pré-operatório", 4, StressPattern.PROPAROXYTONE),
+        ("tsé-tsé", 1, StressPattern.OXYTONE),
+    ]
+
+    def test_stress(self):
+        a = PortugueseMorphAnalyzer()
+        for word, index, pattern in self.CASES:
+            with self.subTest(word=word):
+                p = a.analyze(word).phonology
+                self.assertEqual((p.stressed_syllable_index, p.stress_pattern), (index, pattern))

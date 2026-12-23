@@ -1,0 +1,709 @@
+{
+ "dataset": "porttinari",
+ "release": "r2.19",
+ "note": "Forms and lemmas only, most frequent first.",
+ "no_pos": [
+  {
+   "form": "a",
+   "gold": "a",
+   "predicted": "o",
+   "upos": "ADP",
+   "count": 391
+  },
+  {
+   "form": "foi",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 114
+  },
+  {
+   "form": "brasil",
+   "gold": "brasil",
+   "predicted": "bras",
+   "upos": "PROPN",
+   "count": 37
+  },
+  {
+   "form": "ano",
+   "gold": "ano",
+   "predicted": "no",
+   "upos": "NOUN",
+   "count": 36
+  },
+  {
+   "form": "presidente",
+   "gold": "presidente",
+   "predicted": "sid",
+   "upos": "NOUN",
+   "count": 30
+  },
+  {
+   "form": "empresa",
+   "gold": "empresa",
+   "predicted": "empr",
+   "upos": "NOUN",
+   "count": 29
+  },
+  {
+   "form": "foram",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 27
+  },
+  {
+   "form": "são",
+   "gold": "são",
+   "predicted": "ser",
+   "upos": "PROPN",
+   "count": 27
+  },
+  {
+   "form": "empresas",
+   "gold": "empresa",
+   "predicted": "empresar",
+   "upos": "NOUN",
+   "count": 24
+  },
+  {
+   "form": "maior",
+   "gold": "maior",
+   "predicted": "maier",
+   "upos": "ADJ",
+   "count": 23
+  },
+  {
+   "form": "afirma",
+   "gold": "afirmar",
+   "predicted": "firma",
+   "upos": "VERB",
+   "count": 22
+  },
+  {
+   "form": "deve",
+   "gold": "dever",
+   "predicted": "deve",
+   "upos": "VERB",
+   "count": 22
+  },
+  {
+   "form": "teve",
+   "gold": "ter",
+   "predicted": "teve",
+   "upos": "VERB",
+   "count": 20
+  },
+  {
+   "form": "acordo",
+   "gold": "acordo",
+   "predicted": "do",
+   "upos": "NOUN",
+   "count": 19
+  },
+  {
+   "form": "primeiro",
+   "gold": "primeiro",
+   "predicted": "prim",
+   "upos": "ADJ",
+   "count": 18
+  },
+  {
+   "form": "cidade",
+   "gold": "cidade",
+   "predicted": "ci",
+   "upos": "NOUN",
+   "count": 17
+  },
+  {
+   "form": "primeira",
+   "gold": "primeiro",
+   "predicted": "prim",
+   "upos": "ADJ",
+   "count": 17
+  },
+  {
+   "form": "região",
+   "gold": "região",
+   "predicted": "gi",
+   "upos": "NOUN",
+   "count": 16
+  },
+  {
+   "form": "estado",
+   "gold": "estado",
+   "predicted": "estar",
+   "upos": "PROPN",
+   "count": 15
+  },
+  {
+   "form": "mercado",
+   "gold": "mercado",
+   "predicted": "mercar",
+   "upos": "NOUN",
+   "count": 15
+  },
+  {
+   "form": "nos",
+   "gold": "nos",
+   "predicted": "em",
+   "upos": "PRON",
+   "count": 15
+  },
+  {
+   "form": "exemplo",
+   "gold": "exemplo",
+   "predicted": "emplo",
+   "upos": "NOUN",
+   "count": 14
+  },
+  {
+   "form": "melhor",
+   "gold": "melhor",
+   "predicted": "melher",
+   "upos": "ADJ",
+   "count": 14
+  },
+  {
+   "form": "batista",
+   "gold": "batista",
+   "predicted": "bat",
+   "upos": "PROPN",
+   "count": 13
+  },
+  {
+   "form": "federal",
+   "gold": "federal",
+   "predicted": "feder",
+   "upos": "PROPN",
+   "count": 13
+  },
+  {
+   "form": "polícia",
+   "gold": "polícia",
+   "predicted": "políc",
+   "upos": "NOUN",
+   "count": 13
+  },
+  {
+   "form": "feito",
+   "gold": "fazer",
+   "predicted": "feito",
+   "upos": "VERB",
+   "count": 12
+  },
+  {
+   "form": "público",
+   "gold": "público",
+   "predicted": "públ",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "relação",
+   "gold": "relação",
+   "predicted": "la",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "sociedade",
+   "gold": "sociedade",
+   "predicted": "socie",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "brasileira",
+   "gold": "brasileiro",
+   "predicted": "brasil",
+   "upos": "ADJ",
+   "count": 11
+  },
+  {
+   "form": "coisa",
+   "gold": "coisa",
+   "predicted": "isa",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "difícil",
+   "gold": "difícil",
+   "predicted": "fíc",
+   "upos": "ADJ",
+   "count": 11
+  },
+  {
+   "form": "passado",
+   "gold": "passado",
+   "predicted": "passar",
+   "upos": "ADJ",
+   "count": 11
+  },
+  {
+   "form": "política",
+   "gold": "política",
+   "predicted": "polít",
+   "upos": "NOUN",
+   "count": 11
+  },
+  {
+   "form": "possível",
+   "gold": "possível",
+   "predicted": "sí",
+   "upos": "ADJ",
+   "count": 11
+  },
+  {
+   "form": "tinha",
+   "gold": "ter",
+   "predicted": "tinha",
+   "upos": "VERB",
+   "count": 11
+  },
+  {
+   "form": "conta",
+   "gold": "conta",
+   "predicted": "ta",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "dinheiro",
+   "gold": "dinheiro",
+   "predicted": "nh",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "havia",
+   "gold": "haver",
+   "predicted": "hav",
+   "upos": "VERB",
+   "count": 10
+  },
+  {
+   "form": "início",
+   "gold": "início",
+   "predicted": "ício",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "lei",
+   "gold": "lei",
+   "predicted": "ler",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "lo",
+   "gold": "lo",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 10
+  },
+  {
+   "form": "seleção",
+   "gold": "seleção",
+   "predicted": "sele",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "sendo",
+   "gold": "ser",
+   "predicted": "sendo",
+   "upos": "AUX",
+   "count": 10
+  },
+  {
+   "form": "agosto",
+   "gold": "agosto",
+   "predicted": "gosto",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "aplicativo",
+   "gold": "aplicativo",
+   "predicted": "plicat",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "comida",
+   "gold": "comida",
+   "predicted": "comer",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "consigo",
+   "gold": "conseguir",
+   "predicted": "com",
+   "upos": "VERB",
+   "count": 9
+  },
+  {
+   "form": "conta",
+   "gold": "contar",
+   "predicted": "ta",
+   "upos": "VERB",
+   "count": 9
+  }
+ ],
+ "gold_pos": [
+  {
+   "form": "foi",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 114
+  },
+  {
+   "form": "brasil",
+   "gold": "brasil",
+   "predicted": "bras",
+   "upos": "PROPN",
+   "count": 37
+  },
+  {
+   "form": "foram",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 27
+  },
+  {
+   "form": "são",
+   "gold": "são",
+   "predicted": "ser",
+   "upos": "PROPN",
+   "count": 27
+  },
+  {
+   "form": "afirma",
+   "gold": "afirmar",
+   "predicted": "firma",
+   "upos": "VERB",
+   "count": 22
+  },
+  {
+   "form": "deve",
+   "gold": "dever",
+   "predicted": "deve",
+   "upos": "VERB",
+   "count": 22
+  },
+  {
+   "form": "teve",
+   "gold": "ter",
+   "predicted": "teve",
+   "upos": "VERB",
+   "count": 20
+  },
+  {
+   "form": "estado",
+   "gold": "estado",
+   "predicted": "est",
+   "upos": "PROPN",
+   "count": 15
+  },
+  {
+   "form": "nos",
+   "gold": "nos",
+   "predicted": "em",
+   "upos": "PRON",
+   "count": 15
+  },
+  {
+   "form": "batista",
+   "gold": "batista",
+   "predicted": "bat",
+   "upos": "PROPN",
+   "count": 13
+  },
+  {
+   "form": "federal",
+   "gold": "federal",
+   "predicted": "feder",
+   "upos": "PROPN",
+   "count": 13
+  },
+  {
+   "form": "feito",
+   "gold": "fazer",
+   "predicted": "feito",
+   "upos": "VERB",
+   "count": 12
+  },
+  {
+   "form": "tinha",
+   "gold": "ter",
+   "predicted": "tinha",
+   "upos": "VERB",
+   "count": 11
+  },
+  {
+   "form": "lo",
+   "gold": "lo",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 10
+  },
+  {
+   "form": "sendo",
+   "gold": "ser",
+   "predicted": "sendo",
+   "upos": "AUX",
+   "count": 10
+  },
+  {
+   "form": "consigo",
+   "gold": "conseguir",
+   "predicted": "sigo",
+   "upos": "VERB",
+   "count": 9
+  },
+  {
+   "form": "conta",
+   "gold": "contar",
+   "predicted": "ta",
+   "upos": "VERB",
+   "count": 9
+  },
+  {
+   "form": "fica",
+   "gold": "ficar",
+   "predicted": "fica",
+   "upos": "VERB",
+   "count": 9
+  },
+  {
+   "form": "nacional",
+   "gold": "nacional",
+   "predicted": "nacion",
+   "upos": "PROPN",
+   "count": 9
+  },
+  {
+   "form": "dá",
+   "gold": "dar",
+   "predicted": "dá",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "parece",
+   "gold": "parecer",
+   "predicted": "parece",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "sabe",
+   "gold": "saber",
+   "predicted": "sabe",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "américa",
+   "gold": "américa",
+   "predicted": "mér",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "fala",
+   "gold": "falar",
+   "predicted": "fala",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "mostra",
+   "gold": "mostrar",
+   "predicted": "mostra",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "méxico",
+   "gold": "méxico",
+   "predicted": "méx",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "neymar",
+   "gold": "neymar",
+   "predicted": "neym",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "perdeu",
+   "gold": "perder",
+   "predicted": "dar",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "república",
+   "gold": "república",
+   "predicted": "públ",
+   "upos": "PROPN",
+   "count": 7
+  },
+  {
+   "form": "segue",
+   "gold": "seguir",
+   "predicted": "segue",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "acho",
+   "gold": "achar",
+   "predicted": "cho",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "acontece",
+   "gold": "acontecer",
+   "predicted": "tece",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "central",
+   "gold": "central",
+   "predicted": "centr",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "civil",
+   "gold": "civil",
+   "predicted": "civ",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "congresso",
+   "gold": "congresso",
+   "predicted": "gresso",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "copa",
+   "gold": "copa",
+   "predicted": "pa",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "existe",
+   "gold": "existir",
+   "predicted": "iste",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "feita",
+   "gold": "fazer",
+   "predicted": "feita",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "foi",
+   "gold": "ir",
+   "predicted": "ser/ir",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "mesma",
+   "gold": "mesmo",
+   "predicted": "mesma",
+   "upos": "DET",
+   "count": 6
+  },
+  {
+   "form": "passa",
+   "gold": "passar",
+   "predicted": "passa",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "precisa",
+   "gold": "precisar",
+   "predicted": "cisa",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "senado",
+   "gold": "senado",
+   "predicted": "sen",
+   "upos": "PROPN",
+   "count": 6
+  },
+  {
+   "form": "sido",
+   "gold": "ser",
+   "predicted": "sido",
+   "upos": "AUX",
+   "count": 6
+  },
+  {
+   "form": "vê",
+   "gold": "ver",
+   "predicted": "vê",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "aponta",
+   "gold": "apontar",
+   "predicted": "ponta",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "cidade",
+   "gold": "cidade",
+   "predicted": "ci",
+   "upos": "PROPN",
+   "count": 5
+  },
+  {
+   "form": "falta",
+   "gold": "faltar",
+   "predicted": "falta",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "feitas",
+   "gold": "fazer",
+   "predicted": "feitar",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "feitos",
+   "gold": "fazer",
+   "predicted": "feitos",
+   "upos": "VERB",
+   "count": 5
+  }
+ ]
+}

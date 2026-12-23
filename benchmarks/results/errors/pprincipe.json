@@ -1,0 +1,709 @@
+{
+ "dataset": "pprincipe",
+ "release": "r2.19",
+ "note": "Forms and lemmas only, most frequent first.",
+ "no_pos": [
+  {
+   "form": "a",
+   "gold": "a",
+   "predicted": "o",
+   "upos": "ADP",
+   "count": 187
+  },
+  {
+   "form": "principezinho",
+   "gold": "principezinho",
+   "predicted": "príncipe",
+   "upos": "NOUN",
+   "count": 150
+  },
+  {
+   "form": "flor",
+   "gold": "flor",
+   "predicted": "fler",
+   "upos": "NOUN",
+   "count": 53
+  },
+  {
+   "form": "estrelas",
+   "gold": "estrela",
+   "predicted": "estrelar",
+   "upos": "NOUN",
+   "count": 39
+  },
+  {
+   "form": "lhe",
+   "gold": "lhe",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 36
+  },
+  {
+   "form": "raposa",
+   "gold": "raposo",
+   "predicted": "rap",
+   "upos": "NOUN",
+   "count": 35
+  },
+  {
+   "form": "carneiro",
+   "gold": "carneiro",
+   "predicted": "carn",
+   "upos": "NOUN",
+   "count": 32
+  },
+  {
+   "form": "rei",
+   "gold": "rei",
+   "predicted": "er",
+   "upos": "NOUN",
+   "count": 32
+  },
+  {
+   "form": "foi",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 28
+  },
+  {
+   "form": "coisa",
+   "gold": "coisa",
+   "predicted": "isa",
+   "upos": "NOUN",
+   "count": 22
+  },
+  {
+   "form": "preciso",
+   "gold": "preciso",
+   "predicted": "ciso",
+   "upos": "ADJ",
+   "count": 20
+  },
+  {
+   "form": "lo",
+   "gold": "lo",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 19
+  },
+  {
+   "form": "desenho",
+   "gold": "desenho",
+   "predicted": "enho",
+   "upos": "NOUN",
+   "count": 18
+  },
+  {
+   "form": "homem",
+   "gold": "homem",
+   "predicted": "homer",
+   "upos": "NOUN",
+   "count": 16
+  },
+  {
+   "form": "amigo",
+   "gold": "amigo",
+   "predicted": "migo",
+   "upos": "NOUN",
+   "count": 15
+  },
+  {
+   "form": "tinha",
+   "gold": "ter",
+   "predicted": "tinha",
+   "upos": "VERB",
+   "count": 14
+  },
+  {
+   "form": "acendedor",
+   "gold": "acendedor",
+   "predicted": "cende",
+   "upos": "NOUN",
+   "count": 13
+  },
+  {
+   "form": "lhes",
+   "gold": "lhe",
+   "predicted": "eles",
+   "upos": "PRON",
+   "count": 13
+  },
+  {
+   "form": "serpente",
+   "gold": "serpente",
+   "predicted": "serp",
+   "upos": "NOUN",
+   "count": 13
+  },
+  {
+   "form": "deserto",
+   "gold": "deserto",
+   "predicted": "erto",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "verdade",
+   "gold": "verdade",
+   "predicted": "ver",
+   "upos": "NOUN",
+   "count": 12
+  },
+  {
+   "form": "triste",
+   "gold": "triste",
+   "predicted": "ste",
+   "upos": "ADJ",
+   "count": 11
+  },
+  {
+   "form": "boa",
+   "gold": "bom",
+   "predicted": "boa",
+   "upos": "ADJ",
+   "count": 10
+  },
+  {
+   "form": "explorador",
+   "gold": "explorador",
+   "predicted": "plora",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "lampião",
+   "gold": "lampião",
+   "predicted": "lampi",
+   "upos": "NOUN",
+   "count": 10
+  },
+  {
+   "form": "sabia",
+   "gold": "saber",
+   "predicted": "sab",
+   "upos": "VERB",
+   "count": 10
+  },
+  {
+   "form": "areia",
+   "gold": "areia",
+   "predicted": "ia",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "coração",
+   "gold": "coração",
+   "predicted": "ção",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "havia",
+   "gold": "haver",
+   "predicted": "hav",
+   "upos": "AUX",
+   "count": 9
+  },
+  {
+   "form": "idéia",
+   "gold": "idéia",
+   "predicted": "idé",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "primeiro",
+   "gold": "primeiro",
+   "predicted": "prim",
+   "upos": "ADJ",
+   "count": 9
+  },
+  {
+   "form": "regulamento",
+   "gold": "regulamento",
+   "predicted": "gul",
+   "upos": "NOUN",
+   "count": 9
+  },
+  {
+   "form": "sabe",
+   "gold": "saber",
+   "predicted": "sabe",
+   "upos": "VERB",
+   "count": 9
+  },
+  {
+   "form": "basta",
+   "gold": "bastar",
+   "predicted": "basta",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "coisas",
+   "gold": "coisa",
+   "predicted": "coisar",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "gosto",
+   "gold": "gostar",
+   "predicted": "gosto",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "guarda-chaves",
+   "gold": "guarda-chaves",
+   "predicted": "chaver",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "importante",
+   "gold": "importante",
+   "predicted": "port",
+   "upos": "ADJ",
+   "count": 8
+  },
+  {
+   "form": "la",
+   "gold": "lo",
+   "predicted": "la",
+   "upos": "PRON",
+   "count": 8
+  },
+  {
+   "form": "parecia",
+   "gold": "parecer",
+   "predicted": "parec",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "pergunta",
+   "gold": "pergunta",
+   "predicted": "gunta",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "pôr-do-sol",
+   "gold": "pôr-do-sol",
+   "predicted": "sol",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "queria",
+   "gold": "querer",
+   "predicted": "quer",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "rosas",
+   "gold": "rosa",
+   "predicted": "rosar",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "seguida",
+   "gold": "seguida",
+   "predicted": "seguir",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "viagem",
+   "gold": "viagem",
+   "predicted": "vi",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "asteróide",
+   "gold": "asteróide",
+   "predicted": "steróide",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "dizia",
+   "gold": "dizer",
+   "predicted": "diz",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "dúvida",
+   "gold": "dúvida",
+   "predicted": "dúv",
+   "upos": "NOUN",
+   "count": 7
+  },
+  {
+   "form": "fazia",
+   "gold": "fazer",
+   "predicted": "faz",
+   "upos": "VERB",
+   "count": 7
+  }
+ ],
+ "gold_pos": [
+  {
+   "form": "lhe",
+   "gold": "lhe",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 36
+  },
+  {
+   "form": "raposa",
+   "gold": "raposo",
+   "predicted": "raposa",
+   "upos": "NOUN",
+   "count": 35
+  },
+  {
+   "form": "foi",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 28
+  },
+  {
+   "form": "lo",
+   "gold": "lo",
+   "predicted": "ele",
+   "upos": "PRON",
+   "count": 19
+  },
+  {
+   "form": "tinha",
+   "gold": "ter",
+   "predicted": "tinha",
+   "upos": "VERB",
+   "count": 14
+  },
+  {
+   "form": "lhes",
+   "gold": "lhe",
+   "predicted": "eles",
+   "upos": "PRON",
+   "count": 13
+  },
+  {
+   "form": "sabe",
+   "gold": "saber",
+   "predicted": "sabe",
+   "upos": "VERB",
+   "count": 9
+  },
+  {
+   "form": "basta",
+   "gold": "bastar",
+   "predicted": "basta",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "gosto",
+   "gold": "gostar",
+   "predicted": "gosto",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "guarda-chaves",
+   "gold": "guarda-chaves",
+   "predicted": "guarda-chave",
+   "upos": "NOUN",
+   "count": 8
+  },
+  {
+   "form": "la",
+   "gold": "lo",
+   "predicted": "la",
+   "upos": "PRON",
+   "count": 8
+  },
+  {
+   "form": "queria",
+   "gold": "querer",
+   "predicted": "quer",
+   "upos": "VERB",
+   "count": 8
+  },
+  {
+   "form": "possuo",
+   "gold": "possuir",
+   "predicted": "suo",
+   "upos": "VERB",
+   "count": 7
+  },
+  {
+   "form": "ti",
+   "gold": "ti",
+   "predicted": "tu",
+   "upos": "PRON",
+   "count": 7
+  },
+  {
+   "form": "tua",
+   "gold": "teu",
+   "predicted": "tua",
+   "upos": "DET",
+   "count": 7
+  },
+  {
+   "form": "adeus",
+   "gold": "adeus",
+   "predicted": "eus",
+   "upos": "INTJ",
+   "count": 6
+  },
+  {
+   "form": "desenha",
+   "gold": "desenhar",
+   "predicted": "enha",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "devia",
+   "gold": "dever",
+   "predicted": "dev",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "parece",
+   "gold": "parecer",
+   "predicted": "parece",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "riu",
+   "gold": "rir",
+   "predicted": "riu",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "tens",
+   "gold": "ter",
+   "predicted": "tens",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "vê",
+   "gold": "ver",
+   "predicted": "vê",
+   "upos": "VERB",
+   "count": 6
+  },
+  {
+   "form": "dava",
+   "gold": "dar",
+   "predicted": "dava",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "dá",
+   "gold": "dar",
+   "predicted": "dá",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "foi",
+   "gold": "ir",
+   "predicted": "ser/ir",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "fosse",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 5
+  },
+  {
+   "form": "milhas",
+   "gold": "milho",
+   "predicted": "milha",
+   "upos": "NOUN",
+   "count": 5
+  },
+  {
+   "form": "moro",
+   "gold": "morar",
+   "predicted": "moro",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "nos",
+   "gold": "nos",
+   "predicted": "em",
+   "upos": "PRON",
+   "count": 5
+  },
+  {
+   "form": "queres",
+   "gold": "querer",
+   "predicted": "quer",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "trata",
+   "gold": "tratar",
+   "predicted": "trata",
+   "upos": "VERB",
+   "count": 5
+  },
+  {
+   "form": "tua",
+   "gold": "teu",
+   "predicted": "tua",
+   "upos": "PRON",
+   "count": 5
+  },
+  {
+   "form": "come",
+   "gold": "comer",
+   "predicted": "come",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "efêmera",
+   "gold": "efêmero",
+   "predicted": "efêmera",
+   "upos": "ADJ",
+   "count": 4
+  },
+  {
+   "form": "existe",
+   "gold": "existir",
+   "predicted": "iste",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "feito",
+   "gold": "fazer",
+   "predicted": "feito",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "fora",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 4
+  },
+  {
+   "form": "olha",
+   "gold": "olhar",
+   "predicted": "olha",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "ordeno",
+   "gold": "ordenar",
+   "predicted": "ordeno",
+   "upos": "VERB",
+   "count": 4
+  },
+  {
+   "form": "sois",
+   "gold": "ser",
+   "predicted": "soir",
+   "upos": "AUX",
+   "count": 4
+  },
+  {
+   "form": "certa",
+   "gold": "certo",
+   "predicted": "certa",
+   "upos": "DET",
+   "count": 3
+  },
+  {
+   "form": "conheço",
+   "gold": "conhecer",
+   "predicted": "heço",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "consegui",
+   "gold": "conseguir",
+   "predicted": "conseguer",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "creio",
+   "gold": "crer",
+   "predicted": "creio",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "deixa",
+   "gold": "deixar",
+   "predicted": "deixa",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "estás",
+   "gold": "estar",
+   "predicted": "estás",
+   "upos": "AUX",
+   "count": 3
+  },
+  {
+   "form": "fiquei",
+   "gold": "ficar",
+   "predicted": "fiquar",
+   "upos": "VERB",
+   "count": 3
+  },
+  {
+   "form": "frança",
+   "gold": "frança",
+   "predicted": "fr",
+   "upos": "PROPN",
+   "count": 3
+  },
+  {
+   "form": "fui",
+   "gold": "ser",
+   "predicted": "ser/ir",
+   "upos": "AUX",
+   "count": 3
+  },
+  {
+   "form": "muda",
+   "gold": "mudar",
+   "predicted": "muda",
+   "upos": "VERB",
+   "count": 3
+  }
+ ]
+}
