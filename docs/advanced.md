@@ -92,7 +92,7 @@ print(analyzer.analyze("cantaria", pos_tag="VERB").verbal.lemma_guess)
 cantar
 ```
 
-Without `pos_tag`, the analyzer writes a guessed tag into the result, but the guess never decides. One exception to the tie rule applies to a word with no tag. The endings `-aria`, `-eria`, `-iria`, `-ria`, `-is`, `-ais` and `-eis` also end nouns, so the verbal reading is dropped when the word reads as a noun. With the `tugalex` word list, that means a listed word (`cantaria`). Without the list, it means every word with such an ending.
+Without `pos_tag`, `analyze()` writes a guessed tag into the result, but the guess never decides. `analyze_sentence()` passes its guess on, so it can read `cantaria` as the verb. One exception to the tie rule applies to a word with no tag. The endings `-aria`, `-eria`, `-iria`, `-ria`, `-is`, `-ais` and `-eis` also end nouns, so the verbal reading is dropped when the word reads as a noun. With the `tugalex` word list, that means a listed word (`cantaria`). Without the list, it means every word with such an ending.
 
 ```python
 r = analyzer.analyze("cantaria")

@@ -32,7 +32,7 @@ print(p.stressed_syllable_index, p.stress_pattern)
 
 | Field | True when the word has |
 | :--- | :--- |
-| `has_nasal_diphthong` | `ão`, `ãe`, `õe` or `ãi`, or a vowel with a nasal consonant: `am`, `em`, `om`, `an`, `en`, `on`, `in` or `un`, before a consonant or at the end. Most of these are nasal vowels, not diphthongs, so the field is also true for `cantar`, `dente` and `bom`. |
+| `has_nasal_diphthong` | `ão`, `ãe`, `õe` or `ãi`, or a vowel with a nasal consonant: `am`, `em`, `om`, `an`, `en`, `on`, `in` or `un`, before a consonant, before an accented vowel or at the end. Most of these are nasal vowels, not diphthongs, so the field is also true for `cantar`, `dente` and `bom`. |
 | `has_oral_diphthong` | `ai`, `ei`, `ou` and similar pairs |
 | `has_hiatus` | adjacent vowels that form no diphthong |
 | `has_nasal_vowel` | `ã` or `õ` |
