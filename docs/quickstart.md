@@ -1,87 +1,65 @@
 # Quickstart
 
-`tugamorph` takes a Portuguese word and tells you how it is built: which prefixes
-were stacked on, what the root is, which suffix or verbal ending closes it off,
-whether a clitic pronoun is attached, and what its syllables and stress look like.
-One class, one method, one structured result.
+<!-- agent-hint
+covers: how to analyze words and export the result
+source: tugamorph/_analyzer.py, tugamorph/_model.py
+generated: no
+verify: python -c "import re,sys,subprocess as s,textwrap as w; t=open(sys.argv[1]).read(); b=lambda k: ''.join(w.dedent(x) for x in re.findall(r'^ *\x60{3}'+k+r'\n(.*?)^ *\x60{3}',t,re.S|re.M)); f=lambda p: p.stdout+'FAILED'*bool(p.returncode); r=lambda *c: f(s.run(c,capture_output=True,text=True)); sys.exit(r(sys.executable,'-c',b('python'))!=b('text') or any(r('bash','-c',c).split()!=re.sub('(?m)^# ','',o).split() for c,o in re.findall(r'(?m)^(\w.*)\n((?:# .*\n)+)',b('bash'))))" docs/quickstart.md
+see: analysis.md
+-->
 
-## 1. Install
+Make one analyzer and call `analyze` for each word.
 
-```bash
-pip install tugamorph
-```
-
-The analyzer runs on the standard library plus
-[silabificador](https://github.com/TigreGotico/silabificador) for syllabification.
-A POS tag that the caller passes as `pos_tag` breaks ties between a verbal
-reading and a derivational-suffix reading. Without it the analyzer uses
-length-based heuristics.
-
-## 2. The one thing to understand
-
-You build a `PortugueseMorphAnalyzer` once and call `analyze(word)` on it. Each
-call returns a single `MorphologicalAnalysis`: the best parse for that word,
-holding every layer the pipeline found.
+## Example
 
 ```python
 from tugamorph import PortugueseMorphAnalyzer
 
 analyzer = PortugueseMorphAnalyzer()
 result = analyzer.analyze("extraordinariamente")
-print(result)
-# MorphAnalysis('extraordinariamente')
-#   segmentation: [extra]-[ordinaria]-[mente]
-#   pos: ADV
-#   prefixes: extra (position)
-#   root: 'ordinaria'
-#   suffix: mente (adverb)
-#   phonology: ex.tra.or.di.na.ri.a.men.te, paroxytone
+
+print(result.root)
+print(result.prefixes)
+print(result.suffix)
+print(result.phonology.syllables)
 ```
 
-The `result` is a dataclass. Reach into any layer directly:
-
-```python
-result.root                 # 'ordinaria'
-result.prefixes             # [('extra', <PrefixCategory.POSITION>)]
-result.suffix               # ('mente', <SuffixCategory.ADVERB>)
-result.phonology.stress_pattern   # <StressPattern.PAROXYTONE>
-result.morphemes            # ordered list of Morpheme spans
+```text
+ordinaria
+[('extra', <PrefixCategory.POSITION: 3>)]
+('mente', <SuffixCategory.ADVERB: 1>)
+['ex', 'tra', 'or', 'di', 'na', 'ri', 'a', 'men', 'te']
 ```
 
-## 3. Just the segmentation
+## Steps
 
-When you only want the dashed breakdown, skip the object:
+1. Install the package.
 
-```python
-analyzer.segment("impossibilidade")
-# '[im]-[possibil]-[idade]'
-```
+   ```bash
+   uv pip install --prerelease=allow tugamorph
+   ```
 
-## 4. A whole batch
+2. Call `segment` when you want only the segmentation.
+3. Call `analyze_batch` for a list of words.
 
-```python
-results = analyzer.analyze_batch(["desfazer", "infelizmente", "disseram"])
-for r in results:
-    print(r.original, "->", r.segmentation_str())
-# desfazer -> [des]-[faz]-[er]
-# infelizmente -> [in]-[feliz]-[mente]
-# disseram -> [disseram]
-```
+   ```python
+   from tugamorph import PortugueseMorphAnalyzer
 
-`disseram` comes back as a single morpheme because it is a suppletive form caught
-by the whole-word irregular table. The analyzer recognizes it as the
-preterite of `dizer` rather than trying to peel it apart.
+   analyzer = PortugueseMorphAnalyzer()
+   for r in analyzer.analyze_batch(["desfazer", "infelizmente", "disseram"]):
+       print(r.original, "->", r.segmentation_str())
+   ```
 
-## 5. Export for ML
+   ```text
+   desfazer -> [des]-[faz]-[er]
+   infelizmente -> [in]-[feliz]-[mente]
+   disseram -> [disseram]
+   ```
 
-Every result speaks three downstream formats:
+   `disseram` is one morpheme because the table of irregular verb forms holds it. Its lemma is `dizer`.
 
-```python
-r = analyzer.analyze("dir-se-ia")
-r.to_feature_dict()      # flat dict, good for a DataFrame row
-r.to_feature_vector()    # 17-dim list[float]
-r.to_json()              # JSON string of the feature dict
-```
+4. Pass the part of speech in `pos_tag` when you know it. It decides between a verbal reading and a suffix reading.
+5. Export the result with `to_feature_dict()`, `to_feature_vector()` (17 numbers) or `to_json()`.
 
 ---
-[Home](../README.md) · [API reference →](api.md)
+[Home](index.md) · [Analysis →](analysis.md)
