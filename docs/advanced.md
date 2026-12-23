@@ -4,7 +4,7 @@
 covers: configuration, lemmas and how to extend the tables
 source: tugamorph/_analyzer.py, tugamorph/_model.py
 generated: no
-verify: python -c "from tugamorph import PortugueseMorphAnalyzer as A; a=A(); assert a.analyze('vive', pos_tag='VERB').lemma_guess == 'viver' and a.analyze('vendia').lemma_guess != 'vender'"
+verify: python -c "import re,sys,subprocess as s,textwrap as w; t=open(sys.argv[1]).read(); b=lambda k: ''.join(w.dedent(x) for x in re.findall(r'^ *\x60{3}'+k+r'\n(.*?)^ *\x60{3}',t,re.S|re.M)); f=lambda p: p.stdout+'FAILED'*bool(p.returncode); r=lambda *c: f(s.run(c,capture_output=True,text=True)); sys.exit(r(sys.executable,'-c',b('python'))!=b('text') or any(r('bash','-c',c).split()!=re.sub('(?m)^# ','',o).split() for c,o in re.findall(r'(?m)^(\w.*)\n((?:# .*\n)+)',b('bash'))))" docs/advanced.md && python -c "import re; from importlib.util import find_spec; from tugamorph import PortugueseMorphAnalyzer as A; R=re.search(r'(?m)^\| .*primeiras.* \| \x60(\w+)\x60 \| \x60(\w+)\x60 \|',open('docs/advanced.md').read()); assert A().lemmatize('primeiras',pos_tag='ADJ')==R[1 if find_spec('tugalex') else 2]"
 see: api.md
 -->
 
@@ -48,13 +48,18 @@ conditional form):
 from tugamorph import PortugueseMorphAnalyzer
 
 analyzer = PortugueseMorphAnalyzer()
-analyzer.analyze("disse-me").clitic
-# CliticInfo(form='me', position=<CliticPosition.ENCLITIC>, person=1, number='sg', case='acc/dat')
+print(analyzer.analyze("disse-me").clitic)
 
 r = analyzer.analyze("dir-se-ia")
-r.clitic.position     # <CliticPosition.MESOCLITIC>
-r.verbal.lemma_guess  # 'dizer', because the remaining 'diria' is recognized as irregular
+print(r.clitic.position, r.verbal.lemma_guess)
 ```
+
+```text
+CliticInfo(form='me', position=<CliticPosition.ENCLITIC: 1>, person=1, number='sg', case='acc/dat')
+mesoclitic dizer
+```
+
+The lemma is `dizer` because the table of irregular forms holds the remaining `diria`.
 
 `CliticInfo` carries the pronoun `form`, its `position`, and grammatical
 `person` / `number` / `case`.
@@ -66,23 +71,51 @@ head (last part) is analyzed normally.
 
 ```python
 r = analyzer.analyze("guarda-chuva")
-r.is_compound        # True
-r.compound_parts     # ['guarda', 'chuva']
+print(r.is_compound, r.compound_parts)
+```
+
+```text
+True ['guarda', 'chuva']
 ```
 
 ## Verbal or suffix reading
 
-Many endings can be a derivational suffix or a verbal inflection. The longest match wins. The part of speech then decides, and without `pos_tag` the analyzer guesses it. A tag forces the reading:
+Many endings can be a derivational suffix or a verbal inflection. The longest match wins, and endings of equal length go to the verbal reading. A `pos_tag` that you pass forces the reading:
 
 ```python
-analyzer.analyze("cantaria", pos_tag="NOUN").suffix             # the suffix -aria
-analyzer.analyze("cantaria", pos_tag="VERB").verbal.lemma_guess  # 'cantar'
+print(analyzer.analyze("cantaria", pos_tag="NOUN").suffix)
+print(analyzer.analyze("cantaria", pos_tag="VERB").verbal.lemma_guess)
+```
+
+```text
+('aria', <SuffixCategory.NOUN_PLACE: 5>)
+cantar
+```
+
+Without `pos_tag`, the analyzer writes a guessed tag into the result, but the guess never decides. One exception to the tie rule applies to a word with no tag. The endings `-aria`, `-eria`, `-iria`, `-ria`, `-is`, `-ais` and `-eis` also end nouns, so the verbal reading is dropped when the word reads as a noun. With the `tugalex` word list, that means a listed word (`cantaria`). Without the list, it means every word with such an ending.
+
+```python
+r = analyzer.analyze("cantaria")
+print(r.pos_tag, r.suffix, r.verbal)
+```
+
+```text
+VERB ('aria', <SuffixCategory.NOUN_PLACE: 5>) None
 ```
 
 The `-ia` imperfect of the 2nd and 3rd conjugation gets a lemma only when
 the caller passes `pos_tag="VERB"` or `"AUX"`. Many nouns end in `-ia`
-(`garantia`, `mania`), so `analyzer.analyze("vendia")` gives no lemma and
-`analyzer.analyze("vendia", pos_tag="VERB").lemma_guess` gives `vender`.
+(`garantia`, `mania`), so an untagged `vendia` has no lemma:
+
+```python
+print(analyzer.analyze("vendia").lemma_guess)
+print(analyzer.analyze("vendia", pos_tag="VERB").lemma_guess)
+```
+
+```text
+None
+vender
+```
 
 ## Nominal lemmas
 
@@ -90,12 +123,28 @@ A caller `pos_tag` of `NOUN` or `ADJ` gives the UD lemma: the singular, and for 
 `ADJ` the masculine singular. The stem stays in `root`.
 
 ```python
-analyzer.lemmatize("anos", pos_tag="NOUN")         # 'ano'
-analyzer.lemmatize("flores", pos_tag="NOUN")       # 'flor'
-analyzer.lemmatize("primeiras", pos_tag="ADJ")     # 'primeiro'
-analyzer.lemmatize("padaria", pos_tag="NOUN")      # 'padaria', root 'pad'
-analyzer.lemmatize("rapidamente")                  # 'rapidamente'
+print(analyzer.lemmatize("anos", pos_tag="NOUN"))
+print(analyzer.lemmatize("flores", pos_tag="NOUN"))
+print(analyzer.lemmatize("padaria", pos_tag="NOUN"))
+print(analyzer.lemmatize("rapidamente"))
 ```
+
+```text
+ano
+flor
+padaria
+rapidamente
+```
+
+The masculine of a feminine adjective needs the `tugalex` word list, which the `lexicon` extra installs:
+
+```bash
+uv pip install --prerelease=allow 'tugamorph[lexicon]'
+```
+
+| Call | With `lexicon` | Without it |
+| :--- | :--- | :--- |
+| `analyzer.lemmatize("primeiras", pos_tag="ADJ")` | `primeiro` | `primeira` |
 
 `tugamorph/data/plural_rules.json` holds the plural and gender rules. Each row has a
 `source` and a `quote` from the cited grammar. A row with `"source": "NOT FOUND"` has no
@@ -105,12 +154,7 @@ and an untagged word takes its singular when no listed infinitive reads it as a 
 Without the list the first rule candidate decides, a feminine adjective stays, and an
 untagged word is unchanged. A noun keeps its gender.
 
-With `pos_disambiguate=True`, a `pos_tag` that the caller passes breaks the
-tie. `analyze_sentence` tags each word with a heuristic guess:
-
-```python
-results = analyzer.analyze_sentence("O gato comeria o peixe")
-```
+With `pos_disambiguate=False`, a `pos_tag` that you pass does not choose between a suffix and a verbal ending.
 
 ## Verb lemma choice
 
@@ -119,8 +163,13 @@ the subjunctive of `vivar`. The analyzer takes the lemma with the higher corpus 
 the counts are equal or both lemmas are absent from the count file, the -ar verb wins.
 
 ```python
-analyzer.analyze("vive", pos_tag="VERB").lemma_guess   # viver
-analyzer.analyze("prove", pos_tag="VERB").lemma_guess  # provar
+print(analyzer.analyze("vive", pos_tag="VERB").lemma_guess)
+print(analyzer.analyze("prove", pos_tag="VERB").lemma_guess)
+```
+
+```text
+viver
+provar
 ```
 
 The counts are in `tugamorph/data/lemma_frequency.tsv`. `scripts/gen_lemma_frequency.py`

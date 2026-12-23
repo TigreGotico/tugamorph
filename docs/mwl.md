@@ -4,7 +4,7 @@
 covers: Mirandese conjugation and analysis
 source: tugamorph/mwl/_verbs.py, tugamorph/mwl/data/, scripts/build_mwl.py
 generated: no
-verify: python -m pytest -q tests/test_mwl.py
+verify: python -c "import re,sys,subprocess as s,textwrap as w; t=open(sys.argv[1]).read(); b=lambda k: ''.join(w.dedent(x) for x in re.findall(r'^ *\x60{3}'+k+r'\n(.*?)^ *\x60{3}',t,re.S|re.M)); f=lambda p: p.stdout+'FAILED'*bool(p.returncode); r=lambda *c: f(s.run(c,capture_output=True,text=True)); sys.exit(r(sys.executable,'-c',b('python'))!=b('text') or any(r('bash','-c',c).split()!=re.sub('(?m)^# ','',o).split() for c,o in re.findall(r'(?m)^(\w.*)\n((?:# .*\n)+)',b('bash'))))" docs/mwl.md && python -m pytest -q tests/test_mwl.py
 see: benchmarks.md
 -->
 
@@ -14,12 +14,22 @@ verb form. It makes the forms from rules. `import tugamorph` does not load it.
 ```python
 from tugamorph.mwl import analyze, conjugate, verb_forms
 
-conjugate("cantar")[("pres_ind", 3, "pl")]   # ('cántan',)
-conjugate("ser")[("pres_ind", 3, "sg")]      # ('ye', 'yê')
-conjugate("antrubiar")[("pres_ind", 1, "sg")]  # ('antrúbio',)
-"cantórun" in verb_forms("cantar")           # True
-analyze("fui")                               # ser and ir, 1st and 3rd singular; also rule readings of fuer, fuir
+print(conjugate("cantar")[("pres_ind", 3, "pl")])
+print(conjugate("ser")[("pres_ind", 3, "sg")])
+print(conjugate("antrubiar")[("pres_ind", 1, "sg")])
+print("cantórun" in verb_forms("cantar"))
+print(sorted({r.lemma_guess for r in analyze("fui")}))
 ```
+
+```text
+('cántan',)
+('ye', 'yê')
+('antrúbio',)
+True
+['fuer', 'fuir', 'ir', 'ser']
+```
+
+`fui` is a form of `ser` and `ir`. The readings of `fuer` and `fuir` come from the rules, which accept every infinitive.
 
 ## The result
 
@@ -141,7 +151,7 @@ Examples of the rule differences: the table writes `toceis` and `chegeis` (Conve
 ### Known defects
 
 
-- Stem vowel alternation. Some verbs change the stem vowel under stress: `lhebar`, `lhiebo`
+- Stem vowel alternation. Some verbs change the stem vowel under stress: `lhebar`, `lhiebo`;
   `poder`, `puodo`; `pedir`, `pido`; `sentir`, `sinto`. The Convenção (p. 24) explains the
   diphthongs ie and uo of a stressed syllable, but no source in the package lists the verbs. The
   conjugator gives the plain stem (`lhebo`, `podo`).

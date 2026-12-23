@@ -4,7 +4,7 @@
 covers: what tugamorph does, how to install it and how to run it
 source: tugamorph/__init__.py, pyproject.toml
 generated: no
-verify: python -c "from tugamorph import PortugueseMorphAnalyzer as A; assert A().segment('impossibilidade') == '[im]-[possibil]-[idade]'"
+verify: python -c "import re,sys,subprocess as s,textwrap as w; t=open(sys.argv[1]).read(); b=lambda k: ''.join(w.dedent(x) for x in re.findall(r'^ *\x60{3}'+k+r'\n(.*?)^ *\x60{3}',t,re.S|re.M)); f=lambda p: p.stdout+'FAILED'*bool(p.returncode); r=lambda *c: f(s.run(c,capture_output=True,text=True)); sys.exit(r(sys.executable,'-c',b('python'))!=b('text') or any(r('bash','-c',c).split()!=re.sub('(?m)^# ','',o).split() for c,o in re.findall(r'(?m)^(\w.*)\n((?:# .*\n)+)',b('bash'))))" README.md
 see: docs/index.md
 -->
 
@@ -15,7 +15,7 @@ It needs Python 3.11 or later. Its one dependency is [silabificador](https://git
 ## Install
 
 ```bash
-uv pip install tugamorph
+uv pip install --prerelease=allow tugamorph
 ```
 
 ## Quickstart
@@ -52,7 +52,7 @@ The analyzer gives one parse for each word. It does not model ambiguity.
 ## Test
 
 ```bash
-uv pip install -e '.[test]'
+uv pip install --prerelease=allow -e '.[test]'
 pytest tests
 ```
 

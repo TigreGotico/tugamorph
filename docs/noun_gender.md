@@ -4,7 +4,7 @@
 covers: noun_gender and its data
 source: tugamorph/_nominal.py, tugamorph/data/noun_gender.json, tugamorph/data/noun_gender_ud.json
 generated: no
-verify: python -c "from tugamorph import noun_gender as g; assert [g('problema'), g('síndromes'), g('estudante'), g('tatu')] == ['Masc','Fem','Both',None]"
+verify: python -c "import re,sys,subprocess as s,textwrap as w; t=open(sys.argv[1]).read(); b=lambda k: ''.join(w.dedent(x) for x in re.findall(r'^ *\x60{3}'+k+r'\n(.*?)^ *\x60{3}',t,re.S|re.M)); f=lambda p: p.stdout+'FAILED'*bool(p.returncode); r=lambda *c: f(s.run(c,capture_output=True,text=True)); sys.exit(r(sys.executable,'-c',b('python'))!=b('text') or any(r('bash','-c',c).split()!=re.sub('(?m)^# ','',o).split() for c,o in re.findall(r'(?m)^(\w.*)\n((?:# .*\n)+)',b('bash'))))" docs/noun_gender.md
 see: conjugation.md
 -->
 
@@ -13,10 +13,15 @@ see: conjugation.md
 ```python
 from tugamorph import noun_gender
 
-noun_gender("problema")    # "Masc"
-noun_gender("síndromes")   # "Fem"
-noun_gender("estudante")   # "Both"
-noun_gender("tatu")        # None
+for word in ("problema", "síndromes", "estudante", "tatu"):
+    print(word, noun_gender(word))
+```
+
+```text
+problema Masc
+síndromes Fem
+estudante Both
+tatu None
 ```
 
 | Value | Meaning |
@@ -67,7 +72,24 @@ A form enters the UD table only under these conditions:
 
 ## Accuracy
 
-A test scores the function on the singular NOUN tokens of the UD Portuguese treebanks, from the vote counts in `tests/data/ud_noun_votes.tsv`. Each token has one gold gender, and `"Both"` does not count as right. The test requires at least 98% right and at most 0.39% wrong. The data that the package ships comes from the same tokens, so the score is not a held-out one.
+A test scores the function on the singular NOUN tokens of the UD Portuguese treebanks, from the vote counts in `tests/data/ud_noun_votes.tsv`. Each token has one gold gender, and `"Both"` does not count as right. The test requires at least 98% right and at most 0.39% wrong. The data that the package ships comes from the same tokens, so this score is not a held-out one.
+
+`scripts/gen_noun_gender.py` prints both scores. The second one is held out: it chooses the suffix rules and the entries from the train splits, and scores the dev and test splits. The manual entries are in both and have no held-out check. PUD and PPrincipe have no train split, so they count as held out.
+
+Put the `.conllu` files of the `r2.19` tag of each `UD_Portuguese-*` repository of [Universal Dependencies](https://github.com/UniversalDependencies) in `<dir>/r2.19/UD_Portuguese-<name>/`, for the ten treebanks under [Data licence](#data-licence). Then run:
+
+```bash
+TUGAMORPH_BENCH_CACHE=<dir> python3 scripts/gen_noun_gender.py
+```
+
+It prints, for the tables that it builds:
+
+| Table | Scored on | Tokens | Right | Both | Wrong | No answer |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| Rules and entries from all splits, with the manual entries | all splits | 183,739 | 98.02% | 0.82% | 0.38% | 0.78% |
+| Rules and entries from the train splits only, with the manual entries | dev and test splits | 51,245 | 97.15% | 1.01% | 0.41% | 1.43% |
+
+The script also writes `tugamorph/data/noun_gender_ud.json` and `tests/data/ud_noun_votes.tsv` again.
 
 ## Sources
 

@@ -4,7 +4,7 @@
 covers: the pipeline, the inventories and the limitations
 source: tugamorph/_analyzer.py, tugamorph/_affixes.py, tugamorph/_verbs.py
 generated: no
-verify: python -c "from tugamorph import PREFIX_TABLE as p, SUFFIX_TABLE as s, CLITIC_TABLE as c, VERBAL_ENDINGS as v, IRREGULAR_STEMS as i; assert (len(p),len(s),len(c),len(v),len(i)) == (57,87,15,134,40)"
+verify: python -c "import re,sys,subprocess as s,textwrap as w; t=open(sys.argv[1]).read(); b=lambda k: ''.join(w.dedent(x) for x in re.findall(r'^ *\x60{3}'+k+r'\n(.*?)^ *\x60{3}',t,re.S|re.M)); f=lambda p: p.stdout+'FAILED'*bool(p.returncode); r=lambda *c: f(s.run(c,capture_output=True,text=True)); sys.exit(r(sys.executable,'-c',b('python'))!=b('text') or any(r('bash','-c',c).split()!=re.sub('(?m)^# ','',o).split() for c,o in re.findall(r'(?m)^(\w.*)\n((?:# .*\n)+)',b('bash'))))" docs/analysis.md && python -c "import re,tugamorph as m; R=re.findall(r'(?m)^\| [A-Z].* \| (\d+)',open('docs/analysis.md').read()); assert [int(n) for n in R]==[len(x) for x in (m.PREFIX_TABLE,m.SUFFIX_TABLE,m.VERBAL_ENDINGS,m.IRREGULAR_STEMS,m.CLITIC_TABLE)]"
 see: api.md
 -->
 
@@ -46,7 +46,7 @@ flowchart TD
     I --> Z
 ```
 
-A part-of-speech tag, given or guessed, chooses between a suffix and a verbal ending. A word with no `pos_tag` gets a guess: `cantaria` is guessed `NOUN` and reads with the suffix `-aria`.
+The longest match wins between a suffix and a verbal ending, and a tie goes to the verbal ending. Only a `pos_tag` that the caller passes overrides this. A guessed tag goes into the result and decides nothing. [Recipes](advanced.md#verbal-or-suffix-reading) gives the exception for noun-like endings such as `-aria`.
 
 A list of blocked stems stops false prefix splits, such as `bi-` in `biologia`.
 

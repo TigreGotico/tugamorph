@@ -4,7 +4,7 @@
 covers: how to analyze words and export the result
 source: tugamorph/_analyzer.py, tugamorph/_model.py
 generated: no
-verify: python -c "from tugamorph import PortugueseMorphAnalyzer as A; assert A().analyze('dir-se-ia').to_feature_vector() == [9.0,4.0,3.0,0.0,0.0,1.0,4.0,0.0,0.0,1.0,0.0,2.0,0.0,1.0,0.0,3.0,1.0]"
+verify: python -c "import re,sys,subprocess as s,textwrap as w; t=open(sys.argv[1]).read(); b=lambda k: ''.join(w.dedent(x) for x in re.findall(r'^ *\x60{3}'+k+r'\n(.*?)^ *\x60{3}',t,re.S|re.M)); f=lambda p: p.stdout+'FAILED'*bool(p.returncode); r=lambda *c: f(s.run(c,capture_output=True,text=True)); sys.exit(r(sys.executable,'-c',b('python'))!=b('text') or any(r('bash','-c',c).split()!=re.sub('(?m)^# ','',o).split() for c,o in re.findall(r'(?m)^(\w.*)\n((?:# .*\n)+)',b('bash'))))" docs/quickstart.md
 see: analysis.md
 -->
 
@@ -36,7 +36,7 @@ ordinaria
 1. Install the package.
 
    ```bash
-   uv pip install tugamorph
+   uv pip install --prerelease=allow tugamorph
    ```
 
 2. Call `segment` when you want only the segmentation.

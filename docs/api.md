@@ -4,7 +4,7 @@
 covers: the public classes and functions
 source: tugamorph/__init__.py, tugamorph/_model.py
 generated: no
-verify: python -c "from tugamorph import PortugueseMorphAnalyzer as A; assert A().lemmatize('flores', pos_tag='NOUN') == 'flor'"
+verify: python -c "import re,sys,subprocess as s,textwrap as w; t=open(sys.argv[1]).read(); b=lambda k: ''.join(w.dedent(x) for x in re.findall(r'^ *\x60{3}'+k+r'\n(.*?)^ *\x60{3}',t,re.S|re.M)); f=lambda p: p.stdout+'FAILED'*bool(p.returncode); r=lambda *c: f(s.run(c,capture_output=True,text=True)); sys.exit(r(sys.executable,'-c',b('python'))!=b('text') or any(r('bash','-c',c).split()!=re.sub('(?m)^# ','',o).split() for c,o in re.findall(r'(?m)^(\w.*)\n((?:# .*\n)+)',b('bash'))))" docs/api.md
 see: advanced.md
 -->
 
@@ -40,7 +40,7 @@ from tugamorph import (
 
 Build one and use it again.
 
-```text
+```
 PortugueseMorphAnalyzer(config: Optional[AnalysisConfig] = None)
 ```
 
@@ -57,7 +57,7 @@ constructor pre-sorts the lexical tables for greedy longest-first matching.
 | `segment(word)` | `str` | Just the `[a]-[b]-[c]` segmentation string |
 | `analyze_sentence(sentence)` | `List[MorphologicalAnalysis]` | Analyze each word with its heuristic POS guess |
 
-```text
+```
 analyze(word: str, pos_tag: Optional[str] = None) -> MorphologicalAnalysis
 ```
 
@@ -89,7 +89,7 @@ The result dataclass. Fields:
 
 ### Result methods
 
-```text
+```
 segmentation_str() -> str          # "[des]-[faz]-[er]"
 to_feature_dict() -> Dict[str, Any]
 to_feature_vector() -> List[float] # 17-dim
@@ -114,16 +114,16 @@ conjugation_class, person, number
 
 ## Component dataclasses
 
-```text
+```
 Morpheme(form, mtype: MorphemeType, label="")
 ```
 
-```text
+```
 CliticInfo(form, position: CliticPosition, person=None,
            number=None, case=None)   # number 'sg'/'pl'; case 'acc'/'dat'/'refl'
 ```
 
-```text
+```
 VerbalAnalysis(conjugation_class=None, tense_mood="none", person=None,
                number=None, thematic_vowel=None, is_irregular=False,
                is_past_participle=False, lemma_guess=None, allomorph=None)
@@ -177,7 +177,7 @@ candidate infinitive that the lexicon attests. When neither candidate is a
 word, as in the noun `avenida`, `lemma_guess` and `conjugation_class` stay
 `None`.
 
-```text
+```
 PhonologicalFeatures(syllable_count=0, syllables=[], stressed_syllable_index=None,
                      stress_pattern=StressPattern.UNKNOWN,
                      has_nasal_diphthong=False, has_oral_diphthong=False,
